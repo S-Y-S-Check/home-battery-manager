@@ -1,0 +1,47 @@
+{
+  "name": {
+    "en": "Energy plan",
+    "nl": "Energieplan"
+  },
+  "height": 240,
+  "settings": [
+    {
+      "id": "day",
+      "type": "dropdown",
+      "title": {
+        "en": "Show",
+        "nl": "Toon"
+      },
+      "value": "today",
+      "values": [
+        {
+          "id": "today",
+          "title": {
+            "en": "Today",
+            "nl": "Vandaag"
+          }
+        },
+        {
+          "id": "next24",
+          "title": {
+            "en": "The coming 24 hours",
+            "nl": "De komende 24 uur"
+          }
+        },
+        {
+          "id": "tomorrow",
+          "title": {
+            "en": "Tomorrow",
+            "nl": "Morgen"
+          }
+        }
+      ]
+    }
+  ],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

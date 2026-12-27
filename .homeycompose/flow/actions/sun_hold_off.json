@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Switch off Store the sun while holding",
+    "nl": "Zet Zon opslaan tijdens wachten uit"
+  },
+  "hint": {
+    "en": "The battery then only waits when the plan says so. If it is storing the sun now, it goes back to waiting within a minute.",
+    "nl": "De accu wacht dan gewoon als het plan dat zegt. Slaat hij nu zon op, dan gaat hij binnen een minuut terug naar wachten."
+  }
+}

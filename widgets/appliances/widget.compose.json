@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Big consumers",
+    "nl": "Grootverbruikers"
+  },
+  "height": 180,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

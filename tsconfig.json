@@ -1,0 +1,20 @@
+{
+  "extends": "@tsconfig/node22/tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".homeybuild/",
+    "removeComments": true,
+    "allowJs": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "sourceMap": true
+  },
+  "include": [
+    "app.ts",
+    "api.ts",
+    "lib/**/*.ts",
+    "drivers/**/*.ts",
+    "widgets/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".homeybuild", "test", "**/*.test.ts"]
+}

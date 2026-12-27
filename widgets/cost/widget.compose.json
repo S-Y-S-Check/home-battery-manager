@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "What a kWh cost",
+    "nl": "Wat kostte een kWh"
+  },
+  "height": 220,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

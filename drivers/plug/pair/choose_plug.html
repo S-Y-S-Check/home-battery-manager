@@ -1,0 +1,134 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.plug.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.plug.intro"></p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <div class="homey-form-group" id="battery-group">
+    <label
+      class="homey-form-label"
+      for="battery"
+      data-i18n="pair.plug.battery"
+    ></label>
+    <select class="homey-form-select" id="battery"></select>
+  </div>
+  <div class="homey-form-group" id="plug-group" hidden>
+    <label
+      class="homey-form-label"
+      for="plug"
+      data-i18n="pair.plug.plug"
+    ></label>
+    <select class="homey-form-select" id="plug"></select>
+  </div>
+  <p class="homey-subtitle" id="none" data-i18n="pair.plug.none" hidden></p>
+  <p class="homey-subtitle" id="message" hidden></p>
+</fieldset>
+
+<button
+  id="btn-next"
+  class="homey-button-primary-full is-disabled"
+  data-i18n="pair.plug.next"
+  disabled
+></button>
+
+<script type="application/javascript">
+  const batteryGroup = document.getElementById('battery-group');
+  const batterySelect = document.getElementById('battery');
+  const plugGroup = document.getElementById('plug-group');
+  const plugSelect = document.getElementById('plug');
+  const none = document.getElementById('none');
+  const message = document.getElementById('message');
+  const next = document.getElementById('btn-next');
+  // Only the answer to the latest battery choice may fill the list.
+  let request = 0;
+
+  function setNext(enabled) {
+    next.disabled = !enabled;
+    next.classList.toggle('is-disabled', !enabled);
+  }
+
+  function showMessage(text) {
+    message.textContent = text || '';
+    message.hidden = !text;
+  }
+
+  async function loadPlugs() {
+    const mine = ++request;
+    setNext(false);
+    plugGroup.hidden = true;
+    showMessage('');
+    plugSelect.textContent = '';
+
+    let reply;
+    try {
+      reply = await Homey.emit('list_plugs', { id: batterySelect.value });
+    } catch (error) {
+      if (mine !== request) return;
+      showMessage((error && error.message) || Homey.__('pair.plug.failed'));
+      return;
+    }
+    if (mine !== request) return;
+
+    const options = (reply && reply.options) || [];
+    let first = null;
+    for (const item of options) {
+      const option = document.createElement('option');
+      option.value = String(item.devAddr);
+      option.textContent = item.label;
+      option.disabled = !!item.disabled;
+      if (!option.disabled && first === null) first = option.value;
+      plugSelect.appendChild(option);
+    }
+    plugGroup.hidden = options.length === 0;
+    showMessage(reply && reply.message);
+    if (first !== null) {
+      plugSelect.value = first;
+      setNext(true);
+    }
+  }
+
+  (async () => {
+    const batteries = await Homey.emit('list_batteries');
+
+    if (!Array.isArray(batteries) || batteries.length === 0) {
+      // No battery paired yet: nothing to read a plug from.
+      batteryGroup.hidden = true;
+      none.hidden = false;
+      return;
+    }
+
+    for (const battery of batteries) {
+      const option = document.createElement('option');
+      option.value = battery.id;
+      option.textContent = battery.name;
+      batterySelect.appendChild(option);
+    }
+    batterySelect.addEventListener('change', loadPlugs);
+    await loadPlugs();
+  })();
+
+  next.addEventListener('click', async () => {
+    const batteryId = batterySelect.value;
+    const option = plugSelect.options[plugSelect.selectedIndex];
+    if (!batteryId || !option || option.disabled) {
+      Homey.alert(Homey.__('pair.plug.plug_required'));
+      return;
+    }
+
+    next.classList.add('is-loading', 'is-disabled');
+
+    try {
+      // The driver checks the choice again and returns the device to
+      // create, as on the solar device's pair view.
+      const device = await Homey.emit('plug_selected', {
+        id: batteryId,
+        devAddr: Number(option.value),
+      });
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (error) {
+      next.classList.remove('is-loading', 'is-disabled');
+      Homey.alert((error && error.message) || Homey.__('pair.plug.failed'));
+    }
+  });
+</script>

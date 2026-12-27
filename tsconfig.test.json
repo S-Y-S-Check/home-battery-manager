@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "app.ts",
+    "api.ts",
+    "lib/**/*.ts",
+    "drivers/**/*.ts",
+    "widgets/**/*.ts",
+    "test/**/*.ts",
+    "vitest.config.mts"
+  ],
+  "exclude": ["node_modules", ".homeybuild"]
+}

@@ -1,0 +1,122 @@
+{
+  "name": {
+    "en": "P1 meter",
+    "nl": "P1-meter"
+  },
+  "class": "sensor",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "images": {
+    "small": "/drivers/p1meter/assets/images/small.png",
+    "large": "/drivers/p1meter/assets/images/large.png",
+    "xlarge": "/drivers/p1meter/assets/images/xlarge.png"
+  },
+  "capabilities": [
+    "measure_power",
+    "meter_power.consumed",
+    "meter_power.returned",
+    "meter_power.consumed.t1",
+    "meter_power.consumed.t2",
+    "meter_power.produced.t1",
+    "meter_power.produced.t2"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": { "en": "Grid power", "nl": "Netvermogen" }
+    },
+    "measure_power.l1": {
+      "title": { "en": "Power phase 1", "nl": "Vermogen fase 1" }
+    },
+    "measure_power.l2": {
+      "title": { "en": "Power phase 2", "nl": "Vermogen fase 2" }
+    },
+    "measure_power.l3": {
+      "title": { "en": "Power phase 3", "nl": "Vermogen fase 3" }
+    },
+    "meter_power.consumed": {
+      "title": { "en": "From the grid, total", "nl": "Van het net, totaal" }
+    },
+    "meter_power.returned": {
+      "title": { "en": "To the grid, total", "nl": "Naar het net, totaal" }
+    },
+    "meter_power.consumed.t1": {
+      "title": {
+        "en": "From the grid, tariff 1 (off-peak)",
+        "nl": "Van het net, tarief 1 (dal)"
+      }
+    },
+    "meter_power.consumed.t2": {
+      "title": {
+        "en": "From the grid, tariff 2 (normal)",
+        "nl": "Van het net, tarief 2 (normaal)"
+      }
+    },
+    "meter_power.produced.t1": {
+      "title": {
+        "en": "To the grid, tariff 1 (off-peak)",
+        "nl": "Naar het net, tarief 1 (dal)"
+      }
+    },
+    "meter_power.produced.t2": {
+      "title": {
+        "en": "To the grid, tariff 2 (normal)",
+        "nl": "Naar het net, tarief 2 (normaal)"
+      }
+    },
+    "measure_current.l1": {
+      "title": { "en": "Current phase 1", "nl": "Stroom fase 1" }
+    },
+    "measure_current.l2": {
+      "title": { "en": "Current phase 2", "nl": "Stroom fase 2" }
+    },
+    "measure_current.l3": {
+      "title": { "en": "Current phase 3", "nl": "Stroom fase 3" }
+    },
+    "measure_voltage.l1": {
+      "title": { "en": "Voltage phase 1", "nl": "Spanning fase 1" }
+    },
+    "measure_voltage.l2": {
+      "title": { "en": "Voltage phase 2", "nl": "Spanning fase 2" }
+    },
+    "measure_voltage.l3": {
+      "title": { "en": "Voltage phase 3", "nl": "Spanning fase 3" }
+    },
+    "p1_phase_load.l1": {
+      "title": { "en": "Load phase 1 (%)", "nl": "Belasting fase 1 (%)" }
+    },
+    "p1_phase_load.l2": {
+      "title": { "en": "Load phase 2 (%)", "nl": "Belasting fase 2 (%)" }
+    },
+    "p1_phase_load.l3": {
+      "title": { "en": "Load phase 3 (%)", "nl": "Belasting fase 3 (%)" }
+    },
+    "p1_tariff": {
+      "title": {
+        "en": "Tariff now (1 = off-peak, 2 = normal)",
+        "nl": "Tarief nu (1 = dal, 2 = normaal)"
+      }
+    },
+    "p1_energy_today.import": {
+      "title": { "en": "From the grid, today", "nl": "Van het net, vandaag" }
+    },
+    "p1_energy_today.export": {
+      "title": { "en": "To the grid, today", "nl": "Naar het net, vandaag" }
+    }
+  },
+  "energy": {
+    "cumulative": true,
+    "cumulativeImportedCapability": "meter_power.consumed",
+    "cumulativeExportedCapability": "meter_power.returned",
+    "excludedByDefault": true
+  },
+  "pair": [
+    { "id": "start" },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": { "prev": "start", "next": "add_devices" }
+    },
+    { "id": "manual_entry" },
+    { "id": "add_devices", "template": "add_devices" }
+  ]
+}

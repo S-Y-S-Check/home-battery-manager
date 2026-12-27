@@ -1,0 +1,10 @@
+{
+  "type": "boolean",
+  "title": { "en": "Plug switched on", "nl": "Stekker aan" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": { "en": "Plug switched on", "nl": "Stekker aangezet" },
+  "insightsTitleFalse": { "en": "Plug switched off", "nl": "Stekker uitgezet" }
+}

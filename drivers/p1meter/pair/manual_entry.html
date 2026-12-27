@@ -1,0 +1,67 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.p1meter.manual.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.p1meter.manual.intro"></p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <div class="homey-form-group">
+    <label
+      class="homey-form-label"
+      for="host"
+      data-i18n="pair.p1meter.manual.host"
+    ></label>
+    <input
+      class="homey-form-input"
+      id="host"
+      type="text"
+      value=""
+      placeholder="192.168.1.50"
+    />
+  </div>
+  <div class="homey-form-group">
+    <label
+      class="homey-form-label"
+      for="port"
+      data-i18n="pair.p1meter.manual.port"
+    ></label>
+    <input class="homey-form-input" id="port" type="number" value="80" />
+  </div>
+  <p class="homey-subtitle" data-i18n="pair.p1meter.manual.port_hint"></p>
+</fieldset>
+
+<button
+  id="btn-connect"
+  class="homey-button-primary-full"
+  data-i18n="pair.p1meter.manual.connect"
+></button>
+
+<script type="application/javascript">
+  const connect = document.getElementById('btn-connect');
+
+  connect.addEventListener('click', async () => {
+    const host = document.getElementById('host').value.trim();
+    const port = document.getElementById('port').value.trim();
+
+    if (!host) {
+      Homey.alert(Homey.__('pair.p1meter.manual.host_required'));
+      return;
+    }
+
+    connect.classList.add('is-loading', 'is-disabled');
+
+    try {
+      // The driver checks the address with one read of the meter's web page
+      // and returns the device to create; it throws a plain message when no
+      // P1 meter answers there. This view creates the device itself, as the
+      // PV driver's view does, because there is no list to pick from.
+      const device = await Homey.emit('manual_connect', { host, port });
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (error) {
+      connect.classList.remove('is-loading', 'is-disabled');
+      Homey.alert(
+        (error && error.message) || Homey.__('pair.p1meter.manual.failed')
+      );
+    }
+  });
+</script>

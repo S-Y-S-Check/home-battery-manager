@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Switch Peak shaving on",
+    "nl": "Zet Pieken afvlakken aan"
+  },
+  "hint": {
+    "en": "If the house and charging the battery together would take more from the grid than your limit, the battery charges less. In Live; in Shadow only on paper.",
+    "nl": "Zouden het huis en het laden van de accu samen meer stroom uit het net halen dan jouw grens, dan laadt de accu minder. In Live; in Schaduw alleen op papier."
+  }
+}

@@ -1,0 +1,198 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.brand.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.brand.intro"></p>
+  <p class="homey-subtitle" id="pick-note" hidden></p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <div class="homey-form-group">
+    <label
+      class="homey-form-label"
+      for="brand"
+      data-i18n="pair.brand.brand"
+    ></label>
+    <select class="homey-form-select" id="brand">
+      <option value="" id="option-pick" selected></option>
+      <option value="sunpura">Sunpura</option>
+      <option value="other" id="option-other"></option>
+    </select>
+  </div>
+  <!-- 0.6.7: a Sunpura has a list of models, each with whether it was
+       tested. 0.7.2: of another brand only its name is asked. -->
+  <div class="homey-form-group" id="model-list-group" hidden>
+    <label
+      class="homey-form-label"
+      for="model-list"
+      data-i18n="pair.brand.model"
+    ></label>
+    <select class="homey-form-select" id="model-list"></select>
+  </div>
+  <div class="homey-form-group" id="other-group" hidden>
+    <label
+      class="homey-form-label"
+      for="other-brand"
+      data-i18n="pair.brand.other_name"
+    ></label>
+    <input class="homey-form-input" id="other-brand" type="text" value="" />
+    <p class="homey-subtitle" data-i18n="pair.brand.other_hint"></p>
+  </div>
+  <div id="power-group" hidden>
+    <div class="homey-form-group">
+      <label
+        class="homey-form-label"
+        for="max-charge"
+        data-i18n="pair.brand.max_charge"
+      ></label>
+      <input
+        class="homey-form-input"
+        id="max-charge"
+        type="text"
+        inputmode="numeric"
+        value="800"
+      />
+    </div>
+    <div class="homey-form-group">
+      <label
+        class="homey-form-label"
+        for="max-discharge"
+        data-i18n="pair.brand.max_discharge"
+      ></label>
+      <input
+        class="homey-form-input"
+        id="max-discharge"
+        type="text"
+        inputmode="numeric"
+        value="800"
+      />
+    </div>
+    <p class="homey-subtitle" data-i18n="pair.brand.power_hint"></p>
+  </div>
+</fieldset>
+
+<button
+  id="btn-next"
+  class="homey-button-primary-full"
+  data-i18n="pair.brand.next"
+></button>
+
+<script type="application/javascript">
+  document.getElementById('option-pick').textContent = Homey.__(
+    'pair.brand.pick_brand'
+  );
+  document.getElementById('option-other').textContent =
+    Homey.__('pair.brand.other');
+
+  // Something to know about the battery just picked (a Slave); most have
+  // nothing, and then this line stays hidden.
+  Homey.emit('pick_note')
+    .then(text => {
+      if (!text) return;
+      const note = document.getElementById('pick-note');
+      note.textContent = text;
+      note.hidden = false;
+    })
+    .catch(() => {});
+
+  const next = document.getElementById('btn-next');
+  const brandSelect = document.getElementById('brand');
+  const modelSelect = document.getElementById('model-list');
+  const charge = document.getElementById('max-charge');
+  const discharge = document.getElementById('max-discharge');
+
+  // 0.7.2: the powers of the maker for the chosen model, until somebody types
+  // one himself.
+  let models = [];
+  const typed = new Set();
+  function fillPowers() {
+    const chosen = brandSelect.value === 'sunpura' ? modelSelect.value : '';
+    const m = models.find(x => x.id === chosen) || {};
+    if (!typed.has(charge)) charge.value = m.chargeW || 800;
+    if (!typed.has(discharge)) discharge.value = m.dischargeW || 800;
+  }
+  for (const field of [charge, discharge]) {
+    field.addEventListener('input', () => typed.add(field));
+  }
+  modelSelect.addEventListener('change', fillPowers);
+
+  function showModel() {
+    const brand = brandSelect.value;
+    document.getElementById('model-list-group').hidden = brand !== 'sunpura';
+    document.getElementById('other-group').hidden = brand !== 'other';
+    // Which powers fit depends on the battery: not asked before it is known.
+    document.getElementById('power-group').hidden = brand === '';
+    fillPowers();
+  }
+  brandSelect.addEventListener('change', showModel);
+
+  // The driver says what was tested with this app and what was not
+  // (lib/ems/battery-support.ts); here it only goes behind the names.
+  Homey.emit('support_choices')
+    .then(choices => {
+      const add = (value, text) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = text;
+        modelSelect.appendChild(option);
+      };
+      add('', Homey.__('pair.brand.pick_model'));
+      models = choices.models;
+      for (const m of models) add(m.id, `${m.name} (${m.badge})`);
+      add(
+        choices.other.id,
+        `${Homey.__('pair.brand.model_other')} (${choices.other.badge})`
+      );
+      showModel();
+    })
+    .catch(() => {});
+
+  // 0.7.3: not Homey's own page add_devices: that one only knows what was
+  // ticked in its list, so nothing after an address typed by hand.
+  const made = [];
+  const addChosen = async () => {
+    for (const device of await Homey.emit('chosen_devices')) {
+      if (made.includes(device.data.id)) continue;
+      await Homey.createDevice(device);
+      made.push(device.data.id);
+    }
+    Homey.done();
+  };
+
+  next.addEventListener('click', async () => {
+    const brand = brandSelect.value;
+    const modelId = brand === 'sunpura' ? modelSelect.value : '';
+    const otherBrand =
+      brand === 'other'
+        ? document.getElementById('other-brand').value.trim()
+        : '';
+    if (!brand) {
+      Homey.alert(Homey.__('pair.brand.brand_required'));
+      return;
+    }
+    if (brand === 'sunpura' && !modelId) {
+      Homey.alert(Homey.__('pair.brand.model_required'));
+      return;
+    }
+    next.classList.add('is-loading', 'is-disabled');
+
+    try {
+      const view = await Homey.emit('set_brand', {
+        brand,
+        other_brand: otherBrand,
+        model_id: modelId,
+        // As typed: the driver knows that "2.400" is 2400. A number field gave
+        // 2.4 for it.
+        max_charge_power: charge.value,
+        max_discharge_power: discharge.value,
+      });
+      // Explicit, because this view declares no navigation of its own: the
+      // button below is the only way forward, so there is no duplicate.
+      // 0.6.7: a battery the app was not tested with goes past the page with
+      // what that means, and its tick.
+      if (view === 'create') await addChosen();
+      else Homey.showView('accept_risk');
+    } catch (error) {
+      next.classList.remove('is-loading', 'is-disabled');
+      Homey.alert((error && error.message) || Homey.__('pair.brand.failed'));
+    }
+  });
+</script>

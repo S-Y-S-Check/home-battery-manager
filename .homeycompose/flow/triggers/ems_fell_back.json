@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "The app fell back to self-consumption",
+    "nl": "De app viel terug op zelfconsumptie"
+  },
+  "hint": {
+    "en": "During Live, the guard set the battery to self-consumption and the app to Shadow (or Live was refused). Use it for a push message.",
+    "nl": "Tijdens Live zette de bewaking de accu op zelfconsumptie en de app op Schaduw (of Live werd geweigerd). Bijvoorbeeld voor een pushmelding."
+  },
+  "tokens": [
+    {
+      "name": "reason",
+      "type": "string",
+      "title": { "en": "Reason", "nl": "Reden" },
+      "example": {
+        "en": "the battery’s data is 300 s old",
+        "nl": "de accu-gegevens zijn 300 s oud"
+      }
+    }
+  ]
+}

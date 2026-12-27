@@ -1,0 +1,13 @@
+node_modules/
+.homeybuild/
+coverage/
+package-lock.json
+app.json
+*.png
+*.svg
+# Generated from the EMS scripts (tools/gen-plan-b-fixtures.cjs, tools/gen-exec-fixtures.cjs, tools/gen-guard-fixtures.cjs, private); kept as written
+test/fixtures/ems-plan-b.json
+test/fixtures/ems-exec.json
+test/fixtures/ems-guard.json
+# Two moments of the whole app on a simulated house, as the settings page gets them (test/settings/calm-page.test.ts); kept as recorded
+test/fixtures/page-moments.json

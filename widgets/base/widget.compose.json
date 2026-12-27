@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Standby use",
+    "nl": "Sluipverbruik"
+  },
+  "height": 230,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

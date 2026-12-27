@@ -1,0 +1,61 @@
+{
+  "name": "nl.syscheck.ems",
+  "version": "0.7.4",
+  "private": true,
+  "description": "Home Battery Manager: plans and steers a Sunpura home battery on dynamic prices (based on the AECC Battery app by StekkerDeal)",
+  "main": "app.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "SYSCheck",
+  "contributors": [
+    "StekkerDeal (https://github.com/StekkerDeal/aecc-battery-homey)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/S-Y-S-Check/home-battery-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/S-Y-S-Check/home-battery-manager/issues"
+  },
+  "homepage": "https://github.com/S-Y-S-Check/home-battery-manager",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "compose": "homey app build",
+    "validate": "homey app validate --level publish",
+    "dev": "echo Refused: run only with the nl.syscheck.ems.dev app id, never with nl.syscheck.ems && exit 1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tsconfig/node22": "^22.0.8",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "homey": "^4.6.6",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "dockerode": {
+      "tar-fs": "^2.1.4"
+    },
+    "external-editor": {
+      "tmp": "^0.2.7"
+    },
+    "qs": "^6.17.2",
+    "sharp": "^0.35.6",
+    "update-notifier": "^7.3.1"
+  }
+}

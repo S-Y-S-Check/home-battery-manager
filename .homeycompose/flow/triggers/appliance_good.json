@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "A good moment for a device begins",
+    "nl": "Een goed moment voor een apparaat begint"
+  },
+  "titleFormatted": {
+    "en": "A good moment for [[device]] begins",
+    "nl": "Een goed moment voor [[device]] begint"
+  },
+  "hint": {
+    "en": "When the cheapest time in the coming hours begins for a device that can wait (dishwasher, washing machine, dryer), at most once a day. The app learns a run from the device's plug (Set up, Devices and lamps). It never switches the plug itself.",
+    "nl": "Als het goedkoopste moment van de komende uren begint voor een apparaat dat kan wachten (vaatwasser, wasmachine, droger), hooguit één keer per dag. De app leert een beurt kennen via de stekker (Instellen, Apparaten en lampen). De app schakelt de stekker zelf nooit."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "device",
+      "title": { "en": "Device", "nl": "Apparaat" },
+      "placeholder": { "en": "Dishwasher", "nl": "Vaatwasser" }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": { "en": "Device", "nl": "Apparaat" },
+      "example": { "en": "Dishwasher", "nl": "Vaatwasser" }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": { "en": "Message", "nl": "Melding" },
+      "example": {
+        "en": "Good moment for Dishwasher: …",
+        "nl": "Goed moment voor Vaatwasser: …"
+      }
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "title": { "en": "Cost of a run (€)", "nl": "Kosten van een beurt (€)" },
+      "example": 0.41
+    },
+    {
+      "name": "saving",
+      "type": "number",
+      "title": {
+        "en": "Saving by waiting (€)",
+        "nl": "Wachten scheelt (€)"
+      },
+      "example": 0
+    }
+  ]
+}

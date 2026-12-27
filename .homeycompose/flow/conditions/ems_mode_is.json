@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Steering !{{is|is not}} set to",
+    "nl": "De sturing van de app !{{staat|staat niet}} op"
+  },
+  "titleFormatted": {
+    "en": "Steering !{{is|is not}} set to [[mode]]",
+    "nl": "De sturing van de app !{{staat|staat niet}} op [[mode]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": { "en": "Steering", "nl": "Sturing" },
+      "values": [
+        { "id": "off", "title": { "en": "Off", "nl": "Uit" } },
+        { "id": "shadow", "title": { "en": "Shadow", "nl": "Schaduw" } },
+        { "id": "live", "title": { "en": "Live", "nl": "Live" } }
+      ]
+    }
+  ]
+}

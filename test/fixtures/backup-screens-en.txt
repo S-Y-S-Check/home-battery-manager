@@ -1,0 +1,538 @@
+## oude_homey
+   For a backup you need a newer version of Homey.
+   rij: -
+
+## app_start_nog_op
+   The app is still starting. One moment.
+   rij: -
+
+## geen_database
+   The app cannot reach its data now. Restart the app in Homey and then try once more.
+   rij: -
+
+## rust_leeg
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. The app has not measured anything yet, so there is nothing to save.
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## rust_nog_niets
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## rust_met_laatste
+   rij: 12 March
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## maken_kopie
+   Making a copy.
+   On a slower Homey this can take a quarter of an hour. The app keeps working meanwhile.
+   [Stop]
+   rij: Busy
+
+## maken_inpakken
+   Packing: 45 %
+   On a slower Homey this can take a quarter of an hour. The app keeps working meanwhile.
+   [Stop]
+   rij: Busy: 45 %
+
+## maken_langzamer
+   Packing: 52 %
+   Homey is busy, so it goes slower now.
+   [Stop]
+   rij: Busy: 52 %
+
+## gemaakt
+   Done: 40 days, from 1 February to 12 March (29 MB).
+   With “Save the file” a tab opens that saves it.
+   [Save the file] [Choose a file] [Cancel]
+
+## maken_geen_ruimte
+   There is not enough room on your Homey: 640 MB needed, 420 MB free.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## maken_mislukt
+   The backup did not work and no file was made. Try it once more.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## maken_homey_druk
+   Homey is too busy now. Nothing was changed. Try it again in a quarter of an hour.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## binnenhalen
+   Backup from 12 March 2027, 21:14. It is going to your Homey now: 13 of 29 MB. Nothing changes yet.
+   [Stop]
+
+## binnenhalen · na: geen bestand
+   Backup from 12 March 2027, 21:14. It is going to your Homey now: 13 of 29 MB. Nothing changes yet.
+   Choose the same file again: it picks up where it left off.
+   [Choose a file] [Stop]
+   rij: Busy: 44 %
+
+## nakijken
+   Checking: 60 %
+   On a slower Homey this can take a quarter of an hour. The app keeps working meanwhile.
+   [Stop]
+   rij: Busy: 60 %
+
+## goed
+   This backup is good: 40 days, from 1 February to 12 March, and all your settings.
+   [Restore] [Done, I only wanted to look]
+
+## goed · na: restore
+   Your old days and your current days are put together. Nothing counts twice and you do not lose a day.
+   Nothing was kept from 12 March 21:14 to 13 March 10:05. That gap stays.
+   Which settings do you want to keep?
+     (x) The ones in the backup
+     ( ) The current ones
+   [Yes, restore] [Cancel]
+   rij: Checked: good
+
+## goed_alles_al
+   This backup is good: 40 days, from 1 February to 12 March, and all your settings.
+   The app already has all those days. So there is nothing to restore.
+   [Done]
+   rij: Checked: good
+
+## goed_nieuwere_app
+   This backup is good: 40 days, from 1 February to 12 March, and all your settings.
+   It was made with a newer version of the app (0.7.4). What this version does not know yet is left out.
+   [Restore] [Done, I only wanted to look]
+
+## goed_nieuwere_app · na: restore
+   Your old days and your current days are put together. Nothing counts twice and you do not lose a day.
+   Nothing was kept from 12 March 21:14 to 13 March 10:05. That gap stays.
+   Which settings do you want to keep?
+     (x) The ones in the backup
+     ( ) The current ones
+   [Yes, restore] [Cancel]
+   rij: Checked: good
+
+## goed_accu_mist · na: restore
+   First add your battery in Homey: Devices, then +, then Home Battery Manager. It then gets its old days back by itself.
+   Is it there already? Give it exactly this name in Homey: Thuisaccu. Then tap “Look again”.
+   [Look again] [Cancel]
+   rij: Checked: good
+
+## goed_vraag_stekker · na: restore
+   Is Wasmachine the plug that was called Accustekker back then?
+   Note: that plug measured your battery back then. Only choose Yes if your battery is on Wasmachine now.
+   [Yes] [No]
+   rij: Checked: good
+
+## goed_vraag_zelfde_naam · na: restore
+   Is Accustekker still the same plug as back then?
+   Note: that plug measured your battery back then. Only choose Yes if your battery is on Accustekker now.
+   [Yes] [No]
+   rij: Checked: good
+
+## goed_vraag_stekkers · na: restore
+   Which plug was called Waterkoker back then?
+     Wasmachine
+     Droger
+   [None of these] [Cancel]
+   rij: Checked: good
+
+## goed_stekker_gezegd · na: restore
+   Your old days and your current days are put together. Nothing counts twice and you do not lose a day.
+   Nothing was kept from 12 March 21:14 to 13 March 10:05. That gap stays.
+   Accustekker is now called Stekker schuur. [Not right]
+   Which settings do you want to keep?
+     (x) The ones in the backup
+     ( ) The current ones
+   [Yes, restore] [Cancel]
+   rij: Checked: good
+
+## goed_eigen_mist · na: restore
+   Not in Homey yet: Accustekker. Add it first, and it gets its old days back by itself.
+   [Look again] [Go on without] [Cancel]
+   rij: Checked: good
+
+## goed_eigen_misten · na: restore
+   Not in Homey yet: Panelen op de accu and Accustekker. Add them first, and they get their old days back by themselves.
+   [Look again] [Go on without] [Cancel]
+   rij: Checked: good
+
+## goed_app_stuurt · na: restore
+   The app is steering your battery now. Set the app to Shadow first; your battery then runs itself.
+   [Set to Shadow] [Cancel]
+   rij: Checked: good
+
+## goed_accu_zegt_niets · na: restore
+   Your battery has not reported yet that it runs itself again. Is it switched on? Then this goes on by itself.
+   [Cancel]
+   rij: Checked: good
+
+## goed_wachten · na: restore
+   This backup was only just made. You can restore it in 7 minutes.
+   [Cancel]
+   rij: Checked: good
+
+## goed_wachten_even · na: restore
+   This backup was only just made. You can restore it in 1 minute.
+   [Cancel]
+   rij: Checked: good
+
+## goed_vorige_gaat_weg · na: restore
+   Your old days and your current days are put together. Nothing counts twice and you do not lose a day.
+   Nothing was kept from 12 March 21:14 to 13 March 10:05. That gap stays.
+   The previous data (3 March) is then deleted. You can no longer restore that afterwards.
+   Which settings do you want to keep?
+     (x) The ones in the backup
+     ( ) The current ones
+   [Yes, restore] [Cancel]
+   rij: Checked: good
+
+## goed_andere_gaat_weg · na: restore
+   Careful: the data with your backup in it, with everything up to 16 March, is then deleted. Do you want to keep it? Then tap “Cancel”, and after that “Put that back”.
+   Nothing was kept from 12 March 21:14 to 13 March 10:05. That gap stays.
+   Which settings do you want to keep?
+     (x) The ones in the backup
+     ( ) The current ones
+   [Yes, restore] [Cancel]
+   rij: Checked: good
+
+## fout_geen_back_up
+   This is not a backup of Home Battery Manager. Look for the file that starts with HBM-back-up.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_export
+   This is an export of one table, not a backup. Look for the file that starts with HBM-back-up.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_nieuwer
+   This backup comes from a newer version of the app (0.9.0). Update the app first and then try again.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_nieuwere_vorm
+   This backup comes from a newer version of the app. Update the app first and then try again.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_half
+   This file is not complete: 12 MB is missing. Copy it again, or choose another copy.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_andere_homey
+   This backup comes from another Homey. You can only restore it on the Homey where it was made.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_andere_tijdzone
+   This backup was made in another time zone (Europe/London). Set your Homey to the same time zone first.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_toekomst
+   This backup is dated in the future. Is the clock of your Homey right?
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_beschadigd
+   This file is damaged. Try another copy, for example the one on your USB stick, or an older backup.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_geen_ruimte
+   There is not enough room on your Homey: 640 MB needed, 420 MB free.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_homey_druk
+   Homey is too busy now. Nothing was changed. Try it again in a quarter of an hour.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## fout_samenvoegen
+   Merging did not work. Nothing was changed. Try it once more.
+   [OK]
+   rij: Not made or checked yet
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## samenvoegen
+   Merging: 45 %
+   On a slower Homey this can take a quarter of an hour. The app keeps working meanwhile.
+   [Stop]
+   rij: Busy: 45 %
+
+## klaar_voor_herstart
+   Everything is ready. Restart the app now, and it puts everything back. You can do that until 15:02.
+   (and how to restart the app, as on Help)
+   [Cancel]
+   rij: Restart the app
+
+## terug_proef
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   Until 14:12 the app checks that all goes well. If something goes wrong, it goes back by itself.
+   Still to do:
+     - Your battery is charging at a fixed power: 1,500 W. Nobody is steering it now.  [Set to self-consumption]
+     - Thuisaccu may now charge at 800 W and supply 800 W in Homey. Back then it was 2,400 W and 1,100 W.  [Set as before] [Not needed]
+     - Thuisaccu was set differently in Homey: Read interval 20 s, Check interval 0 s, Base control 6 and “Give a command again when needed” off. Set it back if you want to, in the settings of that device in Homey.  [Not needed]
+     - P1-meter was set differently in Homey: Read interval 30 s and Phase capacity 35 A. Set it back if you want to, in the settings of that device in Homey.  [Not needed]
+     - Not in Homey yet: Droger. Add it. Then find the old name under Devices and lamps and choose “Replace with…”.  [Go to Devices and lamps] [Not needed]
+     - Homey does not let the app see this: Lamp hal. Share it in Homey, in the settings of this app, under Permissions.  [Not needed]
+     - No longer in Homey: Slimme meter. Choose “Replace with…” under Devices and lamps and say which device does it now.  [Go to Devices and lamps] [Not needed]
+     - No longer recorded: Vaatwasser and Koelkast. Tick what you want to keep.  [Go to Recording] [Not needed]
+     - Back then “Also act” under Fuse box was on. Now it is off. Switch it on again if you want that.  [Go to Fuse box] [Not needed]
+     - Something was still planned: Wasmachine and charge tonight. Plan it again if needed.  [Not needed]
+     - The app is still recalculating 3 days. That happens by itself.
+     - Is everything right? From 14:12 you can switch Live on again, on the Steering tab.
+   rij: The app is checking that all goes well
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back]
+
+## terug_geen_plan
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   The app cannot make a plan with this data. Better go back to how it was; your file stays good.
+   The app is still recalculating 3 days. That happens by itself.
+   [Go back to how it was]
+   rij: The app is checking that all goes well
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back]
+
+## terug_zeker
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   Still to do:
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+   rij: 1 thing left to do
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## terug_accu_onbekend
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   Still to do:
+     - The app does not know yet what your battery is doing, because it was only just added. Usually it knows within five minutes.  [Set to self-consumption]
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+   rij: 2 things left to do
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## terug_accu_stil
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   Still to do:
+     - Your battery is fixed at 0 W: it does not charge and does not supply. Nobody is steering it now.  [Set to self-consumption]
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+   rij: 2 things left to do
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## terug_andere_lijst
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   Until 14:12 the app checks that all goes well. If something goes wrong, it goes back by itself.
+   Still to do:
+     - Your battery is supplying at a fixed power: 800 W. Nobody is steering it now.  [Set to self-consumption]
+     - Not in Homey yet: Droger and Accustekker. Add them. Then find the old names under Devices and lamps and choose “Replace with…” for each.  [Go to Devices and lamps] [Not needed]
+     - No longer in Homey: Slimme meter and Vriezer. Choose “Replace with…” under Devices and lamps and say which devices do it now.  [Go to Devices and lamps] [Not needed]
+     - No longer recorded: Vaatwasser, Koelkast, Lamp hal and 4 more. Tick what you want to keep.  [Go to Recording] [Not needed]
+     - Something was still planned: not at home. Plan it again if needed.  [Not needed]
+     - The app is still recalculating 1 day. That happens by itself.
+     - Is everything right? From 14:12 you can switch Live on again, on the Steering tab.
+   rij: The app is checking that all goes well
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back]
+
+## terug_telt_anders
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Note: over 39 days before the backup the app now counts 452.3 kWh used and € 131.27 for electricity. The file says 455.1 kWh used and € 131.27 for electricity. Better go back, and let us know.
+   Until 14:12 the app checks that all goes well. If something goes wrong, it goes back by itself.
+   [Go back to how it was]
+   Still to do:
+     - Your battery is charging at a fixed power: 1,500 W. Nobody is steering it now.  [Set to self-consumption]
+     - Thuisaccu may now charge at 800 W and supply 800 W in Homey. Back then it was 2,400 W and 1,100 W.  [Set as before] [Not needed]
+     - Thuisaccu was set differently in Homey: Read interval 20 s, Check interval 0 s, Base control 6 and “Give a command again when needed” off. Set it back if you want to, in the settings of that device in Homey.  [Not needed]
+     - P1-meter was set differently in Homey: Read interval 30 s and Phase capacity 35 A. Set it back if you want to, in the settings of that device in Homey.  [Not needed]
+     - Not in Homey yet: Droger. Add it. Then find the old name under Devices and lamps and choose “Replace with…”.  [Go to Devices and lamps] [Not needed]
+     - Homey does not let the app see this: Lamp hal. Share it in Homey, in the settings of this app, under Permissions.  [Not needed]
+     - No longer in Homey: Slimme meter. Choose “Replace with…” under Devices and lamps and say which device does it now.  [Go to Devices and lamps] [Not needed]
+     - No longer recorded: Vaatwasser and Koelkast. Tick what you want to keep.  [Go to Recording] [Not needed]
+     - Back then “Also act” under Fuse box was on. Now it is off. Switch it on again if you want that.  [Go to Fuse box] [Not needed]
+     - Something was still planned: Wasmachine and charge tonight. Plan it again if needed.  [Not needed]
+     - The app is still recalculating 3 days. That happens by itself.
+     - Is everything right? From 14:12 you can switch Live on again, on the Steering tab.
+   rij: The app is checking that all goes well
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back]
+
+## terug_die_van_nu
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Your current settings were kept.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used.
+   Still to do:
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+   rij: 1 thing left to do
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## terug_alles_gedaan
+   Your backup has been restored: 40 days, from 1 February to 12 March. With your current days that makes 43.
+   Counted again: over 39 days before the backup it is exactly the same as in the file. In total 452.3 kWh used and € 131.27 for electricity.
+   [OK] [Go to Today]
+   rij: 12 March
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## terug_lijst_leeg
+
+## terug_lijst_leeg · na: undo
+   You go back to how it was on 15 March. You then no longer see your old days or anything since. It is kept until you delete it.
+   [Yes, go back] [Cancel]
+
+## terug_lijst_leeg · na: forget
+   Then you can no longer go back to how it was on 15 March. Your backup and your current days just stay. Delete it anyway?
+   [Yes, delete] [No]
+   rij: 12 March
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vanzelf_terug
+   The restore did not work. Everything is as it was. Your file is still good: try it once more.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## niet_op_tijd
+   You did not restart the app in time. Nothing was changed. Choose the file once more.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## geweigerd_live
+   Nothing was changed: the app was still steering your battery. Set the app to Shadow and try once more.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## schijf_vol
+   Nothing was changed: the disk of your Homey is full.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+
+## vorige_app_stuurt · na: undo
+   The app is steering your battery now. Set the app to Shadow first; your battery then runs itself.
+   [Set to Shadow] [Cancel]
+   rij: 12 March
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vorige_accu_zegt_niets · na: undo
+   Your battery has not reported yet that it runs itself again. Is it switched on? Then this goes on by itself.
+   [Cancel]
+   rij: 12 March
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vorige_klaar_voor_herstart
+   Everything is ready. Restart the app now. You can do that until 15:02.
+   (and how to restart the app, as on Help)
+   [Cancel]
+   rij: Restart the app
+
+## vorige_terug
+   Everything is as it was on 15 March, before the restore.
+   Still to do:
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+
+## vorige_terug · na: undo
+   You go to the data with your backup in it, as on 16 March. You then no longer see what the app measured after that. It is kept until you delete it.
+   [Yes, go back] [Cancel]
+   rij: 1 thing left to do
+   | Save everything: All your readings and settings in one file. Last good backup: 12 March 2027, 21:14.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: The data with your backup in it (16 March) is still there. It takes up 112 MB.  [Put that back] [Delete]
+
+## vorige_terug · na: forget
+   Then the data with your backup in it (16 March) is gone. What you see now stays, and your file stays good. Delete it anyway?
+   [Yes, delete] [No]
+
+## vorige_weer_vooruit
+   Your backup has been put back again, as on 16 March.
+   Still to do:
+     - Is everything right? Then switch Live on again on the Steering tab.  [Go to Steering] [Not needed]
+   rij: 1 thing left to do
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vorige_niet_op_tijd
+   You did not restart the app in time. Nothing was changed. Tap “Put that back” once more.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vorige_geweigerd
+   Nothing was changed: the app was still steering your battery. Set the app to Shadow and try once more.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]
+
+## vorige_schijf_vol
+   Nothing was changed: the disk of your Homey is full.
+   [OK]
+   rij: Did not work
+   | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]
+   | Check or restore: First the app only checks that the file is good. Nothing changes yet.  [Choose a file]
+   | Back to how it was: This is a copy from before the restore (15 March). Its readings are also in your current data. You only need it to go back. It takes up 6 MB.  [Put that back] [Delete]

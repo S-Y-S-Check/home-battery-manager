@@ -1,0 +1,27 @@
+{
+  "type": "mdns-sd",
+  "mdns-sd": { "name": "http", "protocol": "tcp" },
+  "id": "{{txt.s_sn}}",
+  "conditions": [
+    [
+      {
+        "field": "name",
+        "match": { "type": "regex", "value": "^SXD-mDNS-IF" }
+      },
+      {
+        "field": "txt.s_port",
+        "match": { "type": "regex", "value": "^[0-9]+$" }
+      }
+    ],
+    [
+      {
+        "field": "txt.s_type",
+        "match": { "type": "string", "value": "58" }
+      },
+      {
+        "field": "txt.s_sn",
+        "match": { "type": "regex", "value": "^.+$" }
+      }
+    ]
+  ]
+}

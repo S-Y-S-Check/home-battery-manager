@@ -1,0 +1,47 @@
+{
+  "name": {
+    "en": "Electricity price",
+    "nl": "Stroomprijs"
+  },
+  "height": 200,
+  "settings": [
+    {
+      "id": "day",
+      "type": "dropdown",
+      "title": {
+        "en": "Show",
+        "nl": "Toon"
+      },
+      "value": "both",
+      "values": [
+        {
+          "id": "both",
+          "title": {
+            "en": "Today and tomorrow",
+            "nl": "Vandaag en morgen"
+          }
+        },
+        {
+          "id": "today",
+          "title": {
+            "en": "Today",
+            "nl": "Vandaag"
+          }
+        },
+        {
+          "id": "tomorrow",
+          "title": {
+            "en": "Tomorrow",
+            "nl": "Morgen"
+          }
+        }
+      ]
+    }
+  ],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

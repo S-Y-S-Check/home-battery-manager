@@ -1,0 +1,72 @@
+{
+  "title": {
+    "en": "A run of a device is done",
+    "nl": "Een beurt van een apparaat is klaar"
+  },
+  "titleFormatted": {
+    "en": "A run of [[device]] is done",
+    "nl": "Een beurt van [[device]] is klaar"
+  },
+  "hint": {
+    "en": "When a device that can wait (dishwasher, washing machine, dryer; Set up, Devices and lamps) has finished: its plug stays below 10 W for 15 minutes after a run of at least 10 minutes. The app never switches the plug itself.",
+    "nl": "Als een apparaat dat kan wachten (vaatwasser, wasmachine, droger; Instellen, Apparaten en lampen) klaar is: na een beurt van minstens 10 minuten blijft de stekker 15 minuten onder 10 W. De app schakelt de stekker zelf nooit."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      },
+      "placeholder": {
+        "en": "Washing machine",
+        "nl": "Wasmachine"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      },
+      "example": {
+        "en": "Washing machine",
+        "nl": "Wasmachine"
+      }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding"
+      },
+      "example": {
+        "en": "Washing machine is done: 1.25 kWh in 1 h 32 min.",
+        "nl": "Wasmachine is klaar: 1,25 kWh in 1 u 32 min."
+      }
+    },
+    {
+      "name": "kwh",
+      "type": "number",
+      "title": {
+        "en": "Energy of the run (kWh)",
+        "nl": "Energie van de beurt (kWh)"
+      },
+      "example": 1.25
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Duration (min)",
+        "nl": "Duur (min)"
+      },
+      "example": 92
+    }
+  ]
+}

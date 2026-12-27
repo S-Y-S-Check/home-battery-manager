@@ -1,0 +1,26 @@
+{
+  "title": {
+    "en": "Set the app's steering",
+    "nl": "Zet de sturing van de app"
+  },
+  "titleFormatted": {
+    "en": "Set the app's steering to [[mode]]",
+    "nl": "Zet de sturing van de app op [[mode]]"
+  },
+  "hint": {
+    "en": "Off: no plan. Shadow: only plans and compares. Live: steers the battery, only if no other control system is on (Set up, Meters and sun). The first time, switch Live on in the app itself (Steering tab): there it asks what it needs to know.",
+    "nl": "Uit: geen plan. Schaduw: plant en vergelijkt, stuurt niets. Live: stuurt de accu, alleen als geen andere sturing aanstaat (Instellen, Meters en zon). Zet Live de eerste keer aan in de app zelf (tab Sturing): daar vraagt hij wat hij moet weten."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": { "en": "Steering", "nl": "Sturing" },
+      "values": [
+        { "id": "off", "title": { "en": "Off", "nl": "Uit" } },
+        { "id": "shadow", "title": { "en": "Shadow", "nl": "Schaduw" } },
+        { "id": "live", "title": { "en": "Live", "nl": "Live" } }
+      ]
+    }
+  ]
+}

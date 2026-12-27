@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "Not at home was switched off",
+    "nl": "Niet thuis ging uit"
+  },
+  "hint": {
+    "en": "When Not at home goes off: on the page, by a flow card or at the set time (within five minutes).",
+    "nl": "Als Niet thuis uitgaat: via de pagina, een flowkaart of op de afgesproken tijd (binnen vijf minuten)."
+  },
+  "tokens": [
+    {
+      "name": "hours",
+      "type": "number",
+      "title": { "en": "Hours away", "nl": "Uren weg" },
+      "example": 50
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": { "en": "Message", "nl": "Melding" },
+      "example": {
+        "en": "Not at home is off: the app assumes your usual use again.",
+        "nl": "Niet thuis staat uit: de app rekent weer met je gewone verbruik."
+      }
+    }
+  ]
+}

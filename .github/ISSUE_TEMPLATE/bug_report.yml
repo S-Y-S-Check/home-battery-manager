@@ -1,0 +1,104 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly, or you tried a battery that was not tested yet
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+
+        **Was your issue closed but the problem persists?** Due to GitHub permissions,
+        only maintainers can reopen issues. Please comment on the closed issue
+        describing what still doesn't work, and we will reopen it for you.
+  - type: input
+    id: homey_version
+    attributes:
+      label: Homey model and firmware version
+      placeholder: 'Homey Pro (Early 2023), firmware 12.13.0'
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: Settings > Apps > Home Battery Manager.
+      placeholder: '0.7.2'
+    validations:
+      required: true
+  - type: dropdown
+    id: brand
+    attributes:
+      label: Battery brand
+      description: The brand selected during pairing.
+      options:
+        - Sunpura
+        - Another brand
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Battery model, and which other brand
+      placeholder: 'S2400, S4800, ...'
+  - type: dropdown
+    id: support
+    attributes:
+      label: What the app says about this battery
+      description: Help, System in the app's settings, heading Batteries. Only a single Sunpura S2400 of the first version, with firmware 1.4.9.9.9.3.8, is tested. For another brand the app AECC Battery is the better choice.
+      options:
+        - Tested
+        - Not tested
+        - Not supported
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Device firmware version
+      description: At Help, System in the app's settings (card Batteries), or in the manufacturer's app.
+      placeholder: '1.4.9.10.1'
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode of the app
+      description: Tab Steering.
+      options:
+        - 'Off'
+        - Shadow
+        - Live
+        - I do not know
+    validations:
+      required: true
+  - type: checkboxes
+    id: preconditions
+    attributes:
+      label: Preconditions checked
+      options:
+        - label: No other client is holding the battery's single TCP session (vendor app in local mode, a Home Assistant integration, or another Homey) while reproducing this
+        - label: The battery has a static local IP and answers on TCP port 8080
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostics
+      description: |
+        For a battery that was not tested: the text under **Show measuring moments** (Help, System, heading Batteries) while it charged, discharged and waited, and what went well and what did not.
+
+        While the problem is happening, open the battery device, go to its maintenance actions and press **Write diagnostics to log**. Press it again for each situation you want to show. Serial numbers and the IP address are removed from what the button writes. Then export the file from the app's settings page (Help, System, card Batteries, Export) and paste its text here, or download the app log and paste the lines starting with `BATTERY_DIAGNOSTICS` here, or send a diagnostic report from this app's settings in the Homey app with this issue's number in the message, and note here when you sent it.
+      render: text

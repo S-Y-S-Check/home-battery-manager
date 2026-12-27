@@ -1,0 +1,30 @@
+{
+  "title": {
+    "en": "The house goes over the limit of Peak shaving",
+    "nl": "Het huis komt boven de grens van Pieken afvlakken"
+  },
+  "hint": {
+    "en": "When the house takes more than your limit; the battery is not counted. For example to let a device wait. Only while Peak shaving is on, in Live and in Shadow, and at most once every 10 minutes.",
+    "nl": "Als het huis meer gebruikt dan jouw grens; de accu telt niet mee. Bijvoorbeeld om een apparaat te laten wachten. Alleen als Pieken afvlakken aanstaat, in Live en in Schaduw, en hooguit eens per 10 minuten."
+  },
+  "tokens": [
+    {
+      "name": "watts",
+      "type": "number",
+      "title": {
+        "en": "Power of the house (W)",
+        "nl": "Vermogen van het huis (W)"
+      },
+      "example": 3400
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "title": {
+        "en": "Your limit (W)",
+        "nl": "Jouw grens (W)"
+      },
+      "example": 3000
+    }
+  ]
+}

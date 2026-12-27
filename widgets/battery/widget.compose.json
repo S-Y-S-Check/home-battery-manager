@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Home battery now",
+    "nl": "Thuisaccu nu"
+  },
+  "height": 210,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

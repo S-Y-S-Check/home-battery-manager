@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": { "en": "Discharge limit (%)", "nl": "Ontlaadlimiet (%)" },
+  "getable": true,
+  "setable": true,
+  "min": 5,
+  "max": 50,
+  "step": 1,
+  "decimals": 0,
+  "uiComponent": "slider",
+  "insights": true
+}

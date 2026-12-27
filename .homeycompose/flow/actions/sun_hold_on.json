@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Switch on Store the sun while holding",
+    "nl": "Zet Zon opslaan tijdens wachten aan"
+  },
+  "hint": {
+    "en": "While the plan holds the battery, it still stores the solar power you have left over, instead of feeding it to the grid. In Live; in Shadow only on paper.",
+    "nl": "Laat het plan de accu wachten, dan slaat hij toch de zonnestroom op die je overhoudt, in plaats van die terug te leveren. In Live; in Schaduw alleen op papier."
+  }
+}

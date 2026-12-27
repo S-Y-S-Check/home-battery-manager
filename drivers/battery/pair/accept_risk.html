@@ -1,0 +1,81 @@
+<!-- 0.6.7: only for a battery this app was not tested with: what is known,
+     what is not, and a tick before the battery can be added. The words come
+     from the driver (lib/ems/battery-support.ts). -->
+<header class="homey-header">
+  <h1 class="homey-title" id="risk-title"></h1>
+  <p class="homey-subtitle" id="risk-name"></p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <p id="risk-known"></p>
+  <p id="risk-unknown"></p>
+  <p id="risk-advice"></p>
+  <label class="homey-form-checkbox">
+    <input class="homey-form-checkbox-input" type="checkbox" id="risk-tick" />
+    <span class="homey-form-checkbox-checkmark"></span>
+    <span class="homey-form-checkbox-text" id="risk-tick-text"></span>
+  </label>
+</fieldset>
+
+<button
+  id="btn-accept"
+  class="homey-button-primary-full is-disabled"
+  data-i18n="pair.brand.next"
+  disabled
+></button>
+
+<script type="application/javascript">
+  const tick = document.getElementById('risk-tick');
+  const accept = document.getElementById('btn-accept');
+  let known = false;
+
+  function sync() {
+    const ready = known && tick.checked;
+    accept.disabled = !ready;
+    accept.classList.toggle('is-disabled', !ready);
+  }
+  tick.addEventListener('change', sync);
+
+  Homey.emit('risk_info')
+    .then(info => {
+      if (!info) throw new Error(Homey.__('pair.brand.failed'));
+      const say = (id, text) => {
+        document.getElementById(id).textContent = text || '';
+      };
+      say('risk-title', info.title);
+      say('risk-name', `${info.name}: ${info.badge}`);
+      say('risk-known', info.known);
+      say('risk-unknown', info.unknown);
+      say('risk-advice', info.advice);
+      say('risk-tick-text', info.tick);
+      known = true;
+      sync();
+    })
+    .catch(error => {
+      Homey.alert((error && error.message) || Homey.__('pair.brand.failed'));
+    });
+
+  // 0.7.3: not Homey's own page add_devices: that one only knows what was
+  // ticked in its list, so nothing after an address typed by hand.
+  const made = [];
+  const addChosen = async () => {
+    for (const device of await Homey.emit('chosen_devices')) {
+      if (made.includes(device.data.id)) continue;
+      await Homey.createDevice(device);
+      made.push(device.data.id);
+    }
+    Homey.done();
+  };
+
+  accept.addEventListener('click', async () => {
+    if (accept.disabled) return;
+    accept.classList.add('is-loading', 'is-disabled');
+    try {
+      await Homey.emit('accept_risk', tick.checked);
+      await addChosen();
+    } catch (error) {
+      accept.classList.remove('is-loading', 'is-disabled');
+      Homey.alert((error && error.message) || Homey.__('pair.brand.failed'));
+    }
+  });
+</script>

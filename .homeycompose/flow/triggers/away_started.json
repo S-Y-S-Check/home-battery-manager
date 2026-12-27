@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "Not at home was switched on",
+    "nl": "Niet thuis ging aan"
+  },
+  "hint": {
+    "en": "When Not at home goes on: on the page, by a flow card or at the start of a planned period (within five minutes). For example to turn the thermostat down.",
+    "nl": "Als Niet thuis aangaat: via de pagina, een flowkaart of aan het begin van een geplande periode (binnen vijf minuten). Bijvoorbeeld om zelf de thermostaat lager te zetten."
+  },
+  "tokens": [
+    {
+      "name": "until",
+      "type": "string",
+      "title": { "en": "Until", "nl": "Tot" },
+      "example": { "en": "Sun 27-12 20:00", "nl": "zo 27-12 20:00" }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": { "en": "Message", "nl": "Melding" },
+      "example": {
+        "en": "Not at home is on until Sun 27-12 20:00: the app assumes 190 W.",
+        "nl": "Niet thuis staat aan tot zo 27-12 20:00: de app rekent met 190 W."
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Sun",
+    "nl": "Zon"
+  },
+  "height": 210,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

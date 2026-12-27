@@ -1,0 +1,88 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding"
+    },
+    "children": [
+      {
+        "id": "host",
+        "type": "text",
+        "value": "",
+        "label": {
+          "en": "IP address",
+          "nl": "IP-adres"
+        },
+        "hint": {
+          "en": "The IP address of the P1 meter, for example 192.168.1.20. When you change it, the app first checks that a P1 meter answers there.",
+          "nl": "Het IP-adres van de P1-meter, bijvoorbeeld 192.168.1.20. Wijzig je het, dan kijkt de app eerst of daar een P1-meter antwoordt."
+        }
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "value": 80,
+        "min": 1,
+        "max": 65535,
+        "label": {
+          "en": "Port",
+          "nl": "Poort"
+        },
+        "hint": {
+          "en": "Usually 80.",
+          "nl": "Meestal 80."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Reading",
+      "nl": "Uitlezen"
+    },
+    "children": [
+      {
+        "id": "read_interval",
+        "type": "dropdown",
+        "value": "auto",
+        "label": {
+          "en": "Read interval",
+          "nl": "Leesinterval"
+        },
+        "values": [
+          { "id": "auto", "label": { "en": "Automatic", "nl": "Automatisch" } },
+          { "id": "1", "label": { "en": "1 s", "nl": "1 s" } },
+          { "id": "2", "label": { "en": "2 s", "nl": "2 s" } },
+          { "id": "5", "label": { "en": "5 s", "nl": "5 s" } },
+          { "id": "10", "label": { "en": "10 s", "nl": "10 s" } },
+          { "id": "30", "label": { "en": "30 s", "nl": "30 s" } }
+        ],
+        "hint": {
+          "en": "How often the app reads the meter. Automatic: every second when the smart meter measures every second (DSMR 5) or its values change faster than every 10 seconds, otherwise every 10 seconds (DSMR 4). Faster than the meter measures adds nothing.",
+          "nl": "Hoe vaak de app de meter uitleest. Automatisch: elke seconde als de slimme meter elke seconde meet (DSMR 5) of als de waarden sneller veranderen dan elke 10 seconden, anders elke 10 seconden (DSMR 4). Sneller dan de meter meet heeft geen zin."
+        }
+      },
+      {
+        "id": "phase_capacity",
+        "type": "number",
+        "value": 25,
+        "min": 1,
+        "max": 250,
+        "label": {
+          "en": "Phase capacity",
+          "nl": "Fasecapaciteit"
+        },
+        "units": {
+          "en": "A",
+          "nl": "A"
+        },
+        "hint": {
+          "en": "The main fuse per phase in your meter cupboard, for example 25 for a 1x25 A or 3x25 A connection. The app shows the current of each phase as a percentage of it.",
+          "nl": "De hoofdzekering per fase in je meterkast, bijvoorbeeld 25 bij een aansluiting van 1x25 A of 3x25 A. De app toont de stroom per fase als percentage daarvan."
+        }
+      }
+    ]
+  }
+]

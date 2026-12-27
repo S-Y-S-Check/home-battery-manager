@@ -1,0 +1,26 @@
+{
+  "device": {
+    "sn": "TEST-SN-0001",
+    "type": "NULL",
+    "model": "NULL",
+    "status": {
+      "Meter_version": "4.2",
+      "total_power": 3,
+      "la_power": 3,
+      "lb_power": 0,
+      "lc_power": 0,
+      "la_voltage": 0,
+      "lb_voltage": 0,
+      "lc_voltage": 0,
+      "la_current": 1,
+      "lb_current": 0,
+      "lc_current": 0,
+      "Positive_total_electric": 26867.448,
+      "Reverse_total_electric": 4500.719,
+      "Off_peak_Positive_electric": 13482.629,
+      "Flat_section_Positive_electric": 13384.819,
+      "Off_peak_Reverse_electric": 1211.021,
+      "Flat_section_Reverse_electric": 3289.698
+    }
+  }
+}

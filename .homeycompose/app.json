@@ -1,0 +1,131 @@
+{
+  "id": "nl.syscheck.ems",
+  "version": "0.7.4",
+  "compatibility": ">=12.13.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Home Battery Manager",
+    "nl": "Home Battery Manager"
+  },
+  "description": {
+    "en": "Charges when power is cheap, supplies your home when it is expensive, and explains why",
+    "nl": "Laadt als stroom goedkoop is, levert als stroom duur is, en legt uit waarom"
+  },
+  "category": [
+    "energy"
+  ],
+  "brandColor": "#1b3f7a",
+  "tags": {
+    "en": [
+      "home battery",
+      "battery",
+      "plug-in battery",
+      "energy storage",
+      "dynamic prices",
+      "energy management",
+      "planner",
+      "solar",
+      "local",
+      "Sunpura",
+      "S2400"
+    ],
+    "nl": [
+      "thuisaccu",
+      "thuisbatterij",
+      "stekkerbatterij",
+      "energieopslag",
+      "dynamische prijzen",
+      "dynamisch contract",
+      "energiebeheer",
+      "planner",
+      "zonnepanelen",
+      "lokaal",
+      "Sunpura",
+      "S2400"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.zone.readonly",
+    "homey.insights.readonly",
+    "homey.energy.readonly"
+  ],
+  "api": {
+    "getRecorderStatus": { "method": "GET", "path": "/recorder/status" },
+    "getRecorderDevices": { "method": "GET", "path": "/recorder/devices" },
+    "getRecorderOrphans": { "method": "GET", "path": "/recorder/orphans" },
+    "postRecorderMerge": { "method": "POST", "path": "/recorder/merge" },
+    "postReplaceCheck": { "method": "POST", "path": "/devices/replace/check" },
+    "postReplace": { "method": "POST", "path": "/devices/replace" },
+    "getRoles": { "method": "GET", "path": "/roles" },
+    "postSolarLocation": { "method": "POST", "path": "/solar/location" },
+    "getPlanSettings": { "method": "GET", "path": "/plan/settings" },
+    "getPageSettings": { "method": "GET", "path": "/page/settings" },
+    "postPageChange": { "method": "POST", "path": "/page/change" },
+    "putBatteryLimits": { "method": "PUT", "path": "/battery/limits" },
+    "postBatterySupport": { "method": "POST", "path": "/battery/support" },
+    "getBatteries": { "method": "GET", "path": "/batteries" },
+    "putBatteries": { "method": "PUT", "path": "/batteries" },
+    "postRoles": { "method": "POST", "path": "/roles" },
+    "getEmsShadow": {
+      "method": "GET",
+      "path": "/ems/shadow"
+    },
+    "getEmsNow": { "method": "GET", "path": "/ems/now" },
+    "getEmsSteer": { "method": "GET", "path": "/ems/steer" },
+    "postEmsQuick": { "method": "POST", "path": "/ems/quick" },
+    "getMessages": { "method": "GET", "path": "/messages" },
+    "postMessageTest": { "method": "POST", "path": "/messages/test" },
+    "getAppliances": { "method": "GET", "path": "/appliances" },
+    "getAway": { "method": "GET", "path": "/away" },
+    "postAway": { "method": "POST", "path": "/away" },
+    "getGroup": { "method": "GET", "path": "/group" },
+    "getGroupFind": { "method": "GET", "path": "/group/find" },
+    "getFeedIn": { "method": "GET", "path": "/feedin" },
+    "getWidgetExamples": {
+      "method": "GET",
+      "path": "/widgets/examples/:theme"
+    },
+    "getExport": {
+      "method": "GET",
+      "path": "/export/:table/:from/:to"
+    },
+    "getExportPart": {
+      "method": "GET",
+      "path": "/export/:table/:from/:to/:part"
+    },
+    "getReport": { "method": "GET", "path": "/report/:kind/:key" },
+    "getBackup": { "method": "GET", "path": "/backup" },
+    "postBackup": { "method": "POST", "path": "/backup" },
+    "getBackupPart": { "method": "GET", "path": "/backup/part/:id/:at" },
+    "postBackupPart": { "method": "POST", "path": "/backup/part" }
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "SYSCheck"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "StekkerDeal (original AECC Battery app, MIT)",
+        "website": "https://github.com/StekkerDeal/aecc-battery-homey"
+      }
+    ]
+  },
+  "support": "https://github.com/S-Y-S-Check/home-battery-manager/issues",
+  "source": "https://github.com/S-Y-S-Check/home-battery-manager",
+  "bugs": {
+    "url": "https://github.com/S-Y-S-Check/home-battery-manager/issues"
+  }
+}

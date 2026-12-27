@@ -1,0 +1,1282 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wat kostte een kWh</title>
+    <style>
+      :root {
+        --c-self: #2e9b5f;
+        --c-charge: #2f6fdb;
+        --c-hold: #8c96a5;
+        --c-dis: #7b5cc9;
+        --c-cheap: #1e6e50;
+        --c-dear: #5b6573;
+        --c-bar: #b9c3cf;
+        --c-sun: #e8a317;
+        --c-now: #d2452f;
+        --c-bad: #c62828;
+        --c-text: var(--homey-text-color, #1d1d1f);
+        --c-light: var(--homey-text-color-light, #6e6e73);
+        --c-line: var(--homey-line-color, rgba(128, 128, 128, 0.25));
+      }
+      /* 0.4.27: a dearer day in red (it was the blue of charging);
+         Homey sets this class with its dark theme. */
+      .homey-dark-mode {
+        --c-bad: #ff8a80;
+      }
+      body {
+        margin: 0;
+        color: var(--c-text);
+        font-family: var(
+          --homey-font-family,
+          -apple-system,
+          system-ui,
+          sans-serif
+        );
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .title {
+        font-weight: var(--homey-font-weight-bold, 700);
+        font-size: var(--homey-font-size-default, 17px);
+      }
+      .sub {
+        color: var(--c-light);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .muted {
+        color: var(--c-light);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      /* 0.7.0: the coin before "duurder" or "goedkoper". */
+      svg.ds-sym {
+        display: inline-block;
+        margin-right: 4px;
+      }
+      svg text {
+        fill: var(--c-text);
+      }
+      .err {
+        color: var(--c-now);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .big {
+        font-size: var(--homey-font-size-xlarge, 24px);
+        font-weight: var(--homey-font-weight-bold, 700);
+      }
+      .line {
+        font-size: var(--homey-font-size-small, 14px);
+        margin-top: 4px;
+      }
+      /* 0.5.4: the bridge of the page, small: red costs, green
+         earns. */
+      .br-cost {
+        color: var(--c-bad);
+        white-space: nowrap;
+      }
+      .br-gain {
+        color: var(--c-self);
+        white-space: nowrap;
+      }
+      .bridge {
+        margin-top: 4px;
+      }
+      /* 0.5.5: the amounts in the bridge's drawing, as in its words. */
+      svg text.br-cost {
+        fill: var(--c-bad);
+      }
+      svg text.br-gain {
+        fill: var(--c-self);
+      }
+    </style>
+  </head>
+  <body class="homey-widget">
+    <div id="root"><p class="muted">Even geduld …</p></div>
+    <script type="text/javascript">
+      /* EmsSymbols 1 (0.5.0): the symbols of Home Battery Manager, one set
+         for the settings page and the widgets. This file is the original; the
+         settings page and every widget that draws a symbol carry an exact copy
+         at the top of their script (indented; a copy can never go missing).
+         test/settings/symbols-copies.test.ts keeps every copy the same: change
+         this file, then copy it (no build step). Plain ES5 for old web views.
+         Rules: 24 x 24, no emoji, no text inside a drawing (the word next to it
+         is the text), colours by CSS class (CSS below, added once), so a dark
+         theme follows. Which step fits the data: lib/view/symbols.ts. */
+      (function (root) {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var STYLE_ID = 'ems-sym-css';
+
+        // The kinds and their values: weather (8), sun (4 steps), price
+        // (5 steps) and what the battery does (6).
+        var KINDS = {
+          wx: [
+            'clear',
+            'partly',
+            'cloudy',
+            'fog',
+            'rain',
+            'snow',
+            'storm',
+            'night',
+          ],
+          sun: [1, 2, 3, 4],
+          price: [1, 2, 3, 4, 5],
+          act: ['self', 'charge', 'hold', 'res', 'dis', 'sell'],
+        };
+
+        // The colours of the parts; a dark theme changes some of them (DARK).
+        var LIGHT = [
+          '.ds-sym{width:1.3em;height:1.3em;flex:none;',
+          'vertical-align:-0.28em;overflow:visible}',
+          '.ds-sym *{fill:none;stroke:currentColor;stroke-width:1.6;',
+          'stroke-linecap:round;stroke-linejoin:round}',
+          '.ds-sym .ds-y{fill:#f6c445;stroke:#c98a00}',
+          '.ds-sym .ds-pale{fill:#f9e3a6;stroke:#d6b25a}',
+          '.ds-sym .ds-ys{stroke:#d99a00}',
+          '.ds-sym .ds-pr{stroke:#dcbb6a}',
+          '.ds-sym .ds-bold{stroke-width:2.2}',
+          '.ds-sym .ds-cl{fill:#e9edf2}',
+          '.ds-sym .ds-b{stroke:#2f6fdb}',
+          '.ds-sym .ds-f{fill:currentColor;stroke:none}',
+          '.ds-sym .ds-m{fill:#f3e7b8;stroke:#a8924a}',
+          '.ds-sym .ds-g{fill:#2e9b5f;stroke:#2e9b5f}',
+          '.ds-sym .ds-n{fill:#8c96a5;stroke:#8c96a5}',
+          '.ds-sym .ds-o{fill:#d97706;stroke:#d97706}',
+          '.ds-sym .ds-c1{fill:#17663e;stroke:#17663e}',
+          '.ds-sym .ds-c2{fill:#38a169;stroke:#38a169}',
+          '.ds-sym .ds-c3{fill:#8c96a5;stroke:#8c96a5}',
+          '.ds-sym .ds-c4{fill:#e07b00;stroke:#e07b00}',
+          '.ds-sym .ds-c5{fill:#c62828;stroke:#c62828}',
+          '.ds-sym .ds-cr{stroke:#ffffff;stroke-width:1;opacity:0.5}',
+          '.ds-sym .ds-ce{stroke:#ffffff;stroke-width:1.8}',
+          '.ds-sym .ds-e{opacity:0.35;stroke-width:1.2}',
+          '.ds-sym .ds-thin{stroke-width:1.2;opacity:0.6}',
+          '.ds-sym .ds-seam{stroke-width:1.2}',
+          '.ds-sym .ds-dash{stroke-dasharray:2.4 3.9;stroke-width:1.9}',
+          '.ds-pair{display:inline-flex;align-items:center;gap:0.3em}',
+        ];
+        var DARK = [
+          '.ds-cl{fill:#3a4049}',
+          '.ds-b{stroke:#6fa3ff}',
+          '.ds-m{fill:#d9cc95;stroke:#b9a35a}',
+          '.ds-pale{fill:#8a7438;stroke:#c9a54a}',
+          '.ds-pr{stroke:#a88a3c}',
+          '.ds-g{fill:#3fb67a;stroke:#3fb67a}',
+          '.ds-n{fill:#9aa4b2;stroke:#9aa4b2}',
+          '.ds-o{fill:#f59e0b;stroke:#f59e0b}',
+          '.ds-c1{fill:#2f9e63;stroke:#2f9e63}',
+          '.ds-c2{fill:#5cc98a;stroke:#5cc98a}',
+          '.ds-c3{fill:#9aa4b2;stroke:#9aa4b2}',
+          '.ds-c4{fill:#f59e0b;stroke:#f59e0b}',
+          '.ds-c5{fill:#ef5350;stroke:#ef5350}',
+        ];
+        function dark(scope) {
+          return DARK.map(function (r) {
+            return scope + ' .ds-sym ' + r;
+          });
+        }
+        // Dark on the settings page when the phone asks for it (measured in the
+        // Homey app); in a widget (body.homey-widget) only under the class
+        // Homey's dashboard sets with its dark theme (Athom docs), as the
+        // dashboard may be light while the phone is dark.
+        var CSS = LIGHT.concat(
+          ['@media (prefers-color-scheme: dark){'],
+          dark('body:not(.homey-widget)'),
+          ['}'],
+          dark('.homey-dark-mode')
+        ).join('\n');
+
+        function r2(v) {
+          return Math.round(v * 100) / 100;
+        }
+        function has(map, k) {
+          return Object.prototype.hasOwnProperty.call(map, k);
+        }
+        // Rays around a centre: n lines from radius r1 to r2.
+        function rays(cx, cy, r1, rb, n, cls) {
+          var out = [];
+          for (var i = 0; i < n; i++) {
+            var a = (Math.PI * 2 * i) / n;
+            out.push([
+              'line',
+              {
+                x1: r2(cx + Math.cos(a) * r1),
+                y1: r2(cy + Math.sin(a) * r1),
+                x2: r2(cx + Math.cos(a) * rb),
+                y2: r2(cy + Math.sin(a) * rb),
+                class: cls,
+              },
+            ]);
+          }
+          return out;
+        }
+        var CLOUD =
+          'M6.5 18.5H17.5A3.6 3.6 0 0 0 17.9 11.3A5.3 5.3 0 0 0 7.7 10.6' +
+          'A4 4 0 0 0 6.5 18.5Z';
+        var CLOUD_UP =
+          'M6.5 14H17.5A3.4 3.4 0 0 0 17.8 7.2A5 5 0 0 0 8.1 6.7' +
+          'A3.7 3.7 0 0 0 6.5 14Z';
+        var CLOUD_LOW =
+          'M9.5 20H18.6A3 3 0 0 0 18.8 14A4.4 4.4 0 0 0 10.7 13.4' +
+          'A3.4 3.4 0 0 0 9.5 20Z';
+        var CLOUD_BACK =
+          'M13 9.6H19.2A2.4 2.4 0 0 0 19.3 4.8A3.4 3.4 0 0 0 12.8 4.6' +
+          'A2.5 2.5 0 0 0 13 9.6Z';
+        // 0.7.2 (owner, 26-12: the lying battery looked like an AA cell): the
+        // battery upright, as settings/tower.js draws it: its head, a body, and
+        // what it does beside it. They stand 17 to 20 px high in the text: one line
+        // in the body (two read as a ladder), and what it does as large as it goes.
+        var BATTERY = [
+          ['rect', { x: 0.9, y: 2, width: 8.2, height: 20, rx: 1.2 }],
+          [
+            'rect',
+            { x: 0.9, y: 2, width: 8.2, height: 5.4, rx: 0.8, class: 'ds-f' },
+          ],
+          ['path', { d: 'M0.9 14.6H9.1', class: 'ds-seam' }],
+        ];
+
+        // 0.5.0: a sale to the grid: a battery that discharges (as dis,
+        // smaller) beside a pylon of the grid.
+        var SELL = [
+          ['rect', { x: 0.9, y: 6, width: 5.8, height: 15.6, rx: 1 }],
+          [
+            'rect',
+            { x: 0.9, y: 6, width: 5.8, height: 4.2, rx: 0.6, class: 'ds-f' },
+          ],
+          ['path', { d: 'M0.9 15.8H6.7', class: 'ds-seam' }],
+          ['path', { d: 'M9.3 9.8L13.1 13.6L9.3 17.4', class: 'ds-bold' }],
+          [
+            'path',
+            {
+              d: 'M16.4 21.5L19.2 3L22 21.5M15.2 7H23.2M16 11.5H22.4M17.6 15.5H20.8',
+            },
+          ],
+        ];
+
+        // Each kind: a value in, the parts of its drawing out (or null).
+        var DRAW = {
+          wx: function (k) {
+            var up = [['path', { d: CLOUD_UP, class: 'ds-cl' }]];
+            var map = {
+              clear: [
+                ['circle', { cx: 12, cy: 12, r: 4.2, class: 'ds-y' }],
+              ].concat(rays(12, 12, 6.8, 9.6, 8, 'ds-ys')),
+              partly: [['circle', { cx: 9, cy: 9, r: 3.3, class: 'ds-y' }]]
+                .concat(rays(9, 9, 5.3, 7.4, 8, 'ds-ys'))
+                .concat([['path', { d: CLOUD_LOW, class: 'ds-cl' }]]),
+              cloudy: [
+                ['path', { d: CLOUD_BACK, class: 'ds-cl ds-thin' }],
+                ['path', { d: CLOUD, class: 'ds-cl' }],
+              ],
+              fog: up.concat([['path', { d: 'M4 17.5H20M6 20.8H18' }]]),
+              rain: up.concat([
+                [
+                  'path',
+                  {
+                    d: 'M8.5 16.5L7.3 20.5M12.5 16.5L11.3 20.5M16.5 16.5L15.3 20.5',
+                    class: 'ds-b',
+                  },
+                ],
+              ]),
+              snow: up.concat([
+                ['circle', { cx: 8, cy: 18, r: 1.1, class: 'ds-f' }],
+                ['circle', { cx: 12, cy: 20.5, r: 1.1, class: 'ds-f' }],
+                ['circle', { cx: 16, cy: 18, r: 1.1, class: 'ds-f' }],
+              ]),
+              storm: up.concat([
+                [
+                  'path',
+                  {
+                    d: 'M12.6 12.5L9.4 18H12.2L10.8 22.4L15.6 16.2H12.8L14.4 12.5Z',
+                    class: 'ds-y',
+                  },
+                ],
+              ]),
+              night: [
+                [
+                  'path',
+                  {
+                    d: 'M15.8 4.2A8 8 0 1 0 19.8 17.6A6.4 6.4 0 0 1 15.8 4.2Z',
+                    class: 'ds-m',
+                  },
+                ],
+                ['circle', { cx: 19.6, cy: 6.4, r: 0.9, class: 'ds-f' }],
+              ],
+            };
+            return has(map, k) ? map[k] : null;
+          },
+          // Four steps of sun: always a sun; more and longer rays with each
+          // step (the first one pale, the last one bold).
+          sun: function (s) {
+            if (KINDS.sun.indexOf(s) < 0) return null;
+            var k = s - 1;
+            return [
+              [
+                'circle',
+                {
+                  cx: 12,
+                  cy: 12,
+                  r: [3.6, 4, 4.2, 4.9][k],
+                  class: s === 1 ? 'ds-y ds-pale' : 'ds-y',
+                },
+              ],
+            ].concat(
+              rays(
+                12,
+                12,
+                [5.8, 6.2, 6.5, 6.9][k],
+                [7.4, 9, 9.3, 11.2][k],
+                s <= 2 ? 4 : 8,
+                ['ds-ys ds-pr', 'ds-ys', 'ds-ys', 'ds-ys ds-bold'][k]
+              )
+            );
+          },
+          // Five steps of price (owner, 18-12: the old rising bars looked like
+          // a phone's signal): a euro coin whose colour follows the step, dark
+          // green (very cheap), green, grey (average), orange, red (very dear).
+          // The word next to it says the step as well.
+          price: function (s) {
+            if (KINDS.price.indexOf(s) < 0) return null;
+            return [
+              ['circle', { cx: 12, cy: 12, r: 9.6, class: 'ds-c' + s }],
+              ['circle', { cx: 12, cy: 12, r: 7.6, class: 'ds-cr' }],
+              [
+                'path',
+                { d: 'M15.2 8.7A4.4 4.4 0 1 0 15.2 15.3', class: 'ds-ce' },
+              ],
+              ['path', { d: 'M7.3 10.9H12.6M7.3 13.1H12.6', class: 'ds-ce' }],
+            ];
+          },
+          // What the battery does: a battery with beside it an arrow out (supplies
+          // the house), a flash (charges), a pause (holds) or two arrows
+          // (discharges at a set power), a kept part in it (the backup reserve); a
+          // smaller battery with an arrow to a pylon (sells to the grid).
+          act: function (k) {
+            if (k === 'sell') return SELL;
+            var map = {
+              self: [
+                [
+                  'path',
+                  {
+                    d: 'M11.8 13H21.4M16.8 8.2L21.6 13L16.8 17.8',
+                    class: 'ds-bold',
+                  },
+                ],
+              ],
+              charge: [
+                [
+                  'path',
+                  {
+                    d: 'M18.8 3.8L11.2 13.8H15.8L13.8 21.8L22.8 10.8H17.8Z',
+                    class: 'ds-f',
+                  },
+                ],
+              ],
+              hold: [['path', { d: 'M14 8V18M19.6 8V18', class: 'ds-bold' }]],
+              res: [
+                [
+                  'rect',
+                  {
+                    x: 0.9,
+                    y: 14.6,
+                    width: 8.2,
+                    height: 7.4,
+                    rx: 0.8,
+                    class: 'ds-f',
+                  },
+                ],
+                ['path', { d: 'M12.4 14.6H21.2', class: 'ds-dash' }],
+              ],
+              dis: [
+                [
+                  'path',
+                  {
+                    d: 'M11.8 8.6L16.2 13L11.8 17.4M17.2 8.6L21.6 13L17.2 17.4',
+                    class: 'ds-bold',
+                  },
+                ],
+              ],
+            };
+            return has(map, k) ? BATTERY.concat(map[k]) : null;
+          },
+        };
+
+        function docOf(doc) {
+          return doc || root.document || null;
+        }
+
+        // The CSS of the drawings, once per page (only where the page has a
+        // head; a test stand-in may have none).
+        function install(doc) {
+          var d = docOf(doc);
+          if (!d || !d.head || !d.getElementById) return false;
+          if (d.getElementById(STYLE_ID)) return true;
+          var st = d.createElement('style');
+          st.id = STYLE_ID;
+          st.textContent = CSS;
+          d.head.appendChild(st);
+          return true;
+        }
+
+        // The drawing of a kind and value as an SVG element, or null for one
+        // it does not know. Hidden from screen readers: the word is beside it.
+        function draw(kind, value, doc) {
+          var parts = has(DRAW, kind) ? DRAW[kind](value) : null;
+          var d = docOf(doc);
+          if (!parts || !d) return null;
+          install(d);
+          var make = function (tag, attrs) {
+            var node = d.createElementNS(NS, tag);
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+            return node;
+          };
+          var svg = make('svg', {
+            viewBox: '0 0 24 24',
+            class: 'ds-sym ds-' + kind,
+            'aria-hidden': 'true',
+            focusable: 'false',
+          });
+          parts.forEach(function (p) {
+            svg.appendChild(make(p[0], p[1]));
+          });
+          return svg;
+        }
+
+        // A symbol with its word: a span "[drawing] word". Without a drawing
+        // (unknown value) the word alone.
+        function pair(kind, value, word, doc) {
+          var d = docOf(doc);
+          var span = d.createElement('span');
+          span.className = 'ds-pair';
+          var svg = draw(kind, value, d);
+          if (svg) span.appendChild(svg);
+          span.appendChild(d.createTextNode(String(word)));
+          return span;
+        }
+
+        root.EmsSymbols = {
+          version: 1,
+          KINDS: KINDS,
+          css: CSS,
+          install: install,
+          draw: draw,
+          pair: pair,
+        };
+      })(globalThis);
+
+      // 0.7.0: the clock of the Homey (HbmZone), an exact copy of
+      // settings/zone.js, written by scripts/copy-report.cjs.
+      // zone.js: start of the copy
+      /*
+       * HbmZone (0.7.0): the clock of the Homey.
+       *
+       * The page, the report and the widgets show days and hours. Those are the
+       * days and hours of the Homey, where the battery stands, not of the phone
+       * or laptop that looks at it: seen from New York the battery still charges
+       * at 02:00, and "today" is the day it is at home.
+       *
+       *   HbmZone.set(name)  the time zone the app gives with its answers
+       *                      (timeZone, as "Europe/Amsterdam"); true when the
+       *                      clock changed by it, so what was drawn is not right
+       *   HbmZone.date(...)  as new Date(...), but with the clock of the Homey:
+       *                      getHours, getDate, setHours, toLocaleString, ...
+       *
+       * So never new Date(ms).getHours() on a page, always
+       * HbmZone.date(ms).getHours(). A plain Date is right for what has no clock:
+       * getTime, toISOString, getUTC... and Date.now().
+       *
+       * A device in the zone of its Homey, and that is nearly every one, goes on
+       * with the Date of the browser. So does the page of an app that does not
+       * tell its zone, and a browser that does not know it.
+       *
+       * How it counts: the clock of a zone is that of UTC plus an offset, which
+       * changes twice a year. One Intl.DateTimeFormat gives the offset at the
+       * start of a day, once per day; making a formatter is slow and takes
+       * memory, so none is made twice. On the days the clock changes the answers
+       * are those of the browser: of an hour that comes twice the first one, and
+       * an hour that is skipped as if the clock had not changed yet.
+       *
+       * This file is the original; settings/index.html and every widget carry an
+       * exact copy inside their script. After a change: Prettier, then
+       * "node scripts/copy-report.cjs". Plain ES5 for old web views.
+       */
+      (function (root) {
+        'use strict';
+        var DAY = 86400000;
+        var MIN = 60000;
+        var BAD = 'Invalid Date'; // as the browser says it
+
+        var given = null; // the name last given
+        var from = null; // the offset of this device then: did it travel since?
+        var zone = null; // the zone to count in; null: the clock of this device
+        var clock = null; // its one formatter
+        var starts = {}; // per day of UTC: the offset at its start
+        var turns = {}; // the days the clock changes: when
+        var texts = {}; // the formatters of toLocaleString, by what was asked
+
+        function set(name) {
+          var here = new Date().getTimezoneOffset();
+          if (!name || (name === given && here === from)) return false;
+          var was = zone;
+          given = name;
+          from = here;
+          zone = null;
+          starts = {};
+          turns = {};
+          texts = {};
+          try {
+            clock = new Intl.DateTimeFormat('en-US', {
+              timeZone: name,
+              hour12: false,
+              year: 'numeric',
+              month: 'numeric',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: 'numeric',
+              second: 'numeric',
+            });
+            ask(0);
+            var own = new Intl.DateTimeFormat().resolvedOptions().timeZone;
+            if (own !== name && own !== clock.resolvedOptions().timeZone)
+              zone = name;
+          } catch (e) {
+            void e; // a zone this browser does not know: its own clock
+          }
+          return zone !== was;
+        }
+
+        // How far the clock is ahead of UTC at a moment, in ms.
+        function ask(ms) {
+          var p = {};
+          clock.formatToParts(ms).forEach(function (x) {
+            p[x.type] = Number(x.value);
+          });
+          // Some browsers write midnight as 24:00.
+          return (
+            Date.UTC(
+              p.year,
+              p.month - 1,
+              p.day,
+              p.hour % 24,
+              p.minute,
+              p.second
+            ) -
+            Math.floor(ms / 1000) * 1000
+          );
+        }
+        function atStart(day) {
+          if (starts[day] === undefined) starts[day] = ask(day * DAY);
+          return starts[day];
+        }
+        function offset(ms) {
+          if (isNaN(ms)) return NaN;
+          var day = Math.floor(ms / DAY);
+          var a = atStart(day);
+          var b = atStart(day + 1);
+          if (a === b) return a;
+          // The clock changes on this day: at which minute?
+          if (turns[day] === undefined) {
+            var lo = 0;
+            var hi = DAY / MIN;
+            while (hi - lo > 1) {
+              var mid = (lo + hi) >> 1;
+              if (ask(day * DAY + mid * MIN) === a) lo = mid;
+              else hi = mid;
+            }
+            turns[day] = day * DAY + hi * MIN;
+          }
+          return ms < turns[day] ? a : b;
+        }
+        // The moment at which the clock shows w (its time, read as UTC).
+        function moment(w) {
+          var a = offset(w - DAY);
+          var b = offset(w + DAY);
+          if (a === b || offset(w - a) === a) return w - a;
+          return offset(w - b) === b ? w - b : w - a;
+        }
+
+        // The date: t is the moment, w what the clock shows then, read as UTC.
+        function Zoned(ms) {
+          put(this, ms);
+        }
+        function put(d, ms) {
+          d.t = ms;
+          d.w = new Date(ms + offset(ms));
+          return ms;
+        }
+        var P = Zoned.prototype;
+        [
+          'FullYear',
+          'Month',
+          'Date',
+          'Day',
+          'Hours',
+          'Minutes',
+          'Seconds',
+          'Milliseconds',
+        ].forEach(function (f) {
+          P['get' + f] = function () {
+            return this.w['getUTC' + f]();
+          };
+          P['getUTC' + f] = function () {
+            return new Date(this.t)['getUTC' + f]();
+          };
+          if (f === 'Day') return;
+          P['set' + f] = function () {
+            var w = new Date(this.w.getTime());
+            return put(this, moment(w['setUTC' + f].apply(w, arguments)));
+          };
+          P['setUTC' + f] = function () {
+            var t = new Date(this.t);
+            return put(this, t['setUTC' + f].apply(t, arguments));
+          };
+        });
+        P.getTime = P.valueOf = function () {
+          return this.t;
+        };
+        P.setTime = function (ms) {
+          return put(this, new Date(ms).getTime());
+        };
+        P.getTimezoneOffset = function () {
+          return -offset(this.t) / MIN;
+        };
+        ['toISOString', 'toJSON', 'toUTCString'].forEach(function (f) {
+          P[f] = function () {
+            return new Date(this.t)[f]();
+          };
+        });
+        // "Thu Dec 24 2026", "23:50:00", and the two together.
+        P.toDateString = function () {
+          var p = this.w.toUTCString().split(/[ ,]+/);
+          return isNaN(this.t) ? BAD : [p[0], p[2], p[1], p[3]].join(' ');
+        };
+        P.toTimeString = function () {
+          return isNaN(this.t) ? BAD : this.w.toUTCString().split(' ')[4];
+        };
+        P.toString = function () {
+          return isNaN(this.t)
+            ? BAD
+            : this.toDateString() + ' ' + this.toTimeString();
+        };
+        // As the browser writes them: when none of the first is asked for, all
+        // of the second.
+        var DAYS = ['year', 'month', 'day'];
+        var HOURS = ['hour', 'minute', 'second'];
+        var ANY_DAY = /^(weekday|year|month|day|dateStyle)$/;
+        var ANY_HOUR =
+          /^(dayPeriod|hour|minute|second|fractionalSecondDigits|timeStyle)$/;
+        [
+          ['toLocaleString', [ANY_DAY, ANY_HOUR], DAYS.concat(HOURS)],
+          ['toLocaleDateString', [ANY_DAY], DAYS],
+          ['toLocaleTimeString', [ANY_HOUR], HOURS],
+        ].forEach(function (x) {
+          P[x[0]] = function (lang, opts) {
+            if (isNaN(this.t)) return BAD;
+            var key = x[0] + JSON.stringify([lang, opts]);
+            if (!texts[key]) {
+              var o = { timeZone: zone };
+              var some = false;
+              Object.keys(opts || {}).forEach(function (k) {
+                if (opts[k] === undefined) return;
+                o[k] = opts[k];
+                x[1].forEach(function (any) {
+                  some = some || any.test(k);
+                });
+              });
+              if (!some)
+                x[2].forEach(function (k) {
+                  o[k] = 'numeric';
+                });
+              texts[key] = new Intl.DateTimeFormat(lang, o);
+            }
+            return texts[key].format(this.t);
+          };
+        });
+
+        // As new Date(): now, a moment (ms, a text, a date), or a year, a month
+        // from 0, a day, hours, ... on the clock.
+        function date(a, b, c, d, e, f, g) {
+          var n = arguments.length;
+          var here = zone === null;
+          if (n === 0) return here ? new Date() : new Zoned(Date.now());
+          if (n === 1)
+            return here ? new Date(a) : new Zoned(new Date(a).getTime());
+          if (n === 2) c = 1;
+          return here
+            ? new Date(a, b, c, d || 0, e || 0, f || 0, g || 0)
+            : new Zoned(
+                moment(Date.UTC(a, b, c, d || 0, e || 0, f || 0, g || 0))
+              );
+        }
+
+        root.HbmZone = {
+          set: set,
+          date: date,
+          // The zone it counts in; null: the clock of this device is used.
+          name: function () {
+            return zone;
+          },
+        };
+      })(globalThis);
+      // zone.js: end of the copy
+
+      var SVGNS = 'http://www.w3.org/2000/svg';
+      function sv(tag, attrs, text) {
+        var n = document.createElementNS(SVGNS, tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          n.setAttribute(k, String(attrs[k]));
+        });
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      // 0.4.29: no line ends with a loose "€" or a loose unit, as
+      // keepUnits on the settings page. The same lines in every widget: the
+      // pages cannot share a file.
+      var NBSP = String.fromCharCode(160);
+      function keep(text) {
+        return String(text)
+          .replace(
+            /(\d) (%|W|kW|kWh|Wh|°C|A|min|u|uur|dag|dagen|day|days|€\/kWh)(?![\w])/g,
+            '$1' + NBSP + '$2'
+          )
+          .replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NBSP)
+          .replace(/€ ([+−-]?\d)/g, '€' + NBSP + '$1')
+          .replace(/([+−±≈]) (?=[€\d])/g, '$1' + NBSP);
+      }
+      function el(tag, text, cls) {
+        var n = document.createElement(tag);
+        if (text !== undefined && text !== null) n.textContent = keep(text);
+        if (cls) n.className = cls;
+        return n;
+      }
+      // 0.4.27: Dutch or English, as Homey shows the app. Both texts
+      // are in this page, so a missing translation never gives an empty
+      // widget; numbers get a comma in Dutch and a point in English.
+      var LANG = 'nl';
+      function pickLang(Homey) {
+        try {
+          var x = Homey.__({ en: 'en', nl: 'nl' });
+          if (x === 'en' || x === 'nl') return x;
+        } catch (e) {
+          // no translations here: the language of the phone, below
+        }
+        var own = (window.navigator && window.navigator.language) || 'nl';
+        return /^nl/i.test(own) ? 'nl' : 'en';
+      }
+      function tr(dutch, english) {
+        return LANG === 'en' ? english : dutch;
+      }
+      function nl(v, d) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        var p = v.toFixed(d).split('.');
+        // 0.7.0: "1.121,5" in Dutch, "1,121.5" in English.
+        p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, LANG === 'en' ? ',' : '.');
+        return p.join(LANG === 'en' ? '.' : ',');
+      }
+      // 0.6.9: the sign before the euro, as the page ("−€ 0,12").
+      function eur(v, d) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        var text = nl(Math.abs(v), d === undefined ? 2 : d);
+        return (v < 0 && /[1-9]/.test(text) ? '−' : '') + '€ ' + text;
+      }
+      function watt(v) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        return Math.abs(v) >= 1000
+          ? nl(v / 1000, 1) + ' kW'
+          : nl(Math.round(v), 0) + ' W';
+      }
+      function hhmm(ms) {
+        var d = HbmZone.date(ms);
+        return (
+          (d.getHours() < 10 ? '0' : '') +
+          d.getHours() +
+          ':' +
+          (d.getMinutes() < 10 ? '0' : '') +
+          d.getMinutes()
+        );
+      }
+      var ACT = {
+        s: ['var(--c-self)', 'zelfconsumptie'],
+        c: ['var(--c-charge)', 'laden uit het net'],
+        h: ['var(--c-hold)', 'bewaren'],
+        r: ['var(--c-hold)', 'noodstroomreserve'],
+        d: ['var(--c-dis)', 'ontladen'],
+      };
+      // 0.4.8 (owner, 12-12: the bottom of some widgets fell off): the
+      // widget is made ready first, then its height follows what is drawn,
+      // again whenever the content changes size.
+      var lastH = 0;
+      function fit(Homey) {
+        var h = Math.ceil(
+          document.documentElement.getBoundingClientRect().height
+        );
+        if (!h || Math.abs(h - lastH) < 2) return;
+        lastH = h;
+        try {
+          var p = Homey.setHeight(h);
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {
+          // an older Homey: the height of widget.compose.json stays
+        }
+      }
+      function start(Homey, render, everyMs, skeleton) {
+        var root = document.getElementById('root');
+        LANG = pickLang(Homey);
+        root.innerHTML = '';
+        root.appendChild(el('p', tr('Even geduld …', 'Loading…'), 'muted'));
+        Homey.ready();
+        var settings = Homey.getSettings() || {};
+        // 0.4.8: the labels at once, the numbers when they come.
+        if (skeleton) {
+          root.innerHTML = '';
+          render(root, {}, settings);
+        }
+        fit(Homey);
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            fit(Homey);
+          }).observe(document.body);
+        }
+        // P20: no data: why and where to look, in words; the app's own
+        // text only as the tooltip.
+        function noData(raw) {
+          var p = el(
+            'p',
+            tr(
+              'Nog geen gegevens. Open de app-instellingen, tab Vandaag, voor wat er nog nodig is.',
+              'No data yet. Open the app settings, the Today tab, to see what is still needed.'
+            ),
+            'err'
+          );
+          p.setAttribute('title', String(raw));
+          root.appendChild(p);
+        }
+        function load() {
+          Homey.api('GET', '/?lang=' + LANG)
+            .then(function (data) {
+              HbmZone.set(data && data.timeZone);
+              root.innerHTML = '';
+              if (data && data.error) {
+                noData(data.error);
+              } else {
+                render(root, data || {}, settings);
+              }
+            })
+            .catch(function (err) {
+              root.innerHTML = '';
+              noData(err && err.message ? err.message : err);
+            })
+            .then(function () {
+              fit(Homey);
+              setTimeout(function () {
+                fit(Homey);
+              }, 300);
+            });
+        }
+        load();
+        setInterval(load, everyMs);
+      }
+
+      // 0.5.4 (idea 1, "Kostenbrug"): where the difference with "no
+      // battery" came from over the same days (CostWidget.bridge, from
+      // lib/view/cost-bridge.ts), as on the page but small: a thin bar per
+      // step from the dashed line (0), each starting where the one before
+      // ended, and "samen" from 0. 0.5.5: each bar with its word and amount
+      // in front (red costs, green earns), so it reads without a line of
+      // words; above it only why. 0.6.9: with fewer days than a verdict needs
+      // (week.min) that says "Nog te vroeg", and "samen" has no colour.
+      // 0.7.0: dearer red and cheaper green, always with the coin and the
+      // word, as on the page (vsCoin): it is about money, not a fault.
+      function vsLine(diff, eps, text, cls) {
+        var word = diff > eps ? 'br-cost' : diff < -eps ? 'br-gain' : '';
+        var line = el('div', null, cls + (word ? ' ' + word : ''));
+        var coin = word
+          ? EmsSymbols.draw('price', word === 'br-cost' ? 5 : 2, document)
+          : null;
+        if (coin) line.appendChild(coin);
+        line.appendChild(document.createTextNode(keep(text)));
+        return line;
+      }
+      function signedEur(v) {
+        return (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + eur(Math.abs(v));
+      }
+      var BRIDGE_WORDS = {
+        standby: ['stand-by', 'stand-by'],
+        loss: ['verlies', 'loss'],
+        shift: ['verschuiven', 'shifting'],
+        sun: ['zon', 'sun'],
+      };
+      function bridgeBox(b, w) {
+        if (!b || !b.steps || !b.steps.length || !(b.hi - b.lo > 0)) {
+          return null;
+        }
+        var early = !!w && w.n < w.min;
+        var box = el('div', null, 'bridge');
+        box.appendChild(
+          vsLine(
+            early ? 0 : b.total,
+            0.004999,
+            early
+              ? tr(
+                  'Nog te vroeg: ' +
+                    w.n +
+                    ' van de ' +
+                    w.min +
+                    ' volle dagen geteld',
+                  'Too early to say: ' +
+                    w.n +
+                    ' of the ' +
+                    w.min +
+                    ' full days counted'
+                )
+              : b.total >= 0.005
+                ? tr(
+                    'Waarom duurder dan zonder accu',
+                    'Why more expensive than without a battery'
+                  )
+                : b.total <= -0.005
+                  ? tr(
+                      'Waarom goedkoper dan zonder accu',
+                      'Why cheaper than without a battery'
+                    )
+                  : tr('Waar het verschil zit', 'Where the difference is'),
+            'line'
+          )
+        );
+        // Each row: the word (left), its amount (ending at LX), the bar.
+        var rows = b.steps.map(function (s) {
+          var w = BRIDGE_WORDS[s.part] || [s.part, s.part];
+          return { word: tr(w[0], w[1]), v: s.eur, from: s.from, to: s.to };
+        });
+        rows.push({
+          word: tr('samen', 'together'),
+          v: b.total,
+          from: 0,
+          to: b.total,
+          sum: true,
+        });
+        var W = 320,
+          LX = 122,
+          X0 = 128,
+          X1 = 316,
+          RH = 15,
+          BH = 7;
+        var H = rows.length * RH + 2;
+        var x = function (v) {
+          return X0 + ((v - b.lo) / (b.hi - b.lo)) * (X1 - X0);
+        };
+        var svg = sv('svg', {
+          viewBox: '0 0 ' + W + ' ' + H,
+          role: 'img',
+          'aria-label':
+            tr(
+              'van zonder accu naar wat de meter zei, in stappen',
+              'from no battery to what the meter said, in steps'
+            ) +
+            ': ' +
+            rows
+              .map(function (r) {
+                return keep(r.word + ' ' + signedEur(r.v));
+              })
+              .join(', '),
+        });
+        svg.appendChild(
+          sv('line', {
+            x1: x(0),
+            x2: x(0),
+            y1: 0,
+            y2: H,
+            stroke: 'var(--c-light)',
+            'stroke-width': 1,
+            'stroke-dasharray': '2 2',
+          })
+        );
+        var cls = function (v) {
+          return v > 0.004 ? 'br-cost' : v < -0.004 ? 'br-gain' : '';
+        };
+        var prev = null;
+        rows.forEach(function (r, i) {
+          var y = i * RH + 4;
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: 0,
+                y: y + 7.5,
+                'font-size': 11,
+                'font-weight': r.sum ? 700 : 400,
+              },
+              r.word
+            )
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: LX,
+                y: y + 7.5,
+                'font-size': 11,
+                'text-anchor': 'end',
+                'font-weight': r.sum ? 700 : 400,
+                class: early && r.sum ? '' : cls(r.v),
+              },
+              keep(signedEur(r.v))
+            )
+          );
+          if (prev !== null) {
+            svg.appendChild(
+              sv('line', {
+                x1: x(prev),
+                x2: x(prev),
+                y1: y - RH + BH,
+                y2: y,
+                stroke: 'var(--c-light)',
+                'stroke-width': 1,
+              })
+            );
+          }
+          prev = r.to;
+          if (Math.abs(r.v) < 0.005) return;
+          svg.appendChild(
+            sv('rect', {
+              x: Math.min(x(r.from), x(r.to)),
+              y: y,
+              width: Math.max(1.5, Math.abs(x(r.to) - x(r.from))),
+              height: r.sum ? BH + 1 : BH,
+              rx: 1.5,
+              fill:
+                early && r.sum
+                  ? 'var(--c-bar)'
+                  : r.v > 0
+                    ? 'var(--c-bad)'
+                    : 'var(--c-self)',
+            })
+          );
+        });
+        box.appendChild(svg);
+        return box;
+      }
+
+      function render(root, d) {
+        var days = d.days || [];
+        var head = el('div', null, 'head');
+        head.appendChild(
+          el('div', tr('Wat kostte een kWh', 'What a kWh cost'), 'title')
+        );
+        head.appendChild(
+          el(
+            'div',
+            days.length
+              ? // 0.4.28: a day with a gap does not count; the page says so too.
+                days.length === 7
+                ? tr('laatste 7 dagen', 'last 7 days')
+                : tr(
+                    days.length + ' van de 7 dagen',
+                    days.length + ' of the 7 days'
+                  )
+              : '',
+            'sub'
+          )
+        );
+        root.appendChild(head);
+        if (days.length === 0) {
+          root.appendChild(
+            el(
+              'p',
+              tr('Nog geen dag uitgerekend.', 'No day worked out yet.'),
+              'muted'
+            )
+          );
+          return;
+        }
+        var y = days[days.length - 1];
+        var mine = y.measured !== null ? y.measured : y.app;
+        root.appendChild(el('div', eur(mine, 3), 'big'));
+        // 0.7.0: what that number says, in the words of the page.
+        if (typeof mine === 'number' && typeof y.none === 'number')
+          root.appendChild(
+            vsLine(
+              mine - y.none,
+              0.0005,
+              mine > y.none + 0.0005
+                ? tr(
+                    'duurder dan zonder accu',
+                    'more expensive than without a battery'
+                  )
+                : mine < y.none - 0.0005
+                  ? tr(
+                      'goedkoper dan zonder accu',
+                      'cheaper than without a battery'
+                    )
+                  : tr(
+                      'even duur als zonder accu',
+                      'as expensive as without a battery'
+                    ),
+              'line'
+            )
+          );
+        root.appendChild(
+          el(
+            'div',
+            y.label +
+              ' (' +
+              (y.measured !== null
+                ? tr('gemeten', 'measured')
+                : tr('met de app berekend', 'worked out by the app')) +
+              tr(') · zonder accu ', ') · without a battery ') +
+              eur(y.none, 3) +
+              tr(' · gem. prijs ', ' · average price ') +
+              eur(y.meanPrice, 3),
+            'line'
+          )
+        );
+        var vals = [];
+        days.forEach(function (x) {
+          vals.push(x.measured !== null ? x.measured : x.app, x.none);
+        });
+        var hi = Math.max.apply(null, vals.concat([0.05])) * 1.1;
+        // 0.6.9: below zero on a day with more fed in than used: those bars
+        // hang from a zero line (they were not drawn at all).
+        var lo = Math.min.apply(null, vals.concat([0])) * 1.1;
+        var W = 320,
+          H = 92,
+          X0 = 4,
+          X1 = 316,
+          gw = (X1 - X0) / days.length;
+        var svg = sv('svg', {
+          viewBox: '0 0 ' + W + ' ' + (H + 14),
+          role: 'img',
+          'aria-label': tr('prijs per kWh per dag', 'price per kWh per day'),
+        });
+        var zero = (hi / (hi - lo)) * H;
+        var tall = function (v) {
+          return (Math.abs(v) / (hi - lo)) * H;
+        };
+        days.forEach(function (x, i) {
+          var gx = X0 + i * gw;
+          var m = x.measured !== null ? x.measured : x.app;
+          var h1 = tall(m),
+            h2 = tall(x.none);
+          svg.appendChild(
+            sv('rect', {
+              x: gx + gw * 0.12,
+              y: m < 0 ? zero : zero - h1,
+              width: gw * 0.36,
+              height: h1,
+              fill: m <= x.none ? 'var(--c-self)' : 'var(--c-bad)',
+            })
+          );
+          svg.appendChild(
+            sv('rect', {
+              x: gx + gw * 0.52,
+              y: x.none < 0 ? zero : zero - h2,
+              width: gw * 0.36,
+              height: h2,
+              fill: 'var(--c-bar)',
+            })
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: gx + gw / 2,
+                y: H + 12,
+                'font-size': 9,
+                'text-anchor': 'middle',
+                opacity: 0.75,
+              },
+              x.label.slice(0, 2)
+            )
+          );
+        });
+        if (lo < 0) {
+          svg.appendChild(
+            sv('line', {
+              x1: X0,
+              x2: X1,
+              y1: zero,
+              y2: zero,
+              stroke: 'currentColor',
+              'stroke-width': 0.8,
+              opacity: 0.6,
+            })
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              { x: X0, y: zero - 2, 'font-size': 8, opacity: 0.75 },
+              '0'
+            )
+          );
+        }
+        root.appendChild(svg);
+        if (d.week) {
+          var w = d.week;
+          root.appendChild(
+            el(
+              'div',
+              tr('Samen ', 'Total ') +
+                eur(w.measured, 3) +
+                ' per kWh · ' +
+                tr('zonder accu ', 'without a battery ') +
+                eur(w.none, 3) +
+                ' · ' +
+                w.cheaper +
+                tr(
+                  (w.cheaper === 1 ? ' dag' : ' dagen') + ' goedkoper, ',
+                  (w.cheaper === 1 ? ' day' : ' days') + ' cheaper, '
+                ) +
+                w.dearer +
+                tr(
+                  ' duurder dan zonder accu',
+                  ' more expensive than without a battery'
+                ),
+              'line muted'
+            )
+          );
+        }
+        var br = bridgeBox(d.bridge, d.week);
+        if (br) root.appendChild(br);
+        var legend = el('div', null, 'muted');
+        [
+          [
+            'var(--c-self)',
+            tr('goedkoper dan zonder accu', 'cheaper than without a battery'),
+          ],
+          ['var(--c-bad)', tr('duurder', 'more expensive')],
+          ['var(--c-bar)', tr('zonder accu', 'without a battery')],
+        ].forEach(function (k) {
+          var dot = el('span', null, 'dot');
+          dot.style.background = k[0];
+          legend.appendChild(dot);
+          legend.appendChild(document.createTextNode(k[1] + '  '));
+        });
+        root.appendChild(legend);
+      }
+      function onHomeyReady(Homey) {
+        start(Homey, render, 900000);
+      }
+    </script>
+  </body>
+</html>

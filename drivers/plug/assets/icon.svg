@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- The Smart Socket as in its product photo, seen from the side: a
+       rounded box with a lid line, the collar of the plug below it with
+       the earth slot in the middle, and two round pins. Line style like
+       the other icons of this app: Homey renders driver icons as a
+       monochrome mask, so this is flat black with no background. -->
+  <path
+    fill-rule="evenodd"
+    d="M314 110h332a64 64 0 0 1 64 64v302a64 64 0 0 1-64 64H314a64 64 0 0 1-64-64V174a64 64 0 0 1 64-64z
+       M318 158h324a20 20 0 0 1 20 20v294a20 20 0 0 1-20 20H318a20 20 0 0 1-20-20V178a20 20 0 0 1 20-20z"
+  />
+  <rect x="298" y="205" width="364" height="28" />
+  <path
+    fill-rule="evenodd"
+    d="M345 520h270v134a36 36 0 0 1-36 36H381a36 36 0 0 1-36-36z
+       M385 540h190v100a10 10 0 0 1-10 10H395a10 10 0 0 1-10-10z"
+  />
+  <rect x="466" y="540" width="28" height="110" />
+  <rect x="371" y="680" width="46" height="180" rx="23" />
+  <rect x="543" y="680" width="46" height="180" rx="23" />
+</svg>

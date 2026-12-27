@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": { "en": "Tariff now", "nl": "Tarief nu" },
+  "desc": {
+    "en": "1 = off-peak, 2 = normal: the meter’s tariff counter now running",
+    "nl": "1 = dal, 2 = normaal: het telwerk van de meter dat oploopt"
+  },
+  "getable": true,
+  "setable": false,
+  "min": 1,
+  "max": 2,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": true,
+  "chartType": "stepLine"
+}

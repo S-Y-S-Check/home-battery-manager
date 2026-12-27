@@ -1,0 +1,72 @@
+{
+  "title": {
+    "en": "Set the strategy",
+    "nl": "Zet de strategie"
+  },
+  "titleFormatted": {
+    "en": "Set the strategy to [[strategy]]",
+    "nl": "Zet de strategie op [[strategy]]"
+  },
+  "hint": {
+    "en": "How the battery works outside the blocks of the weekly schedule (Steering tab). The blocks stay. The battery follows it in Live; in Shadow only on paper.",
+    "nl": "Hoe de accu werkt buiten de blokken van het weekschema (tab Sturing). De blokken blijven staan. De accu volgt dit in Live; in Schaduw alleen op papier."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "strategy",
+      "title": { "en": "Strategy", "nl": "Strategie" },
+      "values": [
+        {
+          "id": "ems",
+          "title": {
+            "en": "Lowest bill (recommended)",
+            "nl": "Laagste rekening (aanbevolen)"
+          }
+        },
+        {
+          "id": "self",
+          "title": {
+            "en": "Zero on the meter",
+            "nl": "Nul op de meter"
+          }
+        },
+        {
+          "id": "self_charge",
+          "title": {
+            "en": "Charge cheap, otherwise zero on the meter",
+            "nl": "Goedkoop laden, verder nul op de meter"
+          }
+        },
+        {
+          "id": "trade",
+          "title": {
+            "en": "Trade with the grid",
+            "nl": "Handelen met het net"
+          }
+        },
+        {
+          "id": "hold",
+          "title": {
+            "en": "Hold",
+            "nl": "Bewaren"
+          }
+        },
+        {
+          "id": "no_grid_charge",
+          "title": {
+            "en": "No charging from the grid",
+            "nl": "Niet laden uit het net"
+          }
+        },
+        {
+          "id": "no_discharge",
+          "title": {
+            "en": "No discharging",
+            "nl": "Niet ontladen"
+          }
+        }
+      ]
+    }
+  ]
+}

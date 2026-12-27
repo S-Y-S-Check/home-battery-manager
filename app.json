@@ -1,0 +1,2944 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "nl.syscheck.ems",
+  "version": "0.7.4",
+  "compatibility": ">=12.13.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Home Battery Manager",
+    "nl": "Home Battery Manager"
+  },
+  "description": {
+    "en": "Charges when power is cheap, supplies your home when it is expensive, and explains why",
+    "nl": "Laadt als stroom goedkoop is, levert als stroom duur is, en legt uit waarom"
+  },
+  "category": [
+    "energy"
+  ],
+  "brandColor": "#1b3f7a",
+  "tags": {
+    "en": [
+      "home battery",
+      "battery",
+      "plug-in battery",
+      "energy storage",
+      "dynamic prices",
+      "energy management",
+      "planner",
+      "solar",
+      "local",
+      "Sunpura",
+      "S2400"
+    ],
+    "nl": [
+      "thuisaccu",
+      "thuisbatterij",
+      "stekkerbatterij",
+      "energieopslag",
+      "dynamische prijzen",
+      "dynamisch contract",
+      "energiebeheer",
+      "planner",
+      "zonnepanelen",
+      "lokaal",
+      "Sunpura",
+      "S2400"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.zone.readonly",
+    "homey.insights.readonly",
+    "homey.energy.readonly"
+  ],
+  "api": {
+    "getRecorderStatus": {
+      "method": "GET",
+      "path": "/recorder/status"
+    },
+    "getRecorderDevices": {
+      "method": "GET",
+      "path": "/recorder/devices"
+    },
+    "getRecorderOrphans": {
+      "method": "GET",
+      "path": "/recorder/orphans"
+    },
+    "postRecorderMerge": {
+      "method": "POST",
+      "path": "/recorder/merge"
+    },
+    "postReplaceCheck": {
+      "method": "POST",
+      "path": "/devices/replace/check"
+    },
+    "postReplace": {
+      "method": "POST",
+      "path": "/devices/replace"
+    },
+    "getRoles": {
+      "method": "GET",
+      "path": "/roles"
+    },
+    "postSolarLocation": {
+      "method": "POST",
+      "path": "/solar/location"
+    },
+    "getPlanSettings": {
+      "method": "GET",
+      "path": "/plan/settings"
+    },
+    "getPageSettings": {
+      "method": "GET",
+      "path": "/page/settings"
+    },
+    "postPageChange": {
+      "method": "POST",
+      "path": "/page/change"
+    },
+    "putBatteryLimits": {
+      "method": "PUT",
+      "path": "/battery/limits"
+    },
+    "postBatterySupport": {
+      "method": "POST",
+      "path": "/battery/support"
+    },
+    "getBatteries": {
+      "method": "GET",
+      "path": "/batteries"
+    },
+    "putBatteries": {
+      "method": "PUT",
+      "path": "/batteries"
+    },
+    "postRoles": {
+      "method": "POST",
+      "path": "/roles"
+    },
+    "getEmsShadow": {
+      "method": "GET",
+      "path": "/ems/shadow"
+    },
+    "getEmsNow": {
+      "method": "GET",
+      "path": "/ems/now"
+    },
+    "getEmsSteer": {
+      "method": "GET",
+      "path": "/ems/steer"
+    },
+    "postEmsQuick": {
+      "method": "POST",
+      "path": "/ems/quick"
+    },
+    "getMessages": {
+      "method": "GET",
+      "path": "/messages"
+    },
+    "postMessageTest": {
+      "method": "POST",
+      "path": "/messages/test"
+    },
+    "getAppliances": {
+      "method": "GET",
+      "path": "/appliances"
+    },
+    "getAway": {
+      "method": "GET",
+      "path": "/away"
+    },
+    "postAway": {
+      "method": "POST",
+      "path": "/away"
+    },
+    "getGroup": {
+      "method": "GET",
+      "path": "/group"
+    },
+    "getGroupFind": {
+      "method": "GET",
+      "path": "/group/find"
+    },
+    "getFeedIn": {
+      "method": "GET",
+      "path": "/feedin"
+    },
+    "getWidgetExamples": {
+      "method": "GET",
+      "path": "/widgets/examples/:theme"
+    },
+    "getExport": {
+      "method": "GET",
+      "path": "/export/:table/:from/:to"
+    },
+    "getExportPart": {
+      "method": "GET",
+      "path": "/export/:table/:from/:to/:part"
+    },
+    "getReport": {
+      "method": "GET",
+      "path": "/report/:kind/:key"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "postBackup": {
+      "method": "POST",
+      "path": "/backup"
+    },
+    "getBackupPart": {
+      "method": "GET",
+      "path": "/backup/part/:id/:at"
+    },
+    "postBackupPart": {
+      "method": "POST",
+      "path": "/backup/part"
+    }
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "SYSCheck"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "StekkerDeal (original AECC Battery app, MIT)",
+        "website": "https://github.com/StekkerDeal/aecc-battery-homey"
+      }
+    ]
+  },
+  "support": "https://github.com/S-Y-S-Check/home-battery-manager/issues",
+  "source": "https://github.com/S-Y-S-Check/home-battery-manager",
+  "bugs": {
+    "url": "https://github.com/S-Y-S-Check/home-battery-manager/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A run of a device is done",
+          "nl": "Een beurt van een apparaat is klaar"
+        },
+        "titleFormatted": {
+          "en": "A run of [[device]] is done",
+          "nl": "Een beurt van [[device]] is klaar"
+        },
+        "hint": {
+          "en": "When a device that can wait (dishwasher, washing machine, dryer; Set up, Devices and lamps) has finished: its plug stays below 10 W for 15 minutes after a run of at least 10 minutes. The app never switches the plug itself.",
+          "nl": "Als een apparaat dat kan wachten (vaatwasser, wasmachine, droger; Instellen, Apparaten en lampen) klaar is: na een beurt van minstens 10 minuten blijft de stekker 15 minuten onder 10 W. De app schakelt de stekker zelf nooit."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "device",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Washing machine",
+              "nl": "Wasmachine"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "example": {
+              "en": "Washing machine",
+              "nl": "Wasmachine"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Washing machine is done: 1.25 kWh in 1 h 32 min.",
+              "nl": "Wasmachine is klaar: 1,25 kWh in 1 u 32 min."
+            }
+          },
+          {
+            "name": "kwh",
+            "type": "number",
+            "title": {
+              "en": "Energy of the run (kWh)",
+              "nl": "Energie van de beurt (kWh)"
+            },
+            "example": 1.25
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Duration (min)",
+              "nl": "Duur (min)"
+            },
+            "example": 92
+          }
+        ],
+        "id": "appliance_done"
+      },
+      {
+        "title": {
+          "en": "A good moment for a device begins",
+          "nl": "Een goed moment voor een apparaat begint"
+        },
+        "titleFormatted": {
+          "en": "A good moment for [[device]] begins",
+          "nl": "Een goed moment voor [[device]] begint"
+        },
+        "hint": {
+          "en": "When the cheapest time in the coming hours begins for a device that can wait (dishwasher, washing machine, dryer), at most once a day. The app learns a run from the device's plug (Set up, Devices and lamps). It never switches the plug itself.",
+          "nl": "Als het goedkoopste moment van de komende uren begint voor een apparaat dat kan wachten (vaatwasser, wasmachine, droger), hooguit één keer per dag. De app leert een beurt kennen via de stekker (Instellen, Apparaten en lampen). De app schakelt de stekker zelf nooit."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "device",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Dishwasher",
+              "nl": "Vaatwasser"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "example": {
+              "en": "Dishwasher",
+              "nl": "Vaatwasser"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Good moment for Dishwasher: …",
+              "nl": "Goed moment voor Vaatwasser: …"
+            }
+          },
+          {
+            "name": "cost",
+            "type": "number",
+            "title": {
+              "en": "Cost of a run (€)",
+              "nl": "Kosten van een beurt (€)"
+            },
+            "example": 0.41
+          },
+          {
+            "name": "saving",
+            "type": "number",
+            "title": {
+              "en": "Saving by waiting (€)",
+              "nl": "Wachten scheelt (€)"
+            },
+            "example": 0
+          }
+        ],
+        "id": "appliance_good"
+      },
+      {
+        "title": {
+          "en": "Not at home was switched off",
+          "nl": "Niet thuis ging uit"
+        },
+        "hint": {
+          "en": "When Not at home goes off: on the page, by a flow card or at the set time (within five minutes).",
+          "nl": "Als Niet thuis uitgaat: via de pagina, een flowkaart of op de afgesproken tijd (binnen vijf minuten)."
+        },
+        "tokens": [
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours away",
+              "nl": "Uren weg"
+            },
+            "example": 50
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Not at home is off: the app assumes your usual use again.",
+              "nl": "Niet thuis staat uit: de app rekent weer met je gewone verbruik."
+            }
+          }
+        ],
+        "id": "away_ended"
+      },
+      {
+        "title": {
+          "en": "Not at home was switched on",
+          "nl": "Niet thuis ging aan"
+        },
+        "hint": {
+          "en": "When Not at home goes on: on the page, by a flow card or at the start of a planned period (within five minutes). For example to turn the thermostat down.",
+          "nl": "Als Niet thuis aangaat: via de pagina, een flowkaart of aan het begin van een geplande periode (binnen vijf minuten). Bijvoorbeeld om zelf de thermostaat lager te zetten."
+        },
+        "tokens": [
+          {
+            "name": "until",
+            "type": "string",
+            "title": {
+              "en": "Until",
+              "nl": "Tot"
+            },
+            "example": {
+              "en": "Sun 27-12 20:00",
+              "nl": "zo 27-12 20:00"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Not at home is on until Sun 27-12 20:00: the app assumes 190 W.",
+              "nl": "Niet thuis staat aan tot zo 27-12 20:00: de app rekent met 190 W."
+            }
+          }
+        ],
+        "id": "away_started"
+      },
+      {
+        "title": {
+          "en": "The app fell back to self-consumption",
+          "nl": "De app viel terug op zelfconsumptie"
+        },
+        "hint": {
+          "en": "During Live, the guard set the battery to self-consumption and the app to Shadow (or Live was refused). Use it for a push message.",
+          "nl": "Tijdens Live zette de bewaking de accu op zelfconsumptie en de app op Schaduw (of Live werd geweigerd). Bijvoorbeeld voor een pushmelding."
+        },
+        "tokens": [
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden"
+            },
+            "example": {
+              "en": "the battery’s data is 300 s old",
+              "nl": "de accu-gegevens zijn 300 s oud"
+            }
+          }
+        ],
+        "id": "ems_fell_back"
+      },
+      {
+        "title": {
+          "en": "A message from the app",
+          "nl": "Een melding van de app"
+        },
+        "titleFormatted": {
+          "en": "A message from the app: [[kind]]",
+          "nl": "Een melding van de app: [[kind]]"
+        },
+        "hint": {
+          "en": "When the app gives a message of this kind. Switch that kind on first: in the app under Set up, Messages, under Flow card. For example to send it to your phone with Homey's push notification card, with the tag Message.",
+          "nl": "Als de app een melding van deze soort geeft. Zet die soort eerst aan: in de app bij Instellen, Meldingen, onder Flowkaart. Bijvoorbeeld om hem naar je telefoon te sturen met de kaart “Stuur een pushmelding” van Homey, met de tag Melding."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "Kind",
+              "nl": "Soort"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "any kind",
+                  "nl": "elke soort"
+                }
+              },
+              {
+                "id": "plan",
+                "label": {
+                  "en": "the plan in words",
+                  "nl": "het plan in woorden"
+                }
+              },
+              {
+                "id": "day",
+                "label": {
+                  "en": "day report",
+                  "nl": "dagrapport"
+                }
+              },
+              {
+                "id": "week",
+                "label": {
+                  "en": "week report",
+                  "nl": "weekrapport"
+                }
+              },
+              {
+                "id": "steer",
+                "label": {
+                  "en": "steering (Live)",
+                  "nl": "sturing (Live)"
+                }
+              },
+              {
+                "id": "problem",
+                "label": {
+                  "en": "problem",
+                  "nl": "probleem"
+                }
+              },
+              {
+                "id": "start",
+                "label": {
+                  "en": "start",
+                  "nl": "start"
+                }
+              },
+              {
+                "id": "advice",
+                "label": {
+                  "en": "big consumer advice",
+                  "nl": "advies grootverbruikers"
+                }
+              },
+              {
+                "id": "done",
+                "label": {
+                  "en": "a run is done",
+                  "nl": "beurt klaar"
+                }
+              },
+              {
+                "id": "group",
+                "label": {
+                  "en": "circuit of the battery (fuse box)",
+                  "nl": "groep van de accu (meterkast)"
+                }
+              },
+              {
+                "id": "meter",
+                "label": {
+                  "en": "grid meter switched",
+                  "nl": "netmeter gewisseld"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "not at home",
+                  "nl": "niet thuis"
+                }
+              },
+              {
+                "id": "stale",
+                "label": {
+                  "en": "plug gives no reading any more",
+                  "nl": "stekker meet niet meer"
+                }
+              },
+              {
+                "id": "newplug",
+                "label": {
+                  "en": "new plug in Homey",
+                  "nl": "nieuwe stekker in Homey"
+                }
+              },
+              {
+                "id": "weather",
+                "label": {
+                  "en": "weather",
+                  "nl": "weer"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Yesterday (Thursday 10-12) your power cost € 0.386 per kWh …",
+              "nl": "Gisteren (donderdag 10-12) kostte je stroom € 0,386 per kWh …"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "title": {
+              "en": "Kind",
+              "nl": "Soort"
+            },
+            "example": {
+              "en": "day",
+              "nl": "day"
+            }
+          }
+        ],
+        "id": "ems_message"
+      },
+      {
+        "title": {
+          "en": "The battery’s circuit is overloaded",
+          "nl": "De groep van de accu is overbelast"
+        },
+        "hint": {
+          "en": "When the battery's charging takes its circuit in the fuse box over the limit (Set up, Fuse box). If the app lowers the charging itself (while it steers, or when you chose so), the flow starts at once. Otherwise after 2 minutes, and at most every 30 minutes. For example for a push message.",
+          "nl": "Als het laden van de accu zijn groep in de meterkast boven de grens brengt (Instellen, Meterkast). Verlaagt de app het laden zelf (als hij stuurt, of als je dat koos), dan start de flow meteen. Anders na 2 minuten, en hooguit elke 30 minuten. Bijvoorbeeld voor een pushmelding."
+        },
+        "tokens": [
+          {
+            "name": "amps",
+            "type": "number",
+            "title": {
+              "en": "Circuit current (A)",
+              "nl": "Stroom van de groep (A)"
+            },
+            "example": 20.6
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Circuit power (W)",
+              "nl": "Vermogen van de groep (W)"
+            },
+            "example": 4737
+          },
+          {
+            "name": "battery_watts",
+            "type": "number",
+            "title": {
+              "en": "Battery charging (W)",
+              "nl": "Accu laadt (W)"
+            },
+            "example": 2451
+          },
+          {
+            "name": "devices",
+            "type": "string",
+            "title": {
+              "en": "Biggest devices",
+              "nl": "Grootste apparaten"
+            },
+            "example": {
+              "en": "Washing machine 2,286 W",
+              "nl": "Wasmachine 2.286 W"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "03:32 – The battery’s circuit draws 20.6 A …",
+              "nl": "03:32 – De groep van de accu trekt 20,6 A …"
+            }
+          }
+        ],
+        "id": "group_overload"
+      },
+      {
+        "title": {
+          "en": "A report is ready",
+          "nl": "Een rapport is klaar"
+        },
+        "titleFormatted": {
+          "en": "A report is ready: [[kind]]",
+          "nl": "Een rapport is klaar: [[kind]]"
+        },
+        "hint": {
+          "en": "When the week, month or year is over and the figures are complete. First tick a box under Insight, Report in the app's settings. You open the report itself there. For your phone: under Then, in Mobile, choose “Send a push notification”, with the tag Summary. E-mail needs a separate Homey app.",
+          "nl": "Als de week, de maand of het jaar voorbij is en de cijfers compleet zijn. Zet eerst bij Inzicht, Rapport van de app-instellingen een vinkje aan. Het rapport zelf open je daar. Voor je telefoon: kies bij Dan onder Mobile “Stuur een pushmelding”, met de tag Samenvatting. E-mail kan alleen met een aparte Homey-app."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "Kind",
+              "nl": "Soort"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "any report",
+                  "nl": "elk rapport"
+                }
+              },
+              {
+                "id": "week",
+                "label": {
+                  "en": "week",
+                  "nl": "week"
+                }
+              },
+              {
+                "id": "month",
+                "label": {
+                  "en": "month",
+                  "nl": "maand"
+                }
+              },
+              {
+                "id": "year",
+                "label": {
+                  "en": "year",
+                  "nl": "jaar"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Summary",
+              "nl": "Samenvatting"
+            },
+            "example": {
+              "en": "November 2026: house 312 kWh, sun 41 kWh, from the grid 265 kWh. Electricity € 78.20. Battery saved € 6.40. See Insight, Report in the app.",
+              "nl": "November 2026: huis 312 kWh, zon 41 kWh, van het net 265 kWh. Stroomkosten € 78,20. Accu scheelde € 6,40. Zie Inzicht, Rapport in de app."
+            }
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "title": {
+              "en": "Period",
+              "nl": "Periode"
+            },
+            "example": {
+              "en": "November 2026",
+              "nl": "november 2026"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "title": {
+              "en": "Kind",
+              "nl": "Soort"
+            },
+            "example": {
+              "en": "month",
+              "nl": "month"
+            }
+          },
+          {
+            "name": "house_kwh",
+            "type": "number",
+            "title": {
+              "en": "Use of the house (kWh)",
+              "nl": "Verbruik huis (kWh)"
+            },
+            "example": 312.4
+          },
+          {
+            "name": "sun_kwh",
+            "type": "number",
+            "title": {
+              "en": "Solar power (kWh)",
+              "nl": "Zonnestroom (kWh)"
+            },
+            "example": 41.2
+          },
+          {
+            "name": "grid_in_kwh",
+            "type": "number",
+            "title": {
+              "en": "From the grid (kWh)",
+              "nl": "Van het net (kWh)"
+            },
+            "example": 265.1
+          },
+          {
+            "name": "grid_out_kwh",
+            "type": "number",
+            "title": {
+              "en": "To the grid (kWh)",
+              "nl": "Naar het net (kWh)"
+            },
+            "example": 6.3
+          },
+          {
+            "name": "costs",
+            "type": "string",
+            "title": {
+              "en": "Electricity costs",
+              "nl": "Stroomkosten"
+            },
+            "example": {
+              "en": "€ 78.20",
+              "nl": "€ 78,20"
+            }
+          },
+          {
+            "name": "battery",
+            "type": "string",
+            "title": {
+              "en": "Battery benefit (calculated)",
+              "nl": "Voordeel accu (berekend)"
+            },
+            "example": {
+              "en": "€ 6.40",
+              "nl": "€ 6,40"
+            }
+          }
+        ],
+        "id": "report_ready"
+      },
+      {
+        "title": {
+          "en": "The house goes over the limit of Peak shaving",
+          "nl": "Het huis komt boven de grens van Pieken afvlakken"
+        },
+        "hint": {
+          "en": "When the house takes more than your limit; the battery is not counted. For example to let a device wait. Only while Peak shaving is on, in Live and in Shadow, and at most once every 10 minutes.",
+          "nl": "Als het huis meer gebruikt dan jouw grens; de accu telt niet mee. Bijvoorbeeld om een apparaat te laten wachten. Alleen als Pieken afvlakken aanstaat, in Live en in Schaduw, en hooguit eens per 10 minuten."
+        },
+        "tokens": [
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Power of the house (W)",
+              "nl": "Vermogen van het huis (W)"
+            },
+            "example": 3400
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Your limit (W)",
+              "nl": "Jouw grens (W)"
+            },
+            "example": 3000
+          }
+        ],
+        "id": "shave_house_over"
+      },
+      {
+        "id": "control_write_failed",
+        "title": {
+          "en": "Battery command failed",
+          "nl": "Opdracht aan accu mislukt"
+        },
+        "hint": {
+          "en": "When the battery still has not confirmed a command after all attempts.",
+          "nl": "Als de accu een opdracht na alle pogingen nog niet heeft bevestigd."
+        },
+        "tokens": [
+          {
+            "name": "operation",
+            "type": "string",
+            "title": {
+              "en": "Command",
+              "nl": "Opdracht"
+            }
+          },
+          {
+            "name": "attempts",
+            "type": "number",
+            "title": {
+              "en": "Attempts",
+              "nl": "Pogingen"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "control_drift_corrected",
+        "title": {
+          "en": "Battery command restored",
+          "nl": "Opdracht in accu hersteld"
+        },
+        "hint": {
+          "en": "When the battery held a different command from the last one the app gave, and the app restored it.",
+          "nl": "Als er een andere opdracht in de accu stond dan de app het laatst gaf, en de app dat heeft hersteld."
+        },
+        "tokens": [
+          {
+            "name": "expected",
+            "type": "number",
+            "title": {
+              "en": "Expected power",
+              "nl": "Verwacht vermogen"
+            }
+          },
+          {
+            "name": "found",
+            "type": "number",
+            "title": {
+              "en": "Found power",
+              "nl": "Gevonden vermogen"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "readings_became_stale",
+        "title": {
+          "en": "Readings became stale",
+          "nl": "Metingen verouderd"
+        },
+        "hint": {
+          "en": "When no new readings come from the battery any more. Once, not repeatedly while it stays unreachable.",
+          "nl": "Als er geen nieuwe metingen van de accu meer komen. Eén keer, niet steeds opnieuw zolang hij onbereikbaar blijft."
+        },
+        "tokens": [
+          {
+            "name": "seconds",
+            "type": "number",
+            "title": {
+              "en": "Seconds since last reading",
+              "nl": "Seconden sinds laatste meting"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Now !{{is|is not}} a good moment for a device",
+          "nl": "Nu !{{is een|is geen}} goed moment voor een apparaat"
+        },
+        "titleFormatted": {
+          "en": "Now !{{is|is not}} a good moment for [[device]]",
+          "nl": "Nu !{{is een|is geen}} goed moment voor [[device]]"
+        },
+        "hint": {
+          "en": "Good: starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours. Based on prices per quarter-hour (after net metering also the expected solar surplus).",
+          "nl": "Goed: nu starten kost hooguit € 0,02 of 5 % meer dan de goedkoopste start van de komende uren. Gerekend met de prijs per kwartier (na de saldering ook het verwachte zonoverschot)."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "device",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Dishwasher",
+              "nl": "Vaatwasser"
+            }
+          }
+        ],
+        "id": "appliance_good_now"
+      },
+      {
+        "title": {
+          "en": "Not at home !{{is on|is off}}",
+          "nl": "Niet thuis !{{staat aan|staat uit}}"
+        },
+        "hint": {
+          "en": "Not at home in the app (Steering tab): on while a period runs.",
+          "nl": "Niet thuis in de app (tab Sturing): aan zolang een periode loopt."
+        },
+        "id": "away_is_on"
+      },
+      {
+        "title": {
+          "en": "Steering !{{is|is not}} set to",
+          "nl": "De sturing van de app !{{staat|staat niet}} op"
+        },
+        "titleFormatted": {
+          "en": "Steering !{{is|is not}} set to [[mode]]",
+          "nl": "De sturing van de app !{{staat|staat niet}} op [[mode]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Steering",
+              "nl": "Sturing"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "shadow",
+                "title": {
+                  "en": "Shadow",
+                  "nl": "Schaduw"
+                }
+              },
+              {
+                "id": "live",
+                "title": {
+                  "en": "Live",
+                  "nl": "Live"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ems_mode_is"
+      },
+      {
+        "title": {
+          "en": "Peak shaving !{{is on|is off}}",
+          "nl": "Pieken afvlakken !{{staat aan|staat uit}}"
+        },
+        "hint": {
+          "en": "The choice on the Steering tab of the app’s settings.",
+          "nl": "De keuze op tab Sturing van de instellingen van de app."
+        },
+        "id": "shave_is_on"
+      },
+      {
+        "id": "readings_are_fresh",
+        "title": {
+          "en": "Data !{{is|is not}} fresh",
+          "nl": "Meting !{{is|is niet}} vers"
+        },
+        "titleFormatted": {
+          "en": "Data !{{is|is not}} less than [[seconds]] seconds old",
+          "nl": "Meting !{{is|is niet}} jonger dan [[seconds]] seconden"
+        },
+        "hint": {
+          "en": "Fresh means a successful reading arrived within the given number of seconds. Use this to guard other actions from running on stale data.",
+          "nl": "Vers betekent: de laatste goede meting is niet ouder dan dit aantal seconden. Zo voorkom je dat je flow iets doet op grond van oude metingen."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          },
+          {
+            "name": "seconds",
+            "type": "number",
+            "title": {
+              "en": "Seconds",
+              "nl": "Seconden"
+            },
+            "min": 5,
+            "max": 3600,
+            "step": 5
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Switch Not at home off",
+          "nl": "Zet Niet thuis uit"
+        },
+        "hint": {
+          "en": "The app assumes your usual use again. Periods planned for later stay.",
+          "nl": "De app rekent weer met je gewone verbruik. Periodes die voor later gepland zijn blijven staan."
+        },
+        "id": "away_off"
+      },
+      {
+        "title": {
+          "en": "Switch Not at home on",
+          "nl": "Zet Niet thuis aan"
+        },
+        "hint": {
+          "en": "The app then assumes an empty house, until you switch it off. For a holiday or a weekend away, not for every working day: the app knows those already. The battery notices it in Live; in Shadow only the plan changes.",
+          "nl": "De app rekent dan met het verbruik van een leeg huis, tot je het uitzet. Voor een vakantie of een weekend weg, niet voor elke werkdag: die kent de app al. De accu merkt het in Live; in Schaduw verandert alleen het plan."
+        },
+        "id": "away_on"
+      },
+      {
+        "title": {
+          "en": "Switch Not at home on for a while",
+          "nl": "Zet Niet thuis aan voor een tijd"
+        },
+        "titleFormatted": {
+          "en": "Switch Not at home on for [[amount]] [[unit]]",
+          "nl": "Zet Niet thuis aan voor [[amount]] [[unit]]"
+        },
+        "hint": {
+          "en": "The app then assumes an empty house and switches Not at home off by itself after this time. For a holiday or a weekend away, not for every working day: the app knows those already. The battery notices it in Live; in Shadow only the plan changes.",
+          "nl": "De app rekent dan met het verbruik van een leeg huis en zet Niet thuis na deze tijd vanzelf uit. Voor een vakantie of een weekend weg, niet voor elke werkdag: die kent de app al. De accu merkt het in Live; in Schaduw verandert alleen het plan."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "amount",
+            "title": {
+              "en": "How long",
+              "nl": "Hoe lang"
+            },
+            "placeholder": {
+              "en": "2",
+              "nl": "2"
+            },
+            "min": 1,
+            "max": 365,
+            "step": 1
+          },
+          {
+            "type": "dropdown",
+            "name": "unit",
+            "title": {
+              "en": "Hours or days",
+              "nl": "Uur of dagen"
+            },
+            "values": [
+              {
+                "id": "hours",
+                "title": {
+                  "en": "hours",
+                  "nl": "uur"
+                }
+              },
+              {
+                "id": "days",
+                "title": {
+                  "en": "days",
+                  "nl": "dagen"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "away_on_for"
+      },
+      {
+        "title": {
+          "en": "Set the app's steering",
+          "nl": "Zet de sturing van de app"
+        },
+        "titleFormatted": {
+          "en": "Set the app's steering to [[mode]]",
+          "nl": "Zet de sturing van de app op [[mode]]"
+        },
+        "hint": {
+          "en": "Off: no plan. Shadow: only plans and compares. Live: steers the battery, only if no other control system is on (Set up, Meters and sun). The first time, switch Live on in the app itself (Steering tab): there it asks what it needs to know.",
+          "nl": "Uit: geen plan. Schaduw: plant en vergelijkt, stuurt niets. Live: stuurt de accu, alleen als geen andere sturing aanstaat (Instellen, Meters en zon). Zet Live de eerste keer aan in de app zelf (tab Sturing): daar vraagt hij wat hij moet weten."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Steering",
+              "nl": "Sturing"
+            },
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "shadow",
+                "title": {
+                  "en": "Shadow",
+                  "nl": "Schaduw"
+                }
+              },
+              {
+                "id": "live",
+                "title": {
+                  "en": "Live",
+                  "nl": "Live"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ems_set_mode"
+      },
+      {
+        "title": {
+          "en": "Set the strategy",
+          "nl": "Zet de strategie"
+        },
+        "titleFormatted": {
+          "en": "Set the strategy to [[strategy]]",
+          "nl": "Zet de strategie op [[strategy]]"
+        },
+        "hint": {
+          "en": "How the battery works outside the blocks of the weekly schedule (Steering tab). The blocks stay. The battery follows it in Live; in Shadow only on paper.",
+          "nl": "Hoe de accu werkt buiten de blokken van het weekschema (tab Sturing). De blokken blijven staan. De accu volgt dit in Live; in Schaduw alleen op papier."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "strategy",
+            "title": {
+              "en": "Strategy",
+              "nl": "Strategie"
+            },
+            "values": [
+              {
+                "id": "ems",
+                "title": {
+                  "en": "Lowest bill (recommended)",
+                  "nl": "Laagste rekening (aanbevolen)"
+                }
+              },
+              {
+                "id": "self",
+                "title": {
+                  "en": "Zero on the meter",
+                  "nl": "Nul op de meter"
+                }
+              },
+              {
+                "id": "self_charge",
+                "title": {
+                  "en": "Charge cheap, otherwise zero on the meter",
+                  "nl": "Goedkoop laden, verder nul op de meter"
+                }
+              },
+              {
+                "id": "trade",
+                "title": {
+                  "en": "Trade with the grid",
+                  "nl": "Handelen met het net"
+                }
+              },
+              {
+                "id": "hold",
+                "title": {
+                  "en": "Hold",
+                  "nl": "Bewaren"
+                }
+              },
+              {
+                "id": "no_grid_charge",
+                "title": {
+                  "en": "No charging from the grid",
+                  "nl": "Niet laden uit het net"
+                }
+              },
+              {
+                "id": "no_discharge",
+                "title": {
+                  "en": "No discharging",
+                  "nl": "Niet ontladen"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ems_set_strategy"
+      },
+      {
+        "title": {
+          "en": "Set the limit of Peak shaving",
+          "nl": "Zet de grens van Pieken afvlakken"
+        },
+        "titleFormatted": {
+          "en": "Set the limit of Peak shaving to [[watts]] W",
+          "nl": "Zet de grens van Pieken afvlakken op [[watts]] W"
+        },
+        "hint": {
+          "en": "What the house and charging the battery may take from the grid together. This card does not switch Peak shaving on. In Live; in Shadow only on paper.",
+          "nl": "Wat het huis en het laden van de accu samen uit het net mogen halen. Deze kaart zet Pieken afvlakken niet aan. In Live; in Schaduw alleen op papier."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "watts",
+            "title": {
+              "en": "Limit (W)",
+              "nl": "Grens (W)"
+            },
+            "min": 1500,
+            "max": 17000,
+            "step": 100,
+            "placeholder": {
+              "en": "3000",
+              "nl": "3000"
+            }
+          }
+        ],
+        "id": "shave_limit"
+      },
+      {
+        "title": {
+          "en": "Switch Peak shaving off",
+          "nl": "Zet Pieken afvlakken uit"
+        },
+        "hint": {
+          "en": "The battery follows the plan again, without looking at your limit.",
+          "nl": "De accu laadt weer zoals het plan wil, zonder op jouw grens te letten."
+        },
+        "id": "shave_off"
+      },
+      {
+        "title": {
+          "en": "Switch Peak shaving on",
+          "nl": "Zet Pieken afvlakken aan"
+        },
+        "hint": {
+          "en": "If the house and charging the battery together would take more from the grid than your limit, the battery charges less. In Live; in Shadow only on paper.",
+          "nl": "Zouden het huis en het laden van de accu samen meer stroom uit het net halen dan jouw grens, dan laadt de accu minder. In Live; in Schaduw alleen op papier."
+        },
+        "id": "shave_on"
+      },
+      {
+        "title": {
+          "en": "Switch off Store the sun while holding",
+          "nl": "Zet Zon opslaan tijdens wachten uit"
+        },
+        "hint": {
+          "en": "The battery then only waits when the plan says so. If it is storing the sun now, it goes back to waiting within a minute.",
+          "nl": "De accu wacht dan gewoon als het plan dat zegt. Slaat hij nu zon op, dan gaat hij binnen een minuut terug naar wachten."
+        },
+        "id": "sun_hold_off"
+      },
+      {
+        "title": {
+          "en": "Switch on Store the sun while holding",
+          "nl": "Zet Zon opslaan tijdens wachten aan"
+        },
+        "hint": {
+          "en": "While the plan holds the battery, it still stores the solar power you have left over, instead of feeding it to the grid. In Live; in Shadow only on paper.",
+          "nl": "Laat het plan de accu wachten, dan slaat hij toch de zonnestroom op die je overhoudt, in plaats van die terug te leveren. In Live; in Schaduw alleen op papier."
+        },
+        "id": "sun_hold_on"
+      },
+      {
+        "id": "set_charge_power",
+        "title": {
+          "en": "Charge at a set power",
+          "nl": "Laad met een vast vermogen"
+        },
+        "titleFormatted": {
+          "en": "Charge at [[power]]",
+          "nl": "Laad met [[power]]"
+        },
+        "hint": {
+          "en": "Sets the mode to Homey control and charges at this power. Also callable from HomeyScript. Anything above the device's Max charge power setting is reduced to it.",
+          "nl": "Zet de accu op Homey-besturing en laadt met dit vermogen, hooguit met het Max. laadvermogen uit de instellingen van het apparaat. Werkt ook vanuit HomeyScript."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power",
+              "nl": "Vermogen"
+            },
+            "min": 0,
+            "max": 2500,
+            "step": 10,
+            "label": {
+              "en": "W",
+              "nl": "W"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_discharge_power",
+        "title": {
+          "en": "Discharge at a set power",
+          "nl": "Ontlaad met een vast vermogen"
+        },
+        "titleFormatted": {
+          "en": "Discharge at [[power]]",
+          "nl": "Ontlaad met [[power]]"
+        },
+        "hint": {
+          "en": "Sets the mode to Homey control and discharges at this power. Also callable from HomeyScript. Anything above the device's Max discharge power setting is reduced to it.",
+          "nl": "Zet de accu op Homey-besturing en ontlaadt met dit vermogen, hooguit met het Max. ontlaadvermogen uit de instellingen van het apparaat. Werkt ook vanuit HomeyScript."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power",
+              "nl": "Vermogen"
+            },
+            "min": 0,
+            "max": 2500,
+            "step": 10,
+            "label": {
+              "en": "W",
+              "nl": "W"
+            }
+          }
+        ]
+      },
+      {
+        "id": "stop_battery",
+        "title": {
+          "en": "Stop",
+          "nl": "Stop"
+        },
+        "hint": {
+          "en": "The battery neither charges nor discharges (0 W) and stays under Homey control. In self-consumption the battery decides for itself again.",
+          "nl": "De accu laadt en ontlaadt niet (0 W) en blijft onder Homey-besturing. Dat is iets anders dan zelfconsumptie, want dan regelt de accu het weer zelf."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "set_soc_limits",
+        "title": {
+          "en": "Set charge and discharge limits",
+          "nl": "Stel laad- en ontlaadlimiet in"
+        },
+        "titleFormatted": {
+          "en": "Set discharge limit to [[min_soc]] and charge limit to [[max_soc]]",
+          "nl": "Stel ontlaadlimiet in op [[min_soc]] en laadlimiet op [[max_soc]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          },
+          {
+            "name": "min_soc",
+            "type": "number",
+            "title": {
+              "en": "Discharge limit",
+              "nl": "Ontlaadlimiet"
+            },
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "label": {
+              "en": "%",
+              "nl": "%"
+            }
+          },
+          {
+            "name": "max_soc",
+            "type": "number",
+            "title": {
+              "en": "Charge limit",
+              "nl": "Laadlimiet"
+            },
+            "min": 50,
+            "max": 100,
+            "step": 5,
+            "label": {
+              "en": "%",
+              "nl": "%"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reapply_setpoint",
+        "title": {
+          "en": "Give the command again",
+          "nl": "Opdracht opnieuw geven"
+        },
+        "hint": {
+          "en": "Sends the battery once more what its tile shows: self-consumption, or under Homey control the target power. Useful when a command failed, or when the battery does nothing after a power cut.",
+          "nl": "Stuurt de accu nog een keer wat zijn tegel toont: zelfconsumptie, of onder Homey-besturing het doelvermogen. Handig als een opdracht mislukte, of als de accu na een stroomstoring niets doet."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "measure_settings",
+        "title": {
+          "en": "Read how the battery is set",
+          "nl": "Lees hoe de accu is ingesteld"
+        },
+        "hint": {
+          "en": "Reads the battery's own settings (such as AI on or off) and its power, and gives them as one text. Changes nothing. The app's settings keep the last 30, under Help, System.",
+          "nl": "Leest de eigen instellingen van de accu (zoals AI aan of uit) en zijn vermogens, en geeft ze als één tekst. Verandert niets. De laatste 30 staan in de instellingen van de app, bij Hulp, Systeem."
+        },
+        "tokens": [
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Settings (text)",
+              "nl": "Instellingen (tekst)"
+            },
+            "example": "Switches: AIEnabled=0  MeterEnabled=1"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Home battery",
+        "nl": "Thuisaccu"
+      },
+      "class": "battery",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "sunpura_mdns",
+      "images": {
+        "small": "/drivers/battery/assets/images/small.png",
+        "large": "/drivers/battery/assets/images/large.png",
+        "xlarge": "/drivers/battery/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "measure_power",
+        "measure_battery",
+        "battery_charging_state",
+        "meter_power.charged",
+        "meter_power.discharged",
+        "target_power",
+        "target_power_mode",
+        "battery_min_soc",
+        "battery_max_soc",
+        "battery_last_update",
+        "button.reset_meters",
+        "button.diagnostics"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Battery power",
+            "nl": "Accuvermogen"
+          }
+        },
+        "measure_power.grid": {
+          "title": {
+            "en": "Grid power",
+            "nl": "Netvermogen"
+          }
+        },
+        "measure_power.backup": {
+          "title": {
+            "en": "Backup power",
+            "nl": "Noodstroomvermogen"
+          }
+        },
+        "meter_power.charged": {
+          "title": {
+            "en": "Charged energy",
+            "nl": "Geladen energie"
+          }
+        },
+        "meter_power.discharged": {
+          "title": {
+            "en": "Discharged energy",
+            "nl": "Ontladen energie"
+          }
+        },
+        "target_power": {
+          "title": {
+            "en": "Target power (+ charge, − discharge)",
+            "nl": "Doelvermogen (+ laden, − ontladen)"
+          },
+          "min": -2500,
+          "max": 2500,
+          "step": 10,
+          "decimals": 0
+        },
+        "target_power_mode": {
+          "values": [
+            {
+              "id": "device",
+              "title": {
+                "en": "Sunpura AI",
+                "nl": "Sunpura AI"
+              }
+            },
+            {
+              "id": "self",
+              "title": {
+                "en": "Self-consumption",
+                "nl": "Zelfconsumptie"
+              }
+            },
+            {
+              "id": "homey",
+              "title": {
+                "en": "Homey control",
+                "nl": "Homey-besturing"
+              }
+            }
+          ]
+        },
+        "button.reset_meters": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Reset meters",
+            "nl": "Meters resetten"
+          },
+          "desc": {
+            "en": "Resets the charged and discharged energy meters to zero. Homey Energy then shows a break in this device's history.",
+            "nl": "Zet de meters voor geladen en ontladen energie terug naar nul. De geschiedenis van dit apparaat in Homey Energie loopt dan niet meer door."
+          }
+        },
+        "button.diagnostics": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Write diagnostics to log",
+            "nl": "Diagnose naar log schrijven"
+          },
+          "desc": {
+            "en": "Writes what the battery reports right now to the app log, with serial numbers and the IP address removed. Then download the app log, or send a diagnostic report from this app's settings.",
+            "nl": "Zet in het app-log wat de accu nu doorgeeft, zonder serienummers en IP-adres. Download daarna het app-log, of verstuur een diagnostisch rapport vanuit de instellingen van deze app."
+          }
+        }
+      },
+      "energy": {
+        "homeBattery": true,
+        "meterPowerImportedCapability": "meter_power.charged",
+        "meterPowerExportedCapability": "meter_power.discharged"
+      },
+      "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "choose_brand"
+          }
+        },
+        {
+          "id": "manual_entry"
+        },
+        {
+          "id": "choose_brand"
+        },
+        {
+          "id": "accept_risk"
+        }
+      ],
+      "repair": [
+        {
+          "id": "manual_entry"
+        }
+      ],
+      "id": "battery",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres"
+              },
+              "hint": {
+                "en": "The battery's IP address, or its name on your network.",
+                "nl": "Het IP-adres van de accu, of zijn naam op je thuisnetwerk."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "label": {
+                "en": "Port",
+                "nl": "Poort"
+              },
+              "value": 8080,
+              "min": 1,
+              "max": 65535
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Read interval",
+                "nl": "Leesinterval"
+              },
+              "value": 5,
+              "min": 2,
+              "max": 300,
+              "units": {
+                "en": "s",
+                "nl": "s"
+              },
+              "hint": {
+                "en": "How often the app reads the battery, in seconds. The manufacturer advises 10. Faster is possible, down to 2, but then the battery may leave more questions unanswered.",
+                "nl": "Hoe vaak de app de accu uitleest, in seconden. De fabrikant raadt 10 aan. Sneller kan, tot 2, maar dan laat de accu mogelijk vaker een vraag onbeantwoord."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device",
+            "nl": "Apparaat"
+          },
+          "children": [
+            {
+              "id": "brand",
+              "type": "dropdown",
+              "label": {
+                "en": "Brand",
+                "nl": "Merk"
+              },
+              "value": "other",
+              "values": [
+                {
+                  "id": "sunpura",
+                  "label": {
+                    "en": "Sunpura",
+                    "nl": "Sunpura"
+                  }
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "Another brand (not tested)",
+                    "nl": "Ander merk (niet getest)"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "other_brand",
+              "type": "text",
+              "label": {
+                "en": "Which other brand",
+                "nl": "Welk ander merk"
+              },
+              "value": "",
+              "hint": {
+                "en": "Only with “Another brand”. Some brands want their commands in a slightly different form; the app takes that into account when it knows the brand.",
+                "nl": "Alleen bij “Ander merk”. Sommige merken willen hun opdrachten in een iets andere vorm; de app houdt daar rekening mee als hij het merk kent."
+              }
+            },
+            {
+              "id": "model",
+              "type": "text",
+              "label": {
+                "en": "Model",
+                "nl": "Model"
+              },
+              "hint": {
+                "en": "Optional. The model name printed on the battery or datalogger.",
+                "nl": "Optioneel. De modelnaam die op de accu of datalogger staat vermeld."
+              }
+            },
+            {
+              "id": "serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "nl": "Serienummer"
+              }
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware version",
+                "nl": "Firmwareversie"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Power limits",
+            "nl": "Vermogenslimieten"
+          },
+          "children": [
+            {
+              "id": "max_charge_power",
+              "type": "number",
+              "label": {
+                "en": "Max charge power",
+                "nl": "Max. laadvermogen"
+              },
+              "value": 800,
+              "min": 100,
+              "max": 2500,
+              "units": {
+                "en": "W",
+                "nl": "W"
+              },
+              "hint": {
+                "en": "Limits what this app commands, not what the battery can do, and does not apply in self-consumption. More than 2,500 W on TSUN or 2,400 W on any other brand is not possible: the app then uses that maximum. What the inverter really delivers is set by “On Grid Output” in the manufacturer's app, and can only be raised there.",
+                "nl": "Begrenst wat deze app vraagt, niet wat de accu kan, en geldt niet bij zelfconsumptie. Meer dan 2.500 W bij TSUN of 2.400 W bij elk ander merk kan niet: de app houdt dan dat maximum aan. Wat de omvormer echt levert, begrens je met “On Grid Output” in de app van de fabrikant. Verhogen kan ook alleen daar."
+              }
+            },
+            {
+              "id": "max_discharge_power",
+              "type": "number",
+              "label": {
+                "en": "Max discharge power",
+                "nl": "Max. ontlaadvermogen"
+              },
+              "value": 800,
+              "min": 100,
+              "max": 2500,
+              "units": {
+                "en": "W",
+                "nl": "W"
+              },
+              "hint": {
+                "en": "Limits what this app commands, not what the battery can do, and does not apply in self-consumption. More than 2,500 W on TSUN or 2,400 W on any other brand is not possible: the app then uses that maximum. What the inverter really delivers is set by “On Grid Output” in the manufacturer's app, and can only be raised there.",
+                "nl": "Begrenst wat deze app vraagt, niet wat de accu kan, en geldt niet bij zelfconsumptie. Meer dan 2.500 W bij TSUN of 2.400 W bij elk ander merk kan niet: de app houdt dan dat maximum aan. Wat de omvormer echt levert, begrens je met “On Grid Output” in de app van de fabrikant. Verhogen kan ook alleen daar."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Advanced",
+            "nl": "Geavanceerd"
+          },
+          "children": [
+            {
+              "id": "verify_interval",
+              "type": "number",
+              "label": {
+                "en": "Check interval",
+                "nl": "Controle-interval"
+              },
+              "value": 60,
+              "min": 0,
+              "max": 3600,
+              "units": {
+                "en": "s",
+                "nl": "s"
+              },
+              "hint": {
+                "en": "How often, in seconds, the app checks that the battery still has the last command, and gives it again if not. 0 = no check. Some batteries, such as the Sunpura S2400, only answer when the app asks for their settings by name. If such a battery confirms a command but does not take it, the app gives it at most twice more, after 1 and 4 minutes. It leaves a later difference alone: you only see it in the app settings under Help, System.",
+                "nl": "Om de hoeveel seconden de app kijkt of de laatste opdracht nog in de accu staat, en hem zo nodig opnieuw geeft. 0 = niet kijken. Sommige accu's, zoals de Sunpura S2400, antwoorden alleen als de app hun instellingen bij naam opvraagt. Zo'n accu krijgt een opdracht die hij bevestigt maar niet overneemt nog hooguit twee keer, na 1 en na 4 minuten. Komt er later een verschil bij, dan verandert de app niets: je ziet het alleen in de app-instellingen bij Hulp, Systeem."
+              }
+            },
+            {
+              "id": "order_base",
+              "type": "dropdown",
+              "label": {
+                "en": "Base control for commands from the app",
+                "nl": "Basisregeling bij een opdracht van de app"
+              },
+              "value": "3",
+              "values": [
+                {
+                  "id": "3",
+                  "label": {
+                    "en": "As the manufacturer (3)",
+                    "nl": "Zoals de fabrikant (3)"
+                  }
+                },
+                {
+                  "id": "6",
+                  "label": {
+                    "en": "As before (6)",
+                    "nl": "Zoals voorheen (6)"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Sunpura only: register 3020 when the app makes the battery charge, wait or discharge. 3 is what the manufacturer advises, 6 is what this app always used. If the battery does not follow the value you chose, the app gives that command once more with the other one, at most once a day. If that works, it keeps that one for a day; if it works again on a second day, until the battery has other firmware. This choice sends nothing: it counts from the next command.",
+                "nl": "Alleen voor Sunpura: register 3020 als de app de accu laat laden, wachten of ontladen. 3 is wat de fabrikant aanraadt, 6 is wat deze app altijd gebruikte. Volgt de accu de gekozen waarde niet, dan geeft de app die opdracht nog één keer met de andere, hooguit één keer per dag. Werkt dat, dan houdt hij die een dag aan; werkt het een tweede dag weer, dan tot er andere firmware in de accu staat. Deze keuze stuurt niets: ze telt vanaf de volgende opdracht."
+              }
+            },
+            {
+              "id": "order_again",
+              "type": "checkbox",
+              "label": {
+                "en": "Give a command again when needed",
+                "nl": "Een opdracht zo nodig opnieuw geven"
+              },
+              "value": true,
+              "hint": {
+                "en": "Sunpura only. If the battery does not carry out a command, the app gives the same command again: a few times at most per command, and 10 times a day in all. Off: the app only tells you, and always uses the base control chosen above.",
+                "nl": "Alleen voor Sunpura. Voert de accu een opdracht niet uit, dan geeft de app dezelfde opdracht opnieuw: hooguit een paar keer per opdracht, en 10 keer per dag bij elkaar. Uit: de app meldt het alleen, en gebruikt altijd de basisregeling die hierboven gekozen is."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "P1 meter",
+        "nl": "P1-meter"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/p1meter/assets/images/small.png",
+        "large": "/drivers/p1meter/assets/images/large.png",
+        "xlarge": "/drivers/p1meter/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "measure_power",
+        "meter_power.consumed",
+        "meter_power.returned",
+        "meter_power.consumed.t1",
+        "meter_power.consumed.t2",
+        "meter_power.produced.t1",
+        "meter_power.produced.t2"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Grid power",
+            "nl": "Netvermogen"
+          }
+        },
+        "measure_power.l1": {
+          "title": {
+            "en": "Power phase 1",
+            "nl": "Vermogen fase 1"
+          }
+        },
+        "measure_power.l2": {
+          "title": {
+            "en": "Power phase 2",
+            "nl": "Vermogen fase 2"
+          }
+        },
+        "measure_power.l3": {
+          "title": {
+            "en": "Power phase 3",
+            "nl": "Vermogen fase 3"
+          }
+        },
+        "meter_power.consumed": {
+          "title": {
+            "en": "From the grid, total",
+            "nl": "Van het net, totaal"
+          }
+        },
+        "meter_power.returned": {
+          "title": {
+            "en": "To the grid, total",
+            "nl": "Naar het net, totaal"
+          }
+        },
+        "meter_power.consumed.t1": {
+          "title": {
+            "en": "From the grid, tariff 1 (off-peak)",
+            "nl": "Van het net, tarief 1 (dal)"
+          }
+        },
+        "meter_power.consumed.t2": {
+          "title": {
+            "en": "From the grid, tariff 2 (normal)",
+            "nl": "Van het net, tarief 2 (normaal)"
+          }
+        },
+        "meter_power.produced.t1": {
+          "title": {
+            "en": "To the grid, tariff 1 (off-peak)",
+            "nl": "Naar het net, tarief 1 (dal)"
+          }
+        },
+        "meter_power.produced.t2": {
+          "title": {
+            "en": "To the grid, tariff 2 (normal)",
+            "nl": "Naar het net, tarief 2 (normaal)"
+          }
+        },
+        "measure_current.l1": {
+          "title": {
+            "en": "Current phase 1",
+            "nl": "Stroom fase 1"
+          }
+        },
+        "measure_current.l2": {
+          "title": {
+            "en": "Current phase 2",
+            "nl": "Stroom fase 2"
+          }
+        },
+        "measure_current.l3": {
+          "title": {
+            "en": "Current phase 3",
+            "nl": "Stroom fase 3"
+          }
+        },
+        "measure_voltage.l1": {
+          "title": {
+            "en": "Voltage phase 1",
+            "nl": "Spanning fase 1"
+          }
+        },
+        "measure_voltage.l2": {
+          "title": {
+            "en": "Voltage phase 2",
+            "nl": "Spanning fase 2"
+          }
+        },
+        "measure_voltage.l3": {
+          "title": {
+            "en": "Voltage phase 3",
+            "nl": "Spanning fase 3"
+          }
+        },
+        "p1_phase_load.l1": {
+          "title": {
+            "en": "Load phase 1 (%)",
+            "nl": "Belasting fase 1 (%)"
+          }
+        },
+        "p1_phase_load.l2": {
+          "title": {
+            "en": "Load phase 2 (%)",
+            "nl": "Belasting fase 2 (%)"
+          }
+        },
+        "p1_phase_load.l3": {
+          "title": {
+            "en": "Load phase 3 (%)",
+            "nl": "Belasting fase 3 (%)"
+          }
+        },
+        "p1_tariff": {
+          "title": {
+            "en": "Tariff now (1 = off-peak, 2 = normal)",
+            "nl": "Tarief nu (1 = dal, 2 = normaal)"
+          }
+        },
+        "p1_energy_today.import": {
+          "title": {
+            "en": "From the grid, today",
+            "nl": "Van het net, vandaag"
+          }
+        },
+        "p1_energy_today.export": {
+          "title": {
+            "en": "To the grid, today",
+            "nl": "Naar het net, vandaag"
+          }
+        }
+      },
+      "energy": {
+        "cumulative": true,
+        "cumulativeImportedCapability": "meter_power.consumed",
+        "cumulativeExportedCapability": "meter_power.returned",
+        "excludedByDefault": true
+      },
+      "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "start",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "manual_entry"
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "p1meter",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres"
+              },
+              "hint": {
+                "en": "The IP address of the P1 meter, for example 192.168.1.20. When you change it, the app first checks that a P1 meter answers there.",
+                "nl": "Het IP-adres van de P1-meter, bijvoorbeeld 192.168.1.20. Wijzig je het, dan kijkt de app eerst of daar een P1-meter antwoordt."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 80,
+              "min": 1,
+              "max": 65535,
+              "label": {
+                "en": "Port",
+                "nl": "Poort"
+              },
+              "hint": {
+                "en": "Usually 80.",
+                "nl": "Meestal 80."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Reading",
+            "nl": "Uitlezen"
+          },
+          "children": [
+            {
+              "id": "read_interval",
+              "type": "dropdown",
+              "value": "auto",
+              "label": {
+                "en": "Read interval",
+                "nl": "Leesinterval"
+              },
+              "values": [
+                {
+                  "id": "auto",
+                  "label": {
+                    "en": "Automatic",
+                    "nl": "Automatisch"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "1 s",
+                    "nl": "1 s"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "2 s",
+                    "nl": "2 s"
+                  }
+                },
+                {
+                  "id": "5",
+                  "label": {
+                    "en": "5 s",
+                    "nl": "5 s"
+                  }
+                },
+                {
+                  "id": "10",
+                  "label": {
+                    "en": "10 s",
+                    "nl": "10 s"
+                  }
+                },
+                {
+                  "id": "30",
+                  "label": {
+                    "en": "30 s",
+                    "nl": "30 s"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "How often the app reads the meter. Automatic: every second when the smart meter measures every second (DSMR 5) or its values change faster than every 10 seconds, otherwise every 10 seconds (DSMR 4). Faster than the meter measures adds nothing.",
+                "nl": "Hoe vaak de app de meter uitleest. Automatisch: elke seconde als de slimme meter elke seconde meet (DSMR 5) of als de waarden sneller veranderen dan elke 10 seconden, anders elke 10 seconden (DSMR 4). Sneller dan de meter meet heeft geen zin."
+              }
+            },
+            {
+              "id": "phase_capacity",
+              "type": "number",
+              "value": 25,
+              "min": 1,
+              "max": 250,
+              "label": {
+                "en": "Phase capacity",
+                "nl": "Fasecapaciteit"
+              },
+              "units": {
+                "en": "A",
+                "nl": "A"
+              },
+              "hint": {
+                "en": "The main fuse per phase in your meter cupboard, for example 25 for a 1x25 A or 3x25 A connection. The app shows the current of each phase as a percentage of it.",
+                "nl": "De hoofdzekering per fase in je meterkast, bijvoorbeeld 25 bij een aansluiting van 1x25 A of 3x25 A. De app toont de stroom per fase als percentage daarvan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Smart Socket",
+        "nl": "Smart Socket"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/plug/assets/images/small.png",
+        "large": "/drivers/plug/assets/images/large.png",
+        "xlarge": "/drivers/plug/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "measure_power",
+        "plug_on"
+      ],
+      "capabilitiesOptions": {
+        "meter_power": {
+          "title": {
+            "en": "Energy, total",
+            "nl": "Energie, totaal"
+          }
+        },
+        "plug_on": {
+          "titleTrue": {
+            "en": "Plug is on",
+            "nl": "Stekker staat aan"
+          },
+          "titleFalse": {
+            "en": "Plug is off",
+            "nl": "Stekker staat uit"
+          }
+        }
+      },
+      "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "choose_plug",
+          "navigation": {
+            "prev": "start"
+          }
+        },
+        {
+          "id": "choose_direct",
+          "navigation": {
+            "prev": "start"
+          }
+        }
+      ],
+      "id": "plug",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding"
+          },
+          "children": [
+            {
+              "id": "route",
+              "type": "dropdown",
+              "value": "battery",
+              "label": {
+                "en": "Connection",
+                "nl": "Verbinding"
+              },
+              "values": [
+                {
+                  "id": "battery",
+                  "label": {
+                    "en": "Through the home battery (recommended)",
+                    "nl": "Via de thuisaccu (aanbevolen)"
+                  }
+                },
+                {
+                  "id": "direct",
+                  "label": {
+                    "en": "Directly",
+                    "nl": "Rechtstreeks"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Through the home battery: the plug is set to “tcp” in the manufacturer's app and the app reads what the battery passes on. Directly: the plug is set to “http” and the app reads it over your home network, with voltage, current and energy as well. The app first checks that this plug answers. Safety: on “http” the plug asks for no password, so any device on your home network can then read and switch it. The battery gets no new values from the plug in that setting. Going back: first set the plug to “tcp” and pair it with the battery again if needed; only then choose “Through the home battery” here. Voltage, current and energy then disappear from this device.",
+                "nl": "Via de thuisaccu: de stekker staat in de app van de fabrikant op “tcp” en de app leest wat de accu doorgeeft. Rechtstreeks: de stekker staat op “http” en de app leest hem over je thuisnetwerk, ook met spanning, stroom en energie. De app kijkt eerst of deze stekker antwoordt. Veiligheid: op “http” vraagt de stekker geen wachtwoord, dus elk apparaat op je thuisnetwerk kan hem dan uitlezen en schakelen. De accu krijgt in die stand geen nieuwe waarden van de stekker. Wil je terug: zet de stekker eerst op “tcp” en koppel hem zo nodig opnieuw aan de accu; kies hier pas daarna “Via de thuisaccu”. Spanning, stroom en energie verdwijnen dan weer van dit apparaat."
+              }
+            },
+            {
+              "id": "host",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "IP address (only for “directly”)",
+                "nl": "IP-adres (alleen bij “rechtstreeks”)"
+              },
+              "hint": {
+                "en": "Leave this empty: the app looks for the plug on your home network by its serial number, even when it gets another address. Not found? Then enter the address your router shows, for example 192.168.1.20.",
+                "nl": "Laat dit leeg: de app vindt de stekker op je thuisnetwerk via zijn serienummer, ook als hij een ander adres krijgt. Niet gevonden? Vul dan het adres in dat je router toont, bijvoorbeeld 192.168.1.20."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 80,
+              "min": 1,
+              "max": 65535,
+              "label": {
+                "en": "Port (only for “directly”)",
+                "nl": "Poort (alleen bij “rechtstreeks”)"
+              },
+              "hint": {
+                "en": "Usually 80.",
+                "nl": "Meestal 80."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Switching",
+            "nl": "Schakelen"
+          },
+          "children": [
+            {
+              "id": "switchable",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Switching from Homey",
+                "nl": "Schakelen vanuit Homey"
+              },
+              "hint": {
+                "en": "Off by default, because switching the plug off cuts the power to everything behind it, even if you tap the tile by accident or a flow turns everything off. When on, this device gets an on/off button. Only you and your own flows use it; the plan and the guards of this app never switch the plug. Works only with the connection “directly”. Turning it off again breaks flows that use the button.",
+                "nl": "Staat standaard uit, want met de stekker gaat alles uit wat erachter zit, ook als je per ongeluk op de tegel tikt of een flow alles uitzet. Zet je dit aan, dan krijgt dit apparaat een aan/uit-knop. Alleen jij en je eigen flows gebruiken die; het plan en de bewaking van deze app schakelen de stekker nooit. Werkt alleen met de verbinding “rechtstreeks”. Zet je het weer uit, dan werken flows met die knop niet meer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Home battery PV input",
+        "nl": "PV-ingang thuisaccu"
+      },
+      "class": "solarpanel",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/pv/assets/images/small.png",
+        "large": "/drivers/pv/assets/images/large.png",
+        "xlarge": "/drivers/pv/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "measure_power",
+        "meter_power",
+        "battery_last_update",
+        "button.reset_meters"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "PV power",
+            "nl": "PV-vermogen"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Generated energy",
+            "nl": "Opgewekte energie"
+          }
+        },
+        "measure_power.pv1": {
+          "title": {
+            "en": "PV string 1",
+            "nl": "PV-string 1"
+          }
+        },
+        "measure_power.pv2": {
+          "title": {
+            "en": "PV string 2",
+            "nl": "PV-string 2"
+          }
+        },
+        "button.reset_meters": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Reset meter",
+            "nl": "Meter resetten"
+          },
+          "desc": {
+            "en": "Resets the generated energy meter to zero. Homey Energy then shows a break in this device's history.",
+            "nl": "Zet de meter voor opgewekte energie terug naar nul. De geschiedenis van dit apparaat in Homey Energie loopt dan niet meer door."
+          }
+        }
+      },
+      "energy": {
+        "meterPowerExportedCapability": "meter_power"
+      },
+      "pair": [
+        {
+          "id": "choose_battery"
+        }
+      ],
+      "id": "pv"
+    }
+  ],
+  "widgets": {
+    "appliances": {
+      "name": {
+        "en": "Big consumers",
+        "nl": "Grootverbruikers"
+      },
+      "height": 180,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "appliances"
+    },
+    "base": {
+      "name": {
+        "en": "Standby use",
+        "nl": "Sluipverbruik"
+      },
+      "height": 230,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "base"
+    },
+    "battery": {
+      "name": {
+        "en": "Home battery now",
+        "nl": "Thuisaccu nu"
+      },
+      "height": 210,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "battery"
+    },
+    "cost": {
+      "name": {
+        "en": "What a kWh cost",
+        "nl": "Wat kostte een kWh"
+      },
+      "height": 220,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "cost"
+    },
+    "energy": {
+      "name": {
+        "en": "Energy now",
+        "nl": "Energie nu"
+      },
+      "height": 250,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "energy"
+    },
+    "flows": {
+      "name": {
+        "en": "Energy flows",
+        "nl": "Energiestromen"
+      },
+      "height": 260,
+      "settings": [
+        {
+          "id": "plugs",
+          "type": "dropdown",
+          "title": {
+            "en": "Plugs shown",
+            "nl": "Stekkers tonen"
+          },
+          "value": "5",
+          "values": [
+            {
+              "id": "3",
+              "title": {
+                "en": "3 biggest",
+                "nl": "3 grootste"
+              }
+            },
+            {
+              "id": "5",
+              "title": {
+                "en": "5 biggest",
+                "nl": "5 grootste"
+              }
+            },
+            {
+              "id": "8",
+              "title": {
+                "en": "8 biggest",
+                "nl": "8 grootste"
+              }
+            }
+          ]
+        },
+        {
+          "id": "period",
+          "type": "dropdown",
+          "title": {
+            "en": "Period",
+            "nl": "Periode"
+          },
+          "value": "now",
+          "values": [
+            {
+              "id": "now",
+              "title": {
+                "en": "Now (W)",
+                "nl": "Nu (W)"
+              }
+            },
+            {
+              "id": "today",
+              "title": {
+                "en": "Today so far (kWh)",
+                "nl": "Vandaag tot nu (kWh)"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "flows"
+    },
+    "plan": {
+      "name": {
+        "en": "Energy plan",
+        "nl": "Energieplan"
+      },
+      "height": 240,
+      "settings": [
+        {
+          "id": "day",
+          "type": "dropdown",
+          "title": {
+            "en": "Show",
+            "nl": "Toon"
+          },
+          "value": "today",
+          "values": [
+            {
+              "id": "today",
+              "title": {
+                "en": "Today",
+                "nl": "Vandaag"
+              }
+            },
+            {
+              "id": "next24",
+              "title": {
+                "en": "The coming 24 hours",
+                "nl": "De komende 24 uur"
+              }
+            },
+            {
+              "id": "tomorrow",
+              "title": {
+                "en": "Tomorrow",
+                "nl": "Morgen"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "plan"
+    },
+    "prices": {
+      "name": {
+        "en": "Electricity price",
+        "nl": "Stroomprijs"
+      },
+      "height": 200,
+      "settings": [
+        {
+          "id": "day",
+          "type": "dropdown",
+          "title": {
+            "en": "Show",
+            "nl": "Toon"
+          },
+          "value": "both",
+          "values": [
+            {
+              "id": "both",
+              "title": {
+                "en": "Today and tomorrow",
+                "nl": "Vandaag en morgen"
+              }
+            },
+            {
+              "id": "today",
+              "title": {
+                "en": "Today",
+                "nl": "Vandaag"
+              }
+            },
+            {
+              "id": "tomorrow",
+              "title": {
+                "en": "Tomorrow",
+                "nl": "Morgen"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "prices"
+    },
+    "sun": {
+      "name": {
+        "en": "Sun",
+        "nl": "Zon"
+      },
+      "height": 210,
+      "settings": [],
+      "api": {
+        "getData": {
+          "method": "GET",
+          "path": "/"
+        }
+      },
+      "id": "sun"
+    }
+  },
+  "capabilities": {
+    "battery_last_update": {
+      "type": "string",
+      "title": {
+        "en": "Last update",
+        "nl": "Laatste update"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "battery_max_soc": {
+      "type": "number",
+      "title": {
+        "en": "Charge limit (%)",
+        "nl": "Laadlimiet (%)"
+      },
+      "getable": true,
+      "setable": true,
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "decimals": 0,
+      "uiComponent": "slider",
+      "insights": true
+    },
+    "battery_min_soc": {
+      "type": "number",
+      "title": {
+        "en": "Discharge limit (%)",
+        "nl": "Ontlaadlimiet (%)"
+      },
+      "getable": true,
+      "setable": true,
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "decimals": 0,
+      "uiComponent": "slider",
+      "insights": true
+    },
+    "battery_wifi_signal": {
+      "type": "number",
+      "title": {
+        "en": "WiFi signal",
+        "nl": "Wifi-signaal"
+      },
+      "units": "dBm",
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "p1_energy_today": {
+      "type": "number",
+      "title": {
+        "en": "Energy today",
+        "nl": "Energie vandaag"
+      },
+      "desc": {
+        "en": "kWh since midnight, from the counters of the meter",
+        "nl": "kWh sinds middernacht, uit de tellers van de meter"
+      },
+      "units": {
+        "en": "kWh",
+        "nl": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 3,
+      "uiComponent": "sensor",
+      "insights": true,
+      "chartType": "spline"
+    },
+    "p1_phase_load": {
+      "type": "number",
+      "title": {
+        "en": "Phase load (%)",
+        "nl": "Belasting fase (%)"
+      },
+      "desc": {
+        "en": "Current as a percentage of the phase capacity in the settings",
+        "nl": "Stroom in procenten van de fasecapaciteit bij de instellingen"
+      },
+      "getable": true,
+      "setable": false,
+      "min": 0,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "chartType": "stepLine"
+    },
+    "p1_tariff": {
+      "type": "number",
+      "title": {
+        "en": "Tariff now",
+        "nl": "Tarief nu"
+      },
+      "desc": {
+        "en": "1 = off-peak, 2 = normal: the meter’s tariff counter now running",
+        "nl": "1 = dal, 2 = normaal: het telwerk van de meter dat oploopt"
+      },
+      "getable": true,
+      "setable": false,
+      "min": 1,
+      "max": 2,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "chartType": "stepLine"
+    },
+    "plug_on": {
+      "type": "boolean",
+      "title": {
+        "en": "Plug switched on",
+        "nl": "Stekker aan"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Plug switched on",
+        "nl": "Stekker aangezet"
+      },
+      "insightsTitleFalse": {
+        "en": "Plug switched off",
+        "nl": "Stekker uitgezet"
+      }
+    }
+  },
+  "discovery": {
+    "sunpura_mdns": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.s_sn}}",
+      "conditions": [
+        [
+          {
+            "field": "name",
+            "match": {
+              "type": "regex",
+              "value": "^SXD-mDNS-IF"
+            }
+          },
+          {
+            "field": "txt.s_port",
+            "match": {
+              "type": "regex",
+              "value": "^[0-9]+$"
+            }
+          }
+        ],
+        [
+          {
+            "field": "txt.s_type",
+            "match": {
+              "type": "string",
+              "value": "58"
+            }
+          },
+          {
+            "field": "txt.s_sn",
+            "match": {
+              "type": "regex",
+              "value": "^.+$"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

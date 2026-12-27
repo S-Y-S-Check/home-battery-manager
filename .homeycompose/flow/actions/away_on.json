@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Switch Not at home on",
+    "nl": "Zet Niet thuis aan"
+  },
+  "hint": {
+    "en": "The app then assumes an empty house, until you switch it off. For a holiday or a weekend away, not for every working day: the app knows those already. The battery notices it in Live; in Shadow only the plan changes.",
+    "nl": "De app rekent dan met het verbruik van een leeg huis, tot je het uitzet. Voor een vakantie of een weekend weg, niet voor elke werkdag: die kent de app al. De accu merkt het in Live; in Schaduw verandert alleen het plan."
+  }
+}

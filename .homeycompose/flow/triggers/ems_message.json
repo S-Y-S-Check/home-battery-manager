@@ -1,0 +1,157 @@
+{
+  "title": {
+    "en": "A message from the app",
+    "nl": "Een melding van de app"
+  },
+  "titleFormatted": {
+    "en": "A message from the app: [[kind]]",
+    "nl": "Een melding van de app: [[kind]]"
+  },
+  "hint": {
+    "en": "When the app gives a message of this kind. Switch that kind on first: in the app under Set up, Messages, under Flow card. For example to send it to your phone with Homey's push notification card, with the tag Message.",
+    "nl": "Als de app een melding van deze soort geeft. Zet die soort eerst aan: in de app bij Instellen, Meldingen, onder Flowkaart. Bijvoorbeeld om hem naar je telefoon te sturen met de kaart “Stuur een pushmelding” van Homey, met de tag Melding."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Kind",
+        "nl": "Soort"
+      },
+      "values": [
+        {
+          "id": "any",
+          "label": {
+            "en": "any kind",
+            "nl": "elke soort"
+          }
+        },
+        {
+          "id": "plan",
+          "label": {
+            "en": "the plan in words",
+            "nl": "het plan in woorden"
+          }
+        },
+        {
+          "id": "day",
+          "label": {
+            "en": "day report",
+            "nl": "dagrapport"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "week report",
+            "nl": "weekrapport"
+          }
+        },
+        {
+          "id": "steer",
+          "label": {
+            "en": "steering (Live)",
+            "nl": "sturing (Live)"
+          }
+        },
+        {
+          "id": "problem",
+          "label": {
+            "en": "problem",
+            "nl": "probleem"
+          }
+        },
+        {
+          "id": "start",
+          "label": {
+            "en": "start",
+            "nl": "start"
+          }
+        },
+        {
+          "id": "advice",
+          "label": {
+            "en": "big consumer advice",
+            "nl": "advies grootverbruikers"
+          }
+        },
+        {
+          "id": "done",
+          "label": {
+            "en": "a run is done",
+            "nl": "beurt klaar"
+          }
+        },
+        {
+          "id": "group",
+          "label": {
+            "en": "circuit of the battery (fuse box)",
+            "nl": "groep van de accu (meterkast)"
+          }
+        },
+        {
+          "id": "meter",
+          "label": {
+            "en": "grid meter switched",
+            "nl": "netmeter gewisseld"
+          }
+        },
+        {
+          "id": "away",
+          "label": {
+            "en": "not at home",
+            "nl": "niet thuis"
+          }
+        },
+        {
+          "id": "stale",
+          "label": {
+            "en": "plug gives no reading any more",
+            "nl": "stekker meet niet meer"
+          }
+        },
+        {
+          "id": "newplug",
+          "label": {
+            "en": "new plug in Homey",
+            "nl": "nieuwe stekker in Homey"
+          }
+        },
+        {
+          "id": "weather",
+          "label": {
+            "en": "weather",
+            "nl": "weer"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding"
+      },
+      "example": {
+        "en": "Yesterday (Thursday 10-12) your power cost € 0.386 per kWh …",
+        "nl": "Gisteren (donderdag 10-12) kostte je stroom € 0,386 per kWh …"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "title": {
+        "en": "Kind",
+        "nl": "Soort"
+      },
+      "example": {
+        "en": "day",
+        "nl": "day"
+      }
+    }
+  ]
+}

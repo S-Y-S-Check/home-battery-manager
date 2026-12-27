@@ -1,0 +1,245 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding"
+    },
+    "children": [
+      {
+        "id": "host",
+        "type": "text",
+        "label": {
+          "en": "IP address",
+          "nl": "IP-adres"
+        },
+        "hint": {
+          "en": "The battery's IP address, or its name on your network.",
+          "nl": "Het IP-adres van de accu, of zijn naam op je thuisnetwerk."
+        }
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "label": {
+          "en": "Port",
+          "nl": "Poort"
+        },
+        "value": 8080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Read interval",
+          "nl": "Leesinterval"
+        },
+        "value": 5,
+        "min": 2,
+        "max": 300,
+        "units": {
+          "en": "s",
+          "nl": "s"
+        },
+        "hint": {
+          "en": "How often the app reads the battery, in seconds. The manufacturer advises 10. Faster is possible, down to 2, but then the battery may leave more questions unanswered.",
+          "nl": "Hoe vaak de app de accu uitleest, in seconden. De fabrikant raadt 10 aan. Sneller kan, tot 2, maar dan laat de accu mogelijk vaker een vraag onbeantwoord."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Device",
+      "nl": "Apparaat"
+    },
+    "children": [
+      {
+        "id": "brand",
+        "type": "dropdown",
+        "label": {
+          "en": "Brand",
+          "nl": "Merk"
+        },
+        "value": "other",
+        "values": [
+          {
+            "id": "sunpura",
+            "label": {
+              "en": "Sunpura",
+              "nl": "Sunpura"
+            }
+          },
+          {
+            "id": "other",
+            "label": {
+              "en": "Another brand (not tested)",
+              "nl": "Ander merk (niet getest)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "other_brand",
+        "type": "text",
+        "label": {
+          "en": "Which other brand",
+          "nl": "Welk ander merk"
+        },
+        "value": "",
+        "hint": {
+          "en": "Only with “Another brand”. Some brands want their commands in a slightly different form; the app takes that into account when it knows the brand.",
+          "nl": "Alleen bij “Ander merk”. Sommige merken willen hun opdrachten in een iets andere vorm; de app houdt daar rekening mee als hij het merk kent."
+        }
+      },
+      {
+        "id": "model",
+        "type": "text",
+        "label": {
+          "en": "Model",
+          "nl": "Model"
+        },
+        "hint": {
+          "en": "Optional. The model name printed on the battery or datalogger.",
+          "nl": "Optioneel. De modelnaam die op de accu of datalogger staat vermeld."
+        }
+      },
+      {
+        "id": "serial",
+        "type": "label",
+        "label": {
+          "en": "Serial number",
+          "nl": "Serienummer"
+        }
+      },
+      {
+        "id": "firmware",
+        "type": "label",
+        "label": {
+          "en": "Firmware version",
+          "nl": "Firmwareversie"
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Power limits",
+      "nl": "Vermogenslimieten"
+    },
+    "children": [
+      {
+        "id": "max_charge_power",
+        "type": "number",
+        "label": {
+          "en": "Max charge power",
+          "nl": "Max. laadvermogen"
+        },
+        "value": 800,
+        "min": 100,
+        "max": 2500,
+        "units": {
+          "en": "W",
+          "nl": "W"
+        },
+        "hint": {
+          "en": "Limits what this app commands, not what the battery can do, and does not apply in self-consumption. More than 2,500 W on TSUN or 2,400 W on any other brand is not possible: the app then uses that maximum. What the inverter really delivers is set by “On Grid Output” in the manufacturer's app, and can only be raised there.",
+          "nl": "Begrenst wat deze app vraagt, niet wat de accu kan, en geldt niet bij zelfconsumptie. Meer dan 2.500 W bij TSUN of 2.400 W bij elk ander merk kan niet: de app houdt dan dat maximum aan. Wat de omvormer echt levert, begrens je met “On Grid Output” in de app van de fabrikant. Verhogen kan ook alleen daar."
+        }
+      },
+      {
+        "id": "max_discharge_power",
+        "type": "number",
+        "label": {
+          "en": "Max discharge power",
+          "nl": "Max. ontlaadvermogen"
+        },
+        "value": 800,
+        "min": 100,
+        "max": 2500,
+        "units": {
+          "en": "W",
+          "nl": "W"
+        },
+        "hint": {
+          "en": "Limits what this app commands, not what the battery can do, and does not apply in self-consumption. More than 2,500 W on TSUN or 2,400 W on any other brand is not possible: the app then uses that maximum. What the inverter really delivers is set by “On Grid Output” in the manufacturer's app, and can only be raised there.",
+          "nl": "Begrenst wat deze app vraagt, niet wat de accu kan, en geldt niet bij zelfconsumptie. Meer dan 2.500 W bij TSUN of 2.400 W bij elk ander merk kan niet: de app houdt dan dat maximum aan. Wat de omvormer echt levert, begrens je met “On Grid Output” in de app van de fabrikant. Verhogen kan ook alleen daar."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Advanced",
+      "nl": "Geavanceerd"
+    },
+    "children": [
+      {
+        "id": "verify_interval",
+        "type": "number",
+        "label": {
+          "en": "Check interval",
+          "nl": "Controle-interval"
+        },
+        "value": 60,
+        "min": 0,
+        "max": 3600,
+        "units": {
+          "en": "s",
+          "nl": "s"
+        },
+        "hint": {
+          "en": "How often, in seconds, the app checks that the battery still has the last command, and gives it again if not. 0 = no check. Some batteries, such as the Sunpura S2400, only answer when the app asks for their settings by name. If such a battery confirms a command but does not take it, the app gives it at most twice more, after 1 and 4 minutes. It leaves a later difference alone: you only see it in the app settings under Help, System.",
+          "nl": "Om de hoeveel seconden de app kijkt of de laatste opdracht nog in de accu staat, en hem zo nodig opnieuw geeft. 0 = niet kijken. Sommige accu's, zoals de Sunpura S2400, antwoorden alleen als de app hun instellingen bij naam opvraagt. Zo'n accu krijgt een opdracht die hij bevestigt maar niet overneemt nog hooguit twee keer, na 1 en na 4 minuten. Komt er later een verschil bij, dan verandert de app niets: je ziet het alleen in de app-instellingen bij Hulp, Systeem."
+        }
+      },
+      {
+        "id": "order_base",
+        "type": "dropdown",
+        "label": {
+          "en": "Base control for commands from the app",
+          "nl": "Basisregeling bij een opdracht van de app"
+        },
+        "value": "3",
+        "values": [
+          {
+            "id": "3",
+            "label": {
+              "en": "As the manufacturer (3)",
+              "nl": "Zoals de fabrikant (3)"
+            }
+          },
+          {
+            "id": "6",
+            "label": {
+              "en": "As before (6)",
+              "nl": "Zoals voorheen (6)"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Sunpura only: register 3020 when the app makes the battery charge, wait or discharge. 3 is what the manufacturer advises, 6 is what this app always used. If the battery does not follow the value you chose, the app gives that command once more with the other one, at most once a day. If that works, it keeps that one for a day; if it works again on a second day, until the battery has other firmware. This choice sends nothing: it counts from the next command.",
+          "nl": "Alleen voor Sunpura: register 3020 als de app de accu laat laden, wachten of ontladen. 3 is wat de fabrikant aanraadt, 6 is wat deze app altijd gebruikte. Volgt de accu de gekozen waarde niet, dan geeft de app die opdracht nog één keer met de andere, hooguit één keer per dag. Werkt dat, dan houdt hij die een dag aan; werkt het een tweede dag weer, dan tot er andere firmware in de accu staat. Deze keuze stuurt niets: ze telt vanaf de volgende opdracht."
+        }
+      },
+      {
+        "id": "order_again",
+        "type": "checkbox",
+        "label": {
+          "en": "Give a command again when needed",
+          "nl": "Een opdracht zo nodig opnieuw geven"
+        },
+        "value": true,
+        "hint": {
+          "en": "Sunpura only. If the battery does not carry out a command, the app gives the same command again: a few times at most per command, and 10 times a day in all. Off: the app only tells you, and always uses the base control chosen above.",
+          "nl": "Alleen voor Sunpura. Voert de accu een opdracht niet uit, dan geeft de app dezelfde opdracht opnieuw: hooguit een paar keer per opdracht, en 10 keer per dag bij elkaar. Uit: de app meldt het alleen, en gebruikt altijd de basisregeling die hierboven gekozen is."
+        }
+      }
+    ]
+  }
+]

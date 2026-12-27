@@ -1,0 +1,527 @@
+# What the user reads and can press on the sheet Back-up in every state of
+# test/backup/examples.ts, held by test/settings/backup-page.test.ts.
+
+## oude_homey
+   Voor een back-up is een nieuwere versie van Homey nodig.
+   rij: -
+
+## app_start_nog_op
+   De app start nog op. Een ogenblik.
+   rij: -
+
+## geen_database
+   De app kan nu niet bij zijn gegevens. Start de app opnieuw in Homey en probeer het dan nog een keer.
+   rij: -
+
+## rust_leeg
+   rij: Nog niet gemaakt of nagekeken
+   | Alles bewaren: Al je metingen en instellingen in één bestand. De app heeft nog niets gemeten, dus er is nog niets te bewaren.
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+
+## rust_nog_niets
+   rij: Nog niet gemaakt of nagekeken
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Je hebt nog geen back-up, of hij is nog niet nagekeken.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+
+## rust_met_laatste
+   rij: 12 maart
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Laatste goede back-up: 12 maart 2027, 21:14.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+
+## maken_kopie
+   Kopie maken.
+   Op een tragere Homey kan dit een kwartier duren. De app werkt gewoon door.
+   [Stop]
+   rij: Bezig
+
+## maken_inpakken
+   Inpakken: 45 %
+   Op een tragere Homey kan dit een kwartier duren. De app werkt gewoon door.
+   [Stop]
+   rij: Bezig: 45 %
+
+## maken_langzamer
+   Inpakken: 52 %
+   Homey heeft het druk, dus het gaat nu langzamer.
+   [Stop]
+   rij: Bezig: 52 %
+
+## gemaakt
+   Klaar: 40 dagen, van 1 februari tot en met 12 maart (29 MB).
+   Met “Bewaar het bestand” gaat er een tabblad open dat het opslaat.
+   [Bewaar het bestand] [Kies een bestand] [Annuleren]
+
+## gemaakt · breed venster · na: fetch
+   Ophalen: 12 van 29 MB. Laat dit venster open.
+   [Stop]
+
+## gemaakt · breed venster
+   Klaar: 40 dagen, van 1 februari tot en met 12 maart (29 MB).
+   [Bewaar het bestand] [Annuleren]
+
+## gemaakt · breed venster · na: save
+   Kijk of HBM-back-up-2027-03-12.hbm bij je downloads staat. Zet hem ook ergens anders neer, bijvoorbeeld op een usb-stick.
+   Sluit dan dit venster en kies het bestand nog een keer in het gewone venster van Homey. Dan weet je zeker dat het goed is.
+   [Klaar] [Bewaar het bestand]
+   rij: Klaar om te bewaren
+
+## maken_geen_ruimte
+   Er is te weinig ruimte op je Homey: 640 MB nodig, 420 MB vrij.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## maken_mislukt
+   De back-up is niet gelukt en er is geen bestand gemaakt. Probeer het nog een keer.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## maken_homey_druk
+   Homey heeft het nu te druk. Er is niets veranderd. Probeer het over een kwartier nog eens.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## binnenhalen
+   Back-up van 12 maart 2027, 21:14. Hij gaat nu naar je Homey: 13 van 29 MB. Er verandert nog niets.
+   [Stop]
+
+## binnenhalen · na: geen bestand
+   Back-up van 12 maart 2027, 21:14. Hij gaat nu naar je Homey: 13 van 29 MB. Er verandert nog niets.
+   Kies hetzelfde bestand nog een keer, dan gaat het verder waar het was.
+   [Kies een bestand] [Stop]
+   rij: Bezig: 44 %
+
+## nakijken
+   Nakijken: 60 %
+   Op een tragere Homey kan dit een kwartier duren. De app werkt gewoon door.
+   [Stop]
+   rij: Bezig: 60 %
+
+## goed
+   Deze back-up is goed: 40 dagen, van 1 februari tot en met 12 maart, en al je instellingen.
+   [Terugzetten] [Klaar, ik wilde alleen kijken]
+
+## goed · na: restore
+   Je oude dagen en je dagen van nu komen bij elkaar. Niets telt dubbel en je raakt geen dag kwijt.
+   Van 12 maart 21:14 tot 13 maart 10:05 is niets bewaard. Daar blijft een gat.
+   Welke instellingen wil je houden?
+     (x) Die uit de back-up
+     ( ) Die van nu
+   [Ja, zet terug] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_alles_al
+   Deze back-up is goed: 40 dagen, van 1 februari tot en met 12 maart, en al je instellingen.
+   Al die dagen staan al in de app. Terugzetten hoeft dus niet.
+   [Klaar]
+   rij: Nagekeken: goed
+
+## goed_nieuwere_app
+   Deze back-up is goed: 40 dagen, van 1 februari tot en met 12 maart, en al je instellingen.
+   Hij is gemaakt met een nieuwere versie van de app (0.7.4). Wat deze versie nog niet kent, komt niet mee.
+   [Terugzetten] [Klaar, ik wilde alleen kijken]
+
+## goed_nieuwere_app · na: restore
+   Je oude dagen en je dagen van nu komen bij elkaar. Niets telt dubbel en je raakt geen dag kwijt.
+   Van 12 maart 21:14 tot 13 maart 10:05 is niets bewaard. Daar blijft een gat.
+   Welke instellingen wil je houden?
+     (x) Die uit de back-up
+     ( ) Die van nu
+   [Ja, zet terug] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_accu_mist · na: restore
+   Voeg eerst je accu toe in Homey: Apparaten, dan +, dan Home Battery Manager. Hij krijgt zijn oude dagen dan vanzelf terug.
+   Staat hij er al? Geef hem in Homey precies deze naam: Thuisaccu. Tik dan op “Kijk opnieuw”.
+   [Kijk opnieuw] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_vraag_stekker · na: restore
+   Is Wasmachine de stekker die toen Accustekker heette?
+   Let op: die stekker mat toen je accu. Kies alleen Ja als je accu nu op Wasmachine zit.
+   [Ja] [Nee]
+   rij: Nagekeken: goed
+
+## goed_vraag_zelfde_naam · na: restore
+   Is Accustekker nog dezelfde stekker als toen?
+   Let op: die stekker mat toen je accu. Kies alleen Ja als je accu nu op Accustekker zit.
+   [Ja] [Nee]
+   rij: Nagekeken: goed
+
+## goed_vraag_stekkers · na: restore
+   Welke stekker heette toen Waterkoker?
+     Wasmachine
+     Droger
+   [Geen van deze] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_stekker_gezegd · na: restore
+   Je oude dagen en je dagen van nu komen bij elkaar. Niets telt dubbel en je raakt geen dag kwijt.
+   Van 12 maart 21:14 tot 13 maart 10:05 is niets bewaard. Daar blijft een gat.
+   Accustekker heet nu Stekker schuur. [Klopt niet]
+   Welke instellingen wil je houden?
+     (x) Die uit de back-up
+     ( ) Die van nu
+   [Ja, zet terug] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_eigen_mist · na: restore
+   Nog niet in Homey: Accustekker. Voeg hem eerst toe, dan krijgt hij zijn oude dagen vanzelf terug.
+   [Kijk opnieuw] [Ga verder zonder] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_eigen_misten · na: restore
+   Nog niet in Homey: Panelen op de accu en Accustekker. Voeg ze eerst toe, dan krijgen ze hun oude dagen vanzelf terug.
+   [Kijk opnieuw] [Ga verder zonder] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_app_stuurt · na: restore
+   De app stuurt nu je accu. Zet de app eerst op Schaduw; je accu regelt het dan zelf.
+   [Zet op Schaduw] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_accu_zegt_niets · na: restore
+   Je accu heeft nog niet laten weten dat hij zichzelf weer regelt. Staat hij aan? Dan gaat dit vanzelf verder.
+   [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_wachten · na: restore
+   Deze back-up is net gemaakt. Over 7 minuten kan hij terug.
+   [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_wachten_even · na: restore
+   Deze back-up is net gemaakt. Over 1 minuut kan hij terug.
+   [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_vorige_gaat_weg · na: restore
+   Je oude dagen en je dagen van nu komen bij elkaar. Niets telt dubbel en je raakt geen dag kwijt.
+   Van 12 maart 21:14 tot 13 maart 10:05 is niets bewaard. Daar blijft een gat.
+   De vorige gegevens (3 maart) gaan dan weg. Die kun je daarna niet meer terugzetten.
+   Welke instellingen wil je houden?
+     (x) Die uit de back-up
+     ( ) Die van nu
+   [Ja, zet terug] [Annuleren]
+   rij: Nagekeken: goed
+
+## goed_andere_gaat_weg · na: restore
+   Let op: de gegevens met je back-up erbij, met alles tot 16 maart, gaan dan weg. Wil je die houden? Tik dan op “Annuleren” en daarna op “Zet die terug”.
+   Van 12 maart 21:14 tot 13 maart 10:05 is niets bewaard. Daar blijft een gat.
+   Welke instellingen wil je houden?
+     (x) Die uit de back-up
+     ( ) Die van nu
+   [Ja, zet terug] [Annuleren]
+   rij: Nagekeken: goed
+
+## fout_geen_back_up
+   Dit is geen back-up van Home Battery Manager. Zoek het bestand dat begint met HBM-back-up.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_export
+   Dit is een export van één tabel, geen back-up. Zoek het bestand dat begint met HBM-back-up.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_nieuwer
+   Deze back-up komt uit een nieuwere versie van de app (0.9.0). Werk de app eerst bij en probeer het dan opnieuw.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_nieuwere_vorm
+   Deze back-up komt uit een nieuwere versie van de app. Werk de app eerst bij en probeer het dan opnieuw.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_half
+   Dit bestand is niet compleet: er ontbreekt 12 MB. Kopieer het opnieuw, of kies een andere kopie.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_andere_homey
+   Deze back-up komt van een andere Homey. Terugzetten kan alleen op de Homey waar hij gemaakt is.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_andere_tijdzone
+   Deze back-up is gemaakt in een andere tijdzone (Europe/London). Zet je Homey eerst op dezelfde tijdzone.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_toekomst
+   Deze back-up komt uit de toekomst. Klopt de klok van je Homey?
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_beschadigd
+   Dit bestand is beschadigd. Probeer een andere kopie, bijvoorbeeld die op je usb-stick, of een oudere back-up.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_geen_ruimte
+   Er is te weinig ruimte op je Homey: 640 MB nodig, 420 MB vrij.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_homey_druk
+   Homey heeft het nu te druk. Er is niets veranderd. Probeer het over een kwartier nog eens.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## fout_samenvoegen
+   Samenvoegen is niet gelukt. Er is niets veranderd. Probeer het nog een keer.
+   [Goed]
+   rij: Nog niet gemaakt of nagekeken
+
+## samenvoegen
+   Samenvoegen: 45 %
+   Op een tragere Homey kan dit een kwartier duren. De app werkt gewoon door.
+   [Stop]
+   rij: Bezig: 45 %
+
+## klaar_voor_herstart
+   Alles staat klaar. Start de app nu opnieuw, dan zet hij alles terug. Dat kan tot 15:02.
+   (en de twee zinnen uit Hulp over Opnieuw opstarten)
+   [Annuleren]
+   rij: Start de app opnieuw
+
+## terug_proef
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   De app kijkt nog tot 14:12 of alles goed gaat. Gaat het mis, dan gaat hij vanzelf terug.
+   Doe dit nog:
+     - Je accu laadt met een vaste opdracht: 1.500 W. Niemand stuurt hem nu.  [Zet op zelfconsumptie]
+     - Thuisaccu mag in Homey nu 800 W laden en 800 W leveren. Toen was dat 2.400 W en 1.100 W.  [Zet goed] [Hoeft niet]
+     - Thuisaccu was in Homey anders ingesteld: Leesinterval 20 s, Controle-interval 0 s, Basisregeling 6 en “Een opdracht zo nodig opnieuw geven” uit. Zet het zo nodig terug, bij de instellingen van dat apparaat in Homey.  [Hoeft niet]
+     - P1-meter was in Homey anders ingesteld: Leesinterval 30 s en Fasecapaciteit 35 A. Zet het zo nodig terug, bij de instellingen van dat apparaat in Homey.  [Hoeft niet]
+     - Nog niet in Homey: Droger. Voeg hem toe. Zoek daarna bij Apparaten en lampen de oude naam op en kies “Vervangen door…”.  [Naar Apparaten en lampen] [Hoeft niet]
+     - De app mag dit niet zien: Lamp hal. Deel het in Homey, bij de instellingen van deze app, onder Apprechten.  [Hoeft niet]
+     - Niet meer in Homey: Slimme meter. Kies bij Apparaten en lampen met “Vervangen door…” welk apparaat het nu doet.  [Naar Apparaten en lampen] [Hoeft niet]
+     - Niet meer opgenomen: Vaatwasser en Koelkast. Vink aan wat je wilt houden.  [Naar Opnemen] [Hoeft niet]
+     - Toen stond bij Meterkast “ook ingrijpen” aan. Nu staat het uit. Zet het weer aan als je dat wilt.  [Naar Meterkast] [Hoeft niet]
+     - Er stond nog iets klaar: Wasmachine en vannacht laden. Zet het zo nodig opnieuw klaar.  [Hoeft niet]
+     - De app rekent nog 3 dagen opnieuw uit. Dat gaat vanzelf.
+     - Klopt alles? Vanaf 14:12 kan Live weer aan, bij Sturing.
+   rij: De app kijkt of alles goed gaat
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Laatste goede back-up: 12 maart 2027, 21:14.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+   | Terug naar hoe het was: Dit is een kopie van vóór het terugzetten (15 maart). De metingen erin staan ook in je gegevens van nu. Je hebt hem alleen nodig om terug te gaan. Hij neemt 6 MB in.  [Zet die terug]
+
+## terug_geen_plan
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   De app krijgt met deze gegevens geen plan gemaakt. Ga liever terug naar hoe het was; je bestand blijft goed.
+   De app rekent nog 3 dagen opnieuw uit. Dat gaat vanzelf.
+   [Ga terug naar hoe het was]
+   rij: De app kijkt of alles goed gaat
+
+## terug_zeker
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   Doe dit nog:
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+   rij: Nog 1 ding te doen
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Laatste goede back-up: 12 maart 2027, 21:14.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+   | Terug naar hoe het was: Dit is een kopie van vóór het terugzetten (15 maart). De metingen erin staan ook in je gegevens van nu. Je hebt hem alleen nodig om terug te gaan. Hij neemt 6 MB in.  [Zet die terug] [Gooi weg]
+
+## terug_accu_onbekend
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   Doe dit nog:
+     - De app weet nog niet wat je accu doet, want hij is net toegevoegd. Meestal weet hij het binnen vijf minuten.  [Zet op zelfconsumptie]
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+   rij: Nog 2 dingen te doen
+
+## terug_accu_stil
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   Doe dit nog:
+     - Je accu staat vast op 0 W: hij laadt niet en levert niet. Niemand stuurt hem nu.  [Zet op zelfconsumptie]
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+   rij: Nog 2 dingen te doen
+
+## terug_andere_lijst
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   De app kijkt nog tot 14:12 of alles goed gaat. Gaat het mis, dan gaat hij vanzelf terug.
+   Doe dit nog:
+     - Je accu levert met een vaste opdracht: 800 W. Niemand stuurt hem nu.  [Zet op zelfconsumptie]
+     - Nog niet in Homey: Droger en Accustekker. Voeg ze toe. Zoek daarna bij Apparaten en lampen de oude namen op en kies steeds “Vervangen door…”.  [Naar Apparaten en lampen] [Hoeft niet]
+     - Niet meer in Homey: Slimme meter en Vriezer. Kies bij Apparaten en lampen met “Vervangen door…” welke apparaten het nu doen.  [Naar Apparaten en lampen] [Hoeft niet]
+     - Niet meer opgenomen: Vaatwasser, Koelkast, Lamp hal en nog 4. Vink aan wat je wilt houden.  [Naar Opnemen] [Hoeft niet]
+     - Er stond nog iets klaar: niet thuis. Zet het zo nodig opnieuw klaar.  [Hoeft niet]
+     - De app rekent nog 1 dag opnieuw uit. Dat gaat vanzelf.
+     - Klopt alles? Vanaf 14:12 kan Live weer aan, bij Sturing.
+   rij: De app kijkt of alles goed gaat
+
+## terug_telt_anders
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Let op: over 39 dagen vóór de back-up telt de app nu 452,3 kWh verbruik en € 131,27 aan stroom. In het bestand staat 455,1 kWh verbruik en € 131,27 aan stroom. Ga liever terug en laat het ons weten.
+   De app kijkt nog tot 14:12 of alles goed gaat. Gaat het mis, dan gaat hij vanzelf terug.
+   [Ga terug naar hoe het was]
+   Doe dit nog:
+     - Je accu laadt met een vaste opdracht: 1.500 W. Niemand stuurt hem nu.  [Zet op zelfconsumptie]
+     - Thuisaccu mag in Homey nu 800 W laden en 800 W leveren. Toen was dat 2.400 W en 1.100 W.  [Zet goed] [Hoeft niet]
+     - Thuisaccu was in Homey anders ingesteld: Leesinterval 20 s, Controle-interval 0 s, Basisregeling 6 en “Een opdracht zo nodig opnieuw geven” uit. Zet het zo nodig terug, bij de instellingen van dat apparaat in Homey.  [Hoeft niet]
+     - P1-meter was in Homey anders ingesteld: Leesinterval 30 s en Fasecapaciteit 35 A. Zet het zo nodig terug, bij de instellingen van dat apparaat in Homey.  [Hoeft niet]
+     - Nog niet in Homey: Droger. Voeg hem toe. Zoek daarna bij Apparaten en lampen de oude naam op en kies “Vervangen door…”.  [Naar Apparaten en lampen] [Hoeft niet]
+     - De app mag dit niet zien: Lamp hal. Deel het in Homey, bij de instellingen van deze app, onder Apprechten.  [Hoeft niet]
+     - Niet meer in Homey: Slimme meter. Kies bij Apparaten en lampen met “Vervangen door…” welk apparaat het nu doet.  [Naar Apparaten en lampen] [Hoeft niet]
+     - Niet meer opgenomen: Vaatwasser en Koelkast. Vink aan wat je wilt houden.  [Naar Opnemen] [Hoeft niet]
+     - Toen stond bij Meterkast “ook ingrijpen” aan. Nu staat het uit. Zet het weer aan als je dat wilt.  [Naar Meterkast] [Hoeft niet]
+     - Er stond nog iets klaar: Wasmachine en vannacht laden. Zet het zo nodig opnieuw klaar.  [Hoeft niet]
+     - De app rekent nog 3 dagen opnieuw uit. Dat gaat vanzelf.
+     - Klopt alles? Vanaf 14:12 kan Live weer aan, bij Sturing.
+   rij: De app kijkt of alles goed gaat
+
+## terug_die_van_nu
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Je instellingen van nu zijn gebleven.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik.
+   Doe dit nog:
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+   rij: Nog 1 ding te doen
+
+## terug_alles_gedaan
+   Je back-up staat terug: 40 dagen, van 1 februari tot en met 12 maart. Met je dagen van nu erbij zijn het er 43.
+   Nageteld: over 39 dagen vóór de back-up staat er precies hetzelfde als in het bestand. Samen 452,3 kWh verbruik en € 131,27 aan stroom.
+   [Goed] [Naar Vandaag]
+   rij: 12 maart
+
+## terug_lijst_leeg
+
+## terug_lijst_leeg · na: undo
+   Je gaat terug naar hoe het was op 15 maart. Je oude dagen en alles van daarna zie je dan niet meer. Het blijft bewaard tot je het weggooit.
+   [Ja, ga terug] [Annuleren]
+
+## terug_lijst_leeg · na: forget
+   Dan kun je niet meer terug naar hoe het was op 15 maart. Je back-up en je dagen van nu blijven gewoon staan. Toch weggooien?
+   [Ja, gooi weg] [Nee]
+   rij: 12 maart
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Laatste goede back-up: 12 maart 2027, 21:14.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+   | Terug naar hoe het was: Dit is een kopie van vóór het terugzetten (15 maart). De metingen erin staan ook in je gegevens van nu. Je hebt hem alleen nodig om terug te gaan. Hij neemt 6 MB in.  [Zet die terug] [Gooi weg]
+
+## vanzelf_terug
+   Terugzetten is niet gelukt. Alles staat weer zoals het was. Je bestand is nog goed: probeer het nog een keer.
+   [Goed]
+   rij: Niet gelukt
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Je hebt nog geen back-up, of hij is nog niet nagekeken.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+
+## niet_op_tijd
+   Je hebt de app niet op tijd opnieuw gestart. Er is niets veranderd. Kies het bestand nog een keer.
+   [Goed]
+   rij: Niet gelukt
+
+## geweigerd_live
+   Er is niets veranderd: de app stuurde je accu nog. Zet de app op Schaduw en probeer het nog een keer.
+   [Goed]
+   rij: Niet gelukt
+
+## schijf_vol
+   Er is niets veranderd: de schijf van je Homey is vol.
+   [Goed]
+   rij: Niet gelukt
+
+## vorige_app_stuurt · na: undo
+   De app stuurt nu je accu. Zet de app eerst op Schaduw; je accu regelt het dan zelf.
+   [Zet op Schaduw] [Annuleren]
+   rij: 12 maart
+
+## vorige_accu_zegt_niets · na: undo
+   Je accu heeft nog niet laten weten dat hij zichzelf weer regelt. Staat hij aan? Dan gaat dit vanzelf verder.
+   [Annuleren]
+   rij: 12 maart
+
+## vorige_klaar_voor_herstart
+   Alles staat klaar. Start de app nu opnieuw. Dat kan tot 15:02.
+   (en de twee zinnen uit Hulp over Opnieuw opstarten)
+   [Annuleren]
+   rij: Start de app opnieuw
+
+## vorige_terug
+   Alles staat weer zoals op 15 maart, vóór het terugzetten.
+   Doe dit nog:
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+
+## vorige_terug · na: undo
+   Je gaat naar de gegevens met je back-up erbij, zoals op 16 maart. Wat de app daarna nog mat, zie je dan niet meer. Het blijft bewaard tot je het weggooit.
+   [Ja, ga terug] [Annuleren]
+   rij: Nog 1 ding te doen
+   | Alles bewaren: Al je metingen en instellingen in één bestand. Laatste goede back-up: 12 maart 2027, 21:14.  [Back-up maken]
+   | Nakijken of terugzetten: De app kijkt eerst alleen of het bestand goed is. Er verandert nog niets.  [Kies een bestand]
+   | Terug naar hoe het was: De gegevens met je back-up erbij (16 maart) staan er nog. Ze nemen 112 MB in.  [Zet die terug] [Gooi weg]
+
+## vorige_terug · na: forget
+   Dan zijn de gegevens met je back-up erbij (16 maart) weg. Wat je nu ziet blijft, en je bestand blijft goed. Toch weggooien?
+   [Ja, gooi weg] [Nee]
+
+## vorige_weer_vooruit
+   Je back-up staat weer terug, zoals op 16 maart.
+   Doe dit nog:
+     - Klopt alles? Zet dan bij Sturing Live weer aan.  [Naar Sturing] [Hoeft niet]
+   rij: Nog 1 ding te doen
+
+## vorige_niet_op_tijd
+   Je hebt de app niet op tijd opnieuw gestart. Er is niets veranderd. Tik nog een keer op “Zet die terug”.
+   [Goed]
+   rij: Niet gelukt
+
+## vorige_geweigerd
+   Er is niets veranderd: de app stuurde je accu nog. Zet de app op Schaduw en probeer het nog een keer.
+   [Goed]
+   rij: Niet gelukt
+
+## vorige_schijf_vol
+   Er is niets veranderd: de schijf van je Homey is vol.
+   [Goed]
+   rij: Niet gelukt
+
+## ander_scherm_bezig
+   Op een ander scherm is iemand al bezig.
+   [Stop dat] [Annuleren]
+   rij: Bezig: 45 %
+
+## Op de telefoon, en in het brede venster
+   | telefoon | Alles bewaren: Al je metingen en instellingen in één bestand. Je hebt nog geen back-up, of hij is nog niet nagekeken. Op je telefoon kan dit niet. Open Homey op een computer in je browser.
+   | telefoon | Nakijken of terugzetten: Op je telefoon kan dit niet. Open Homey op een computer in je browser.
+   | breed | Alles bewaren: Al je metingen en instellingen in één bestand. Je hebt nog geen back-up, of hij is nog niet nagekeken.  [Back-up maken]
+   | breed | Nakijken of terugzetten: Kies het bestand in het gewone venster van Homey. In dit venster gaat het te langzaam.
+
+## Wat de pagina zelf merkt
+   Geen antwoord van Homey. De pagina probeert het vanzelf opnieuw en gaat verder waar hij was.
+   Het bestand staat niet meer klaar. Kies het nog een keer.
+   De back-up staat niet meer klaar. Maak hem nog een keer.
+   De app start opnieuw. Dat duurt ongeveer een minuut.
+
+## Goed om te weten (dicht)
+   - Doe dit thuis. Onderweg loopt alles via de servers van Homey, en die kunnen het te druk hebben.
+   - Op een tragere Homey kan maken of terugzetten een kwartier duren. De app werkt gewoon door.
+   - Heeft de app van een kwartier twee metingen, een uit de back-up en een van nu? Dan telt de meest complete. Uren, dagen en kosten rekent de app daarna opnieuw uit. De dag van de back-up zelf kan daardoor nog iets veranderen.
+   - Na het terugzetten staat de app in Schaduw. Live zet je de eerste keer zelf weer aan, ook als een flow dat normaal voor je doet.
+   - Aan het bestand is te zien wanneer er iemand thuis is, en soms waar je woont. Geef het dus niet zomaar aan iemand anders. Er staan geen wachtwoorden in.
+   - Terugzetten kan alleen op de Homey waar de back-up gemaakt is.
+   - Een back-up bewaart wat in deze app zit, niet wat in Homey zit. Verwijder je de app, zet hem dan eerst op Schaduw. Anders gaat je accu door met zijn laatste opdracht. Je apparaten voeg je daarna zelf weer toe. In flows met een kaart van je accu kies je hem opnieuw. De lijnen in Homey Insights beginnen opnieuw.
+   - De laatste keer duurde 74 seconden. Rekentijd: 9 s. Geheugen: hooguit 111 MB. Langste stilstand: 38 ms. Waarschuwingen van Homey: 0.   (alleen in Uitgebreid)
+
+## Op Vandaag, bij “Moet ik iets doen?” (een regel, met [Naar Back-up])
+   start_opnieuw          Je back-up staat klaar. Start de app opnieuw; dat kan tot 15:02.
+   start_opnieuw_vorige   De vorige gegevens staan klaar. Start de app opnieuw; dat kan tot 15:02.
+   nog_te_doen            Je back-up staat terug. Nog 4 dingen te doen.
+   nog_een_te_doen        Je back-up staat terug. Nog 1 ding te doen.
+   alleen_live            Je back-up staat terug. Klopt alles? Zet dan Live weer aan.
+   alleen_live_straks     Je back-up staat terug. Vanaf 14:08 kan Live weer aan.
+   geen_plan              De app krijgt met je teruggezette back-up geen plan gemaakt.
+   vanzelf_terug          Terugzetten is niet gelukt. Alles staat weer zoals het was.
+   niet_op_tijd           Je back-up is niet teruggezet: de app is niet op tijd opnieuw gestart.
+   niet_op_tijd_vorige    De vorige gegevens zijn niet teruggezet: de app is niet op tijd opnieuw gestart.
+   geweigerd              Je back-up is niet teruggezet: de app stuurde je accu.
+   geweigerd_vorige       De vorige gegevens zijn niet teruggezet: de app stuurde je accu.
+   schijf_vol             Je back-up is niet teruggezet: de schijf van je Homey is vol.
+   schijf_vol_vorige      De vorige gegevens zijn niet teruggezet: de schijf van je Homey is vol.
+
+## Wegwijzers
+   Begin hier (zolang er geen hele dag gemeten is): Had je deze app al eerder? Zet dan je back-up terug. [Naar Back-up]
+   Hulp, Systeem, Export: Een export is geen back-up. Een back-up maak je bij Instellen, Back-up. [Naar Back-up]

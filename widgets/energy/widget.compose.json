@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Energy now",
+    "nl": "Energie nu"
+  },
+  "height": 250,
+  "settings": [],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

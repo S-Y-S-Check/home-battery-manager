@@ -1,0 +1,105 @@
+{
+  "name": { "en": "Home battery", "nl": "Thuisaccu" },
+  "class": "battery",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "discovery": "sunpura_mdns",
+  "images": {
+    "small": "/drivers/battery/assets/images/small.png",
+    "large": "/drivers/battery/assets/images/large.png",
+    "xlarge": "/drivers/battery/assets/images/xlarge.png"
+  },
+  "capabilities": [
+    "measure_power",
+    "measure_battery",
+    "battery_charging_state",
+    "meter_power.charged",
+    "meter_power.discharged",
+    "target_power",
+    "target_power_mode",
+    "battery_min_soc",
+    "battery_max_soc",
+    "battery_last_update",
+    "button.reset_meters",
+    "button.diagnostics"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": { "en": "Battery power", "nl": "Accuvermogen" }
+    },
+    "measure_power.grid": {
+      "title": { "en": "Grid power", "nl": "Netvermogen" }
+    },
+    "measure_power.backup": {
+      "title": { "en": "Backup power", "nl": "Noodstroomvermogen" }
+    },
+    "meter_power.charged": {
+      "title": { "en": "Charged energy", "nl": "Geladen energie" }
+    },
+    "meter_power.discharged": {
+      "title": { "en": "Discharged energy", "nl": "Ontladen energie" }
+    },
+    "target_power": {
+      "title": {
+        "en": "Target power (+ charge, − discharge)",
+        "nl": "Doelvermogen (+ laden, − ontladen)"
+      },
+      "min": -2500,
+      "max": 2500,
+      "step": 10,
+      "decimals": 0
+    },
+    "target_power_mode": {
+      "values": [
+        {
+          "id": "device",
+          "title": { "en": "Sunpura AI", "nl": "Sunpura AI" }
+        },
+        {
+          "id": "self",
+          "title": { "en": "Self-consumption", "nl": "Zelfconsumptie" }
+        },
+        {
+          "id": "homey",
+          "title": { "en": "Homey control", "nl": "Homey-besturing" }
+        }
+      ]
+    },
+    "button.reset_meters": {
+      "maintenanceAction": true,
+      "title": { "en": "Reset meters", "nl": "Meters resetten" },
+      "desc": {
+        "en": "Resets the charged and discharged energy meters to zero. Homey Energy then shows a break in this device's history.",
+        "nl": "Zet de meters voor geladen en ontladen energie terug naar nul. De geschiedenis van dit apparaat in Homey Energie loopt dan niet meer door."
+      }
+    },
+    "button.diagnostics": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Write diagnostics to log",
+        "nl": "Diagnose naar log schrijven"
+      },
+      "desc": {
+        "en": "Writes what the battery reports right now to the app log, with serial numbers and the IP address removed. Then download the app log, or send a diagnostic report from this app's settings.",
+        "nl": "Zet in het app-log wat de accu nu doorgeeft, zonder serienummers en IP-adres. Download daarna het app-log, of verstuur een diagnostisch rapport vanuit de instellingen van deze app."
+      }
+    }
+  },
+  "energy": {
+    "homeBattery": true,
+    "meterPowerImportedCapability": "meter_power.charged",
+    "meterPowerExportedCapability": "meter_power.discharged"
+  },
+  "pair": [
+    { "id": "start" },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": { "next": "choose_brand" }
+    },
+    { "id": "manual_entry" },
+    { "id": "choose_brand" },
+    { "id": "accept_risk" }
+  ],
+  "repair": [{ "id": "manual_entry" }]
+}

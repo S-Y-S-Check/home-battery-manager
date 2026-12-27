@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- The PV input of the battery: a tilted solar panel in lines (three by
+       two cells) with its cable to the battery, because this device is the
+       panel input on that battery and not a separate inverter. Since 0.7.2
+       that battery stands upright, drawn as the small symbols of the page do
+       (settings/symbols.js): a dark head, a body and one line in it; it was
+       an AA cell on its side. Own drawing, fill only: Homey renders driver
+       icons as a monochrome mask, so this is flat black with no background. -->
+  <path
+    fill-rule="evenodd"
+    d="M250 115H900L710 605H60z
+       M288 171H818L672 549H142z"
+  />
+  <path d="M163 340H813L797 380H147z" />
+  <path d="M447 115H487L297 605H257z" />
+  <path d="M663 115H703L513 605H473z" />
+  <path d="M360 605H400V800H760V840H400a40 40 0 0 1-40-40z" />
+  <path
+    fill-rule="evenodd"
+    d="M760 560H920V920H760z
+       M800 660H880V760H800z M800 780H880V880H800z"
+  />
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- App icon (0.5.9): a house with the letters HBM, a battery in the B and a
+       bolt in the M. The owner's own drawing, put here by tools/gen-app-icon.cjs
+       of the private folder: flat black paths, no background, gradient,
+       stroke or mask. 0.5.10: scaled to fill the canvas. -->
+  <path fill-rule="evenodd" d="M12 395.9L480 87.2L948 395.9V872.8H12ZM67.7 426V817.1H892.3V426L480 154.1Z"/>
+  <path d="M106.7 460.5H156.9V566.4H218.1V460.5H268.3V739.1H218.1V615.4H156.9V739.1H106.7Z"/>
+  <path fill-rule="evenodd" d="M296.1 460.5H396.4C445.5 460.5 466.6 485 466.6 526.2C466.6 553 454.4 573 434.3 583.1C461.1 592 475.5 616.5 475.5 654.4C475.5 709 445.5 739.1 393.1 739.1H296.1ZM361.9 498.4V563H393.1C412 563 420.9 550.8 420.9 530.7C420.9 509.5 412 498.4 393.1 498.4ZM361.9 603.1V696.7H395.3C417.6 696.7 429.9 681.1 429.9 649.9C429.9 618.7 417.6 603.1 395.3 603.1ZM307.3 502.8H342.9V697.8H307.3ZM317.3 487.2H332.9V502.8H317.3ZM315.1 515.1H335.1V556.3H315.1ZM315.1 567.5H335.1V608.7H315.1ZM315.1 619.8H335.1V684.5H315.1Z"/>
+  <path fill-rule="evenodd" d="M502.3 739.1V460.5H572.5L677.2 636.6L782 460.5H853.3V739.1H786.4V586.4L707.3 706.8H648.3L569.1 586.4V739.1ZM797.6 476.1L722.9 585.3H751.9L716.2 672.2L800.9 544.1H774.2L841 476.1Z"/>
+</svg>

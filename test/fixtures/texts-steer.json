@@ -1,0 +1,1613 @@
+[
+  {
+    "id": "live.stand.charge",
+    "texts": [
+      {
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was holding its charge.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. Until now it was sitting neatly on its charge. 🔋"
+      },
+      {
+        "case": "daarvoor zelfconsumptie",
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. Until now it was helping out around the house. 🔋"
+      },
+      {
+        "case": "daarvoor leverde hij een vast vermogen",
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was supplying 800 W.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
+      },
+      {
+        "case": "vorige stand onbekend",
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. 🔋"
+      },
+      {
+        "case": "reden V (plan bijgesteld)",
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, omdat het plan is bijgesteld. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, want het plan is even bijgeschaafd. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W, because the plan was adjusted. Before that it was holding its charge.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, because the plan has had a little polish. Until now it was sitting neatly on its charge. 🔋"
+      },
+      {
+        "case": "een andere reden, hier K (groep aan zijn grens)",
+        "nl": "01:00 – De accu laadt nu met 1.100 W uit het net. De groep van de accu in de meterkast zit aan zijn grens, dus de accu laadt minder. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 1.100 W uit het net. De groep van de accu in de meterkast zit aan z’n grens, dus de accu neemt kleinere happen. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 1,100 W. The battery’s circuit in the fuse box is at its limit, so the battery is charging less. Before that it was holding its charge.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 1,100 W. The battery’s circuit in the fuse box is at its limit, so the battery is taking smaller bites. Until now it was sitting neatly on its charge. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.stand.self",
+    "texts": [
+      {
+        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "06:00 – Klaar met tanken (2.400 W uit het net). De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "06:00 – Done filling up (2,400 W from the grid). The battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+      },
+      {
+        "case": "daarvoor bewaren",
+        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "06:00 – Genoeg gespaard: de accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Before that it was holding its charge.",
+        "enFun": "06:00 – Enough saving for now: the battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+      },
+      {
+        "case": "daarvoor leverde hij een vast vermogen",
+        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
+        "nlFun": "06:00 – De 800 W op bestelling zit erop. De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Before that it was supplying 800 W.",
+        "enFun": "06:00 – That was 800 W, made to order. The battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+      },
+      {
+        "case": "een andere reden, hier F (huis gebruikte te veel)",
+        "nl": "01:07 – De accu helpt nu het huis (NOM). Het huis gebruikte te veel stroom, dus de accu regelt het zelf tot het volgende kwartier. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "01:07 – Even stoppen met tanken (2.400 W uit het net). Het huis had flink trek in stroom, dus de accu regelt het zelf tot het volgende kwartier. 🔋",
+        "en": "01:07 – The battery now keeps the meter near zero. The house used too much power, so the battery runs itself until the next quarter of an hour. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "01:07 – A short break from filling up (2,400 W from the grid). The house was very hungry for power, so the battery runs itself until the next quarter of an hour. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.stand.hold",
+    "texts": [
+      {
+        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "16:45 – De accu gaat lekker op z’n lading zitten en bewaart hem voor later, precies volgens plan. Het huis neemt zolang stroom uit het net; tot nu toe sprong de accu bij waar nodig. 🔋",
+        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Before that the battery was keeping the meter near zero.",
+        "enFun": "16:45 – The battery is settling down on its charge and holding it for later, right on plan. Meanwhile the house takes power from the grid; until now the battery was helping out wherever needed. 🔋"
+      },
+      {
+        "case": "daarvoor laden uit het net",
+        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "16:45 – Klaar met tanken (2.400 W uit het net). De accu gaat lekker op z’n lading zitten en bewaart hem voor later, precies volgens plan. Het huis neemt zolang stroom uit het net. 🔋",
+        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "16:45 – Done filling up (2,400 W from the grid). The battery is settling down on its charge and holding it for later, right on plan. Meanwhile the house takes power from the grid. 🔋"
+      },
+      {
+        "case": "daarvoor leverde hij een vast vermogen",
+        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Daarvoor leverde hij 800 W.",
+        "nlFun": "16:45 – Genoeg uitgedeeld (800 W): de accu gaat lekker op z’n lading zitten en bewaart de rest voor later, precies volgens plan. Het huis neemt zolang stroom uit het net. 🔋",
+        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Before that the battery was supplying 800 W.",
+        "enFun": "16:45 – Enough handed out (800 W): the battery is settling down and holding the rest for later, right on plan. Meanwhile the house takes power from the grid. 🔋"
+      },
+      {
+        "case": "een andere reden, hier R (verkoop gestopt)",
+        "nl": "18:45 – De accu bewaart nu zijn lading. De verkoop is gestopt, want de reserve is bijna bereikt. Daarvoor leverde hij 800 W.",
+        "nlFun": "18:45 – De accu gaat weer op z’n lading zitten. Uitverkocht: de reserve is bijna bereikt, en die blijft lekker thuis. Tot nu toe leverde hij 800 W. 🔋",
+        "en": "18:45 – The battery is now holding its charge. The sale has stopped, because the reserve is almost reached. Before that the battery was supplying 800 W.",
+        "enFun": "18:45 – The battery is settling down on its charge again. Sold out: the reserve is almost reached, and that stays at home. Until now it was supplying 800 W. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.stand.discharge",
+    "texts": [
+      {
+        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "18:00 – Aan de bak! De accu levert nu 800 W, precies volgens plan. Daar heeft hij z’n lading netjes voor bewaard. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Before that it was holding its charge.",
+        "enFun": "18:00 – Time to earn its keep! The battery is now supplying 800 W, right on plan. This is what it was holding its charge for. 🔋"
+      },
+      {
+        "case": "daarvoor zelfconsumptie",
+        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "18:00 – Aan de bak! De accu levert nu een vaste 800 W, precies volgens plan. Tot nu toe sprong hij alleen bij waar nodig. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
+        "enFun": "18:00 – Time to earn its keep! The battery is now supplying a steady 800 W, right on plan. Until now it only helped out where needed. 🔋"
+      },
+      {
+        "case": "daarvoor laden uit het net",
+        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "18:00 – Aan de bak! Het tanken (2.400 W uit het net) zit erop en de accu levert nu 800 W, precies volgens plan. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "18:00 – Time to earn its keep! Filling up (2,400 W from the grid) is done and the battery is now supplying 800 W, right on plan. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.setpoint",
+    "texts": [
+      {
+        "nl": "02:15 – De accu laadt nu langzamer: met 1.800 W uit het net in plaats van 2.400 W. Het laadvermogen volgt het plan.",
+        "nlFun": "02:15 – Een tandje terug: de accu laadt nu met 1.800 W uit het net in plaats van 2.400 W. Het plan geeft het tempo aan en de accu loopt netjes mee. 🔋",
+        "en": "02:15 – The battery is now charging more slowly: 1,800 W from the grid instead of 2,400 W. The charging power follows the plan.",
+        "enFun": "02:15 – Down a gear: the battery is now charging from the grid at 1,800 W instead of 2,400 W. The plan sets the pace and the battery keeps in step. 🔋"
+      },
+      {
+        "case": "het laadvermogen gaat omhoog",
+        "nl": "02:15 – De accu laadt nu sneller: met 2.400 W uit het net in plaats van 1.800 W. Het laadvermogen volgt het plan.",
+        "nlFun": "02:15 – Een tandje erbij: de accu laadt nu met 2.400 W uit het net in plaats van 1.800 W. Het plan geeft het tempo aan en de accu loopt netjes mee. 🔋",
+        "en": "02:15 – The battery is now charging faster: 2,400 W from the grid instead of 1,800 W. The charging power follows the plan.",
+        "enFun": "02:15 – Up a gear: the battery is now charging from the grid at 2,400 W instead of 1,800 W. The plan sets the pace and the battery keeps in step. 🔋"
+      },
+      {
+        "case": "reden Q of V (achter een komma)",
+        "nl": "02:15 – De accu laadt nu langzamer: met 1.800 W uit het net in plaats van 2.400 W, omdat het plan is bijgesteld.",
+        "nlFun": "02:15 – Een tandje terug: de accu laadt nu met 1.800 W uit het net in plaats van 2.400 W, want het plan is even bijgeschaafd. 🔋",
+        "en": "02:15 – The battery is now charging more slowly: 1,800 W from the grid instead of 2,400 W, because the plan was adjusted.",
+        "enFun": "02:15 – Down a gear: the battery is now charging from the grid at 1,800 W instead of 2,400 W, because the plan has had a little polish. 🔋"
+      },
+      {
+        "case": "een andere reden, hier O (hoofdzekering)",
+        "nl": "02:15 – De accu laadt nu langzamer: met 1.800 W uit het net in plaats van 2.400 W. De accu laadt minder om de hoofdzekering te sparen.",
+        "nlFun": "02:15 – Een tandje terug: de accu laadt nu met 1.800 W uit het net in plaats van 2.400 W. De accu doet rustiger aan, zodat de hoofdzekering het uithoudt. 🔋",
+        "en": "02:15 – The battery is now charging more slowly: 1,800 W from the grid instead of 2,400 W. The battery is charging less to spare the main fuse.",
+        "enFun": "02:15 – Down a gear: the battery is now charging from the grid at 1,800 W instead of 2,400 W. The battery is taking it easy, so the main fuse can cope. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.Q",
+    "texts": [
+      {
+        "nl": "zoals gepland voor dit kwartier",
+        "nlFun": "precies volgens plan",
+        "en": "as planned for this quarter of an hour",
+        "enFun": "right on plan"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.V",
+    "texts": [
+      {
+        "nl": "omdat het plan is bijgesteld",
+        "nlFun": "want het plan is even bijgeschaafd",
+        "en": "because the plan was adjusted",
+        "enFun": "because the plan has had a little polish"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.W",
+    "texts": [
+      {
+        "nl": "het plan vraagt meer vermogen; dat gaat in vanaf het volgende kwartier",
+        "nlFun": "het plan wil er een schepje bovenop, en dat mag vanaf het volgende kwartier",
+        "en": "the plan asks for more power; that starts in the next quarter of an hour",
+        "enFun": "the plan wants to turn it up a notch, and it may from the next quarter of an hour"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.U",
+    "texts": [
+      {
+        "nl": "het laadvermogen volgt het plan",
+        "nlFun": "het plan geeft het tempo aan en de accu loopt netjes mee",
+        "en": "the charging power follows the plan",
+        "enFun": "the plan sets the pace and the battery keeps in step"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.P",
+    "texts": [
+      {
+        "nl": "de accu laadt even minder, want anders haalt je huis meer uit het net dan de grens die jij hebt ingesteld (Pieken afvlakken)",
+        "nlFun": "de accu doet even kalm aan, zodat je huis onder jouw eigen grens blijft (Pieken afvlakken)",
+        "en": "the battery is charging a little less, or your house would take more from the grid than the limit you set (Peak shaving)",
+        "enFun": "the battery is taking it slow for a bit, so your house stays under your own limit (Peak shaving)"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.H",
+    "texts": [
+      {
+        "nl": "er verandert niets",
+        "nlFun": "alles blijft lekker bij het oude",
+        "en": "nothing changes",
+        "enFun": "everything stays just as it was"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.S",
+    "texts": [
+      {
+        "nl": "er is nu geen bruikbaar plan, dus de accu regelt het zelf",
+        "nlFun": "een bruikbaar plan is er even niet, dus de accu redt zich zolang zelf",
+        "en": "there is no usable plan right now, so the battery runs itself",
+        "enFun": "there is no usable plan just now, so the battery fends for itself for a while"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.D",
+    "texts": [
+      {
+        "nl": "de app krijgt geen verse gegevens van de accu, dus die regelt het zelf",
+        "nlFun": "de app hoort even niets van de accu, en blind sturen doet hij niet: de accu regelt het zolang zelf",
+        "en": "the app is not getting fresh data from the battery, so the battery runs itself",
+        "enFun": "the app has not heard from the battery for a bit and will not steer blind, so the battery runs itself for now"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.O",
+    "texts": [
+      {
+        "nl": "de accu laadt minder om de hoofdzekering te sparen",
+        "nlFun": "de accu doet rustiger aan, zodat de hoofdzekering het uithoudt",
+        "en": "the battery is charging less to spare the main fuse",
+        "enFun": "the battery is taking it easy, so the main fuse can cope"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.F",
+    "texts": [
+      {
+        "nl": "het huis gebruikte te veel stroom, dus de accu regelt het zelf tot het volgende kwartier",
+        "nlFun": "het huis had flink trek in stroom, dus de accu regelt het zelf tot het volgende kwartier",
+        "en": "the house used too much power, so the battery runs itself until the next quarter of an hour",
+        "enFun": "the house was very hungry for power, so the battery runs itself until the next quarter of an hour"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.X",
+    "texts": [
+      {
+        "nl": "de accu is buiten de app om op zelfconsumptie gezet; dat blijft zo tot het volgende kwartier",
+        "nlFun": "de accu kreeg buiten de app om de opdracht zelfconsumptie; de app wacht netjes op z’n beurt, tot het volgende kwartier",
+        "en": "the battery was set to self-consumption outside this app; it stays that way until the next quarter of an hour",
+        "enFun": "the battery got its self-consumption command from outside this app; the app politely waits its turn, until the next quarter of an hour"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.Z",
+    "texts": [
+      {
+        "nl": "de accu laadde of leverde uit zichzelf, dus hij bewaart zijn lading tot het volgende hele uur",
+        "nlFun": "de accu laadde of leverde op eigen houtje; tot het volgende hele uur blijft hij netjes op z’n lading zitten",
+        "en": "the battery charged or discharged by itself, so it holds its charge until the next full hour",
+        "enFun": "the battery charged or discharged off its own bat; until the next full hour it stays put on its charge"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.K",
+    "texts": [
+      {
+        "nl": "de groep van de accu in de meterkast zit aan zijn grens, dus de accu laadt minder",
+        "nlFun": "de groep van de accu in de meterkast zit aan z’n grens, dus de accu neemt kleinere happen",
+        "en": "the battery’s circuit in the fuse box is at its limit, so the battery is charging less",
+        "enFun": "the battery’s circuit in the fuse box is at its limit, so the battery is taking smaller bites"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.R",
+    "texts": [
+      {
+        "nl": "de verkoop is gestopt, want de reserve is bijna bereikt",
+        "nlFun": "uitverkocht: de reserve is bijna bereikt, en die blijft lekker thuis",
+        "en": "the sale has stopped, because the reserve is almost reached",
+        "enFun": "sold out: the reserve is almost reached, and that stays at home"
+      }
+    ]
+  },
+  {
+    "id": "reden.live.T",
+    "texts": [
+      {
+        "nl": "de verkoop is gestopt, want de gemeten laadstand van de accu verandert niet meer",
+        "nlFun": "de verkoop is gestopt: de laadstand blijft op hetzelfde getal staan, en gokken met jouw stroom doet de app niet",
+        "en": "the sale has stopped, because the battery’s charge reading no longer changes",
+        "enFun": "the sale has stopped: the charge reading is stuck on one number, and the app does not gamble with your power"
+      }
+    ]
+  },
+  {
+    "id": "steer.handback",
+    "texts": [
+      {
+        "nl": "De app stuurt de accu niet meer. De accu helpt nu zelf het huis (NOM, zonder AI).",
+        "nlFun": "Handen los! De app stuurt de accu niet meer. Die houdt het lijntje rond de 0 W nu zelf recht (NOM, zonder AI). 🔋",
+        "en": "The app is no longer steering the battery. The battery now keeps the meter near zero by itself (without AI).",
+        "enFun": "Look, no hands! The app is no longer steering the battery. It now keeps the meter near zero all by itself (without AI). 🔋"
+      },
+      {
+        "case": "gekozen: zelfconsumptie met AI",
+        "nl": "De app stuurt de accu niet meer. De accu helpt nu zelf het huis (NOM, met Sunpura AI).",
+        "nlFun": "Handen los! De app stuurt de accu niet meer. Die houdt het lijntje rond de 0 W nu zelf recht (NOM, met Sunpura AI). 🔋",
+        "en": "The app is no longer steering the battery. The battery now keeps the meter near zero by itself (with Sunpura AI).",
+        "enFun": "Look, no hands! The app is no longer steering the battery. It now keeps the meter near zero all by itself (with Sunpura AI). 🔋"
+      }
+    ]
+  },
+  {
+    "id": "steer.handback_noplan",
+    "texts": [
+      {
+        "nl": "Er is nog geen plan, dus de accu helpt zolang zelf het huis (NOM, zonder AI). Live blijft aan en neemt het over zodra er een plan is.",
+        "nlFun": "Het plan laat nog even op zich wachten. Tot die tijd redt de accu zich prima zelf (NOM, zonder AI). Live blijft aan en neemt het over zodra er een plan is. 🔋",
+        "en": "There is no plan yet, so for now the battery keeps the meter near zero by itself (without AI). Live stays on and takes over as soon as there is a plan.",
+        "enFun": "The plan is keeping us waiting. Until it turns up, the battery manages fine by itself: it keeps the meter near zero (without AI). Live stays on and takes over as soon as there is a plan. 🔋"
+      },
+      {
+        "case": "gekozen: zelfconsumptie met AI",
+        "nl": "Er is nog geen plan, dus de accu helpt zolang zelf het huis (NOM, met Sunpura AI). Live blijft aan en neemt het over zodra er een plan is.",
+        "nlFun": "Het plan laat nog even op zich wachten. Tot die tijd redt de accu zich prima zelf (NOM, met Sunpura AI). Live blijft aan en neemt het over zodra er een plan is. 🔋",
+        "en": "There is no plan yet, so for now the battery keeps the meter near zero by itself (with Sunpura AI). Live stays on and takes over as soon as there is a plan.",
+        "enFun": "The plan is keeping us waiting. Until it turns up, the battery manages fine by itself: it keeps the meter near zero (with Sunpura AI). Live stays on and takes over as soon as there is a plan. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "problem.handback_failed",
+    "texts": [
+      {
+        "nl": "De accu terugzetten op zelfconsumptie lukte niet, en de app stuurt hem niet meer. De app probeert het elke 5 minuten opnieuw. Kijk ook in de app van de fabrikant.",
+        "nlFun": "De accu wil nog niet terug naar zelfconsumptie, en de app stuurt hem niet meer. De app houdt vol en probeert het elke 5 minuten opnieuw. Kijk ook even in de app van de fabrikant. ⚠️",
+        "en": "Setting the battery back to self-consumption failed, and the app is no longer steering it. The app tries again every 5 minutes. Also check the manufacturer’s app.",
+        "enFun": "The battery will not go back to self-consumption yet, and the app is no longer steering it. The app does not give up and tries again every 5 minutes. Have a look in the manufacturer’s app too. ⚠️"
+      },
+      {
+        "case": "nog geen plan na een herstart (Live blijft aan)",
+        "nl": "Er is nog geen plan, en de accu terugzetten op zelfconsumptie lukte niet. De app probeert het elke 5 minuten opnieuw. Kijk ook in de app van de fabrikant.",
+        "nlFun": "Er is nog geen plan, en de accu wil ook nog niet terug naar zelfconsumptie. De app houdt vol en probeert het elke 5 minuten opnieuw. Kijk ook even in de app van de fabrikant. ⚠️",
+        "en": "There is no plan yet, and setting the battery back to self-consumption failed. The app tries again every 5 minutes. Also check the manufacturer’s app.",
+        "enFun": "There is no plan yet, and the battery will not go back to self-consumption either. The app does not give up and tries again every 5 minutes. Have a look in the manufacturer’s app too. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "problem.command_differs",
+    "texts": [
+      {
+        "nl": "21:18 – De opdracht van 21:17 staat niet goed in de accu. De app vroeg om te laden met 2.000 W, maar in de accu staat geen vermogen. De app heeft dit meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of een andere app de accu ook bedient.",
+        "nlFun": "21:18 – De opdracht van 21:17 is niet goed blijven hangen: de app vroeg om te laden met 2.000 W, maar in de accu staat geen vermogen. De app heeft het meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of er een andere app aan de knoppen zit. ⚠️",
+        "en": "21:18 – The command of 21:17 is not in the battery the way the app gave it. The app asked it to charge at 2,000 W, but the battery shows no power. The app has checked this more than once and simply keeps steering. Does this happen more often? Then check whether another app is also controlling the battery.",
+        "enFun": "21:18 – The command of 21:17 did not stick: the app asked the battery to charge at 2,000 W, but the battery shows no power. The app has checked it more than once and simply keeps steering. Does this happen more often? Then see whether another app has its hands on the controls. ⚠️"
+      },
+      {
+        "case": "er staat een ander vermogen",
+        "nl": "21:18 – De opdracht van 21:17 staat niet goed in de accu. De app vroeg om te laden met 2.000 W, maar in de accu staat ontladen met 800 W. De app heeft dit meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of een andere app de accu ook bedient.",
+        "nlFun": "21:18 – De opdracht van 21:17 is niet goed blijven hangen: de app vroeg om te laden met 2.000 W, maar in de accu staat ontladen met 800 W. De app heeft het meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of er een andere app aan de knoppen zit. ⚠️",
+        "en": "21:18 – The command of 21:17 is not in the battery the way the app gave it. The app asked it to charge at 2,000 W, but the battery shows discharging at 800 W. The app has checked this more than once and simply keeps steering. Does this happen more often? Then check whether another app is also controlling the battery.",
+        "enFun": "21:18 – The command of 21:17 did not stick: the app asked the battery to charge at 2,000 W, but the battery shows discharging at 800 W. The app has checked it more than once and simply keeps steering. Does this happen more often? Then see whether another app has its hands on the controls. ⚠️"
+      },
+      {
+        "case": "een andere instelling wijkt af, of meer dan één (elk een eigen stukje, met '; ' ertussen)",
+        "nl": "21:18 – De opdracht van 21:17 staat niet goed in de accu. Bij “laden tot” vroeg de app 90 %, maar in de accu staat 80 %; bij “Sunpura AI” vroeg de app uit, maar in de accu staat aan. De app heeft dit meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of een andere app de accu ook bedient.",
+        "nlFun": "21:18 – De opdracht van 21:17 is niet goed blijven hangen. Bij “laden tot” vroeg de app 90 %, maar in de accu staat 80 %; bij “Sunpura AI” vroeg de app uit, maar in de accu staat aan. De app heeft het meer dan één keer nagelezen en blijft gewoon sturen. Gebeurt dit vaker? Kijk dan of er een andere app aan de knoppen zit. ⚠️",
+        "en": "21:18 – The command of 21:17 is not in the battery the way the app gave it. For “charge up to” the app asked for 90 %, but the battery shows 80 %; for “Sunpura AI” the app asked for “off”, but the battery shows “on”. The app has checked this more than once and simply keeps steering. Does this happen more often? Then check whether another app is also controlling the battery.",
+        "enFun": "21:18 – The command of 21:17 did not stick. For “charge up to” the app asked for 90 %, but the battery shows 80 %; for “Sunpura AI” the app asked for “off”, but the battery shows “on”. The app has checked it more than once and simply keeps steering. Does this happen more often? Then see whether another app has its hands on the controls. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "problem.battery_no_protection",
+    "texts": [
+      {
+        "nl": "08:46 – De accu staat op 3 % en laadt al een uur niet. Onder de 8 % hoort hij zichzelf bij te laden. Kijk in de app van de fabrikant of er een storing staat, want deze app kan dat niet zien.",
+        "nlFun": "08:46 – Let op: de accu staat op 3 % en laadt al een uur niet, terwijl hij zichzelf onder de 8 % hoort bij te laden. Kijk even in de app van de fabrikant of er een storing staat, want deze app kan dat niet zien. Liever een keer te veel gekeken dan te weinig. ⚠️",
+        "en": "08:46 – The battery is at 3 % and has not charged for an hour. Below 8 % it should top itself up. Check the manufacturer’s app for a fault, because this app cannot see that.",
+        "enFun": "08:46 – Heads up: the battery is at 3 % and has not charged for an hour, while below 8 % it should top itself up. Please check the manufacturer’s app for a fault, because this app cannot see that. Better to look once too often than not at all. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "problem.battery_empty_long",
+    "texts": [
+      {
+        "nl": "19:01 – De accu is al leeg sinds maandag 21-12 om 19:00 (ondergrens 10 %) en het plan laadt pas vanaf woensdag 23-12 om 23:00. Een accu verbruikt zelf ook stroom en kan zo verder zakken. De app laadt hem een beetje bij zodra dat kan. Meer laden? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve.",
+        "nlFun": "19:01 – De accu staat al droog sinds maandag 21-12 om 19:00 (ondergrens 10 %) en krijgt van het plan pas weer wat vanaf woensdag 23-12 om 23:00. Zelf lust hij intussen ook een beetje stroom, dus hij kan verder zakken. De app geeft hem een slokje zodra dat kan. Toch liever meer? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve. 🔋",
+        "en": "19:01 – The battery has been empty since Monday 21-12 at 19:00 (lower limit 10 %) and the plan only charges from Wednesday 23-12 at 23:00. A battery uses some power itself, so it can sink further. The app tops it up a little as soon as it can. Want to charge more? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there.",
+        "enFun": "19:01 – The battery has been running on empty since Monday 21-12 at 19:00 (lower limit 10 %), and the plan has nothing for it until Wednesday 23-12 at 23:00. It nibbles a little power itself too, so it can sink further. The app gives it a little sip as soon as it can. Want to pour more? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there. 🔋"
+      },
+      {
+        "case": "'Lege accu bijladen' staat uit",
+        "nl": "19:01 – De accu is al leeg sinds maandag 21-12 om 19:00 (ondergrens 10 %) en het plan laadt pas vanaf woensdag 23-12 om 23:00. Een accu verbruikt zelf ook stroom en kan zo verder zakken. Wil je dat voorkomen? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve.",
+        "nlFun": "19:01 – De accu staat al droog sinds maandag 21-12 om 19:00 (ondergrens 10 %) en krijgt van het plan pas weer wat vanaf woensdag 23-12 om 23:00. Zelf lust hij intussen ook een beetje stroom, dus hij kan verder zakken. Liever niet? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve. 🔋",
+        "en": "19:01 – The battery has been empty since Monday 21-12 at 19:00 (lower limit 10 %) and the plan only charges from Wednesday 23-12 at 23:00. A battery uses some power itself, so it can sink further. Want to prevent that? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there.",
+        "enFun": "19:01 – The battery has been running on empty since Monday 21-12 at 19:00 (lower limit 10 %), and the plan has nothing for it until Wednesday 23-12 at 23:00. It nibbles a little power itself too, so it can sink further. Not keen? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there. 🔋"
+      },
+      {
+        "case": "het plan heeft nog helemaal geen laadblok (alleen de eerste zin verandert)",
+        "nl": "19:01 – De accu is al leeg sinds maandag 21-12 om 19:00 (ondergrens 10 %) en het plan laadt niet vóór woensdag 23-12 om 23:00; verder kijkt het nog niet. Een accu verbruikt zelf ook stroom en kan zo verder zakken. De app laadt hem een beetje bij zodra dat kan. Meer laden? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve.",
+        "nlFun": "19:01 – De accu staat al droog sinds maandag 21-12 om 19:00 (ondergrens 10 %) en krijgt van het plan niets vóór woensdag 23-12 om 23:00; verder kijkt het nog niet. Zelf lust hij intussen ook een beetje stroom, dus hij kan verder zakken. De app geeft hem een slokje zodra dat kan. Toch liever meer? Zet op tab Sturing een blok Laden in het weekschema, of kies daar een hogere noodstroomreserve. 🔋",
+        "en": "19:01 – The battery has been empty since Monday 21-12 at 19:00 (lower limit 10 %) and the plan does not charge before Wednesday 23-12 at 23:00; it does not look further ahead yet. A battery uses some power itself, so it can sink further. The app tops it up a little as soon as it can. Want to charge more? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there.",
+        "enFun": "19:01 – The battery has been running on empty since Monday 21-12 at 19:00 (lower limit 10 %), and the plan has nothing for it before Wednesday 23-12 at 23:00; it does not look further ahead yet. It nibbles a little power itself too, so it can sink further. The app gives it a little sip as soon as it can. Want to pour more? Add a charge block to the weekly schedule on the Steering tab, or choose a higher backup reserve there. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "problem.sun_not_holding",
+    "texts": [
+      {
+        "nl": "15:12 – De accu moet zijn lading weer bewaren, maar bevestigt dat niet. De app vroeg het 3 keer en blijft het elke minuut vragen. Misschien levert de accu nu nog stroom aan het huis. Kijk ook even in de app van de fabrikant.",
+        "nlFun": "15:12 – De accu doet alsof hij niets hoort: hij moet z’n lading weer bewaren, maar bevestigt dat niet. De app vroeg het al 3 keer en blijft het elke minuut vragen. Misschien levert hij nu nog stroom aan het huis. Kijk ook even in de app van de fabrikant. ⚠️",
+        "en": "15:12 – The battery should be holding its charge again, but does not confirm it. The app asked 3 times and keeps asking every minute. The battery may still be supplying power to the house. Also check the manufacturer’s app.",
+        "enFun": "15:12 – The battery is pretending not to hear: it should be holding its charge again, but does not confirm it. The app has asked 3 times already and keeps asking every minute. It may still be supplying power to the house. Have a look in the manufacturer’s app too. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "problem.sun_holds_again",
+    "texts": [
+      {
+        "nl": "15:18 – Opgelost: de accu bewaart zijn lading weer, zoals gevraagd.",
+        "nlFun": "15:18 – Het kwartje is gevallen: de accu bewaart z’n lading weer, zoals gevraagd. Jij hoeft niets te doen. ✅",
+        "en": "15:18 – Solved: the battery is holding its charge again, as asked.",
+        "enFun": "15:18 – The penny has dropped: the battery is holding its charge again, as asked. Nothing for you to do. ✅"
+      }
+    ]
+  },
+  {
+    "id": "problem.sun_plug_hangs",
+    "texts": [
+      {
+        "nl": "14:05 – De stekker van de accu lijkt te hangen: hij geeft nog steeds 1.536 W aan, de waarde van rond 13:45, terwijl de accu nu zijn lading bewaart. De app let zolang op de lading van de accu. Zakt die 2 % of meer, dan telt de stekker weer mee en kan de app stoppen met sturen. Kijk in Homey of de stekker weer nieuwe waarden geeft.",
+        "nlFun": "14:05 – Voor de stekker van de accu is het nog steeds rond 13:45: hij blijft 1.536 W aangeven, terwijl de accu nu z’n lading bewaart. De app let zolang op de lading van de accu. Zakt die 2 % of meer, dan telt de stekker weer mee en kan de app stoppen met sturen. Kijk in Homey of de stekker weer bij de tijd is en nieuwe waarden geeft. 🔌",
+        "en": "14:05 – The battery’s plug seems to be stuck: it still shows 1,536 W, its value from around 13:45, while the battery is now holding its charge. Meanwhile the app watches the charge of the battery. If that drops by 2 % or more, the plug counts again and the app may stop steering. Check in Homey whether the plug gives new values again.",
+        "enFun": "14:05 – For the battery’s plug it is still around 13:45: it keeps showing 1,536 W, while the battery is now holding its charge. In the meantime the app watches the charge of the battery. If that drops by 2 % or more, the plug counts again and the app may stop steering. Check in Homey whether the plug has caught up and gives new values again. 🔌"
+      }
+    ]
+  },
+  {
+    "id": "problem.handback_unreachable",
+    "texts": [
+      {
+        "nl": "De app stuurt de accu niet meer, maar de accu is nu niet bereikbaar. Zodra hij terug is, zet de app hem op zelfconsumptie.",
+        "nlFun": "De app stuurt de accu niet meer, maar de accu is nu even nergens te bekennen (niet bereikbaar). Zodra hij weer opduikt, zet de app hem op zelfconsumptie. 📡",
+        "en": "The app is no longer steering the battery, but the battery cannot be reached right now. As soon as it is back, the app sets it to self-consumption.",
+        "enFun": "The app is no longer steering the battery, but the battery is nowhere to be found right now (cannot be reached). As soon as it turns up, the app sets it to self-consumption. 📡"
+      }
+    ]
+  },
+  {
+    "id": "live.refused",
+    "texts": [
+      {
+        "nl": "Live is gestopt: de andere sturing staat aan (Instellen, Meters en zon), en twee sturingen tegelijk kan niet. De app rekent nu alleen mee (Schaduw).",
+        "nlFun": "Live is gestopt: de andere sturing staat aan (Instellen, Meters en zon), en twee kapiteins op één schip gaat niet. De app rekent nu alleen vanaf de zijlijn mee (Schaduw). ⚠️",
+        "en": "Live has stopped: the other control system is on (Set up, Meters and sun), and two at the same time is not possible. The app now only plans (Shadow).",
+        "enFun": "Live has stopped: the other control system is on (Set up, Meters and sun), and a ship cannot have two captains. The app now only watches from the sidelines (Shadow). ⚠️"
+      },
+      {
+        "case": "een andere reden (reden.lock.* of reden.block.*), hier lock.other_unread",
+        "nl": "Live is gestopt: de app kan de schakelaar van de andere sturing niet lezen (Instellen, Meters en zon). De app rekent nu alleen mee (Schaduw).",
+        "nlFun": "Live is gestopt: de schakelaar van de andere sturing laat zich niet lezen (Instellen, Meters en zon). De app rekent nu alleen vanaf de zijlijn mee (Schaduw). ⚠️",
+        "en": "Live has stopped: the app cannot read the switch of the other control system (Set up, Meters and sun). The app now only plans (Shadow).",
+        "enFun": "Live has stopped: the switch of the other control system will not let itself be read (Set up, Meters and sun). The app now only watches from the sidelines (Shadow). ⚠️"
+      },
+      {
+        "case": "de accu is niet verbonden (reden no_battery in steer.ts, heeft geen eigen rij)",
+        "nl": "Live is gestopt: de accu is niet verbonden. De app rekent nu alleen mee (Schaduw).",
+        "nlFun": "Live is gestopt: de accu is niet verbonden, en zonder accu valt er weinig te sturen. De app rekent nu alleen vanaf de zijlijn mee (Schaduw). ⚠️",
+        "en": "Live has stopped: the battery is not connected. The app now only plans (Shadow).",
+        "enFun": "Live has stopped: the battery is not connected, and without a battery there is little to steer. The app now only watches from the sidelines (Shadow). ⚠️"
+      },
+      {
+        "case": "meer dan één reden: achter elkaar met '; '",
+        "nl": "Live is gestopt: de app kan de schakelaar van de andere sturing niet lezen (Instellen, Meters en zon); de accu is niet verbonden. De app rekent nu alleen mee (Schaduw).",
+        "nlFun": "Live is gestopt: de schakelaar van de andere sturing laat zich niet lezen (Instellen, Meters en zon); de accu is niet verbonden. De app rekent nu alleen vanaf de zijlijn mee (Schaduw). ⚠️",
+        "en": "Live has stopped: the app cannot read the switch of the other control system (Set up, Meters and sun); the battery is not connected. The app now only plans (Shadow).",
+        "enFun": "Live has stopped: the switch of the other control system will not let itself be read (Set up, Meters and sun); the battery is not connected. The app now only watches from the sidelines (Shadow). ⚠️"
+      },
+      {
+        "case": "Live stuurde nog niet (geweigerd bij het aanzetten)",
+        "nl": "Live kan nu niet aan: de andere sturing staat aan (Instellen, Meters en zon), en twee sturingen tegelijk kan niet. De app rekent nu alleen mee (Schaduw).",
+        "nlFun": "Live kan nu niet aan: de andere sturing staat aan (Instellen, Meters en zon), en twee kapiteins op één schip gaat niet. De app rekent nu alleen vanaf de zijlijn mee (Schaduw). ⚠️",
+        "en": "Live cannot be switched on now: the other control system is on (Set up, Meters and sun), and two at the same time is not possible. The app now only plans (Shadow).",
+        "enFun": "Live cannot be switched on now: the other control system is on (Set up, Meters and sun), and a ship cannot have two captains. The app now only watches from the sidelines (Shadow). ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "reden.lock.other_unread",
+    "texts": [
+      {
+        "nl": "de app kan de schakelaar van de andere sturing niet lezen (Instellen, Meters en zon)",
+        "nlFun": "de schakelaar van de andere sturing laat zich niet lezen (Instellen, Meters en zon)",
+        "en": "the app cannot read the switch of the other control system (Set up, Meters and sun)",
+        "enFun": "the switch of the other control system will not let itself be read (Set up, Meters and sun)"
+      }
+    ]
+  },
+  {
+    "id": "reden.lock.other_unset",
+    "texts": [
+      {
+        "nl": "de app weet niet of er een andere sturing is. Kies bij Instellen, Meters en zon de schakelaar daarvan, of bevestig dat er geen andere sturing is",
+        "nlFun": "de app wil zeker weten dat hij alleen aan het stuur zit. Kies bij Instellen, Meters en zon de schakelaar van de andere sturing, of bevestig dat er geen is",
+        "en": "the app does not know whether there is another control system. Choose its switch under Set up, Meters and sun, or confirm that there is none",
+        "enFun": "the app wants to be sure it is alone at the wheel. Choose the switch of the other control system under Set up, Meters and sun, or confirm that there is none"
+      }
+    ]
+  },
+  {
+    "id": "reden.block.many",
+    "texts": [
+      {
+        "nl": "er is meer dan één accu in gebruik; de app laat wel zien wat hij zou doen, maar kan nog maar één accu sturen",
+        "nlFun": "er is meer dan één accu in gebruik, en de app heeft nog maar één stuur: hij laat wel zien wat hij zou doen",
+        "en": "more than one battery is in use; the app does show what it would do, but can steer only one battery so far",
+        "enFun": "more than one battery is in use, and the app has only one steering wheel so far: it does show what it would do"
+      }
+    ]
+  },
+  {
+    "id": "reden.block.stack",
+    "texts": [
+      {
+        "nl": "de accu staat ingesteld als Master met Slaves, en de app weet nog niet hoe de Slaves een opdracht volgen",
+        "nlFun": "de accu staat ingesteld als Master met Slaves, en hoe goed die Slaves een opdracht volgen, moet de app nog ontdekken",
+        "en": "the battery is set as a Master with Slaves, and the app does not know yet how the Slaves follow a command",
+        "enFun": "the battery is set as a Master with Slaves, and how well those Slaves follow a command is something the app still has to find out"
+      }
+    ]
+  },
+  {
+    "id": "reden.block.match",
+    "texts": [
+      {
+        "nl": "de app kan de accu’s niet uit elkaar houden. Open de apparaatinstellingen van elke accu en sla ze opnieuw op",
+        "nlFun": "de app ziet door de accu’s het bos niet meer: hij kan ze niet uit elkaar houden. Open de apparaatinstellingen van elke accu en sla ze opnieuw op",
+        "en": "the app cannot tell the batteries apart. Open the device settings of each battery and save them again",
+        "enFun": "the batteries look like twins to the app: it cannot tell them apart. Open the device settings of each battery and save them again"
+      }
+    ]
+  },
+  {
+    "id": "reden.block.gone",
+    "texts": [
+      {
+        "nl": "de accu die de app stuurde is niet meer gekoppeld in Homey; de app neemt niet vanzelf een andere accu over",
+        "nlFun": "de accu die de app stuurde is uit Homey vertrokken, en de app gaat niet zomaar met een ander aan de haal",
+        "en": "the battery the app was steering is no longer paired in Homey; the app does not take over another battery by itself",
+        "enFun": "the battery the app was steering has left Homey, and the app does not simply run off with another one"
+      }
+    ]
+  },
+  {
+    "id": "live.refused_trouble",
+    "texts": [
+      {
+        "nl": "Live is gestopt, want de andere sturing staat aan (Instellen, Meters en zon). De accu terugzetten op zelfconsumptie lukte niet; kijk in de app van de fabrikant.",
+        "nlFun": "Live is gestopt, want de andere sturing staat aan (Instellen, Meters en zon) en er kan er maar één aan het stuur. De accu wilde ook niet terug naar zelfconsumptie; kijk even in de app van de fabrikant. ⚠️",
+        "en": "Live has stopped, because the other control system is on (Set up, Meters and sun). Setting the battery back to self-consumption failed; check the manufacturer’s app.",
+        "enFun": "Live has stopped, because the other control system is on (Set up, Meters and sun) and only one can sit at the wheel. The battery would not go back to self-consumption either; have a look in the manufacturer’s app. ⚠️"
+      },
+      {
+        "case": "een andere reden dan de andere sturing: de app blijft het proberen",
+        "nl": "Live is gestopt: de app kan de schakelaar van de andere sturing niet lezen (Instellen, Meters en zon). De accu terugzetten op zelfconsumptie lukte niet. De app probeert het elke 5 minuten opnieuw; kijk ook in de app van de fabrikant.",
+        "nlFun": "Live is gestopt: de schakelaar van de andere sturing laat zich niet lezen (Instellen, Meters en zon). De accu wilde ook niet terug naar zelfconsumptie. De app probeert het elke 5 minuten opnieuw; kijk ook even in de app van de fabrikant. ⚠️",
+        "en": "Live has stopped: the app cannot read the switch of the other control system (Set up, Meters and sun). Setting the battery back to self-consumption failed. The app tries again every 5 minutes; also check the manufacturer’s app.",
+        "enFun": "Live has stopped: the switch of the other control system will not let itself be read (Set up, Meters and sun). The battery would not go back to self-consumption either. The app tries again every 5 minutes; have a look in the manufacturer’s app too. ⚠️"
+      },
+      {
+        "case": "de accu is dan niet bereikbaar",
+        "nl": "Live is gestopt: de accu is niet verbonden. Zodra de accu weer bereikbaar is, zet de app hem op zelfconsumptie.",
+        "nlFun": "Live is gestopt: de accu is niet verbonden. Zodra hij weer opduikt, zet de app hem op zelfconsumptie. ⚠️",
+        "en": "Live has stopped: the battery is not connected. As soon as it can be reached again, the app sets it to self-consumption.",
+        "enFun": "Live has stopped: the battery is not connected. As soon as it turns up again, the app sets it to self-consumption. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "live.fallback",
+    "texts": [
+      {
+        "nl": "21:15 – Live is gestopt: het plan is al 25 minuten niet bijgewerkt. De accu helpt nu zelf het huis (NOM) en de app rekent alleen mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing.",
+        "nlFun": "21:15 – Live is gestopt: het plan is al 25 minuten niet ververst en dus over de datum. De accu redt zich nu zelf (NOM) en de app rekent vanaf de zijlijn mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing. ⚠️",
+        "en": "21:15 – Live has stopped: the plan has not been updated for 25 minutes. The battery now keeps the meter near zero by itself and the app only plans (Shadow). Is it solved? Then switch Live on again on tab Steering.",
+        "enFun": "21:15 – Live has stopped: the plan has not been refreshed for 25 minutes, so it is past its sell-by date. The battery now looks after itself, keeping the meter near zero, and the app watches from the sidelines (Shadow). Is it solved? Then switch Live on again on tab Steering. ⚠️"
+      },
+      {
+        "case": "meer dan één oorzaak: achter elkaar met '; '",
+        "nl": "21:15 – Live is gestopt: het plan is al 25 minuten niet bijgewerkt; de app kreeg al 6 minuten geen nieuwe gegevens van de accu. De accu helpt nu zelf het huis (NOM) en de app rekent alleen mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing.",
+        "nlFun": "21:15 – Live is gestopt: het plan is al 25 minuten niet ververst en dus over de datum; de accu zwijgt al 6 minuten in alle talen: er komen geen nieuwe gegevens binnen. De accu redt zich nu zelf (NOM) en de app rekent vanaf de zijlijn mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing. ⚠️",
+        "en": "21:15 – Live has stopped: the plan has not been updated for 25 minutes; the app has had no new data from the battery for 6 minutes. The battery now keeps the meter near zero by itself and the app only plans (Shadow). Is it solved? Then switch Live on again on tab Steering.",
+        "enFun": "21:15 – Live has stopped: the plan has not been refreshed for 25 minutes, so it is past its sell-by date; not a peep from the battery for 6 minutes: no new data is coming in. The battery now looks after itself, keeping the meter near zero, and the app watches from the sidelines (Shadow). Is it solved? Then switch Live on again on tab Steering. ⚠️"
+      },
+      {
+        "case": "terugzetten op zelfconsumptie lukte niet",
+        "nl": "21:15 – Live is gestopt: het plan is al 25 minuten niet bijgewerkt. De accu terugzetten op zelfconsumptie lukte niet. De app probeert het elke 5 minuten opnieuw en rekent verder alleen mee (Schaduw). Kijk ook in de app van de fabrikant. Is het opgelost? Zet Live dan weer aan op tab Sturing.",
+        "nlFun": "21:15 – Live is gestopt: het plan is al 25 minuten niet ververst en dus over de datum. De accu wil ook nog niet terug naar zelfconsumptie. De app probeert het elke 5 minuten opnieuw en rekent verder alleen mee (Schaduw). Kijk ook even in de app van de fabrikant. Is het opgelost? Zet Live dan weer aan op tab Sturing. ⚠️",
+        "en": "21:15 – Live has stopped: the plan has not been updated for 25 minutes. Setting the battery back to self-consumption failed. The app tries again every 5 minutes and otherwise only plans (Shadow). Also check the manufacturer’s app. Is it solved? Then switch Live on again on tab Steering.",
+        "enFun": "21:15 – Live has stopped: the plan has not been refreshed for 25 minutes, so it is past its sell-by date. The battery will not go back to self-consumption yet either. The app tries again every 5 minutes and otherwise only plans (Shadow). Have a look in the manufacturer’s app too. Is it solved? Then switch Live on again on tab Steering. ⚠️"
+      },
+      {
+        "case": "de accu is niet bereikbaar",
+        "nl": "21:15 – Live is gestopt: de app kan de accu niet uitlezen. Zodra de accu weer bereikbaar is, zet de app hem op zelfconsumptie. De app rekent nu alleen mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing.",
+        "nlFun": "21:15 – Live is gestopt: de accu geeft geen antwoord, dus de app kan hem niet uitlezen. Zodra hij weer opduikt, zet de app hem op zelfconsumptie. De app rekent nu vanaf de zijlijn mee (Schaduw). Is het opgelost? Zet Live dan weer aan op tab Sturing. ⚠️",
+        "en": "21:15 – Live has stopped: the app cannot read the battery. As soon as the battery can be reached again, the app sets it to self-consumption. The app now only plans (Shadow). Is it solved? Then switch Live on again on tab Steering.",
+        "enFun": "21:15 – Live has stopped: the battery gives no answer, so the app cannot read it. As soon as it turns up again, the app sets it to self-consumption. The app now watches from the sidelines (Shadow). Is it solved? Then switch Live on again on tab Steering. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "live.warning",
+    "texts": [
+      {
+        "nl": "07:20 – Let op: sinds 07:10 laadt de accu met 1.650 W in plaats van 2.400 W, waarschijnlijk door de kou of omdat hij bijna leeg is. De app stuurt gewoon door.",
+        "nlFun": "07:20 – Let op: sinds 07:10 laadt de accu met 1.650 W in plaats van 2.400 W. Waarschijnlijk heeft hij het koud, of is hij zo leeg dat hij traag op gang komt. De app stuurt gewoon door. 🔋",
+        "en": "07:20 – Please note: since 07:10 the battery has been charging at 1,650 W instead of 2,400 W, probably because of the cold or because it is nearly empty. The app simply keeps steering.",
+        "enFun": "07:20 – Heads up: since 07:10 the battery has been charging at 1,650 W instead of 2,400 W. It is probably feeling the cold, or so empty that it is slow to get going. The app simply keeps steering. 🔋"
+      },
+      {
+        "case": "een andere waarschuwing (reden.guard.*), hier self_vs_fixed: emoji ⚠️",
+        "nl": "14:15 – Let op: sinds 14:05 staat de accu op zelfconsumptie, terwijl de app om laden, bewaren of leveren vroeg.",
+        "nlFun": "14:15 – Let op: sinds 14:05 doet de accu waar hij zelf zin in heeft (zelfconsumptie), terwijl de app om laden, bewaren of leveren vroeg. ⚠️",
+        "en": "14:15 – Please note: since 14:05 the battery has been on self-consumption, while the app asked it to charge, hold or discharge.",
+        "enFun": "14:15 – Heads up: since 14:05 the battery has been doing its own thing (self-consumption), while the app asked it to charge, hold or discharge. ⚠️"
+      },
+      {
+        "case": "meer dan één waarschuwing: achter elkaar met '; '",
+        "nl": "14:15 – Let op: er is geen plan; de app weet niet hoe recent de gegevens van de accu zijn.",
+        "nlFun": "14:15 – Let op: er ligt geen plan klaar; de app heeft geen idee van wanneer de laatste gegevens van de accu zijn. ⚠️",
+        "en": "14:15 – Please note: there is no plan; the app does not know how recent the battery’s data is.",
+        "enFun": "14:15 – Heads up: there is no plan on the table; the app has no idea when the battery’s latest data is from. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.no_plan",
+    "texts": [
+      {
+        "nl": "er is geen plan",
+        "nlFun": "er ligt geen plan klaar",
+        "en": "there is no plan",
+        "enFun": "there is no plan on the table"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.plan_old",
+    "texts": [
+      {
+        "nl": "het plan is al 25 minuten niet bijgewerkt",
+        "nlFun": "het plan is al 25 minuten niet ververst en dus over de datum",
+        "en": "the plan has not been updated for 25 minutes",
+        "enFun": "the plan has not been refreshed for 25 minutes, so it is past its sell-by date"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.plan_safe",
+    "texts": [
+      {
+        "nl": "de app kan nu geen plan maken, want er zijn nog te weinig stroomprijzen bekend",
+        "nlFun": "de app kan nu geen plan maken, want er zijn nog te weinig stroomprijzen bekend om mee te puzzelen",
+        "en": "the app cannot make a plan now, because too few power prices are known yet",
+        "enFun": "the app cannot make a plan now, because there are not enough power prices to puzzle with yet"
+      },
+      {
+        "case": "een van de prijzen klopt niet",
+        "nl": "de app kan nu geen plan maken, want een van de stroomprijzen klopt niet",
+        "nlFun": "de app kan nu geen plan maken, want aan een van de stroomprijzen is geen touw vast te knopen",
+        "en": "the app cannot make a plan now, because one of the power prices is not right",
+        "enFun": "the app cannot make a plan now, because one of the power prices makes no sense at all"
+      },
+      {
+        "case": "laadstand niet bekend",
+        "nl": "de app kan nu geen plan maken, want het is niet bekend hoe vol de accu is",
+        "nlFun": "de app kan nu geen plan maken, want hoe vol de accu is, is op dit moment een raadsel",
+        "en": "the app cannot make a plan now, because it is not known how full the battery is",
+        "enFun": "the app cannot make a plan now, because how full the battery is remains a mystery for now"
+      },
+      {
+        "case": "laadstand te oud",
+        "nl": "de app kan nu geen plan maken, want de laadstand van de accu is al 12 minuten niet bijgewerkt",
+        "nlFun": "de app kan nu geen plan maken, want de accu laat al 12 minuten niet weten hoe vol hij is",
+        "en": "the app cannot make a plan now, because the battery’s charge level has not been updated for 12 minutes",
+        "enFun": "the app cannot make a plan now, because the battery has been keeping its charge level to itself for 12 minutes"
+      },
+      {
+        "case": "reden onbekend",
+        "nl": "de app kan nu geen plan maken; de reden is niet bekend",
+        "nlFun": "de app kan nu geen plan maken, en weet zelf ook niet waarom",
+        "en": "the app cannot make a plan now; the reason is not known",
+        "enFun": "the app cannot make a plan now, and does not know why either"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.data_age_unknown",
+    "texts": [
+      {
+        "nl": "de app weet niet hoe recent de gegevens van de accu zijn",
+        "nlFun": "de app heeft geen idee van wanneer de laatste gegevens van de accu zijn",
+        "en": "the app does not know how recent the battery’s data is",
+        "enFun": "the app has no idea when the battery’s latest data is from"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.data_old",
+    "texts": [
+      {
+        "nl": "de app kreeg al 6 minuten geen nieuwe gegevens van de accu",
+        "nlFun": "de accu zwijgt al 6 minuten in alle talen: er komen geen nieuwe gegevens binnen",
+        "en": "the app has had no new data from the battery for 6 minutes",
+        "enFun": "not a peep from the battery for 6 minutes: no new data is coming in"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.exec_idle",
+    "texts": [
+      {
+        "nl": "de app heeft de accu al 12 minuten niet aangestuurd",
+        "nlFun": "de accu heeft al 12 minuten niets van de app gehoord",
+        "en": "the app has not steered the battery for 12 minutes",
+        "enFun": "the battery has not heard from the app for 12 minutes"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.exec_unknown",
+    "texts": [
+      {
+        "nl": "de app weet niet wanneer hij de accu voor het laatst aanstuurde",
+        "nlFun": "de app is even kwijt wanneer hij de accu voor het laatst aanstuurde",
+        "en": "the app does not know when it last steered the battery",
+        "enFun": "the app has lost track of when it last steered the battery"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.fixed_vs_self",
+    "texts": [
+      {
+        "nl": "sinds 14:05 staat de accu nog op een vast vermogen, terwijl de app om zelfconsumptie vroeg",
+        "nlFun": "sinds 14:05 blijft de accu koppig op een vast vermogen staan, terwijl de app om zelfconsumptie vroeg",
+        "en": "since 14:05 the battery has still been on a fixed power, while the app asked for self-consumption",
+        "enFun": "since 14:05 the battery has stubbornly stuck to a fixed power, while the app asked for self-consumption"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.self_vs_fixed",
+    "texts": [
+      {
+        "nl": "sinds 14:05 staat de accu op zelfconsumptie, terwijl de app om laden, bewaren of leveren vroeg",
+        "nlFun": "sinds 14:05 doet de accu waar hij zelf zin in heeft (zelfconsumptie), terwijl de app om laden, bewaren of leveren vroeg",
+        "en": "since 14:05 the battery has been on self-consumption, while the app asked it to charge, hold or discharge",
+        "enFun": "since 14:05 the battery has been doing its own thing (self-consumption), while the app asked it to charge, hold or discharge"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.deviation",
+    "texts": [
+      {
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij laadt met 300 W, terwijl de app vroeg om te laden met 2.400 W",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij laadt met 300 W, terwijl de app vroeg om te laden met 2.400 W",
+        "en": "since 14:05 the battery has been doing something other than asked: it is charging at 300 W, while the app asked it to charge at 2,400 W",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is charging at 300 W, while the app asked it to charge at 2,400 W"
+      },
+      {
+        "case": "hij levert, gevraagd was laden",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij levert 300 W, terwijl de app vroeg om te laden met 2.400 W",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij levert 300 W, terwijl de app vroeg om te laden met 2.400 W",
+        "en": "since 14:05 the battery has been doing something other than asked: it is supplying 300 W, while the app asked it to charge at 2,400 W",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is supplying 300 W, while the app asked it to charge at 2,400 W"
+      },
+      {
+        "case": "hij laadt, gevraagd was ontladen",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij laadt met 300 W, terwijl de app vroeg om 800 W te leveren",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij laadt met 300 W, terwijl de app vroeg om 800 W te leveren",
+        "en": "since 14:05 the battery has been doing something other than asked: it is charging at 300 W, while the app asked it to supply 800 W",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is charging at 300 W, while the app asked it to supply 800 W"
+      },
+      {
+        "case": "hij staat stil, gevraagd was ontladen",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij staat stil, terwijl de app vroeg om 800 W te leveren",
+        "nlFun": "sinds 14:05 komt de accu niet van zijn plek: hij staat stil, terwijl de app vroeg om 800 W te leveren",
+        "en": "since 14:05 the battery has been doing something other than asked: it is doing nothing, while the app asked it to supply 800 W",
+        "enFun": "since 14:05 the battery has not budged: it is doing nothing, while the app asked it to supply 800 W"
+      },
+      {
+        "case": "hij staat stil, gevraagd was laden",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij staat stil, terwijl de app vroeg om te laden met 2.400 W",
+        "nlFun": "sinds 14:05 komt de accu niet van zijn plek: hij staat stil, terwijl de app vroeg om te laden met 2.400 W",
+        "en": "since 14:05 the battery has been doing something other than asked: it is doing nothing, while the app asked it to charge at 2,400 W",
+        "enFun": "since 14:05 the battery has not budged: it is doing nothing, while the app asked it to charge at 2,400 W"
+      },
+      {
+        "case": "gevraagd was bewaren",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij levert 300 W, terwijl de app vroeg om de lading te bewaren",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij levert 300 W, terwijl de app vroeg om de lading te bewaren",
+        "en": "since 14:05 the battery has been doing something other than asked: it is supplying 300 W, while the app asked it to hold its charge",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is supplying 300 W, while the app asked it to hold its charge"
+      },
+      {
+        "case": "laadt al langer dan een uur bijna niet (eigen regel in live-text.ts, heeft geen rij; kan een defect zijn, dus geen grap)",
+        "nl": "de accu laadt al langer dan een uur bijna niet: 60 W in plaats van 2.400 W (sinds 13:00). Kijk in de app van de fabrikant of de accu een storing heeft",
+        "nlFun": "de accu laadt al langer dan een uur bijna niet: 60 W in plaats van 2.400 W (sinds 13:00). Kijk even in de app van de fabrikant of de accu een storing heeft",
+        "en": "the battery has hardly charged for more than an hour: 60 W instead of 2,400 W (since 13:00). Check the manufacturer’s app to see whether the battery has a fault",
+        "enFun": "the battery has hardly charged for more than an hour: 60 W instead of 2,400 W (since 13:00). Please have a look in the manufacturer’s app to see whether the battery has a fault"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.cold",
+    "texts": [
+      {
+        "nl": "sinds 07:10 laadt de accu met 1.650 W in plaats van 2.400 W, waarschijnlijk door de kou of omdat hij bijna leeg is. De app stuurt gewoon door",
+        "nlFun": "sinds 07:10 laadt de accu met 1.650 W in plaats van 2.400 W. Waarschijnlijk heeft hij het koud, of is hij zo leeg dat hij traag op gang komt. De app stuurt gewoon door",
+        "en": "since 07:10 the battery has been charging at 1,650 W instead of 2,400 W, probably because of the cold or because it is nearly empty. The app simply keeps steering",
+        "enFun": "since 07:10 the battery has been charging at 1,650 W instead of 2,400 W. It is probably feeling the cold, or so empty that it is slow to get going. The app simply keeps steering"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.output_low",
+    "texts": [
+      {
+        "nl": "sinds 18:10 levert de accu 600 W in plaats van 800 W. Waarschijnlijk staat het uitgangsvermogen in de app van de fabrikant lager. De app stuurt gewoon door",
+        "nlFun": "sinds 18:10 levert de accu 600 W in plaats van 800 W. Waarschijnlijk staat de kraan (het uitgangsvermogen) in de app van de fabrikant niet helemaal open. De app stuurt gewoon door",
+        "en": "since 18:10 the battery has been supplying 600 W instead of 800 W. The output power is probably set lower in the manufacturer’s app. The app simply keeps steering",
+        "enFun": "since 18:10 the battery has been supplying 600 W instead of 800 W. The tap (the output power) is probably not fully open in the manufacturer’s app. The app simply keeps steering"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.zero_meter_outside",
+    "texts": [
+      {
+        "nl": "sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) uit zichzelf met 300 W laadt. De app liet hem toen zelf regelen (NOM). De oorzaak ligt dus niet bij het plan, maar waarschijnlijk bij de accu of de app van de fabrikant",
+        "nlFun": "sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) op eigen houtje met 300 W laadt. Het plan treft geen blaam: de app liet hem toen zelf regelen (NOM). Waarschijnlijk zit het in de accu of in de app van de fabrikant",
+        "en": "since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) is charging at 300 W by itself. The app was letting it run itself at the time. So the cause is not the plan, but probably the battery or the manufacturer’s app",
+        "enFun": "since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) is charging at 300 W off its own bat. Don’t blame the plan: the app was letting it run itself at the time. It is probably the battery or the manufacturer’s app"
+      },
+      {
+        "case": "het huis levert terug en de accu levert zelf ook",
+        "nl": "sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) die had kunnen opvangen en zelf ook nog 300 W levert. De app liet hem toen zelf regelen (NOM). De oorzaak ligt dus niet bij het plan, maar waarschijnlijk bij de accu of de app van de fabrikant",
+        "nlFun": "sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) die had kunnen opvangen. In plaats daarvan doet hij er op eigen houtje nog 300 W bij. Het plan treft geen blaam: de app liet hem toen zelf regelen (NOM). Waarschijnlijk zit het in de accu of in de app van de fabrikant",
+        "en": "since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) could have absorbed that and is even supplying 300 W itself. The app was letting it run itself at the time. So the cause is not the plan, but probably the battery or the manufacturer’s app",
+        "enFun": "since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) could have absorbed that. Instead it adds another 300 W off its own bat. Don’t blame the plan: the app was letting it run itself at the time. It is probably the battery or the manufacturer’s app"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.zero_meter_notfollow",
+    "texts": [
+      {
+        "nl": "de accu volgt de slimme meter niet: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) niets doet. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 haalt het huis 450 W uit het net, en de accu (60 %) staat erbij en kijkt ernaar. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter: since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) does nothing. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been taking 450 W from the grid, and the battery (60 %) just stands there watching. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "hij levert wel, maar te weinig",
+        "nl": "de accu volgt de slimme meter niet goed: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) maar 300 W levert. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 haalt het huis 450 W uit het net, en de accu (60 %) laat het bij 300 W. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter properly: since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) supplies only 300 W. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been taking 450 W from the grid, and the battery (60 %) leaves it at 300 W. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "het huis levert terug en de accu doet niets",
+        "nl": "de accu volgt de slimme meter niet: sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) niets doet. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 gaat er 450 W terug naar het net, en de accu (60 %) staat erbij en kijkt ernaar. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter: since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) does nothing. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been feeding 450 W back to the grid, and the battery (60 %) just stands there watching. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "het huis levert terug en de accu laadt wel iets, maar te weinig",
+        "nl": "de accu volgt de slimme meter niet goed: sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) maar met 200 W laadt. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 gaat er 450 W terug naar het net, en de accu (60 %) laat het bij 200 W laden. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter properly: since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) is charging at only 200 W. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been feeding 450 W back to the grid, and the battery (60 %) leaves it at charging at 200 W. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "de accu meldt dat zijn eigen regeling uit staat (derde regel in live-text.ts, heeft geen rij)",
+        "nl": "de eigen regeling van de accu staat uit: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) niets doet. Zet die regeling aan in de app van de fabrikant, of gebruik de flowkaart “Opdracht opnieuw geven” van de accu",
+        "nlFun": "de accu heeft z’n eigen regeling uit staan: sinds 14:05 haalt het huis 450 W uit het net, en de accu (60 %) staat erbij en kijkt ernaar. Zet die regeling aan in de app van de fabrikant, of geef hem een zetje met de flowkaart “Opdracht opnieuw geven” van de accu",
+        "en": "the battery’s own control is off: since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) does nothing. Switch that control on in the manufacturer’s app, or use the battery’s flow card “Give the command again”",
+        "enFun": "the battery has its own control switched off: since 14:05 the house has been taking 450 W from the grid, and the battery (60 %) just stands there watching. Switch that control on in the manufacturer’s app, or give it a nudge with the battery’s flow card “Give the command again”"
+      }
+    ]
+  },
+  {
+    "id": "reden.guard.unreadable",
+    "texts": [
+      {
+        "nl": "de app kan de accu niet uitlezen",
+        "nlFun": "de accu geeft geen antwoord, dus de app kan hem niet uitlezen",
+        "en": "the app cannot read the battery",
+        "enFun": "the battery gives no answer, so the app cannot read it"
+      }
+    ]
+  },
+  {
+    "id": "live.switch_failed",
+    "texts": [
+      {
+        "nl": "01:00 – Omschakelen naar laden uit het net (2.400 W) lukte niet: de accu bevestigt het niet. De app probeert het elke 5 minuten opnieuw.",
+        "nlFun": "01:00 – Omschakelen naar laden uit het net (2.400 W) lukte niet: de accu geeft geen kik. De app houdt vol en vraagt het elke 5 minuten opnieuw. ⚠️",
+        "en": "01:00 – Switching to charging from the grid (2,400 W) failed: the battery does not confirm it. The app tries again every 5 minutes.",
+        "enFun": "01:00 – Switching to charging from the grid (2,400 W) failed: not a sound from the battery. The app does not give up and asks again every 5 minutes. ⚠️"
+      },
+      {
+        "case": "andere stand: zelfconsumptie",
+        "nl": "01:00 – Omschakelen naar zelfconsumptie (NOM) lukte niet: de accu bevestigt het niet. De app probeert het elke 5 minuten opnieuw.",
+        "nlFun": "01:00 – Omschakelen naar zelfconsumptie (NOM) lukte niet: de accu geeft geen kik. De app houdt vol en vraagt het elke 5 minuten opnieuw. ⚠️",
+        "en": "01:00 – Switching to self-consumption failed: the battery does not confirm it. The app tries again every 5 minutes.",
+        "enFun": "01:00 – Switching to self-consumption failed: not a sound from the battery. The app does not give up and asks again every 5 minutes. ⚠️"
+      },
+      {
+        "case": "andere stand: bewaren",
+        "nl": "01:00 – Omschakelen naar bewaren lukte niet: de accu bevestigt het niet. De app probeert het elke 5 minuten opnieuw.",
+        "nlFun": "01:00 – Omschakelen naar bewaren lukte niet: de accu geeft geen kik. De app houdt vol en vraagt het elke 5 minuten opnieuw. ⚠️",
+        "en": "01:00 – Switching to holding the charge failed: the battery does not confirm it. The app tries again every 5 minutes.",
+        "enFun": "01:00 – Switching to holding the charge failed: not a sound from the battery. The app does not give up and asks again every 5 minutes. ⚠️"
+      },
+      {
+        "case": "andere stand: ontladen",
+        "nl": "01:00 – Omschakelen naar leveren (800 W) lukte niet: de accu bevestigt het niet. De app probeert het elke 5 minuten opnieuw.",
+        "nlFun": "01:00 – Omschakelen naar leveren (800 W) lukte niet: de accu geeft geen kik. De app houdt vol en vraagt het elke 5 minuten opnieuw. ⚠️",
+        "en": "01:00 – Switching to supplying (800 W) failed: the battery does not confirm it. The app tries again every 5 minutes.",
+        "enFun": "01:00 – Switching to supplying (800 W) failed: not a sound from the battery. The app does not give up and asks again every 5 minutes. ⚠️"
+      },
+      {
+        "case": "de accu gaf een foutmelding: die komt letterlijk tussen haakjes",
+        "nl": "01:00 – Omschakelen naar laden uit het net (2.400 W) lukte niet (melding: [fout]). De app probeert het elke 5 minuten opnieuw.",
+        "nlFun": "01:00 – Omschakelen naar laden uit het net (2.400 W) lukte niet. De accu had er dit over te zeggen: [fout]. De app houdt vol en vraagt het elke 5 minuten opnieuw. ⚠️",
+        "en": "01:00 – Switching to charging from the grid (2,400 W) failed (message: [error]). The app tries again every 5 minutes.",
+        "enFun": "01:00 – Switching to charging from the grid (2,400 W) failed. This is what the battery had to say about it: [error]. The app does not give up and asks again every 5 minutes. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "live.away",
+    "texts": [
+      {
+        "nl": "03:30 – De accu is al 15 minuten onbereikbaar en volgt nog zijn laatste opdracht: laden uit het net met 2.400 W. Kijk of hij stroom en wifi heeft, en kijk in de app van de fabrikant wat hij doet.",
+        "nlFun": "03:30 – De accu is al 15 minuten van de radar. Hij houdt zich aan de laatste opdracht: laden uit het net met 2.400 W. Kijk even of hij stroom en wifi heeft, en in de app van de fabrikant wat hij uitspookt. 📡",
+        "en": "03:30 – The battery has been unreachable for 15 minutes and is keeping to its last command: charging from the grid at 2,400 W. Check that it has power and Wi-Fi, and check the manufacturer’s app to see what it is doing.",
+        "enFun": "03:30 – The battery dropped off the radar 15 minutes ago. It is sticking to its last command: charging from the grid at 2,400 W. Check that it has power and Wi-Fi, and have a look in the manufacturer’s app to see what it is up to. 📡"
+      },
+      {
+        "case": "laatste opdracht: zelfconsumptie",
+        "nl": "03:30 – De accu is al 15 minuten onbereikbaar en volgt nog zijn laatste opdracht: zelf het huis helpen (NOM). Kijk of hij stroom en wifi heeft, en kijk in de app van de fabrikant wat hij doet.",
+        "nlFun": "03:30 – De accu is al 15 minuten van de radar. Hij houdt zich aan de laatste opdracht: zelf het huis helpen (NOM). Kijk even of hij stroom en wifi heeft, en in de app van de fabrikant wat hij uitspookt. 📡",
+        "en": "03:30 – The battery has been unreachable for 15 minutes and is keeping to its last command: keeping the meter near zero. Check that it has power and Wi-Fi, and check the manufacturer’s app to see what it is doing.",
+        "enFun": "03:30 – The battery dropped off the radar 15 minutes ago. It is sticking to its last command: keeping the meter near zero. Check that it has power and Wi-Fi, and have a look in the manufacturer’s app to see what it is up to. 📡"
+      },
+      {
+        "case": "laatste opdracht: bewaren",
+        "nl": "03:30 – De accu is al 15 minuten onbereikbaar en volgt nog zijn laatste opdracht: zijn lading bewaren. Kijk of hij stroom en wifi heeft, en kijk in de app van de fabrikant wat hij doet.",
+        "nlFun": "03:30 – De accu is al 15 minuten van de radar. Hij houdt zich aan de laatste opdracht: zijn lading bewaren. Kijk even of hij stroom en wifi heeft, en in de app van de fabrikant wat hij uitspookt. 📡",
+        "en": "03:30 – The battery has been unreachable for 15 minutes and is keeping to its last command: holding its charge. Check that it has power and Wi-Fi, and check the manufacturer’s app to see what it is doing.",
+        "enFun": "03:30 – The battery dropped off the radar 15 minutes ago. It is sticking to its last command: holding its charge. Check that it has power and Wi-Fi, and have a look in the manufacturer’s app to see what it is up to. 📡"
+      },
+      {
+        "case": "laatste opdracht: ontladen",
+        "nl": "03:30 – De accu is al 15 minuten onbereikbaar en volgt nog zijn laatste opdracht: 800 W leveren. Kijk of hij stroom en wifi heeft, en kijk in de app van de fabrikant wat hij doet.",
+        "nlFun": "03:30 – De accu is al 15 minuten van de radar. Hij houdt zich aan de laatste opdracht: 800 W leveren. Kijk even of hij stroom en wifi heeft, en in de app van de fabrikant wat hij uitspookt. 📡",
+        "en": "03:30 – The battery has been unreachable for 15 minutes and is keeping to its last command: supplying 800 W. Check that it has power and Wi-Fi, and check the manufacturer’s app to see what it is doing.",
+        "enFun": "03:30 – The battery dropped off the radar 15 minutes ago. It is sticking to its last command: supplying 800 W. Check that it has power and Wi-Fi, and have a look in the manufacturer’s app to see what it is up to. 📡"
+      },
+      {
+        "case": "laatste opdracht onbekend",
+        "nl": "03:30 – De accu is al 15 minuten onbereikbaar en volgt nog zijn laatste opdracht; welke dat is, weet de app nu niet. Kijk of hij stroom en wifi heeft, en kijk in de app van de fabrikant wat hij doet.",
+        "nlFun": "03:30 – De accu is al 15 minuten van de radar. Hij houdt zich aan de laatste opdracht, maar welke dat is, weet de app nu niet. Kijk even of hij stroom en wifi heeft, en in de app van de fabrikant wat hij uitspookt. 📡",
+        "en": "03:30 – The battery has been unreachable for 15 minutes and is keeping to its last command; the app does not know which one that is now. Check that it has power and Wi-Fi, and check the manufacturer’s app to see what it is doing.",
+        "enFun": "03:30 – The battery dropped off the radar 15 minutes ago. It is sticking to its last command, but the app does not know which one that is now. Check that it has power and Wi-Fi, and have a look in the manufacturer’s app to see what it is up to. 📡"
+      }
+    ]
+  },
+  {
+    "id": "live.back",
+    "texts": [
+      {
+        "nl": "03:55 – De accu is weer bereikbaar en de app stuurt weer.",
+        "nlFun": "03:55 – Daar is ’ie weer! De accu is terug van weggeweest en de app stuurt weer. 📡",
+        "en": "03:55 – The battery can be reached again and the app is steering again.",
+        "enFun": "03:55 – Look who’s back! The battery can be reached again and the app is steering again. 📡"
+      }
+    ]
+  },
+  {
+    "id": "live.order_again",
+    "texts": [
+      {
+        "nl": "17:12 – De accu was terug, maar deed niets: zijn eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf de opdracht opnieuw: zelf het huis helpen (NOM).",
+        "nlFun": "17:12 – De accu was wel weer wakker, maar bleef in bed liggen: z’n eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf hem een duwtje en nu gaat hij weer zelf het huis helpen (NOM). 🔋",
+        "en": "17:12 – The battery was back but did nothing: its own control was off. That can happen after a power cut. The app gave the command again: keep the meter near zero.",
+        "enFun": "17:12 – The battery was awake again but would not get out of bed: its own control was off. That can happen after a power cut. The app gave it a nudge and now it is keeping the meter near zero again. 🔋"
+      },
+      {
+        "case": "opdracht: bewaren",
+        "nl": "17:12 – De accu was terug, maar deed niets: zijn eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf de opdracht opnieuw: zijn lading bewaren.",
+        "nlFun": "17:12 – De accu was wel weer wakker, maar bleef in bed liggen: z’n eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf hem een duwtje en nu gaat hij weer z’n lading bewaren. 🔋",
+        "en": "17:12 – The battery was back but did nothing: its own control was off. That can happen after a power cut. The app gave the command again: hold the charge.",
+        "enFun": "17:12 – The battery was awake again but would not get out of bed: its own control was off. That can happen after a power cut. The app gave it a nudge and now it is holding its charge again. 🔋"
+      },
+      {
+        "case": "opdracht: laden",
+        "nl": "17:12 – De accu was terug, maar deed niets: zijn eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf de opdracht opnieuw: laden uit het net met 2.400 W.",
+        "nlFun": "17:12 – De accu was wel weer wakker, maar bleef in bed liggen: z’n eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf hem een duwtje en nu gaat hij weer laden uit het net met 2.400 W. 🔋",
+        "en": "17:12 – The battery was back but did nothing: its own control was off. That can happen after a power cut. The app gave the command again: charge from the grid at 2,400 W.",
+        "enFun": "17:12 – The battery was awake again but would not get out of bed: its own control was off. That can happen after a power cut. The app gave it a nudge and now it is charging from the grid at 2,400 W again. 🔋"
+      },
+      {
+        "case": "opdracht: ontladen",
+        "nl": "17:12 – De accu was terug, maar deed niets: zijn eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf de opdracht opnieuw: 800 W leveren.",
+        "nlFun": "17:12 – De accu was wel weer wakker, maar bleef in bed liggen: z’n eigen regeling stond uit. Dat kan na een stroomstoring. De app gaf hem een duwtje en nu gaat hij weer 800 W leveren. 🔋",
+        "en": "17:12 – The battery was back but did nothing: its own control was off. That can happen after a power cut. The app gave the command again: supply 800 W.",
+        "enFun": "17:12 – The battery was awake again but would not get out of bed: its own control was off. That can happen after a power cut. The app gave it a nudge and now it is supplying 800 W again. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.battery_removed",
+    "texts": [
+      {
+        "nl": "De accu is uit Homey gehaald. De app zette hem eerst terug op zelfconsumptie en stuurt nu niet meer (Schaduw).",
+        "nlFun": "De accu is uit Homey gehaald. De app zette hem eerst nog netjes terug op zelfconsumptie en stuurt nu niet meer (Schaduw). Bedankt voor de samenwerking, accu! 🔋",
+        "en": "The battery was removed from Homey. The app first set it back to self-consumption and no longer steers now (Shadow).",
+        "enFun": "The battery was removed from Homey. The app first set it neatly back to self-consumption and no longer steers now (Shadow). It was a pleasure working with you, battery! 🔋"
+      },
+      {
+        "case": "terugzetten lukte niet",
+        "nl": "De accu is uit Homey gehaald, maar terugzetten op zelfconsumptie lukte niet: kijk in de app van de fabrikant. De app stuurt nu niet meer (Schaduw).",
+        "nlFun": "De accu is uit Homey gehaald, maar hij wilde niet terug naar zelfconsumptie: kijk even in de app van de fabrikant. De app stuurt nu niet meer (Schaduw). ⚠️",
+        "en": "The battery was removed from Homey, but setting it back to self-consumption failed: check the manufacturer’s app. The app no longer steers now (Shadow).",
+        "enFun": "The battery was removed from Homey, but it would not go back to self-consumption: have a look in the manufacturer’s app. The app no longer steers now (Shadow). ⚠️"
+      },
+      {
+        "case": "Live stond al uit (terugzetten gelukt); mislukt het, dan ook zonder de zin over Schaduw",
+        "nl": "De accu is uit Homey gehaald. De app zette hem eerst terug op zelfconsumptie.",
+        "nlFun": "De accu is uit Homey gehaald. De app zette hem eerst nog netjes terug op zelfconsumptie. Bedankt voor de samenwerking, accu! 🔋",
+        "en": "The battery was removed from Homey. The app first set it back to self-consumption.",
+        "enFun": "The battery was removed from Homey. The app first set it neatly back to self-consumption. It was a pleasure working with you, battery! 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.overload",
+    "texts": [
+      {
+        "nl": "01:07 – Te veel stroom uit het net: de app verwacht 7,6 kW en de grens is 7,2 kW. De accu stopt met laden en regelt het zelf tot het volgende kwartier.",
+        "nlFun": "01:07 – Het wordt wat veel van het net: de app verwacht 7,6 kW en de grens is 7,2 kW. De accu stopt met laden, geeft het huis voorrang en regelt het zelf tot het volgende kwartier. ⚠️",
+        "en": "01:07 – Too much power from the grid: the app expects 7.6 kW and the limit is 7.2 kW. The battery stops charging and runs itself until the next quarter of an hour.",
+        "enFun": "01:07 – That is asking a bit much of the grid: the app expects 7.6 kW and the limit is 7.2 kW. The battery stops charging, gives way to the house and runs itself until the next quarter of an hour. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "live.overload_failed",
+    "texts": [
+      {
+        "nl": "01:07 – Te veel stroom uit het net: de app verwacht 7,6 kW en de grens is 7,2 kW. De accu laten stoppen met laden lukte niet. Zet grote verbruikers even uit.",
+        "nlFun": "01:07 – Let op: de app verwacht 7,6 kW uit het net en de grens is 7,2 kW. De accu laten stoppen met laden lukte niet. Zet daarom even een paar grote verbruikers uit, dan krijgt het net weer lucht. ⚠️",
+        "en": "01:07 – Too much power from the grid: the app expects 7.6 kW and the limit is 7.2 kW. Getting the battery to stop charging failed. Please switch off heavy appliances for a while.",
+        "enFun": "01:07 – Heads up: the app expects 7.6 kW from the grid and the limit is 7.2 kW. Getting the battery to stop charging failed. Please switch off a few heavy appliances for a while, to give the grid some room. ⚠️"
+      }
+    ]
+  },
+  {
+    "id": "group.cap_homey_note",
+    "texts": [
+      {
+        "nl": "Daarvoor stuurt de app de accu even zelf; daarna helpt de accu weer het huis (NOM).",
+        "nlFun": "Daarvoor neemt de app even het stuur over; daarna mag de accu weer z’n eigen gang gaan (NOM).",
+        "en": "For that the app steers the battery itself for a while; after that the battery keeps the meter near zero again.",
+        "enFun": "For that the app takes the wheel for a while; after that the battery is free to keep the meter near zero again."
+      },
+      {
+        "case": "daarna Sunpura AI",
+        "nl": "Daarvoor stuurt de app de accu even zelf; daarna gaat de accu terug naar Sunpura AI.",
+        "nlFun": "Daarvoor neemt de app even het stuur over; daarna mag Sunpura AI er weer achter.",
+        "en": "For that the app steers the battery itself for a while; after that the battery goes back to Sunpura AI.",
+        "enFun": "For that the app takes the wheel for a while; after that Sunpura AI may have it back."
+      },
+      {
+        "case": "daarna de vorige stand (onbekend)",
+        "nl": "Daarvoor stuurt de app de accu even zelf; daarna gaat de accu terug naar de vorige stand.",
+        "nlFun": "Daarvoor neemt de app even het stuur over; daarna gaat de accu terug naar de vorige stand.",
+        "en": "For that the app steers the battery itself for a while; after that the battery goes back to its previous state.",
+        "enFun": "For that the app takes the wheel for a while; after that the battery goes back to its previous state."
+      }
+    ]
+  },
+  {
+    "id": "group.cap_ok_later",
+    "texts": [
+      {
+        "nl": "18:23 – Het lukte alsnog: de accu laadt nu met hooguit 1.100 W.",
+        "nlFun": "18:23 – De aanhouder wint: de accu laadt nu alsnog met hooguit 1.100 W. ✅",
+        "en": "18:23 – It worked after all: the battery now charges at no more than 1,100 W.",
+        "enFun": "18:23 – Persistence pays off: the battery now charges at no more than 1,100 W after all. ✅"
+      },
+      {
+        "case": "de accu moest helemaal stoppen",
+        "nl": "18:23 – Het lukte alsnog: de accu is gestopt met laden.",
+        "nlFun": "18:23 – De aanhouder wint: de accu is nu alsnog gestopt met laden. ✅",
+        "en": "18:23 – It worked after all: the battery has stopped charging.",
+        "enFun": "18:23 – Persistence pays off: the battery has now stopped charging after all. ✅"
+      }
+    ]
+  },
+  {
+    "id": "group.cap_failed",
+    "texts": [
+      {
+        "nl": "18:21 – De accu langzamer laten laden lukte niet. De app probeert het elke minuut opnieuw; kijk ook in de app van de fabrikant.",
+        "nlFun": "18:21 – De accu laat zich niet afremmen: langzamer laden lukte niet. De app houdt vol en probeert het elke minuut opnieuw; kijk ook even in de app van de fabrikant. ⚠️",
+        "en": "18:21 – Getting the battery to charge more slowly failed. The app tries again every minute; also check the manufacturer’s app.",
+        "enFun": "18:21 – The battery will not hit the brakes: getting it to charge more slowly failed. The app does not give up and tries again every minute; have a look in the manufacturer’s app too. ⚠️"
+      },
+      {
+        "case": "achter een ander groepsbericht (geen kop en geen eigen emoji)",
+        "nl": "Afremmen lukte niet. De app probeert het elke minuut opnieuw; kijk ook in de app van de fabrikant.",
+        "nlFun": "Alleen laat de accu zich nog niet afremmen. De app houdt vol en probeert het elke minuut opnieuw; kijk ook even in de app van de fabrikant.",
+        "en": "Slowing it down failed. The app tries again every minute; also check the manufacturer’s app.",
+        "enFun": "Only, the battery will not hit the brakes yet. The app does not give up and tries again every minute; have a look in the manufacturer’s app too."
+      }
+    ]
+  },
+  {
+    "id": "guard.no_plan",
+    "texts": [
+      {
+        "nl": "14:05 – Let op: er is geen plan, dus de app kan nu niet sturen.",
+        "nlFun": "14:05 – Let op: er ligt geen plan klaar, en zonder plan kan de app nu niet sturen. ⚠️",
+        "en": "14:05 – Please note: there is no plan, so the app cannot steer now.",
+        "enFun": "14:05 – Heads up: there is no plan on the table, and without a plan the app cannot steer now. ⚠️"
+      },
+      {
+        "case": "als stuk in een groter bericht (Live is gestopt, want …; ook tab Sturing)",
+        "nl": "er is geen plan",
+        "nlFun": "er ligt geen plan klaar",
+        "en": "there is no plan",
+        "enFun": "there is no plan on the table"
+      }
+    ]
+  },
+  {
+    "id": "guard.plan_old",
+    "texts": [
+      {
+        "nl": "het plan is al 20 minuten niet bijgewerkt",
+        "nlFun": "het plan is al 20 minuten niet ververst en dus over de datum",
+        "en": "the plan has not been updated for 20 minutes",
+        "enFun": "the plan has not been refreshed for 20 minutes, so it is past its sell-by date"
+      }
+    ]
+  },
+  {
+    "id": "plan_reason.few_prices",
+    "texts": [
+      {
+        "nl": "er zijn nog te weinig stroomprijzen bekend",
+        "nlFun": "er zijn nog te weinig stroomprijzen bekend om mee te puzzelen",
+        "en": "too few power prices are known yet",
+        "enFun": "there are not enough power prices to puzzle with yet"
+      }
+    ]
+  },
+  {
+    "id": "plan_reason.bad_price",
+    "texts": [
+      {
+        "nl": "een van de stroomprijzen klopt niet",
+        "nlFun": "aan een van de stroomprijzen is geen touw vast te knopen",
+        "en": "one of the power prices is not right",
+        "enFun": "one of the power prices makes no sense at all"
+      }
+    ]
+  },
+  {
+    "id": "plan_reason.soc_unknown",
+    "texts": [
+      {
+        "nl": "het is niet bekend hoe vol de accu is",
+        "nlFun": "hoe vol de accu is, is op dit moment een raadsel",
+        "en": "it is not known how full the battery is",
+        "enFun": "how full the battery is remains a mystery for now"
+      }
+    ]
+  },
+  {
+    "id": "plan_reason.soc_old",
+    "texts": [
+      {
+        "nl": "de laadstand van de accu is al 25 minuten niet bijgewerkt",
+        "nlFun": "de accu laat al 25 minuten niet weten hoe vol hij is",
+        "en": "the battery’s charge level has not been updated for 25 minutes",
+        "enFun": "the battery has been keeping its charge level to itself for 25 minutes"
+      }
+    ]
+  },
+  {
+    "id": "guard.exec_idle",
+    "texts": [
+      {
+        "nl": "de app heeft de accu al 20 minuten niet aangestuurd",
+        "nlFun": "de accu heeft al 20 minuten niets van de app gehoord",
+        "en": "the app has not steered the battery for 20 minutes",
+        "enFun": "the battery has not heard from the app for 20 minutes"
+      }
+    ]
+  },
+  {
+    "id": "guard.socket_dev",
+    "texts": [
+      {
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij levert 420 W, terwijl de app vroeg om te laden met 1.200 W",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij levert 420 W, terwijl de app vroeg om te laden met 1.200 W",
+        "en": "since 14:05 the battery has been doing something other than asked: it is supplying 420 W, while the app asked it to charge at 1,200 W",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is supplying 420 W, while the app asked it to charge at 1,200 W"
+      },
+      {
+        "case": "hij laadt, gevraagd was ontladen",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij laadt met 300 W, terwijl de app vroeg om 800 W te leveren",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij laadt met 300 W, terwijl de app vroeg om 800 W te leveren",
+        "en": "since 14:05 the battery has been doing something other than asked: it is charging at 300 W, while the app asked it to supply 800 W",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is charging at 300 W, while the app asked it to supply 800 W"
+      },
+      {
+        "case": "hij levert, gevraagd was bewaren",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij levert 420 W, terwijl de app vroeg om de lading te bewaren",
+        "nlFun": "sinds 14:05 trekt de accu z’n eigen plan: hij levert 420 W, terwijl de app vroeg om de lading te bewaren",
+        "en": "since 14:05 the battery has been doing something other than asked: it is supplying 420 W, while the app asked it to hold its charge",
+        "enFun": "since 14:05 the battery has had a mind of its own: it is supplying 420 W, while the app asked it to hold its charge"
+      },
+      {
+        "case": "hij staat stil (60 W of minder), gevraagd was laden",
+        "nl": "sinds 14:05 doet de accu iets anders dan gevraagd: hij staat stil, terwijl de app vroeg om te laden met 1.200 W",
+        "nlFun": "sinds 14:05 komt de accu niet van zijn plek: hij staat stil, terwijl de app vroeg om te laden met 1.200 W",
+        "en": "since 14:05 the battery has been doing something other than asked: it is doing nothing, while the app asked it to charge at 1,200 W",
+        "enFun": "since 14:05 the battery has not budged: it is doing nothing, while the app asked it to charge at 1,200 W"
+      },
+      {
+        "case": "hij laadt al langer dan een uur bijna niet (kan een defect zijn, dus geen grap)",
+        "nl": "de accu laadt al langer dan een uur bijna niet: 60 W in plaats van 1.200 W (sinds 13:00). Kijk in de app van de fabrikant of de accu een storing heeft",
+        "nlFun": "de accu laadt al langer dan een uur bijna niet: 60 W in plaats van 1.200 W (sinds 13:00). Kijk even in de app van de fabrikant of de accu een storing heeft",
+        "en": "the battery has hardly charged for more than an hour: 60 W instead of 1,200 W (since 13:00). Check the manufacturer’s app to see whether the battery has a fault",
+        "enFun": "the battery has hardly charged for more than an hour: 60 W instead of 1,200 W (since 13:00). Please have a look in the manufacturer’s app to see whether the battery has a fault"
+      }
+    ]
+  },
+  {
+    "id": "guard.charge_slow_cold",
+    "texts": [
+      {
+        "nl": "sinds 14:05 laadt de accu met 1.650 W in plaats van 2.400 W, waarschijnlijk door de kou of omdat hij bijna leeg is. De app stuurt gewoon door",
+        "nlFun": "sinds 14:05 laadt de accu met 1.650 W in plaats van 2.400 W. Waarschijnlijk heeft hij het koud, of is hij zo leeg dat hij traag op gang komt. De app stuurt gewoon door",
+        "en": "since 14:05 the battery has been charging at 1,650 W instead of 2,400 W, probably because of the cold or because it is nearly empty. The app simply keeps steering",
+        "enFun": "since 14:05 the battery has been charging at 1,650 W instead of 2,400 W. It is probably feeling the cold, or so empty that it is slow to get going. The app simply keeps steering"
+      }
+    ]
+  },
+  {
+    "id": "guard.deliver_low_output",
+    "texts": [
+      {
+        "nl": "sinds 14:05 levert de accu 600 W in plaats van 800 W. Waarschijnlijk staat het uitgangsvermogen in de app van de fabrikant lager. De app stuurt gewoon door",
+        "nlFun": "sinds 14:05 levert de accu 600 W in plaats van 800 W. Waarschijnlijk staat de kraan (het uitgangsvermogen) in de app van de fabrikant niet helemaal open. De app stuurt gewoon door",
+        "en": "since 14:05 the battery has been supplying 600 W instead of 800 W. The output power is probably set lower in the manufacturer’s app. The app simply keeps steering",
+        "enFun": "since 14:05 the battery has been supplying 600 W instead of 800 W. The tap (the output power) is probably not fully open in the manufacturer’s app. The app simply keeps steering"
+      }
+    ]
+  },
+  {
+    "id": "guard.nom_outside",
+    "texts": [
+      {
+        "nl": "sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (26 %) uit zichzelf met 300 W laadt. De app liet hem toen zelf regelen (NOM). De oorzaak ligt dus niet bij het plan, maar waarschijnlijk bij de accu of de app van de fabrikant",
+        "nlFun": "sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (26 %) op eigen houtje met 300 W laadt. Het plan treft geen blaam: de app liet hem toen zelf regelen (NOM). Waarschijnlijk zit het in de accu of in de app van de fabrikant",
+        "en": "since 14:05 the house has been taking 450 W from the grid, while the battery (26 %) is charging at 300 W by itself. The app was letting it run itself at the time. So the cause is not the plan, but probably the battery or the manufacturer’s app",
+        "enFun": "since 14:05 the house has been taking 450 W from the grid, while the battery (26 %) is charging at 300 W off its own bat. Don’t blame the plan: the app was letting it run itself at the time. It is probably the battery or the manufacturer’s app"
+      },
+      {
+        "case": "het huis levert terug en de accu levert zelf ook",
+        "nl": "sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) die had kunnen opvangen en zelf ook nog 300 W levert. De app liet hem toen zelf regelen (NOM). De oorzaak ligt dus niet bij het plan, maar waarschijnlijk bij de accu of de app van de fabrikant",
+        "nlFun": "sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) die had kunnen opvangen. In plaats daarvan doet hij er op eigen houtje nog 300 W bij. Het plan treft geen blaam: de app liet hem toen zelf regelen (NOM). Waarschijnlijk zit het in de accu of in de app van de fabrikant",
+        "en": "since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) could have absorbed that and is even supplying 300 W itself. The app was letting it run itself at the time. So the cause is not the plan, but probably the battery or the manufacturer’s app",
+        "enFun": "since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) could have absorbed that. Instead it adds another 300 W off its own bat. Don’t blame the plan: the app was letting it run itself at the time. It is probably the battery or the manufacturer’s app"
+      }
+    ]
+  },
+  {
+    "id": "guard.nom_not_follow",
+    "texts": [
+      {
+        "nl": "de accu volgt de slimme meter niet: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (26 %) niets doet. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 haalt het huis 450 W uit het net, en de accu (26 %) staat erbij en kijkt ernaar. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter: since 14:05 the house has been taking 450 W from the grid, while the battery (26 %) does nothing. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been taking 450 W from the grid, and the battery (26 %) just stands there watching. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "hij levert wel, maar te weinig",
+        "nl": "de accu volgt de slimme meter niet goed: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) maar 300 W levert. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 haalt het huis 450 W uit het net, en de accu (60 %) laat het bij 300 W. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter properly: since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) supplies only 300 W. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been taking 450 W from the grid, and the battery (60 %) leaves it at 300 W. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "het huis levert terug en de accu doet niets",
+        "nl": "de accu volgt de slimme meter niet: sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) niets doet. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 gaat er 450 W terug naar het net, en de accu (60 %) staat erbij en kijkt ernaar. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter: since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) does nothing. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been feeding 450 W back to the grid, and the battery (60 %) just stands there watching. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "het huis levert terug en de accu laadt wel iets, maar te weinig",
+        "nl": "de accu volgt de slimme meter niet goed: sinds 14:05 gaat er 450 W terug naar het net, terwijl de accu (60 %) maar met 200 W laadt. Kijk in de app van de fabrikant of de accu de P1-meter nog ziet",
+        "nlFun": "de accu lijkt de slimme meter kwijt: sinds 14:05 gaat er 450 W terug naar het net, en de accu (60 %) laat het bij 200 W laden. Kijk even in de app van de fabrikant of hij de P1-meter nog ziet",
+        "en": "the battery is not following the smart meter properly: since 14:05 the house has been feeding 450 W back to the grid, while the battery (60 %) is charging at only 200 W. Check the manufacturer’s app to see whether the battery still sees the P1 meter",
+        "enFun": "the battery seems to have lost sight of the smart meter: since 14:05 the house has been feeding 450 W back to the grid, and the battery (60 %) leaves it at charging at 200 W. Have a look in the manufacturer’s app to see whether it still sees the P1 meter"
+      },
+      {
+        "case": "de accu meldt dat zijn eigen regeling uit staat (derde regel in live-text.ts, heeft geen rij)",
+        "nl": "de eigen regeling van de accu staat uit: sinds 14:05 haalt het huis 450 W uit het net, terwijl de accu (60 %) niets doet. Zet die regeling aan in de app van de fabrikant, of gebruik de flowkaart “Opdracht opnieuw geven” van de accu",
+        "nlFun": "de accu heeft z’n eigen regeling uit staan: sinds 14:05 haalt het huis 450 W uit het net, en de accu (60 %) staat erbij en kijkt ernaar. Zet die regeling aan in de app van de fabrikant, of geef hem een zetje met de flowkaart “Opdracht opnieuw geven” van de accu",
+        "en": "the battery’s own control is off: since 14:05 the house has been taking 450 W from the grid, while the battery (60 %) does nothing. Switch that control on in the manufacturer’s app, or use the battery’s flow card “Give the command again”",
+        "enFun": "the battery has its own control switched off: since 14:05 the house has been taking 450 W from the grid, and the battery (60 %) just stands there watching. Switch that control on in the manufacturer’s app, or give it a nudge with the battery’s flow card “Give the command again”"
+      }
+    ]
+  },
+  {
+    "id": "live.switch_message",
+    "texts": [
+      {
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. Until now it was helping out around the house. 🔋"
+      },
+      {
+        "case": "daarvoor bewaren",
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was holding its charge.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. Until now it was sitting neatly on its charge. 🔋"
+      },
+      {
+        "case": "daarvoor een vast vermogen",
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was supplying 800 W.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
+      },
+      {
+        "case": "vorige stand onbekend",
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. 🔋"
+      },
+      {
+        "case": "andere reden, hier V (plan bijgesteld)",
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, omdat het plan is bijgesteld. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, want het plan is even bijgeschaafd. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W, because the plan was adjusted. Before that it was holding its charge.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, because the plan has had a little polish. Until now it was sitting neatly on its charge. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "live.asks_risk",
+    "texts": [
+      {
+        "nl": "Live staat nog niet aan. Deze app is niet getest met een S4800. Zet Live één keer aan in de app (tab Sturing): daar lees je wat dat betekent en zet je een vinkje. Uit en Schaduw werken gewoon.",
+        "nlFun": "Live staat nog niet aan: met een S4800 heeft deze app nog geen proefrit gemaakt (niet getest dus). Zet Live één keer aan in de app (tab Sturing): daar lees je wat dat betekent en zet je een vinkje. Uit en Schaduw werken gewoon. ⚠️",
+        "en": "Live is not on yet. This app has not been tested with an S4800. Switch Live on once in the app (Steering tab): there you can read what that means and tick the box. Off and Shadow work as usual.",
+        "enFun": "Live is not on yet: this app has never taken an S4800 for a test drive (so: not tested). Switch Live on once in the app (Steering tab): there you can read what that means and tick the box. Off and Shadow work as usual. ⚠️"
+      },
+      {
+        "case": "model onbekend (zin over de accu)",
+        "nl": "De app weet niet welk model accu dit is.",
+        "nlFun": "De app weet niet welk model accu dit is, en stuurt liever niet op de gok.",
+        "en": "The app does not know which battery model this is.",
+        "enFun": "The app does not know which battery model this is, and would rather not steer on a guess."
+      },
+      {
+        "case": "andere firmware in een S2400",
+        "nl": "Deze app is niet getest met de firmware van deze S2400.",
+        "nlFun": "Met de firmware van deze S2400 heeft deze app nog geen proefrit gemaakt (niet getest dus).",
+        "en": "This app has not been tested with the firmware of this S2400.",
+        "enFun": "This app has never taken the firmware of this S2400 for a test drive (so: not tested)."
+      },
+      {
+        "case": "accu's die samenwerken (Master en Slave)",
+        "nl": "Deze app is niet getest met accu’s die samenwerken (Master en Slave).",
+        "nlFun": "Met accu’s die samenwerken (Master en Slave) heeft deze app nog geen proefrit gemaakt (niet getest dus).",
+        "en": "This app has not been tested with batteries that work together (Master and Slave).",
+        "enFun": "This app has never taken batteries that work together (Master and Slave) for a test drive (so: not tested)."
+      },
+      {
+        "case": "ander merk (hier: Lunergy)",
+        "nl": "Een accu van Lunergy wordt niet ondersteund.",
+        "nlFun": "Deze app is gemaakt voor Sunpura; een accu van Lunergy wordt niet ondersteund.",
+        "en": "A Lunergy battery is not supported.",
+        "enFun": "This app was made for Sunpura; a Lunergy battery is not supported."
+      }
+    ]
+  },
+  {
+    "id": "live.still_starting",
+    "texts": [
+      {
+        "nl": "Live staat nog niet aan: de app is net gestart en ziet je accu nog niet. Probeer het over een minuut opnieuw.",
+        "nlFun": "Rustig aan: de app heeft net z’n ogen open en ziet je accu nog niet. Live staat dus nog niet aan; probeer het over een minuut opnieuw. ⏰",
+        "en": "Live is not on yet: the app has just started and does not see your battery yet. Try again in a minute.",
+        "enFun": "Easy does it: the app has only just opened its eyes and does not see your battery yet. So Live is not on yet; try again in a minute. ⏰"
+      }
+    ]
+  },
+  {
+    "id": "problem.tonight_not",
+    "texts": [
+      {
+        "nl": "02:31 – Laad vannacht begint nog niet: er zijn nu geen stroomprijzen, en zonder prijzen maakt de app geen plan. De accu laadt zolang niet uit het net. Komen de prijzen vóór 07:00, dan begint het laden alsnog.",
+        "nlFun": "02:31 – Laad vannacht laat op zich wachten: de stroomprijzen zijn zoek, en zonder prijzen maakt de app geen plan. De accu laadt zolang niet uit het net. Duiken de prijzen op vóór 07:00, dan gaat het laden alsnog van start. ⏰",
+        "en": "02:31 – Charge tonight is not starting yet: there are no power prices now, and without prices the app makes no plan. Until then the battery does not charge from the grid. If the prices arrive before 07:00, charging still goes ahead.",
+        "enFun": "02:31 – Charge tonight is keeping us waiting: the power prices have gone missing, and without prices the app makes no plan. Until then the battery does not charge from the grid. If the prices turn up before 07:00, charging still gets going. ⏰"
+      },
+      {
+        "case": "het laden was al begonnen",
+        "nl": "02:31 – Laad vannacht is onderbroken: er zijn nu geen stroomprijzen, en zonder prijzen maakt de app geen plan. De accu laadt zolang niet uit het net. Komen de prijzen vóór 07:00, dan gaat het laden verder.",
+        "nlFun": "02:31 – Laad vannacht ligt even stil: de stroomprijzen zijn zoek, en zonder prijzen maakt de app geen plan. De accu laadt zolang niet uit het net. Duiken de prijzen op vóór 07:00, dan gaat het laden gewoon verder. ⏰",
+        "en": "02:31 – Charge tonight has been interrupted: there are no power prices now, and without prices the app makes no plan. Until then the battery does not charge from the grid. If the prices arrive before 07:00, charging goes on.",
+        "enFun": "02:31 – Charge tonight is on pause: the power prices have gone missing, and without prices the app makes no plan. Until then the battery does not charge from the grid. If the prices turn up before 07:00, charging simply goes on. ⏰"
+      },
+      {
+        "case": "andere oorzaak dan de prijzen",
+        "nl": "02:31 – Laad vannacht begint nog niet: de app kan nu geen plan maken (tab Vandaag zegt waarom). De accu laadt nu niet uit het net. Lukt het weer vóór 07:00, dan begint het laden alsnog.",
+        "nlFun": "02:31 – Laad vannacht laat op zich wachten: de app komt nu niet tot een plan (tab Vandaag zegt waarom). De accu laadt zolang niet uit het net. Lukt het weer vóór 07:00, dan gaat het laden alsnog van start. ⏰",
+        "en": "02:31 – Charge tonight is not starting yet: the app cannot make a plan now (the Today tab says why). Until then the battery does not charge from the grid. If it works again before 07:00, charging still goes ahead.",
+        "enFun": "02:31 – Charge tonight is keeping us waiting: the app cannot come up with a plan now (the Today tab says why). Until then the battery does not charge from the grid. If it works again before 07:00, charging still gets going. ⏰"
+      },
+      {
+        "case": "begonnen, en een andere oorzaak",
+        "nl": "02:31 – Laad vannacht is onderbroken: de app kan nu geen plan maken (tab Vandaag zegt waarom). De accu laadt nu niet uit het net. Lukt het weer vóór 07:00, dan gaat het laden verder.",
+        "nlFun": "02:31 – Laad vannacht ligt even stil: de app komt nu niet tot een plan (tab Vandaag zegt waarom). De accu laadt zolang niet uit het net. Lukt het weer vóór 07:00, dan gaat het laden gewoon verder. ⏰",
+        "en": "02:31 – Charge tonight has been interrupted: the app cannot make a plan now (the Today tab says why). Until then the battery does not charge from the grid. If it works again before 07:00, charging goes on.",
+        "enFun": "02:31 – Charge tonight is on pause: the app cannot come up with a plan now (the Today tab says why). Until then the battery does not charge from the grid. If it works again before 07:00, charging simply goes on. ⏰"
+      },
+      {
+        "case": "de accu bevestigde nog niet dat hij stopt",
+        "nl": "02:31 – Laad vannacht is onderbroken: er zijn nu geen stroomprijzen, en zonder prijzen maakt de app geen plan. De accu heeft nog niet bevestigd dat hij stopt met laden. Lukt het weer vóór 07:00, dan gaat het laden verder.",
+        "nlFun": "02:31 – Laad vannacht ligt even stil: de stroomprijzen zijn zoek, en zonder prijzen maakt de app geen plan. De accu heeft nog niet bevestigd dat hij stopt met laden. Lukt het weer vóór 07:00, dan gaat het laden gewoon verder. ⏰",
+        "en": "02:31 – Charge tonight has been interrupted: there are no power prices now, and without prices the app makes no plan. The battery has not confirmed yet that it is stopping. If it works again before 07:00, charging goes on.",
+        "enFun": "02:31 – Charge tonight is on pause: the power prices have gone missing, and without prices the app makes no plan. The battery has not confirmed yet that it is stopping. If it works again before 07:00, charging simply goes on. ⏰"
+      },
+      {
+        "case": "de accu bevestigde nog niet dat hij stopt, en een andere oorzaak",
+        "nl": "02:31 – Laad vannacht is onderbroken: de app kan nu geen plan maken (tab Vandaag zegt waarom). De accu heeft nog niet bevestigd dat hij stopt met laden. Lukt het weer vóór 07:00, dan gaat het laden verder.",
+        "nlFun": "02:31 – Laad vannacht ligt even stil: de app komt nu niet tot een plan (tab Vandaag zegt waarom). De accu heeft nog niet bevestigd dat hij stopt met laden. Lukt het weer vóór 07:00, dan gaat het laden gewoon verder. ⏰",
+        "en": "02:31 – Charge tonight has been interrupted: the app cannot make a plan now (the Today tab says why). The battery has not confirmed yet that it is stopping. If it works again before 07:00, charging goes on.",
+        "enFun": "02:31 – Charge tonight is on pause: the app cannot come up with a plan now (the Today tab says why). The battery has not confirmed yet that it is stopping. If it works again before 07:00, charging simply goes on. ⏰"
+      }
+    ]
+  },
+  {
+    "id": "problem.empty_charge",
+    "texts": [
+      {
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, het goedkoopste moment tot 19:00. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, het goedkoopste moment tot 19:00. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, the cheapest moment until 19:00. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, the cheapest moment until 19:00. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "de prijzen van die uren zijn een schatting",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, waarschijnlijk het goedkoopste moment tot 19:00 (de prijs van die uren is nog niet bekend). Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, waarschijnlijk het goedkoopste moment tot 19:00 (de prijs van die uren is nog niet bekend). Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, probably the cheapest moment until 19:00 (the price of those hours is not known yet). You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, probably the cheapest moment until 19:00 (the price of those hours is not known yet). Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "er zijn geen prijzen bekend",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, zonder naar de prijs te kijken, want die is nu niet bekend. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, zonder naar de prijs te kijken, want die is nu niet bekend. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, without looking at the price, as that is not known now. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, without looking at the price, as that is not known now. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "het had al moeten gebeuren (de accu was niet te bereiken, of er was geen ruimte)",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, zodra het kan. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, zodra het kan. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, as soon as it can. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, as soon as it can. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "de zon bracht er intussen een beetje bij, of niemand zag de accu een tijd",
+        "nl": "07:01 – De accu raakte maandag 21-12 om 19:00 leeg en is daarna niet echt geladen, en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, het goedkoopste moment tot 19:00. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu stond maandag 21-12 om 19:00 droog en is daarna niet echt geladen, en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, het goedkoopste moment tot 19:00. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery ran empty on Monday 21-12 at 19:00 and has not really charged since, and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, the cheapest moment until 19:00. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery ran dry on Monday 21-12 at 19:00 and has not really charged since, and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, the cheapest moment until 19:00. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "na de vorige keer bijladen is hij niet echt geladen",
+        "nl": "07:01 – De accu kreeg maandag 21-12 om 19:30 een beetje lading en is daarna niet echt geladen, en het plan laadt de komende uren niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, het goedkoopste moment tot 19:00. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu kreeg maandag 21-12 om 19:30 een slokje en is daarna niet echt geladen, en het plan laadt de komende uren niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, het goedkoopste moment tot 19:00. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery got a little charge on Monday 21-12 at 19:30 and has not really charged since, and the plan does not charge in the coming hours. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, the cheapest moment until 19:00. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery got a little sip on Monday 21-12 at 19:30 and has not really charged since, and the plan does not charge in the coming hours. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, the cheapest moment until 19:00. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "het hele verhaal is minder dan een week geleden verteld",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Daarom laadt de app hem weer een beetje bij: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, het goedkoopste moment tot 19:00.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren niet. Tijd voor weer een slokje: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, het goedkoopste moment tot 19:00. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. So the app tops it up a little again: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, the cheapest moment until 19:00.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours. Time for another little sip: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, the cheapest moment until 19:00. 🔋"
+      },
+      {
+        "case": "het plan laadt niet meer, na het bericht dat hij erop wacht",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het plan laadt de komende uren toch niet. Daarom laadt de app hem een beetje bij, zodat hij niet verder zakt: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, zodra het kan. Uitzetten kan op tab Sturing.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het plan laadt de komende uren toch niet. Tijd voor een slokje, zodat hij niet verder zakt: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, zodra het kan. Liever niet? Uitzetten kan op tab Sturing. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours after all. So the app tops it up a little, to keep it from sinking further: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, as soon as it can. You can switch this off on the Steering tab.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan does not charge in the coming hours after all. Time for a little sip, to keep it from sinking further: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, as soon as it can. Not keen? You can switch this off on the Steering tab. 🔋"
+      },
+      {
+        "case": "het plan stelt het laden te lang uit",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00 en het laden uit het plan laat te lang op zich wachten. Daarom laadt de app hem weer een beetje bij: ± 0,5 kWh, dinsdag 22-12 van 13:15 tot 13:45, zodra het kan.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00 en het laden uit het plan laat te lang op zich wachten. Tijd voor weer een slokje: dinsdag 22-12 van 13:15 tot 13:45 krijgt hij ± 0,5 kWh, zodra het kan. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00 and the plan’s charge is too long in coming. So the app tops it up a little again: ± 0.5 kWh, Tuesday 22-12 from 13:15 to 13:45, as soon as it can.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00 and the plan’s charge is too long in coming. Time for another little sip: on Tuesday 22-12 from 13:15 to 13:45 it gets ± 0.5 kWh, as soon as it can. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "problem.empty_wait",
+    "texts": [
+      {
+        "case": "hij wacht op het plan",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00. Het plan laadt hem dinsdag 22-12 rond 12:15 uit het net. Daarom laadt de app hem nu niet apart bij. Gaat het laden niet door, dan doet de app dat alsnog.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00. Volgens het plan krijgt hij dinsdag 22-12 rond 12:15 een flinke teug uit het net, dus een slokje vooraf is niet nodig. Gaat dat niet door, dan krijgt hij het slokje alsnog. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00. The plan charges it from the grid on Tuesday 22-12 around 12:15. So the app does not top it up separately now. If that charge does not happen, the app will do it after all.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00. According to the plan it gets a good drink from the grid on Tuesday 22-12 around 12:15, so there is no need for a little sip before that. If that does not happen, it still gets its sip. 🔋"
+      },
+      {
+        "case": "de kleine lading stond al klaar",
+        "nl": "07:01 – De accu is al leeg sinds maandag 21-12 om 19:00. Het plan laadt hem dinsdag 22-12 rond 12:15 zelf uit het net. Daarom gaat het beetje bijladen van dinsdag 22-12 om 09:15 niet door. Gaat het laden niet door, dan laadt de app hem alsnog bij.",
+        "nlFun": "07:01 – De accu staat al droog sinds maandag 21-12 om 19:00. Volgens het plan krijgt hij dinsdag 22-12 rond 12:15 een flinke teug uit het net, dus het slokje van dinsdag 22-12 om 09:15 gaat niet door. Komt die teug er niet, dan krijgt hij het slokje alsnog. 🔋",
+        "en": "07:01 – The battery has been empty since Monday 21-12 at 19:00. The plan itself charges it from the grid on Tuesday 22-12 around 12:15. So the little top-up of Tuesday 22-12 at 09:15 is off. If that charge does not happen, the app still tops it up.",
+        "enFun": "07:01 – The battery has been running on empty since Monday 21-12 at 19:00. According to the plan it gets a good drink from the grid on Tuesday 22-12 around 12:15, so the little sip of Tuesday 22-12 at 09:15 is off. If that does not happen, it still gets its sip. 🔋"
+      }
+    ]
+  },
+  {
+    "id": "problem.empty_charge_nothing",
+    "texts": [
+      {
+        "nl": "03:31 – De lege accu kreeg de opdracht een beetje bij te laden, maar nam (bijna) niets op. De app is ermee gestopt en stuurt verder volgens het plan. Kijk in de app van de fabrikant of er een storing staat; deze app kan dat niet zien. Op zijn vroegst over 24 uur probeert de app het opnieuw.",
+        "nlFun": "03:31 – Let op: de lege accu kreeg de opdracht een beetje bij te laden, maar nam (bijna) niets op. De app is ermee gestopt en stuurt verder volgens het plan. Kijk jij even in de app van de fabrikant of er een storing staat? Deze app kan dat niet zien. Op z’n vroegst over 24 uur probeert de app het opnieuw. ⚠️",
+        "en": "03:31 – The empty battery was told to charge a little, but took in (almost) nothing. The app has stopped that and keeps steering by the plan. Check the manufacturer’s app for a fault; this app cannot see that. The app tries again in 24 hours at the earliest.",
+        "enFun": "03:31 – Heads up: the empty battery was told to charge a little, but took in (almost) nothing. The app has stopped that and keeps steering by the plan. Could you check the manufacturer’s app for a fault? This app cannot see that. The app tries again in 24 hours at the earliest. ⚠️"
+      }
+    ]
+  }
+]

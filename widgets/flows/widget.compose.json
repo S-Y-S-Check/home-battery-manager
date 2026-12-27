@@ -1,0 +1,72 @@
+{
+  "name": {
+    "en": "Energy flows",
+    "nl": "Energiestromen"
+  },
+  "height": 260,
+  "settings": [
+    {
+      "id": "plugs",
+      "type": "dropdown",
+      "title": {
+        "en": "Plugs shown",
+        "nl": "Stekkers tonen"
+      },
+      "value": "5",
+      "values": [
+        {
+          "id": "3",
+          "title": {
+            "en": "3 biggest",
+            "nl": "3 grootste"
+          }
+        },
+        {
+          "id": "5",
+          "title": {
+            "en": "5 biggest",
+            "nl": "5 grootste"
+          }
+        },
+        {
+          "id": "8",
+          "title": {
+            "en": "8 biggest",
+            "nl": "8 grootste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period",
+        "nl": "Periode"
+      },
+      "value": "now",
+      "values": [
+        {
+          "id": "now",
+          "title": {
+            "en": "Now (W)",
+            "nl": "Nu (W)"
+          }
+        },
+        {
+          "id": "today",
+          "title": {
+            "en": "Today so far (kWh)",
+            "nl": "Vandaag tot nu (kWh)"
+          }
+        }
+      ]
+    }
+  ],
+  "api": {
+    "getData": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

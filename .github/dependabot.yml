@@ -1,0 +1,48 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    # Once a month, and only versions that are out for a week: a bad one is
+    # mostly found by then.
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'chore'
+    open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint supports TypeScript < 6.1 only (npm ci fails with
+      # 7.x, run 49099493550); take a TypeScript major by hand once
+      # typescript-eslint allows it.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+    groups:
+      # vitest and its plugins pin each other's exact version, so they
+      # have to move in one PR. Listed first because the first matching
+      # group wins.
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    # Once a month, and only versions that are out for a week: a bad one is
+    # mostly found by then.
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'ci'
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']

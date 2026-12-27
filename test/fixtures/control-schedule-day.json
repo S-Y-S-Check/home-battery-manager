@@ -1,0 +1,28 @@
+{
+  "note": "A day schedule shaped like the one the battery held on 18-12-2026 (probably set by Sunpura AI): seven periods over the whole day, modes 0, 1 and 3, charge to 99 or 100 %, discharge to 10 %, 5 700 W from the grid in the Off-Peak periods; slots 8-16 off. NOT the literal strings (they were not kept): the times per period, the command of the modes, the 'H:M' spelling and the values of the slots that are off are made up. The other fields as read that day.",
+  "fields": {
+    "EnergyManagement": "1",
+    "ScheduledModeEnabled": "0",
+    "MeterSelector": "50",
+    "SystemMaxPowerLimit": "5700,5700,5700,5700",
+    "DeviceGridInputPowerLimit": "2400",
+    "PeakShavingConfig": "1:50",
+    "PeriodValidTimestamp": "2026-12-19 00:00:00",
+    "PowerControlPeriod1": "1,0:0,1:59,0,0,3,100,10",
+    "PowerControlPeriod2": "1,2:0,3:59,0,5700,1,100,10",
+    "PowerControlPeriod3": "1,4:0,6:59,0,0,3,100,10",
+    "PowerControlPeriod4": "1,7:0,9:59,0,0,0,99,10",
+    "PowerControlPeriod5": "1,10:0,16:59,0,0,3,99,10",
+    "PowerControlPeriod6": "1,17:0,22:59,0,0,0,99,10",
+    "PowerControlPeriod7": "1,23:0,23:59,0,5700,1,100,10",
+    "PowerControlPeriod8": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod9": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod10": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod11": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod12": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod13": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod14": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod15": "0,0:0,0:0,0,0,0,100,10",
+    "PowerControlPeriod16": "0,0:0,0:0,0,0,0,100,10"
+  }
+}

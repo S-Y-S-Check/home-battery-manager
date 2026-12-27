@@ -1,0 +1,794 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Energiestromen</title>
+    <style>
+      :root {
+        --c-self: #2e9b5f;
+        --c-charge: #2f6fdb;
+        --c-hold: #8c96a5;
+        --c-dis: #7b5cc9;
+        --c-cheap: #1e6e50;
+        --c-dear: #5b6573;
+        --c-bar: #b9c3cf;
+        --c-sun: #e8a317;
+        --c-now: #d2452f;
+        --c-text: var(--homey-text-color, #1d1d1f);
+        --c-light: var(--homey-text-color-light, #6e6e73);
+        --c-line: var(--homey-line-color, rgba(128, 128, 128, 0.25));
+      }
+      body {
+        margin: 0;
+        color: var(--c-text);
+        font-family: var(
+          --homey-font-family,
+          -apple-system,
+          system-ui,
+          sans-serif
+        );
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .title {
+        font-weight: var(--homey-font-weight-bold, 700);
+        font-size: var(--homey-font-size-default, 17px);
+      }
+      .sub {
+        color: var(--c-light);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .muted {
+        color: var(--c-light);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      svg text {
+        fill: var(--c-text);
+      }
+      .err {
+        color: var(--c-now);
+        font-size: var(--homey-font-size-small, 14px);
+      }
+      .line {
+        font-size: var(--homey-font-size-small, 14px);
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body class="homey-widget">
+    <div id="root"><p class="muted">Even geduld …</p></div>
+    <script type="text/javascript">
+      // 0.7.0: the clock of the Homey (HbmZone), an exact copy of
+      // settings/zone.js, written by scripts/copy-report.cjs.
+      // zone.js: start of the copy
+      /*
+       * HbmZone (0.7.0): the clock of the Homey.
+       *
+       * The page, the report and the widgets show days and hours. Those are the
+       * days and hours of the Homey, where the battery stands, not of the phone
+       * or laptop that looks at it: seen from New York the battery still charges
+       * at 02:00, and "today" is the day it is at home.
+       *
+       *   HbmZone.set(name)  the time zone the app gives with its answers
+       *                      (timeZone, as "Europe/Amsterdam"); true when the
+       *                      clock changed by it, so what was drawn is not right
+       *   HbmZone.date(...)  as new Date(...), but with the clock of the Homey:
+       *                      getHours, getDate, setHours, toLocaleString, ...
+       *
+       * So never new Date(ms).getHours() on a page, always
+       * HbmZone.date(ms).getHours(). A plain Date is right for what has no clock:
+       * getTime, toISOString, getUTC... and Date.now().
+       *
+       * A device in the zone of its Homey, and that is nearly every one, goes on
+       * with the Date of the browser. So does the page of an app that does not
+       * tell its zone, and a browser that does not know it.
+       *
+       * How it counts: the clock of a zone is that of UTC plus an offset, which
+       * changes twice a year. One Intl.DateTimeFormat gives the offset at the
+       * start of a day, once per day; making a formatter is slow and takes
+       * memory, so none is made twice. On the days the clock changes the answers
+       * are those of the browser: of an hour that comes twice the first one, and
+       * an hour that is skipped as if the clock had not changed yet.
+       *
+       * This file is the original; settings/index.html and every widget carry an
+       * exact copy inside their script. After a change: Prettier, then
+       * "node scripts/copy-report.cjs". Plain ES5 for old web views.
+       */
+      (function (root) {
+        'use strict';
+        var DAY = 86400000;
+        var MIN = 60000;
+        var BAD = 'Invalid Date'; // as the browser says it
+
+        var given = null; // the name last given
+        var from = null; // the offset of this device then: did it travel since?
+        var zone = null; // the zone to count in; null: the clock of this device
+        var clock = null; // its one formatter
+        var starts = {}; // per day of UTC: the offset at its start
+        var turns = {}; // the days the clock changes: when
+        var texts = {}; // the formatters of toLocaleString, by what was asked
+
+        function set(name) {
+          var here = new Date().getTimezoneOffset();
+          if (!name || (name === given && here === from)) return false;
+          var was = zone;
+          given = name;
+          from = here;
+          zone = null;
+          starts = {};
+          turns = {};
+          texts = {};
+          try {
+            clock = new Intl.DateTimeFormat('en-US', {
+              timeZone: name,
+              hour12: false,
+              year: 'numeric',
+              month: 'numeric',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: 'numeric',
+              second: 'numeric',
+            });
+            ask(0);
+            var own = new Intl.DateTimeFormat().resolvedOptions().timeZone;
+            if (own !== name && own !== clock.resolvedOptions().timeZone)
+              zone = name;
+          } catch (e) {
+            void e; // a zone this browser does not know: its own clock
+          }
+          return zone !== was;
+        }
+
+        // How far the clock is ahead of UTC at a moment, in ms.
+        function ask(ms) {
+          var p = {};
+          clock.formatToParts(ms).forEach(function (x) {
+            p[x.type] = Number(x.value);
+          });
+          // Some browsers write midnight as 24:00.
+          return (
+            Date.UTC(
+              p.year,
+              p.month - 1,
+              p.day,
+              p.hour % 24,
+              p.minute,
+              p.second
+            ) -
+            Math.floor(ms / 1000) * 1000
+          );
+        }
+        function atStart(day) {
+          if (starts[day] === undefined) starts[day] = ask(day * DAY);
+          return starts[day];
+        }
+        function offset(ms) {
+          if (isNaN(ms)) return NaN;
+          var day = Math.floor(ms / DAY);
+          var a = atStart(day);
+          var b = atStart(day + 1);
+          if (a === b) return a;
+          // The clock changes on this day: at which minute?
+          if (turns[day] === undefined) {
+            var lo = 0;
+            var hi = DAY / MIN;
+            while (hi - lo > 1) {
+              var mid = (lo + hi) >> 1;
+              if (ask(day * DAY + mid * MIN) === a) lo = mid;
+              else hi = mid;
+            }
+            turns[day] = day * DAY + hi * MIN;
+          }
+          return ms < turns[day] ? a : b;
+        }
+        // The moment at which the clock shows w (its time, read as UTC).
+        function moment(w) {
+          var a = offset(w - DAY);
+          var b = offset(w + DAY);
+          if (a === b || offset(w - a) === a) return w - a;
+          return offset(w - b) === b ? w - b : w - a;
+        }
+
+        // The date: t is the moment, w what the clock shows then, read as UTC.
+        function Zoned(ms) {
+          put(this, ms);
+        }
+        function put(d, ms) {
+          d.t = ms;
+          d.w = new Date(ms + offset(ms));
+          return ms;
+        }
+        var P = Zoned.prototype;
+        [
+          'FullYear',
+          'Month',
+          'Date',
+          'Day',
+          'Hours',
+          'Minutes',
+          'Seconds',
+          'Milliseconds',
+        ].forEach(function (f) {
+          P['get' + f] = function () {
+            return this.w['getUTC' + f]();
+          };
+          P['getUTC' + f] = function () {
+            return new Date(this.t)['getUTC' + f]();
+          };
+          if (f === 'Day') return;
+          P['set' + f] = function () {
+            var w = new Date(this.w.getTime());
+            return put(this, moment(w['setUTC' + f].apply(w, arguments)));
+          };
+          P['setUTC' + f] = function () {
+            var t = new Date(this.t);
+            return put(this, t['setUTC' + f].apply(t, arguments));
+          };
+        });
+        P.getTime = P.valueOf = function () {
+          return this.t;
+        };
+        P.setTime = function (ms) {
+          return put(this, new Date(ms).getTime());
+        };
+        P.getTimezoneOffset = function () {
+          return -offset(this.t) / MIN;
+        };
+        ['toISOString', 'toJSON', 'toUTCString'].forEach(function (f) {
+          P[f] = function () {
+            return new Date(this.t)[f]();
+          };
+        });
+        // "Thu Dec 24 2026", "23:50:00", and the two together.
+        P.toDateString = function () {
+          var p = this.w.toUTCString().split(/[ ,]+/);
+          return isNaN(this.t) ? BAD : [p[0], p[2], p[1], p[3]].join(' ');
+        };
+        P.toTimeString = function () {
+          return isNaN(this.t) ? BAD : this.w.toUTCString().split(' ')[4];
+        };
+        P.toString = function () {
+          return isNaN(this.t)
+            ? BAD
+            : this.toDateString() + ' ' + this.toTimeString();
+        };
+        // As the browser writes them: when none of the first is asked for, all
+        // of the second.
+        var DAYS = ['year', 'month', 'day'];
+        var HOURS = ['hour', 'minute', 'second'];
+        var ANY_DAY = /^(weekday|year|month|day|dateStyle)$/;
+        var ANY_HOUR =
+          /^(dayPeriod|hour|minute|second|fractionalSecondDigits|timeStyle)$/;
+        [
+          ['toLocaleString', [ANY_DAY, ANY_HOUR], DAYS.concat(HOURS)],
+          ['toLocaleDateString', [ANY_DAY], DAYS],
+          ['toLocaleTimeString', [ANY_HOUR], HOURS],
+        ].forEach(function (x) {
+          P[x[0]] = function (lang, opts) {
+            if (isNaN(this.t)) return BAD;
+            var key = x[0] + JSON.stringify([lang, opts]);
+            if (!texts[key]) {
+              var o = { timeZone: zone };
+              var some = false;
+              Object.keys(opts || {}).forEach(function (k) {
+                if (opts[k] === undefined) return;
+                o[k] = opts[k];
+                x[1].forEach(function (any) {
+                  some = some || any.test(k);
+                });
+              });
+              if (!some)
+                x[2].forEach(function (k) {
+                  o[k] = 'numeric';
+                });
+              texts[key] = new Intl.DateTimeFormat(lang, o);
+            }
+            return texts[key].format(this.t);
+          };
+        });
+
+        // As new Date(): now, a moment (ms, a text, a date), or a year, a month
+        // from 0, a day, hours, ... on the clock.
+        function date(a, b, c, d, e, f, g) {
+          var n = arguments.length;
+          var here = zone === null;
+          if (n === 0) return here ? new Date() : new Zoned(Date.now());
+          if (n === 1)
+            return here ? new Date(a) : new Zoned(new Date(a).getTime());
+          if (n === 2) c = 1;
+          return here
+            ? new Date(a, b, c, d || 0, e || 0, f || 0, g || 0)
+            : new Zoned(
+                moment(Date.UTC(a, b, c, d || 0, e || 0, f || 0, g || 0))
+              );
+        }
+
+        root.HbmZone = {
+          set: set,
+          date: date,
+          // The zone it counts in; null: the clock of this device is used.
+          name: function () {
+            return zone;
+          },
+        };
+      })(globalThis);
+      // zone.js: end of the copy
+
+      var SVGNS = 'http://www.w3.org/2000/svg';
+      function sv(tag, attrs, text) {
+        var n = document.createElementNS(SVGNS, tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          n.setAttribute(k, String(attrs[k]));
+        });
+        if (text !== undefined) n.textContent = text;
+        return n;
+      }
+      // 0.4.29: no line ends with a loose "€" or a loose unit, as
+      // keepUnits on the settings page. The same lines in every widget: the
+      // pages cannot share a file.
+      var NBSP = String.fromCharCode(160);
+      function keep(text) {
+        return String(text)
+          .replace(
+            /(\d) (%|W|kW|kWh|Wh|°C|A|min|u|uur|dag|dagen|day|days|€\/kWh)(?![\w])/g,
+            '$1' + NBSP + '$2'
+          )
+          .replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NBSP)
+          .replace(/€ ([+−-]?\d)/g, '€' + NBSP + '$1')
+          .replace(/([+−±≈]) (?=[€\d])/g, '$1' + NBSP);
+      }
+      function el(tag, text, cls) {
+        var n = document.createElement(tag);
+        if (text !== undefined && text !== null) n.textContent = keep(text);
+        if (cls) n.className = cls;
+        return n;
+      }
+      // 0.4.27: Dutch or English, as Homey shows the app. Both texts
+      // are in this page, so a missing translation never gives an empty
+      // widget; numbers get a comma in Dutch and a point in English.
+      var LANG = 'nl';
+      function pickLang(Homey) {
+        try {
+          var x = Homey.__({ en: 'en', nl: 'nl' });
+          if (x === 'en' || x === 'nl') return x;
+        } catch (e) {
+          // no translations here: the language of the phone, below
+        }
+        var own = (window.navigator && window.navigator.language) || 'nl';
+        return /^nl/i.test(own) ? 'nl' : 'en';
+      }
+      function tr(dutch, english) {
+        return LANG === 'en' ? english : dutch;
+      }
+      function nl(v, d) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        var p = v.toFixed(d).split('.');
+        // 0.7.0: "1.121,5" in Dutch, "1,121.5" in English.
+        p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, LANG === 'en' ? ',' : '.');
+        return p.join(LANG === 'en' ? '.' : ',');
+      }
+      // 0.6.9: the sign before the euro, as the page ("−€ 0,12").
+      function eur(v, d) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        var text = nl(Math.abs(v), d === undefined ? 2 : d);
+        return (v < 0 && /[1-9]/.test(text) ? '−' : '') + '€ ' + text;
+      }
+      function watt(v) {
+        if (typeof v !== 'number' || !isFinite(v)) return '–';
+        return Math.abs(v) >= 1000
+          ? nl(v / 1000, 1) + ' kW'
+          : nl(Math.round(v), 0) + ' W';
+      }
+      function hhmm(ms) {
+        var d = HbmZone.date(ms);
+        return (
+          (d.getHours() < 10 ? '0' : '') +
+          d.getHours() +
+          ':' +
+          (d.getMinutes() < 10 ? '0' : '') +
+          d.getMinutes()
+        );
+      }
+      var ACT = {
+        s: ['var(--c-self)', 'zelfconsumptie'],
+        c: ['var(--c-charge)', 'laden uit het net'],
+        h: ['var(--c-hold)', 'bewaren'],
+        r: ['var(--c-hold)', 'noodstroomreserve'],
+        d: ['var(--c-dis)', 'ontladen'],
+      };
+      // 0.4.8 (owner, 12-12: the bottom of some widgets fell off): the
+      // widget is made ready first, then its height follows what is drawn,
+      // again whenever the content changes size.
+      var lastH = 0;
+      function fit(Homey) {
+        var h = Math.ceil(
+          document.documentElement.getBoundingClientRect().height
+        );
+        if (!h || Math.abs(h - lastH) < 2) return;
+        lastH = h;
+        try {
+          var p = Homey.setHeight(h);
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {
+          // an older Homey: the height of widget.compose.json stays
+        }
+      }
+      function start(Homey, render, everyMs, skeleton) {
+        var root = document.getElementById('root');
+        LANG = pickLang(Homey);
+        root.innerHTML = '';
+        root.appendChild(el('p', tr('Even geduld …', 'Loading…'), 'muted'));
+        Homey.ready();
+        var settings = Homey.getSettings() || {};
+        // 0.4.8: the labels at once, the numbers when they come.
+        if (skeleton) {
+          root.innerHTML = '';
+          render(root, {}, settings);
+        }
+        fit(Homey);
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            fit(Homey);
+          }).observe(document.body);
+        }
+        // P20: no data: why and where to look, in words; the app's own
+        // text only as the tooltip.
+        function noData(raw) {
+          var p = el(
+            'p',
+            tr(
+              'Nog geen gegevens. Open de app-instellingen, tab Vandaag, voor wat er nog nodig is.',
+              'No data yet. Open the app settings, the Today tab, to see what is still needed.'
+            ),
+            'err'
+          );
+          p.setAttribute('title', String(raw));
+          root.appendChild(p);
+        }
+        function load() {
+          Homey.api('GET', '/?lang=' + LANG)
+            .then(function (data) {
+              HbmZone.set(data && data.timeZone);
+              root.innerHTML = '';
+              if (data && data.error) {
+                noData(data.error);
+              } else {
+                render(root, data || {}, settings);
+              }
+            })
+            .catch(function (err) {
+              root.innerHTML = '';
+              noData(err && err.message ? err.message : err);
+            })
+            .then(function () {
+              fit(Homey);
+              setTimeout(function () {
+                fit(Homey);
+              }, 300);
+            });
+        }
+        load();
+        setInterval(load, everyMs);
+      }
+
+      // Where the power comes from (left) and where it goes (right), now;
+      // the width of a band is its power (0.4.8).
+      // Per source the name in Dutch and in English (0.4.27), and its colour.
+      var SRC = {
+        sun: ['Zon dak', 'Sun (roof)', 'var(--c-sun)'],
+        sunDc: ['Zon op accu', 'Sun (battery)', 'var(--c-sun)'],
+        grid: ['Net', 'Grid', 'var(--c-dear)'],
+        battery: ['Accu', 'Battery', 'var(--c-self)'],
+      };
+      var DST = {
+        battery: ['Accu (laden)', 'Battery (charging)'],
+        own: ['Accu (eigen verbruik)', 'Battery (own use)'],
+        grid: ['Net (terug)', 'Grid (export)'],
+      };
+      function dstName(k, anyPlug, passes) {
+        if (k.indexOf('house:') === 0)
+          return k.length > 24 ? k.slice(6, 22) + '…' : k.slice(6);
+        if (k === 'house')
+          return anyPlug
+            ? tr('Rest van het huis', 'Rest of the house')
+            : tr('Huis', 'House');
+        // 0.6.7: the cells take nothing: the sun of its panels goes on.
+        if (k === 'battery' && passes)
+          return tr('Accu (geeft door)', 'Battery (passing on)');
+        return DST[k] ? tr(DST[k][0], DST[k][1]) : k;
+      }
+      function render(root, d, s) {
+        var head = el('div', null, 'head');
+        head.appendChild(
+          el('div', tr('Energiestromen', 'Energy flows'), 'title')
+        );
+        // 0.4.15: "nu" (W) or "vandaag" (Wh → kWh labels).
+        var today = !!(s && s.period === 'today');
+        var src = today ? d.todayFlows || [] : d.flows || [];
+        var amount = function (v) {
+          return today ? nl(v / 1000, v >= 10000 ? 1 : 2) + ' kWh' : watt(v);
+        };
+        head.appendChild(
+          el('div', today ? tr('vandaag', 'today') : tr('nu', 'now'), 'sub')
+        );
+        root.appendChild(head);
+        // 0.4.10: the N biggest plugs (setting), the others into the rest.
+        var keep = Number((s && s.plugs) || 5);
+        var byPlug = {};
+        src.forEach(function (f) {
+          if (f.to.indexOf('house:') === 0)
+            byPlug[f.to] = (byPlug[f.to] || 0) + f.w;
+        });
+        var top = Object.keys(byPlug)
+          .sort(function (a, b) {
+            return byPlug[b] - byPlug[a];
+          })
+          .slice(0, keep);
+        var merged = {};
+        src.forEach(function (f) {
+          var to =
+            f.to.indexOf('house:') === 0 && top.indexOf(f.to) < 0
+              ? 'house'
+              : f.to;
+          var k = f.from + '>' + to;
+          if (!merged[k]) merged[k] = { from: f.from, to: to, w: 0 };
+          merged[k].w += f.w;
+        });
+        var flows = Object.keys(merged).map(function (k) {
+          return merged[k];
+        });
+        var total = flows.reduce(function (s, f) {
+          return s + f.w;
+        }, 0);
+        if (total < 10) {
+          root.appendChild(
+            el(
+              'p',
+              today
+                ? tr(
+                    'Vandaag nog (bijna) niets gemeten.',
+                    '(Almost) nothing measured today yet.'
+                  )
+                : d.at
+                  ? tr(
+                      'Er stroomt nu (bijna) niets.',
+                      '(Almost) no power flows now.'
+                    )
+                  : tr('Nog geen meting.', 'No reading yet.'),
+              'muted'
+            )
+          );
+          return;
+        }
+        var W = 320,
+          X0 = 86,
+          X1 = 201, // 0.4.29 (was 206): room for "Accu (eigen verbruik)"
+          NW = 10,
+          GAP = 6;
+        var srcOrder = ['sun', 'sunDc', 'grid', 'battery'];
+        var plugKeys = [];
+        flows.forEach(function (f) {
+          if (f.to.indexOf('house:') === 0 && plugKeys.indexOf(f.to) < 0)
+            plugKeys.push(f.to);
+        });
+        var dstOrder = plugKeys.concat(['house', 'battery', 'own', 'grid']);
+        var sum = function (key, side) {
+          return flows
+            .filter(function (f) {
+              return f[side] === key;
+            })
+            .reduce(function (s, f) {
+              return s + f.w;
+            }, 0);
+        };
+        var srcs = srcOrder.filter(function (k) {
+          return sum(k, 'from') > 0;
+        });
+        var dsts = dstOrder.filter(function (k) {
+          return sum(k, 'to') > 0;
+        });
+        // One scale for both sides; every node gets at least MIN pixels for
+        // its label (a band of 7 W stays thin, its label readable).
+        var MIN = 26;
+        // 0.4.11 (owner, 12-12: 8 plugs gave hairlines): the drawing grows
+        // with the number of nodes, so the labels never eat all the room
+        // and at least 100 px are left for the bands themselves.
+        var nodes = Math.max(srcs.length, dsts.length);
+        var H = Math.max(220, nodes * MIN + (nodes - 1) * GAP + 100);
+        var fit = function (keys, side) {
+          var vals = keys.map(function (k) {
+            return sum(k, side);
+          });
+          var room = H - GAP * Math.max(0, keys.length - 1);
+          var sc = room / total;
+          for (var pass = 0; pass < 3; pass++) {
+            var small = vals.filter(function (v) {
+              return v * sc < MIN;
+            }).length;
+            var big = vals
+              .filter(function (v) {
+                return v * sc >= MIN;
+              })
+              .reduce(function (x, v) {
+                return x + v;
+              }, 0);
+            if (!big) break;
+            sc = Math.max(0.0001, (room - MIN * small) / big);
+          }
+          return sc;
+        };
+        var scale = Math.min(fit(srcs, 'from'), fit(dsts, 'to'));
+        var svg = sv('svg', {
+          viewBox: '0 0 ' + W + ' ' + (H + 4),
+          role: 'img',
+          'aria-label': tr('energiestromen', 'energy flows'),
+        });
+        var y = 2,
+          sy = {},
+          dy = {};
+        srcs.forEach(function (k) {
+          var h = sum(k, 'from') * scale;
+          var slot = Math.max(h, MIN);
+          var top = y + (slot - h) / 2;
+          sy[k] = top;
+          svg.appendChild(
+            sv('rect', {
+              x: X0 - NW,
+              y: top,
+              width: NW,
+              height: Math.max(2, h),
+              fill: SRC[k][2],
+            })
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: X0 - NW - 4,
+                y: y + slot / 2 - 2,
+                'font-size': 11,
+                'text-anchor': 'end',
+              },
+              tr(SRC[k][0], SRC[k][1])
+            )
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: X0 - NW - 4,
+                y: y + slot / 2 + 10,
+                'font-size': 10,
+                'text-anchor': 'end',
+                opacity: 0.7,
+              },
+              amount(sum(k, 'from'))
+            )
+          );
+          y += slot + GAP;
+        });
+        var yl = y;
+        y = 2;
+        dsts.forEach(function (k) {
+          var h = sum(k, 'to') * scale;
+          var slot = Math.max(h, MIN);
+          var top = y + (slot - h) / 2;
+          dy[k] = top;
+          svg.appendChild(
+            sv('rect', {
+              x: X1,
+              y: top,
+              width: NW,
+              height: Math.max(2, h),
+              fill: 'var(--c-hold)',
+            })
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              { x: X1 + NW + 4, y: y + slot / 2 - 2, 'font-size': 11 },
+              dstName(k, plugKeys.length > 0, !today && d.passes === true)
+            )
+          );
+          svg.appendChild(
+            sv(
+              'text',
+              {
+                x: X1 + NW + 4,
+                y: y + slot / 2 + 10,
+                'font-size': 10,
+                opacity: 0.7,
+              },
+              amount(sum(k, 'to'))
+            )
+          );
+          y += slot + GAP;
+        });
+        svg.setAttribute(
+          'viewBox',
+          '0 0 ' + W + ' ' + Math.ceil(Math.max(H + 4, yl, y))
+        );
+        flows.forEach(function (f) {
+          var h = f.w * scale;
+          var y0 = sy[f.from],
+            y1 = dy[f.to];
+          sy[f.from] += h;
+          dy[f.to] += h;
+          var xm = (X0 + X1) / 2;
+          var dpath =
+            'M' +
+            X0 +
+            ',' +
+            y0 +
+            ' C' +
+            xm +
+            ',' +
+            y0 +
+            ' ' +
+            xm +
+            ',' +
+            y1 +
+            ' ' +
+            X1 +
+            ',' +
+            y1 +
+            ' L' +
+            X1 +
+            ',' +
+            (y1 + h) +
+            ' C' +
+            xm +
+            ',' +
+            (y1 + h) +
+            ' ' +
+            xm +
+            ',' +
+            (y0 + h) +
+            ' ' +
+            X0 +
+            ',' +
+            (y0 + h) +
+            ' Z';
+          svg.appendChild(
+            sv('path', { d: dpath, fill: SRC[f.from][2], opacity: 0.45 })
+          );
+        });
+        root.appendChild(svg);
+        root.appendChild(
+          el(
+            'div',
+            (today
+              ? tr(
+                  'Breedte = energie vandaag (tot het laatste hele kwartier). ',
+                  'Width = energy today (up to the last full 15 minutes). '
+                )
+              : tr('Breedte = vermogen nu. ', 'Width = power now. ')) +
+              (d.modeText || ''),
+            'line muted'
+          )
+        );
+      }
+      function onHomeyReady(Homey) {
+        start(Homey, render, 15000);
+      }
+    </script>
+  </body>
+</html>

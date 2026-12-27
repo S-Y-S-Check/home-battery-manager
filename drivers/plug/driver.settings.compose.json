@@ -1,0 +1,87 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding"
+    },
+    "children": [
+      {
+        "id": "route",
+        "type": "dropdown",
+        "value": "battery",
+        "label": {
+          "en": "Connection",
+          "nl": "Verbinding"
+        },
+        "values": [
+          {
+            "id": "battery",
+            "label": {
+              "en": "Through the home battery (recommended)",
+              "nl": "Via de thuisaccu (aanbevolen)"
+            }
+          },
+          {
+            "id": "direct",
+            "label": { "en": "Directly", "nl": "Rechtstreeks" }
+          }
+        ],
+        "hint": {
+          "en": "Through the home battery: the plug is set to “tcp” in the manufacturer's app and the app reads what the battery passes on. Directly: the plug is set to “http” and the app reads it over your home network, with voltage, current and energy as well. The app first checks that this plug answers. Safety: on “http” the plug asks for no password, so any device on your home network can then read and switch it. The battery gets no new values from the plug in that setting. Going back: first set the plug to “tcp” and pair it with the battery again if needed; only then choose “Through the home battery” here. Voltage, current and energy then disappear from this device.",
+          "nl": "Via de thuisaccu: de stekker staat in de app van de fabrikant op “tcp” en de app leest wat de accu doorgeeft. Rechtstreeks: de stekker staat op “http” en de app leest hem over je thuisnetwerk, ook met spanning, stroom en energie. De app kijkt eerst of deze stekker antwoordt. Veiligheid: op “http” vraagt de stekker geen wachtwoord, dus elk apparaat op je thuisnetwerk kan hem dan uitlezen en schakelen. De accu krijgt in die stand geen nieuwe waarden van de stekker. Wil je terug: zet de stekker eerst op “tcp” en koppel hem zo nodig opnieuw aan de accu; kies hier pas daarna “Via de thuisaccu”. Spanning, stroom en energie verdwijnen dan weer van dit apparaat."
+        }
+      },
+      {
+        "id": "host",
+        "type": "text",
+        "value": "",
+        "label": {
+          "en": "IP address (only for “directly”)",
+          "nl": "IP-adres (alleen bij “rechtstreeks”)"
+        },
+        "hint": {
+          "en": "Leave this empty: the app looks for the plug on your home network by its serial number, even when it gets another address. Not found? Then enter the address your router shows, for example 192.168.1.20.",
+          "nl": "Laat dit leeg: de app vindt de stekker op je thuisnetwerk via zijn serienummer, ook als hij een ander adres krijgt. Niet gevonden? Vul dan het adres in dat je router toont, bijvoorbeeld 192.168.1.20."
+        }
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "value": 80,
+        "min": 1,
+        "max": 65535,
+        "label": {
+          "en": "Port (only for “directly”)",
+          "nl": "Poort (alleen bij “rechtstreeks”)"
+        },
+        "hint": {
+          "en": "Usually 80.",
+          "nl": "Meestal 80."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Switching",
+      "nl": "Schakelen"
+    },
+    "children": [
+      {
+        "id": "switchable",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Switching from Homey",
+          "nl": "Schakelen vanuit Homey"
+        },
+        "hint": {
+          "en": "Off by default, because switching the plug off cuts the power to everything behind it, even if you tap the tile by accident or a flow turns everything off. When on, this device gets an on/off button. Only you and your own flows use it; the plan and the guards of this app never switch the plug. Works only with the connection “directly”. Turning it off again breaks flows that use the button.",
+          "nl": "Staat standaard uit, want met de stekker gaat alles uit wat erachter zit, ook als je per ongeluk op de tegel tikt of een flow alles uitzet. Zet je dit aan, dan krijgt dit apparaat een aan/uit-knop. Alleen jij en je eigen flows gebruiken die; het plan en de bewaking van deze app schakelen de stekker nooit. Werkt alleen met de verbinding “rechtstreeks”. Zet je het weer uit, dan werken flows met die knop niet meer."
+        }
+      }
+    ]
+  }
+]

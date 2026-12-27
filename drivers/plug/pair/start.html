@@ -1,0 +1,27 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.plug.start.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.plug.start.intro"></p>
+</header>
+
+<button
+  id="btn-battery"
+  class="homey-button-primary-full"
+  data-i18n="pair.plug.start.battery"
+></button>
+<p class="homey-subtitle" data-i18n="pair.plug.start.battery_note"></p>
+<button
+  id="btn-direct"
+  class="homey-button-secondary-full"
+  data-i18n="pair.plug.start.direct"
+></button>
+<p class="homey-subtitle" data-i18n="pair.plug.start.direct_note"></p>
+
+<script type="application/javascript">
+  document.getElementById('btn-battery').addEventListener('click', () => {
+    Homey.showView('choose_plug');
+  });
+
+  document.getElementById('btn-direct').addEventListener('click', () => {
+    Homey.showView('choose_direct');
+  });
+</script>

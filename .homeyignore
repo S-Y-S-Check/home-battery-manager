@@ -1,0 +1,17 @@
+/.github
+/docs
+/test
+/scripts
+/coverage
+README.md
+README.nl.md
+CHANGELOG.md
+CHANGELOG.nl.md
+AGENTS.md
+tsconfig.json
+vitest.config.mts
+eslint.config.mjs
+.prettierrc.json
+.prettierignore
+tsconfig.test.json
+CONTRIBUTING.md

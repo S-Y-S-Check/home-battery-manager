@@ -1,0 +1,454 @@
+{
+  "advice.good_moment": [
+    {
+      "case": "",
+      "nl": "Goed moment voor Vaatwasser: nu starten kost ± € 0,28 per beurt (klaar ± 14:45). Op het duurste moment van de komende uren is dat € 0,41.",
+      "nlFun": "Vaatwasser, je moment is daar! Nu starten kost ± € 0,28 per beurt (klaar ± 14:45); op het duurste moment van de komende uren ben je € 0,41 kwijt. ⏰",
+      "en": "Good moment for Vaatwasser: starting now costs ± € 0.28 per run (done ± 14:45). At the most expensive moment of the coming hours that is € 0.41.",
+      "enFun": "Vaatwasser, this is your moment! Starting now costs ± € 0.28 per run (done ± 14:45); at the most expensive moment of the coming hours it sets you back € 0.41. ⏰"
+    }
+  ],
+  "advice.good_moment_short": [
+    {
+      "case": "",
+      "nl": "Nu is een goed moment om Vaatwasser te starten.",
+      "nlFun": "Vaatwasser, je moment is daar! De komende uren wordt het niet goedkoper dan nu. ⏰",
+      "en": "Now is a good moment to start Vaatwasser.",
+      "enFun": "Vaatwasser, this is your moment! It will not get any cheaper than now in the coming hours. ⏰"
+    }
+  ],
+  "done.run": [
+    {
+      "case": "",
+      "nl": "Wasmachine is klaar. Hij draaide 1 u 32 min en gebruikte 1,25 kWh.",
+      "nlFun": "Ping! Wasmachine is klaar: 1 u 32 min gedraaid op 1,25 kWh. ✅",
+      "en": "Wasmachine is done. It ran for 1 h 32 min and used 1.25 kWh.",
+      "enFun": "Ping! Wasmachine is done: 1 h 32 min of hard work on 1.25 kWh. ✅"
+    },
+    {
+      "case": "korter dan een uur",
+      "nl": "Wasmachine is klaar. Hij draaide 48 min en gebruikte 1,25 kWh.",
+      "nlFun": "Ping! Wasmachine is klaar: 48 min gedraaid op 1,25 kWh. ✅",
+      "en": "Wasmachine is done. It ran for 48 min and used 1.25 kWh.",
+      "enFun": "Ping! Wasmachine is done: 48 min of hard work on 1.25 kWh. ✅"
+    }
+  ],
+  "group.cap": [
+    {
+      "case": "",
+      "nl": "18:20 – De accu laadt nu met hooguit 1.100 W, want de groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu en Waterkoker. De apparaten gaan gewoon door.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu en Waterkoker. De accu maakt plaats en laadt nu met hooguit 1.100 W; de apparaten gaan gewoon door. ⚠️",
+      "en": "18:20 – The battery now charges at no more than 1,100 W, because the battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery and Waterkoker. The appliances simply carry on.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery and Waterkoker. The battery makes room and now charges at no more than 1,100 W; the appliances simply carry on. ⚠️"
+    },
+    {
+      "case": "er is helemaal geen ruimte: de accu stopt",
+      "nl": "18:20 – De accu stopt met laden, want de groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu en Waterkoker. De apparaten gaan gewoon door.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu en Waterkoker. De accu maakt plaats en stopt met laden; de apparaten gaan gewoon door. ⚠️",
+      "en": "18:20 – The battery stops charging, because the battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery and Waterkoker. The appliances simply carry on.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery and Waterkoker. The battery makes room and stops charging; the appliances simply carry on. ⚠️"
+    },
+    {
+      "case": "meer apparaten",
+      "nl": "18:20 – De accu laadt nu met hooguit 1.100 W, want de groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu, Waterkoker en Oven. De apparaten gaan gewoon door.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu, Waterkoker en Oven. De accu maakt plaats en laadt nu met hooguit 1.100 W; de apparaten gaan gewoon door. ⚠️",
+      "en": "18:20 – The battery now charges at no more than 1,100 W, because the battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery, Waterkoker and Oven. The appliances simply carry on.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery, Waterkoker and Oven. The battery makes room and now charges at no more than 1,100 W; the appliances simply carry on. ⚠️"
+    },
+    {
+      "case": "geen groot apparaat bekend",
+      "nl": "18:20 – De accu laadt nu met hooguit 1.100 W, want de groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu. De apparaten gaan gewoon door.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu. De accu maakt plaats en laadt nu met hooguit 1.100 W; de apparaten gaan gewoon door. ⚠️",
+      "en": "18:20 – The battery now charges at no more than 1,100 W, because the battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery. The appliances simply carry on.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery. The battery makes room and now charges at no more than 1,100 W; the appliances simply carry on. ⚠️"
+    },
+    {
+      "case": "een stekker geeft geen meting",
+      "nl": "18:20 – De accu laadt nu met hooguit 1.100 W, want de groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu en Waterkoker. Van Wasdroger is er nu geen meting (laatst 2.100 W). De apparaten gaan gewoon door.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu en Waterkoker. Van Wasdroger is er nu geen meting (laatst 2.100 W). De accu maakt plaats en laadt nu met hooguit 1.100 W; de apparaten gaan gewoon door. ⚠️",
+      "en": "18:20 – The battery now charges at no more than 1,100 W, because the battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery and Waterkoker. There is no reading from Wasdroger now (last 2,100 W). The appliances simply carry on.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery and Waterkoker. There is no reading from Wasdroger now (last 2,100 W). The battery makes room and now charges at no more than 1,100 W; the appliances simply carry on. ⚠️"
+    },
+    {
+      "case": "het afremmen lukte niet meteen: dit ene bericht in plaats van group.cap + group.cap_failed achter elkaar",
+      "nl": "18:20 – De groep van de accu in de meterkast trekt 16,4 A (grens 16 A). Dat komt vooral door de accu en Waterkoker. De app vroeg de accu om met hooguit 1.100 W te laden, maar dat lukte niet. De app probeert het elke minuut opnieuw; kijk ook in de app van de fabrikant.",
+      "nlFun": "18:20 – Even te veel op één groep: 16,4 A (grens 16 A), vooral door de accu en Waterkoker. De accu moet terug naar hooguit 1.100 W, maar laat zich nog niet afremmen. De app houdt vol en probeert het elke minuut opnieuw; kijk ook even in de app van de fabrikant. ⚠️",
+      "en": "18:20 – The battery’s circuit in the fuse box draws 16.4 A (limit 16 A). That is mainly the battery and Waterkoker. The app asked the battery to charge at no more than 1,100 W, but that failed. The app tries again every minute; also check the manufacturer’s app.",
+      "enFun": "18:20 – A bit too much on one circuit: 16.4 A (limit 16 A), mainly the battery and Waterkoker. The battery should slow down to 1,100 W at most, but will not hit the brakes yet. The app does not give up and tries again every minute; have a look in the manufacturer’s app too. ⚠️"
+    }
+  ],
+  "group.not_following": [
+    {
+      "case": "",
+      "nl": "18:24 – Let op: de accu laadt door, terwijl de app om hooguit 1.100 W vroeg. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu en Waterkoker. De app vraagt het steeds opnieuw. Kijk ook in de app van de fabrikant.",
+      "nlFun": "18:24 – Let op: de accu laadt door, terwijl de app om hooguit 1.100 W vroeg. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu en Waterkoker. De app blijft het netjes vragen; kijk jij ook even in de app van de fabrikant? ⚠️",
+      "en": "18:24 – Please note: the battery keeps charging, while the app asked it for no more than 1,100 W. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery and Waterkoker. The app keeps asking. Also check the manufacturer’s app.",
+      "enFun": "18:24 – Heads up: the battery keeps charging, while the app asked it for no more than 1,100 W. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery and Waterkoker. The app keeps asking politely; could you have a look in the manufacturer’s app too? ⚠️"
+    },
+    {
+      "case": "de app vroeg om te stoppen",
+      "nl": "18:24 – Let op: de accu laadt door, terwijl de app vroeg om te stoppen. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu en Waterkoker. De app vraagt het steeds opnieuw. Kijk ook in de app van de fabrikant.",
+      "nlFun": "18:24 – Let op: de accu laadt door, terwijl de app vroeg om te stoppen. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu en Waterkoker. De app blijft het netjes vragen; kijk jij ook even in de app van de fabrikant? ⚠️",
+      "en": "18:24 – Please note: the battery keeps charging, while the app asked it to stop. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery and Waterkoker. The app keeps asking. Also check the manufacturer’s app.",
+      "enFun": "18:24 – Heads up: the battery keeps charging, while the app asked it to stop. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery and Waterkoker. The app keeps asking politely; could you have a look in the manufacturer’s app too? ⚠️"
+    },
+    {
+      "case": "geen groot apparaat bekend",
+      "nl": "18:24 – Let op: de accu laadt door, terwijl de app om hooguit 1.100 W vroeg. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu. De app vraagt het steeds opnieuw. Kijk ook in de app van de fabrikant.",
+      "nlFun": "18:24 – Let op: de accu laadt door, terwijl de app om hooguit 1.100 W vroeg. Zijn groep in de meterkast trekt 16,6 A (grens 16 A), vooral door de accu. De app blijft het netjes vragen; kijk jij ook even in de app van de fabrikant? ⚠️",
+      "en": "18:24 – Please note: the battery keeps charging, while the app asked it for no more than 1,100 W. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery. The app keeps asking. Also check the manufacturer’s app.",
+      "enFun": "18:24 – Heads up: the battery keeps charging, while the app asked it for no more than 1,100 W. Its circuit in the fuse box draws 16.6 A (limit 16 A), mainly the battery. The app keeps asking politely; could you have a look in the manufacturer’s app too? ⚠️"
+    }
+  ],
+  "group.warn_noact": [
+    {
+      "case": "",
+      "nl": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Laad met minder vermogen of wacht even met Waterkoker.",
+      "nlFun": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Gun de groep wat rust: laad met minder vermogen of laat Waterkoker even wachten. ⚠️",
+      "en": "18:22 – Please note: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Charge at a lower power or hold off on using Waterkoker for a while.",
+      "enFun": "18:22 – Heads up: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Give the circuit a break: charge at a lower power or let Waterkoker wait a while. ⚠️"
+    },
+    {
+      "case": "de app mag niet ingrijpen: de accu regelt zelf (NOM)",
+      "nl": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Laad met minder vermogen of wacht even met Waterkoker. De app grijpt niet in, want de accu staat op zelfconsumptie.",
+      "nlFun": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Gun de groep wat rust: laad met minder vermogen of laat Waterkoker even wachten. De app grijpt niet in: bij zelfconsumptie is de accu eigen baas. ⚠️",
+      "en": "18:22 – Please note: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Charge at a lower power or hold off on using Waterkoker for a while. The app does not step in: on self-consumption the battery runs itself.",
+      "enFun": "18:22 – Heads up: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Give the circuit a break: charge at a lower power or let Waterkoker wait a while. The app does not step in: on self-consumption the battery is its own boss. ⚠️"
+    },
+    {
+      "case": "ingrijpen staat aan, maar kan niet (reden uit reden.lock.*)",
+      "nl": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Laad met minder vermogen of wacht even met Waterkoker. De app grijpt niet in: [reden].",
+      "nlFun": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Gun de groep wat rust: laad met minder vermogen of laat Waterkoker even wachten. De app kan nu niet helpen: [reden]. ⚠️",
+      "en": "18:22 – Please note: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Charge at a lower power or hold off on using Waterkoker for a while. The app does not step in: [reason].",
+      "enFun": "18:22 – Heads up: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Give the circuit a break: charge at a lower power or let Waterkoker wait a while. The app cannot help now: [reason]. ⚠️"
+    },
+    {
+      "case": "geen groot apparaat bekend",
+      "nl": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Laad met minder vermogen of wacht even met een zwaar apparaat.",
+      "nlFun": "18:22 – Let op: de groep van de accu in de meterkast trekt 16,4 A (grens 16 A) en kan uitvallen als dit lang duurt. Gun de groep wat rust: laad met minder vermogen of laat een zwaar apparaat even wachten. ⚠️",
+      "en": "18:22 – Please note: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Charge at a lower power or hold off on using a heavy appliance for a while.",
+      "enFun": "18:22 – Heads up: the battery’s circuit in the fuse box draws 16.4 A (limit 16 A) and can trip if this goes on for long. Give the circuit a break: charge at a lower power or let a heavy appliance wait a while. ⚠️"
+    }
+  ],
+  "group.out": [
+    {
+      "case": "",
+      "nl": "18:30 – De groep van de accu lijkt om 18:26 uitgevallen: accu-stekker, Waterkoker en Koelkast meten niets meer. Zet eerst zware apparaten uit en zet dan de groep in de meterkast weer aan.",
+      "nlFun": "18:30 – De groep van de accu lijkt om 18:26 uitgevallen: van accu-stekker, Waterkoker en Koelkast komt geen meting meer. Rustig aan: zet eerst zware apparaten uit en zet dan de groep in de meterkast weer aan. ⚠️",
+      "en": "18:30 – The battery’s circuit seems to have tripped at 18:26: battery plug, Waterkoker and Koelkast no longer measure anything. First switch off heavy appliances, then switch the circuit in the fuse box back on.",
+      "enFun": "18:30 – The battery’s circuit seems to have tripped at 18:26: there are no more readings from battery plug, Waterkoker and Koelkast. Take it easy: first switch off heavy appliances, then switch the circuit in the fuse box back on. ⚠️"
+    },
+    {
+      "case": "meer dan 5 namen",
+      "nl": "18:30 – De groep van de accu lijkt om 18:26 uitgevallen: accu-stekker, Waterkoker, Koelkast, Oven, Vaatwasser en nog 3 andere meten niets meer. Zet eerst zware apparaten uit en zet dan de groep in de meterkast weer aan.",
+      "nlFun": "18:30 – De groep van de accu lijkt om 18:26 uitgevallen: van accu-stekker, Waterkoker, Koelkast, Oven, Vaatwasser en nog 3 andere komt geen meting meer. Rustig aan: zet eerst zware apparaten uit en zet dan de groep in de meterkast weer aan. ⚠️",
+      "en": "18:30 – The battery’s circuit seems to have tripped at 18:26: battery plug, Waterkoker, Koelkast, Oven, Vaatwasser and 3 more no longer measure anything. First switch off heavy appliances, then switch the circuit in the fuse box back on.",
+      "enFun": "18:30 – The battery’s circuit seems to have tripped at 18:26: there are no more readings from battery plug, Waterkoker, Koelkast, Oven, Vaatwasser and 3 more. Take it easy: first switch off heavy appliances, then switch the circuit in the fuse box back on. ⚠️"
+    }
+  ],
+  "group.on_again": [
+    {
+      "case": "",
+      "nl": "18:42 – De groep van de accu is weer aan; hij was 12 minuten uit.",
+      "nlFun": "18:42 – Er zit weer leven in de meterkast: de groep van de accu is na 12 minuten weer aan. ✅",
+      "en": "18:42 – The battery’s circuit is on again; it was off for 12 minutes.",
+      "enFun": "18:42 – There is life in the fuse box again: the battery’s circuit is back on after 12 minutes. ✅"
+    },
+    {
+      "case": "een uur of langer uit",
+      "nl": "18:42 – De groep van de accu is weer aan; hij was 1 u 12 min uit.",
+      "nlFun": "18:42 – Er zit weer leven in de meterkast: de groep van de accu is na 1 u 12 min weer aan. ✅",
+      "en": "18:42 – The battery’s circuit is on again; it was off for 1 h 12 min.",
+      "enFun": "18:42 – There is life in the fuse box again: the battery’s circuit is back on after 1 h 12 min. ✅"
+    }
+  ],
+  "group.release_room": [
+    {
+      "case": "",
+      "nl": "18:50 – De groep van de accu zit weer ruim onder de grens. De accu helpt weer het huis (NOM).",
+      "nlFun": "18:50 – De groep van de accu heeft weer lucht: hij zit weer ruim onder de grens. De accu springt weer bij waar nodig (NOM). ✅",
+      "en": "18:50 – The battery’s circuit is well under its limit again. The battery keeps the meter near zero again.",
+      "enFun": "18:50 – The battery’s circuit can breathe again: well under its limit. The battery is back to helping out and keeping the meter near zero. ✅"
+    },
+    {
+      "case": "terug naar Sunpura AI",
+      "nl": "18:50 – De groep van de accu zit weer ruim onder de grens. De accu staat weer op Sunpura AI.",
+      "nlFun": "18:50 – De groep van de accu heeft weer lucht: hij zit weer ruim onder de grens. Sunpura AI mag weer verder. ✅",
+      "en": "18:50 – The battery’s circuit is well under its limit again. The battery is back on Sunpura AI.",
+      "enFun": "18:50 – The battery’s circuit can breathe again: well under its limit. Sunpura AI may carry on. ✅"
+    },
+    {
+      "case": "terug naar Homey-besturing",
+      "nl": "18:50 – De groep van de accu zit weer ruim onder de grens. De accu staat weer op Homey-besturing.",
+      "nlFun": "18:50 – De groep van de accu heeft weer lucht: hij zit weer ruim onder de grens. De accu luistert weer naar Homey. ✅",
+      "en": "18:50 – The battery’s circuit is well under its limit again. The battery is back on Homey control.",
+      "enFun": "18:50 – The battery’s circuit can breathe again: well under its limit. The battery is listening to Homey again. ✅"
+    },
+    {
+      "case": "terug naar de vorige stand (onbekend)",
+      "nl": "18:50 – De groep van de accu zit weer ruim onder de grens. De accu staat weer op de vorige stand.",
+      "nlFun": "18:50 – De groep van de accu heeft weer lucht: hij zit weer ruim onder de grens. De accu staat weer zoals hij stond. ✅",
+      "en": "18:50 – The battery’s circuit is well under its limit again. The battery is back in its previous state.",
+      "enFun": "18:50 – The battery’s circuit can breathe again: well under its limit. The battery is back the way it was. ✅"
+    }
+  ],
+  "group.release_idle": [
+    {
+      "case": "",
+      "nl": "19:10 – De accu laadt niet meer, dus de grens op het laden is eraf. De accu helpt weer het huis (NOM).",
+      "nlFun": "19:10 – De accu laadt niet meer, dus de rem kan eraf. Hij houdt het lijntje rond de 0 W weer zelf recht (NOM). ✅",
+      "en": "19:10 – The battery is no longer charging, so the limit on charging is off. The battery keeps the meter near zero again.",
+      "enFun": "19:10 – The battery is no longer charging, so the brake can come off. It is back to keeping the meter near zero. ✅"
+    },
+    {
+      "case": "terug naar Sunpura AI",
+      "nl": "19:10 – De accu laadt niet meer, dus de grens op het laden is eraf. De accu staat weer op Sunpura AI.",
+      "nlFun": "19:10 – De accu laadt niet meer, dus de rem kan eraf. Sunpura AI mag weer verder. ✅",
+      "en": "19:10 – The battery is no longer charging, so the limit on charging is off. The battery is back on Sunpura AI.",
+      "enFun": "19:10 – The battery is no longer charging, so the brake can come off. Sunpura AI may carry on. ✅"
+    },
+    {
+      "case": "terug naar Homey-besturing",
+      "nl": "19:10 – De accu laadt niet meer, dus de grens op het laden is eraf. De accu staat weer op Homey-besturing.",
+      "nlFun": "19:10 – De accu laadt niet meer, dus de rem kan eraf. De accu luistert weer naar Homey. ✅",
+      "en": "19:10 – The battery is no longer charging, so the limit on charging is off. The battery is back on Homey control.",
+      "enFun": "19:10 – The battery is no longer charging, so the brake can come off. The battery is listening to Homey again. ✅"
+    },
+    {
+      "case": "terug naar de vorige stand (onbekend)",
+      "nl": "19:10 – De accu laadt niet meer, dus de grens op het laden is eraf. De accu staat weer op de vorige stand.",
+      "nlFun": "19:10 – De accu laadt niet meer, dus de rem kan eraf. De accu staat weer zoals hij stond. ✅",
+      "en": "19:10 – The battery is no longer charging, so the limit on charging is off. The battery is back in its previous state.",
+      "enFun": "19:10 – The battery is no longer charging, so the brake can come off. The battery is back the way it was. ✅"
+    }
+  ],
+  "group.release_stopped": [
+    {
+      "case": "",
+      "nl": "19:10 – De app begrenst het laden van de accu niet meer. De accu helpt weer het huis (NOM).",
+      "nlFun": "19:10 – De app laat de teugels vieren en begrenst het laden van de accu niet meer. Die helpt weer gewoon het huis (NOM). ✅",
+      "en": "19:10 – The app no longer limits the charging of the battery. The battery keeps the meter near zero again.",
+      "enFun": "19:10 – The app is loosening the reins and no longer limits the charging of the battery. The battery simply keeps the meter near zero again. ✅"
+    },
+    {
+      "case": "terug naar Sunpura AI",
+      "nl": "19:10 – De app begrenst het laden van de accu niet meer. De accu staat weer op Sunpura AI.",
+      "nlFun": "19:10 – De app laat de teugels vieren en begrenst het laden van de accu niet meer. Sunpura AI mag weer verder. ✅",
+      "en": "19:10 – The app no longer limits the charging of the battery. The battery is back on Sunpura AI.",
+      "enFun": "19:10 – The app is loosening the reins and no longer limits the charging of the battery. Sunpura AI may carry on. ✅"
+    },
+    {
+      "case": "terug naar Homey-besturing",
+      "nl": "19:10 – De app begrenst het laden van de accu niet meer. De accu staat weer op Homey-besturing.",
+      "nlFun": "19:10 – De app laat de teugels vieren en begrenst het laden van de accu niet meer. De accu luistert weer naar Homey. ✅",
+      "en": "19:10 – The app no longer limits the charging of the battery. The battery is back on Homey control.",
+      "enFun": "19:10 – The app is loosening the reins and no longer limits the charging of the battery. The battery is listening to Homey again. ✅"
+    },
+    {
+      "case": "terug naar de vorige stand (onbekend)",
+      "nl": "19:10 – De app begrenst het laden van de accu niet meer. De accu staat weer op de vorige stand.",
+      "nlFun": "19:10 – De app laat de teugels vieren en begrenst het laden van de accu niet meer. De accu staat weer zoals hij stond. ✅",
+      "en": "19:10 – The app no longer limits the charging of the battery. The battery is back in its previous state.",
+      "enFun": "19:10 – The app is loosening the reins and no longer limits the charging of the battery. The battery is back the way it was. ✅"
+    }
+  ],
+  "group.release_failed": [
+    {
+      "case": "",
+      "nl": "18:50 – De accu terugzetten op zelfconsumptie lukte niet. De groep zit wel weer ruim onder de grens. De app probeert het opnieuw; kijk ook in de app van de fabrikant.",
+      "nlFun": "18:50 – De accu ligt dwars: terugzetten op zelfconsumptie lukte niet. De groep zit gelukkig wel weer ruim onder de grens. De app probeert het opnieuw; kijk ook even in de app van de fabrikant. ⚠️",
+      "en": "18:50 – Setting the battery back to self-consumption failed. But the circuit is well under its limit again. The app tries again; also check the manufacturer’s app.",
+      "enFun": "18:50 – The battery is digging its heels in: setting it back to self-consumption failed. Luckily the circuit is well under its limit. The app tries again; have a look in the manufacturer’s app too. ⚠️"
+    },
+    {
+      "case": "de grens ging eraf om een andere reden (idle, stopped): de zin over de groep vervalt",
+      "nl": "18:50 – De accu terugzetten op zelfconsumptie lukte niet. De app probeert het opnieuw; kijk ook in de app van de fabrikant.",
+      "nlFun": "18:50 – De accu ligt dwars: terugzetten op zelfconsumptie lukte niet. De app probeert het opnieuw; kijk ook even in de app van de fabrikant. ⚠️",
+      "en": "18:50 – Setting the battery back to self-consumption failed. The app tries again; also check the manufacturer’s app.",
+      "enFun": "18:50 – The battery is digging its heels in: setting it back to self-consumption failed. The app tries again; have a look in the manufacturer’s app too. ⚠️"
+    }
+  ],
+  "meter.down": [
+    {
+      "case": "",
+      "nl": "De P1-meter (meter 1) is sinds 14:05 niet bereikbaar. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) is er sinds 14:05 even tussenuit (niet bereikbaar). Geen nood: de app kijkt nu op meter 2 (Accu netmeting). 📡",
+      "en": "The P1-meter (meter 1) has not been reachable since 14:05. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has been out for a stroll since 14:05 (cannot be reached). No worries: the app now reads meter 2 (Accu netmeting). 📡"
+    },
+    {
+      "case": "geeft geen nieuwe waarde",
+      "nl": "De P1-meter (meter 1) geeft sinds 14:05 geen nieuwe waarde. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) valt sinds 14:05 in herhaling: er komt geen nieuwe waarde. Geen nood: de app kijkt nu op meter 2 (Accu netmeting). 📡",
+      "en": "The P1-meter (meter 1) has given no new value since 14:05. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has had nothing new to say since 14:05. No worries: the app now reads meter 2 (Accu netmeting). 📡"
+    },
+    {
+      "case": "geeft helemaal geen waarde",
+      "nl": "De P1-meter (meter 1) geeft sinds 14:05 geen waarde. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) hult zich sinds 14:05 in stilzwijgen: er komt geen waarde. Geen nood: de app kijkt nu op meter 2 (Accu netmeting). 📡",
+      "en": "The P1-meter (meter 1) has given no value since 14:05. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has been giving us the silent treatment since 14:05: there is no value. No worries: the app now reads meter 2 (Accu netmeting). 📡"
+    },
+    {
+      "case": "begonnen op een andere dag",
+      "nl": "De P1-meter (meter 1) is sinds 20-12 om 22:00 niet bereikbaar. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) is er sinds 20-12 om 22:00 even tussenuit (niet bereikbaar). Geen nood: de app kijkt nu op meter 2 (Accu netmeting). 📡",
+      "en": "The P1-meter (meter 1) has not been reachable since 20-12 at 22:00. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has been out for a stroll since 20-12 at 22:00 (cannot be reached). No worries: the app now reads meter 2 (Accu netmeting). 📡"
+    },
+    {
+      "case": "de meter heeft geen naam",
+      "nl": "Meter 1 is sinds 14:05 niet bereikbaar. De app gebruikt nu meter 2.",
+      "nlFun": "Meter 1 is er sinds 14:05 even tussenuit (niet bereikbaar). Geen nood: de app kijkt nu op meter 2. 📡",
+      "en": "Meter 1 has not been reachable since 14:05. The app now uses meter 2.",
+      "enFun": "Meter 1 has been out for a stroll since 14:05 (cannot be reached). No worries: the app now reads meter 2. 📡"
+    }
+  ],
+  "meter.hanging": [
+    {
+      "case": "",
+      "nl": "De P1-meter (meter 1) blijft sinds 14:05 hangen op 312 W. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) is sinds 14:05 blijven steken op 312 W. De app stapt daarom over op meter 2 (Accu netmeting), die wel bij de les is. 📡",
+      "en": "The P1-meter (meter 1) has been stuck at 312 W since 14:05. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has been stuck at 312 W since 14:05. So the app is moving on to meter 2 (Accu netmeting), which is paying attention. 📡"
+    },
+    {
+      "case": "de vaste waarde is niet bekend",
+      "nl": "De P1-meter (meter 1) geeft sinds 14:05 steeds dezelfde waarde. De app gebruikt nu meter 2 (Accu netmeting).",
+      "nlFun": "De P1-meter (meter 1) zegt sinds 14:05 steeds hetzelfde. De app stapt daarom over op meter 2 (Accu netmeting), die wel bij de les is. 📡",
+      "en": "The P1-meter (meter 1) has kept giving the same value since 14:05. The app now uses meter 2 (Accu netmeting).",
+      "enFun": "The P1-meter (meter 1) has been repeating itself since 14:05. So the app is moving on to meter 2 (Accu netmeting), which is paying attention. 📡"
+    }
+  ],
+  "meter.back": [
+    {
+      "case": "",
+      "nl": "De P1-meter (meter 1) werkt sinds 14:40 weer goed. De app gebruikt hem weer in plaats van meter 2.",
+      "nlFun": "De P1-meter (meter 1) is sinds 14:40 weer helemaal van de partij. De app gebruikt hem weer; meter 2 mag terug op de reservebank. 📡",
+      "en": "The P1-meter (meter 1) has been working well again since 14:40. The app uses it again instead of meter 2.",
+      "enFun": "The P1-meter (meter 1) has been back in the game since 14:40. The app uses it again; meter 2 may return to the bench. 📡"
+    }
+  ],
+  "away.started": [
+    {
+      "case": "",
+      "nl": "Niet thuis staat aan tot zondag 27-12 om 20:00. De app rekent zolang met een verbruik van 180 W.",
+      "nlFun": "Tot gauw! Niet thuis staat aan tot zondag 27-12 om 20:00. De app houdt het plan in de gaten en rekent zolang met een verbruik van 180 W. 🧳",
+      "en": "Not at home is on until Sunday 27-12 at 20:00. Until then the app assumes the house uses 180 W.",
+      "enFun": "See you soon! Not at home is on until Sunday 27-12 at 20:00. The app keeps an eye on the plan and assumes the house uses 180 W until then. 🧳"
+    },
+    {
+      "case": "geen einde ingesteld",
+      "nl": "Niet thuis staat aan tot je het uitzet. De app rekent zolang met een verbruik van 180 W.",
+      "nlFun": "Tot gauw! Niet thuis staat aan tot je het uitzet. De app houdt het plan in de gaten en rekent zolang met een verbruik van 180 W. 🧳",
+      "en": "Not at home is on until you switch it off. Until then the app assumes the house uses 180 W.",
+      "enFun": "See you soon! Not at home is on until you switch it off. The app keeps an eye on the plan and assumes the house uses 180 W until then. 🧳"
+    },
+    {
+      "case": "vermogen nog niet bekend",
+      "nl": "Niet thuis staat aan tot zondag 27-12 om 20:00.",
+      "nlFun": "Tot gauw! Niet thuis staat aan tot zondag 27-12 om 20:00. De app houdt het plan in de gaten. 🧳",
+      "en": "Not at home is on until Sunday 27-12 at 20:00.",
+      "enFun": "See you soon! Not at home is on until Sunday 27-12 at 20:00. The app keeps an eye on the plan. 🧳"
+    },
+    {
+      "case": "geen einde en geen vermogen",
+      "nl": "Niet thuis staat aan tot je het uitzet.",
+      "nlFun": "Tot gauw! Niet thuis staat aan tot je het uitzet. De app houdt het plan in de gaten. 🧳",
+      "en": "Not at home is on until you switch it off.",
+      "enFun": "See you soon! Not at home is on until you switch it off. The app keeps an eye on the plan. 🧳"
+    }
+  ],
+  "away.ended": [
+    {
+      "case": "",
+      "nl": "Niet thuis staat uit. De app rekent weer met je gewone verbruik.",
+      "nlFun": "Welkom thuis! Niet thuis staat uit en de app rekent weer met je gewone verbruik. 🏠",
+      "en": "Not at home is off. The app assumes your usual consumption again.",
+      "enFun": "Welcome home! Not at home is off and the app assumes your usual consumption again. 🏠"
+    }
+  ],
+  "away.empty_hint": [
+    {
+      "case": "",
+      "nl": "Gisteren (zondag 20-12) leek er niemand thuis: het huis bleef de hele dag rond 180 W. Was je weg? Geef het aan op tab Sturing, dan leert de app niet van die dag.",
+      "nlFun": "Het was gisteren (zondag 20-12) muisstil in huis: de hele dag rond 180 W. Was je weg? Geef het aan op tab Sturing, dan denkt de app niet dat je altijd zo zuinig bent. 🏠",
+      "en": "Yesterday (Sunday 20-12) nobody seemed to be home: the house stayed around 180 W all day. Were you away? Say so on the Steering tab, then the app does not learn from that day.",
+      "enFun": "Yesterday (Sunday 20-12) the house was as quiet as a mouse: around 180 W all day. Were you away? Say so on the Steering tab, or the app will think you are always this thrifty. 🏠"
+    },
+    {
+      "case": "een eerdere dag",
+      "nl": "Op zaterdag 19-12 leek er niemand thuis: het huis bleef de hele dag rond 180 W. Was je weg? Geef het aan op tab Sturing, dan leert de app niet van die dag.",
+      "nlFun": "Het was op zaterdag 19-12 muisstil in huis: de hele dag rond 180 W. Was je weg? Geef het aan op tab Sturing, dan denkt de app niet dat je altijd zo zuinig bent. 🏠",
+      "en": "On Saturday 19-12 nobody seemed to be home: the house stayed around 180 W all day. Were you away? Say so on the Steering tab, then the app does not learn from that day.",
+      "enFun": "On Saturday 19-12 the house was as quiet as a mouse: around 180 W all day. Were you away? Say so on the Steering tab, or the app will think you are always this thrifty. 🏠"
+    }
+  ],
+  "away.back_home": [
+    {
+      "case": "",
+      "nl": "Ben je weer thuis? Het huis gebruikt al een uur ± 650 W, maar Niet thuis staat aan tot zondag 27-12 om 20:00. Ben je terug, zet het dan uit op tab Sturing.",
+      "nlFun": "Hé, ben je er weer? Het huis gebruikt al een uur ± 650 W, terwijl Niet thuis nog aanstaat tot zondag 27-12 om 20:00. Ben je terug, zet het dan uit op tab Sturing. 🏠",
+      "en": "Are you home again? The house has been using ± 650 W for an hour, but Not at home is on until Sunday 27-12 at 20:00. If you are back, switch it off on the Steering tab.",
+      "enFun": "Hey, is that you? The house has been using ± 650 W for an hour, while Not at home is still on until Sunday 27-12 at 20:00. If you are back, switch it off on the Steering tab. 🏠"
+    },
+    {
+      "case": "geen einde ingesteld",
+      "nl": "Ben je weer thuis? Het huis gebruikt al een uur ± 650 W, maar Niet thuis staat nog aan. Ben je terug, zet het dan uit op tab Sturing.",
+      "nlFun": "Hé, ben je er weer? Het huis gebruikt al een uur ± 650 W, terwijl Niet thuis nog aanstaat. Ben je terug, zet het dan uit op tab Sturing. 🏠",
+      "en": "Are you home again? The house has been using ± 650 W for an hour, but Not at home is still on. If you are back, switch it off on the Steering tab.",
+      "enFun": "Hey, is that you? The house has been using ± 650 W for an hour, while Not at home is still on. If you are back, switch it off on the Steering tab. 🏠"
+    }
+  ],
+  "stale.device": [
+    {
+      "case": "",
+      "nl": "Wasdroger meet sinds maandag 21-12 om 08:02 niets meer. Staat de stekker uit of is hij buiten bereik?",
+      "nlFun": "Het is wel erg stil aan de kant van Wasdroger: sinds maandag 21-12 om 08:02 komt er geen meting meer. Staat de stekker uit, of is hij buiten bereik? 🔌",
+      "en": "There has been no reading from Wasdroger since Monday 21-12 at 08:02. Is the plug switched off or out of range?",
+      "enFun": "It has gone awfully quiet over at Wasdroger: no reading since Monday 21-12 at 08:02. Is the plug switched off, or out of range? 🔌"
+    }
+  ],
+  "newplug.one": [
+    {
+      "case": "",
+      "nl": "Nieuwe stekker in Homey: Airco. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat dit apparaat gebruikt en wanneer het draait.",
+      "nlFun": "Welkom, Airco! Er is een nieuwe stekker in Homey. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app hem kennen: wat hij gebruikt en wanneer hij draait. 🔌",
+      "en": "New plug in Homey: Airco. Choose Record under Insight, Devices, and the app learns what this device uses and when it runs.",
+      "enFun": "Welcome, Airco! There is a new plug in Homey. Choose Record under Insight, Devices and the app will get to know it: what it uses and when it runs. 🔌"
+    }
+  ],
+  "newplug.many": [
+    {
+      "case": "",
+      "nl": "Nieuwe stekkers in Homey: Airco en Boiler. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien.",
+      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco en Boiler! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. 🔌",
+      "en": "New plugs in Homey: Airco and Boiler. Choose Record under Insight, Devices, and the app learns what they use and when they run.",
+      "enFun": "New faces in Homey: the plugs Airco and Boiler! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. 🔌"
+    },
+    {
+      "case": "drie of meer: komma's en 'en' voor de laatste",
+      "nl": "Nieuwe stekkers in Homey: Airco, Boiler en Oven. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien.",
+      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco, Boiler en Oven! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. 🔌",
+      "en": "New plugs in Homey: Airco, Boiler and Oven. Choose Record under Insight, Devices, and the app learns what they use and when they run.",
+      "enFun": "New faces in Homey: the plugs Airco, Boiler and Oven! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. 🔌"
+    }
+  ],
+  "socket.differs": [
+    {
+      "case": "",
+      "nl": "De nieuwe stekker van de accu (Accustekker) meet 12 W, maar de accu zelf geeft 780 W aan. Zit de accu echt op deze stekker? Tot het klopt, rekent de app voor de zekerheid met de hoogste waarde.",
+      "nlFun": "De accu en zijn nieuwe stekker zijn het niet eens: de stekker (Accustekker) zegt 12 W, de accu zelf zegt 780 W. Zit de accu echt op deze stekker? Tot het klopt, rekent de app voor de zekerheid met de hoogste waarde. 🔌",
+      "en": "The battery’s new plug (Accustekker) measures 12 W, but the battery itself says 780 W. Is the battery really on this plug? Until it adds up, the app uses the higher value to be safe.",
+      "enFun": "The battery and its new plug do not agree: the plug (Accustekker) says 12 W, the battery itself says 780 W. Is the battery really on this plug? Until it adds up, the app uses the higher value to be safe. 🔌"
+    },
+    {
+      "case": "de stekker geeft geen meting",
+      "nl": "De nieuwe stekker van de accu (Accustekker) geeft geen meting, maar de accu zelf geeft 780 W aan. Zit de accu echt op deze stekker? Tot het klopt, rekent de app voor de zekerheid met de hoogste waarde.",
+      "nlFun": "De accu en zijn nieuwe stekker zijn het niet eens: de stekker (Accustekker) zegt niets, de accu zelf zegt 780 W. Zit de accu echt op deze stekker? Tot het klopt, rekent de app voor de zekerheid met de hoogste waarde. 🔌",
+      "en": "The battery’s new plug (Accustekker) gives no reading, but the battery itself says 780 W. Is the battery really on this plug? Until it adds up, the app uses the higher value to be safe.",
+      "enFun": "The battery and its new plug do not agree: the plug (Accustekker) says nothing, the battery itself says 780 W. Is the battery really on this plug? Until it adds up, the app uses the higher value to be safe. 🔌"
+    }
+  ]
+}

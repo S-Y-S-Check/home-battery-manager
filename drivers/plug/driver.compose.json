@@ -1,0 +1,29 @@
+{
+  "name": {
+    "en": "Smart Socket",
+    "nl": "Smart Socket"
+  },
+  "class": "socket",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "images": {
+    "small": "/drivers/plug/assets/images/small.png",
+    "large": "/drivers/plug/assets/images/large.png",
+    "xlarge": "/drivers/plug/assets/images/xlarge.png"
+  },
+  "capabilities": ["measure_power", "plug_on"],
+  "capabilitiesOptions": {
+    "meter_power": {
+      "title": { "en": "Energy, total", "nl": "Energie, totaal" }
+    },
+    "plug_on": {
+      "titleTrue": { "en": "Plug is on", "nl": "Stekker staat aan" },
+      "titleFalse": { "en": "Plug is off", "nl": "Stekker staat uit" }
+    }
+  },
+  "pair": [
+    { "id": "start" },
+    { "id": "choose_plug", "navigation": { "prev": "start" } },
+    { "id": "choose_direct", "navigation": { "prev": "start" } }
+  ]
+}

@@ -1,0 +1,1444 @@
+{
+  "msg.head": [
+    ["08:02 – …  /  …", "08:02 – …  /  …", "08:02 – …  /  …", "08:02 – …  /  …"]
+  ],
+  "test.message": [
+    [
+      "Proefmelding “Sturing” om 14:05: zo komt een melding van deze soort binnen.",
+      "Test, test, één twee… Dit is proefmelding “Sturing” van 14:05. Zo komen deze meldingen straks bij je binnen. 📣",
+      "Test message “Steering” at 14:05: this is how a message of this kind arrives.",
+      "Testing, testing, one two… This is test message “Steering” from 14:05. That’s how these will land from now on. 📣"
+    ]
+  ],
+  "plan.head_reserve": [
+    [
+      "08:02 – De accu is 26 % vol; daarvan blijft 20 % bewaard voor noodstroom.",
+      "08:02 – De accu zit op 26 %, waarvan 20 % in het noodstroompotje.",
+      "08:02 – The battery is 26 % full; 20 % of that is kept for backup power.",
+      "08:02 – The battery sits at 26 %, with 20 % of that in the backup piggy bank."
+    ],
+    [
+      "08:02 – De accu is 15 % vol. Dat is minder dan de 20 % die voor noodstroom bewaard moet blijven.",
+      "08:02 – De accu zit op 15 %. Het noodstroompotje hoort 20 % te hebben en is dus niet helemaal gevuld.",
+      "08:02 – The battery is 15 % full. That is less than the 20 % that should be kept for backup power.",
+      "08:02 – The battery sits at 15 %. The backup piggy bank should hold 20 %, so it’s running a bit short."
+    ],
+    [
+      "08:02 – De accu is 20 % vol, precies de noodstroomreserve van 20 %.",
+      "08:02 – De accu zit op 20 %: precies genoeg voor het noodstroompotje (20 %).",
+      "08:02 – The battery is 20 % full, exactly the backup reserve of 20 %.",
+      "08:02 – The battery sits at 20 %: just enough to fill the backup piggy bank (20 %)."
+    ],
+    [
+      "08:02 – De stand van de accu is nu onbekend. De noodstroomreserve is 20 %.",
+      "08:02 – Hoe vol de accu is, houdt hij nog even voor zich. Het noodstroompotje staat op 20 %.",
+      "08:02 – The battery level is unknown right now. The backup reserve is 20 %.",
+      "08:02 – The battery is keeping its level to itself for now. The backup piggy bank is set to 20 %."
+    ]
+  ],
+  "plan.head": [
+    [
+      "08:02 – De accu is 26 % vol.",
+      "08:02 – De accu heeft nog 26 % in de tank.",
+      "08:02 – The battery is 26 % full.",
+      "08:02 – The battery has 26 % left in the tank."
+    ],
+    [
+      "08:02 – De accu is 98 % vol.",
+      "08:02 – De accu zit tot de nok toe vol: 98 %.",
+      "08:02 – The battery is 98 % full.",
+      "08:02 – The battery is filled to the brim: 98 %."
+    ],
+    [
+      "08:02 – De accu is 11 % vol.",
+      "08:02 – De bodem van de accu komt in zicht: 11 %.",
+      "08:02 – The battery is 11 % full.",
+      "08:02 – The battery can almost see the bottom: 11 %."
+    ],
+    [
+      "08:02 – De stand van de accu is nu onbekend.",
+      "08:02 – Hoe vol de accu is, houdt hij nog even voor zich.",
+      "08:02 – The battery level is unknown right now.",
+      "08:02 – The battery is keeping its level to itself for now."
+    ]
+  ],
+  "plan.today": [
+    [
+      "Vandaag: 14:00–17:00 helpt de accu het huis (NOM) en eindigt op 40 %. 17:00–18:30 levert hij 800 W, tot 23 %.",
+      "Het plan voor vandaag: 14:00–17:00 springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 40 %). 17:00–18:30 schiet hij te hulp met 800 W, tot 23 %.",
+      "Today: 14:00–17:00 the battery helps the house, keeps the meter near zero and ends at 40 %. 17:00–18:30 it supplies 800 W, down to 23 %.",
+      "The plan for today: 14:00–17:00 the battery chips in where needed to keep a nice flat line around 0 W (ends at 40 %). 17:00–18:30 it comes to the rescue with 800 W, down to 23 %."
+    ],
+    [
+      "Vandaag: de hele dag helpt de accu het huis (NOM) en eindigt op 40 %.",
+      "Het plan voor vandaag: de hele dag springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 40 %).",
+      "Today: all day the battery helps the house, keeps the meter near zero and ends at 40 %.",
+      "The plan for today: all day the battery chips in where needed to keep a nice flat line around 0 W (ends at 40 %)."
+    ]
+  ],
+  "plan.today_none": [
+    [
+      "Voor de rest van vandaag staat er niets meer gepland.",
+      "Voor vandaag zit het plan erop: de accu heeft vrij gekregen.",
+      "Nothing more is planned for the rest of today.",
+      "That’s a wrap for today: the battery has been given the rest of the day off."
+    ]
+  ],
+  "plan.tomorrow": [
+    [
+      "Morgen: 02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. 05:00–24:00 helpt hij het huis (NOM) en eindigt op 35 %.",
+      "Vooruitblik op morgen: 02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. 05:00–24:00 springt hij bij waar nodig voor een recht 0-lijntje (eindstand 35 %).",
+      "Tomorrow: 02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. 05:00–24:00 it helps the house, keeps the meter near zero and ends at 35 %.",
+      "A peek at tomorrow: 02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. 05:00–24:00 it chips in where needed for a nice flat zero line (ends at 35 %)."
+    ],
+    [
+      "Morgen: 02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. 05:00–24:00 helpt hij het huis (NOM) en eindigt op 35 %.",
+      "Vooruitblik op morgen: 02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. 05:00–24:00 springt hij weer bij waar nodig (eindstand 35 %).",
+      "Tomorrow: 02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. 05:00–24:00 it helps the house, keeps the meter near zero and ends at 35 %.",
+      "A peek at tomorrow: 02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. 05:00–24:00 it chips in again where needed (ends at 35 %)."
+    ]
+  ],
+  "block.grid_charge": [
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %"
+    ],
+    [
+      "02:00–05:00 laadt hij met 2.400 W uit het net, tot 90 %",
+      "02:00–05:00 snoept hij 2.400 W uit het net, tot 90 %",
+      "02:00–05:00 it charges from the grid at 2,400 W, up to 90 %",
+      "02:00–05:00 it nibbles 2,400 W from the grid, up to 90 %"
+    ]
+  ],
+  "block.grid_charge_cap": [
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. Een uur daarvan laadt hij langzamer, op zijn laagst 1.100 W, om de groep in de meterkast te sparen",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. Een uurtje doet hij rustiger aan (op zijn laagst 1.100 W), zodat de groep in de meterkast het uithoudt",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. For an hour of that it charges more slowly, down to 1,100 W, to spare the circuit in the fuse box",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. For an hour it takes things easy (down to 1,100 W), so the circuit in the fuse box can keep up"
+    ],
+    [
+      "02:00–05:00 laadt hij met 2.400 W uit het net, tot 90 %. Een uur daarvan laadt hij langzamer, op zijn laagst 1.100 W, om de groep in de meterkast te sparen",
+      "02:00–05:00 snoept hij 2.400 W uit het net, tot 90 %. Een uurtje doet hij rustiger aan (op zijn laagst 1.100 W), zodat de groep in de meterkast het uithoudt",
+      "02:00–05:00 it charges from the grid at 2,400 W, up to 90 %. For an hour of that it charges more slowly, down to 1,100 W, to spare the circuit in the fuse box",
+      "02:00–05:00 it nibbles 2,400 W from the grid, up to 90 %. For an hour it takes things easy (down to 1,100 W), so the circuit in the fuse box can keep up"
+    ],
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. 45 minuten daarvan laadt hij langzamer, op zijn laagst 1.100 W, om de groep in de meterkast te sparen",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. 45 minuten doet hij rustiger aan (op zijn laagst 1.100 W), zodat de groep in de meterkast het uithoudt",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. For 45 minutes of that it charges more slowly, down to 1,100 W, to spare the circuit in the fuse box",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. For 45 minutes it takes things easy (down to 1,100 W), so the circuit in the fuse box can keep up"
+    ],
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. Een uur daarvan laadt hij langzamer, op zijn laagst 1.100 W, om onder jouw grens te blijven (Pieken afvlakken)",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. Een uurtje doet hij rustiger aan (op zijn laagst 1.100 W), want hij houdt zich netjes aan jouw grens (Pieken afvlakken)",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. For an hour of that it charges more slowly, down to 1,100 W, to stay under your own limit (Peak shaving)",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. For an hour it takes things easy (down to 1,100 W), because it sticks to your limit (Peak shaving)"
+    ]
+  ],
+  "block.grid_charge_cap0": [
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. Een uur daarvan stopt hij soms even, om de groep in de meterkast te sparen",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. Een uurtje neemt hij af en toe een korte pauze, zodat de groep in de meterkast niet uit z’n voegen barst",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. For an hour of that it stops now and then, to spare the circuit in the fuse box",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. For an hour it takes a little breather now and then, so the circuit in the fuse box doesn’t burst at the seams"
+    ],
+    [
+      "02:00–05:00 laadt hij met 2.400 W uit het net, tot 90 %. Een uur daarvan stopt hij soms even, om de groep in de meterkast te sparen",
+      "02:00–05:00 snoept hij 2.400 W uit het net, tot 90 %. Een uurtje neemt hij af en toe een korte pauze, zodat de groep in de meterkast niet uit z’n voegen barst",
+      "02:00–05:00 it charges from the grid at 2,400 W, up to 90 %. For an hour of that it stops now and then, to spare the circuit in the fuse box",
+      "02:00–05:00 it nibbles 2,400 W from the grid, up to 90 %. For an hour it takes a little breather now and then, so the circuit in the fuse box doesn’t burst at the seams"
+    ],
+    [
+      "02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. Een uur daarvan stopt hij soms even, om onder jouw grens te blijven (Pieken afvlakken)",
+      "02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. Een uurtje neemt hij af en toe een korte pauze, want hij houdt zich netjes aan jouw grens (Pieken afvlakken)",
+      "02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. For an hour of that it stops now and then, to stay under your own limit (Peak shaving)",
+      "02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. For an hour it takes a little breather now and then, because it sticks to your limit (Peak shaving)"
+    ]
+  ],
+  "block.discharge": [
+    [
+      "17:00–18:30 levert de accu 800 W, tot 23 %",
+      "17:00–18:30 schiet de accu te hulp met 800 W, tot 23 %",
+      "17:00–18:30 the battery supplies 800 W, down to 23 %",
+      "17:00–18:30 the battery comes to the rescue with 800 W, down to 23 %"
+    ],
+    [
+      "17:00–18:30 levert hij 800 W, tot 23 %",
+      "17:00–18:30 schiet hij te hulp met 800 W, tot 23 %",
+      "17:00–18:30 it supplies 800 W, down to 23 %",
+      "17:00–18:30 it comes to the rescue with 800 W, down to 23 %"
+    ],
+    [
+      "17:00–18:30 verkoopt de accu stroom aan het net met 800 W, tot 23 %",
+      "17:00–18:30 speelt de accu marktkoopman: hij verkoopt 800 W aan het net, tot 23 %",
+      "17:00–18:30 the battery sells power to the grid at 800 W, down to 23 %",
+      "17:00–18:30 the battery sets up its market stall and sells 800 W to the grid, down to 23 %"
+    ]
+  ],
+  "block.self": [
+    [
+      "14:00–17:00 helpt de accu het huis (NOM) en eindigt op 40 %",
+      "14:00–17:00 springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 40 %)",
+      "14:00–17:00 the battery helps the house, keeps the meter near zero and ends at 40 %",
+      "14:00–17:00 the battery chips in where needed to keep a nice flat line around 0 W (ends at 40 %)"
+    ],
+    [
+      "14:00–17:00 helpt hij het huis (NOM) en eindigt op 40 %",
+      "14:00–17:00 springt hij bij waar nodig voor een recht 0-lijntje (eindstand 40 %)",
+      "14:00–17:00 it helps the house, keeps the meter near zero and ends at 40 %",
+      "14:00–17:00 it chips in where needed for a nice flat zero line (ends at 40 %)"
+    ],
+    [
+      "20:00–24:00 helpt hij het huis (NOM) en eindigt op 31 %",
+      "20:00–24:00 springt hij weer bij waar nodig (eindstand 31 %)",
+      "20:00–24:00 it helps the house, keeps the meter near zero and ends at 31 %",
+      "20:00–24:00 it chips in again where needed (ends at 31 %)"
+    ],
+    [
+      "De hele dag helpt de accu het huis (NOM) en eindigt op 40 %",
+      "De hele dag springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 40 %)",
+      "All day the battery helps the house, keeps the meter near zero and ends at 40 %",
+      "All day the battery chips in where needed to keep a nice flat line around 0 W (ends at 40 %)"
+    ]
+  ],
+  "block.empty": [
+    [
+      "18:30–24:00 staat de accu op zijn minimum (10 %); het huis gebruikt stroom uit het net",
+      "18:30–24:00 doet de accu een dutje op zijn minimum (10 %); het huis haalt zijn stroom dan uit het net",
+      "18:30–24:00 the battery is at its minimum (10 %); the house uses power from the grid",
+      "18:30–24:00 the battery takes a nap at its minimum (10 %); the house gets its power from the grid"
+    ],
+    [
+      "18:30–24:00 staat hij op zijn minimum (10 %); het huis gebruikt stroom uit het net",
+      "18:30–24:00 doet hij een dutje op zijn minimum (10 %); het huis haalt zijn stroom dan uit het net",
+      "18:30–24:00 it is at its minimum (10 %); the house uses power from the grid",
+      "18:30–24:00 it takes a nap at its minimum (10 %); the house gets its power from the grid"
+    ],
+    [
+      "De hele dag staat de accu op zijn minimum (10 %); het huis gebruikt stroom uit het net",
+      "De hele dag doet de accu een dutje op zijn minimum (10 %); het huis haalt zijn stroom dan uit het net",
+      "All day the battery is at its minimum (10 %); the house uses power from the grid",
+      "All day the battery takes a nap at its minimum (10 %); the house gets its power from the grid"
+    ]
+  ],
+  "block.hold_reserve": [
+    [
+      "18:30–24:00 bewaart de accu zijn noodstroomreserve van 20 % en levert niets (stand 23 %)",
+      "18:30–24:00 blijft de accu van zijn 20 % noodstroom af (stand 23 %)",
+      "18:30–24:00 the battery keeps its backup reserve of 20 % and supplies nothing (level 23 %)",
+      "18:30–24:00 the battery keeps its paws off the 20 % backup power (level 23 %)"
+    ],
+    [
+      "18:30–24:00 bewaart hij zijn noodstroomreserve van 20 % en levert niets (stand 23 %)",
+      "18:30–24:00 blijft hij van zijn 20 % noodstroom af (stand 23 %)",
+      "18:30–24:00 it keeps its backup reserve of 20 % and supplies nothing (level 23 %)",
+      "18:30–24:00 it keeps its paws off the 20 % backup power (level 23 %)"
+    ],
+    [
+      "De hele dag bewaart de accu zijn noodstroomreserve van 20 % en levert niets (stand 23 %)",
+      "De hele dag blijft de accu van zijn 20 % noodstroom af (stand 23 %)",
+      "All day the battery keeps its backup reserve of 20 % and supplies nothing (level 23 %)",
+      "All day the battery keeps its paws off the 20 % backup power (level 23 %)"
+    ]
+  ],
+  "block.hold_reserve_sun": [
+    [
+      "08:00–12:00 bewaart de accu zijn noodstroomreserve van 20 %; de zon laadt hem bij tot 24 %",
+      "08:00–12:00 bewaart de accu zijn 20 % noodstroom en laat hij zich door de zon bijvullen tot 24 %",
+      "08:00–12:00 the battery keeps its backup reserve of 20 %; the sun tops it up to 24 %",
+      "08:00–12:00 the battery keeps its 20 % backup power and lets the sun top it up to 24 %"
+    ],
+    [
+      "08:00–12:00 bewaart hij zijn noodstroomreserve van 20 %; de zon laadt hem bij tot 24 %",
+      "08:00–12:00 bewaart hij zijn 20 % noodstroom en laat hij zich door de zon bijvullen tot 24 %",
+      "08:00–12:00 it keeps its backup reserve of 20 %; the sun tops it up to 24 %",
+      "08:00–12:00 it keeps its 20 % backup power and lets the sun top it up to 24 %"
+    ]
+  ],
+  "block.hold": [
+    [
+      "05:00–08:00 bewaart de accu zijn lading en levert niets (stand 60 %)",
+      "05:00–08:00 houdt de accu z’n energie even op zak (stand 60 %)",
+      "05:00–08:00 the battery holds its charge and supplies nothing (level 60 %)",
+      "05:00–08:00 the battery keeps its energy in its pocket for a while (level 60 %)"
+    ],
+    [
+      "05:00–08:00 bewaart hij zijn lading en levert niets (stand 60 %)",
+      "05:00–08:00 houdt hij z’n energie even op zak (stand 60 %)",
+      "05:00–08:00 it holds its charge and supplies nothing (level 60 %)",
+      "05:00–08:00 it keeps its energy in its pocket for a while (level 60 %)"
+    ],
+    [
+      "De hele dag bewaart de accu zijn lading en levert niets (stand 60 %)",
+      "De hele dag houdt de accu z’n energie even op zak (stand 60 %)",
+      "All day the battery holds its charge and supplies nothing (level 60 %)",
+      "All day the battery keeps its energy in its pocket for a while (level 60 %)"
+    ]
+  ],
+  "block.hold_sun": [
+    [
+      "08:00–14:00 levert de accu niets; de zon laadt hem bij tot 40 %",
+      "08:00–14:00 rust de accu en tankt hij zon tot 40 %",
+      "08:00–14:00 the battery supplies nothing; the sun tops it up to 40 %",
+      "08:00–14:00 the battery puts its feet up and soaks up the sun to 40 %"
+    ],
+    [
+      "08:00–14:00 levert hij niets; de zon laadt hem bij tot 40 %",
+      "08:00–14:00 rust hij uit en tankt hij zon tot 40 %",
+      "08:00–14:00 it supplies nothing; the sun tops it up to 40 %",
+      "08:00–14:00 it puts its feet up and soaks up the sun to 40 %"
+    ],
+    [
+      "De hele dag levert de accu niets; de zon laadt hem bij tot 40 %",
+      "De hele dag rust de accu en tankt hij zon tot 40 %",
+      "All day the battery supplies nothing; the sun tops it up to 40 %",
+      "All day the battery puts its feet up and soaks up the sun to 40 %"
+    ]
+  ],
+  "block.unknown": [
+    [
+      "10:00–11:00 een onbekende stap ({ACTIECODE}), eindstand 50 %",
+      "10:00–11:00 doet de accu iets wat de app zelf ook niet kent ({ACTIECODE}), eindstand 50 %",
+      "10:00–11:00 an unknown step ({ACTIONCODE}), ends at 50 %",
+      "10:00–11:00 the battery does something even the app doesn’t recognise ({ACTIONCODE}), ends at 50 %"
+    ],
+    [
+      "10:00–11:00 een onbekende stap ({ACTIECODE}), eindstand 50 %",
+      "10:00–11:00 doet hij iets wat de app zelf ook niet kent ({ACTIECODE}), eindstand 50 %",
+      "10:00–11:00 an unknown step ({ACTIONCODE}), ends at 50 %",
+      "10:00–11:00 it does something even the app doesn’t recognise ({ACTIONCODE}), ends at 50 %"
+    ]
+  ],
+  "plan.why": [
+    [
+      "Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh).",
+      "Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh); wat in ’t vat zit, verzuurt niet.",
+      "Why hold? Discharging pays too little now (€ 0.24 per kWh on average).",
+      "Why hold? Discharging pays too little now (€ 0.24 per kWh on average); waste not, want not."
+    ],
+    [
+      "Waarom bewaren van 05:00 tot 08:00? Ontladen levert dan te weinig op (gemiddeld € 0,24 per kWh).",
+      "Waarom bewaren van 05:00 tot 08:00? Ontladen levert dan te weinig op (gemiddeld € 0,24 per kWh); wat in ’t vat zit, verzuurt niet.",
+      "Why hold from 05:00 to 08:00? Discharging pays too little then (€ 0.24 per kWh on average).",
+      "Why hold from 05:00 to 08:00? Discharging pays too little then (€ 0.24 per kWh on average); waste not, want not."
+    ],
+    [
+      "Waarom bewaren? De accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren € 0,22.",
+      "Waarom bewaren? Geduld is een schone zaak: de accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren maar € 0,22.",
+      "Why hold? The battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against € 0.22 in these hours.",
+      "Why hold? Good things come to those who wait: the battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against just € 0.22 in these hours."
+    ],
+    [
+      "Waarom bewaren? De accu bewaart zijn lading voor morgen 07:00–09:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren € 0,22.",
+      "Waarom bewaren? Geduld is een schone zaak: de accu bewaart zijn lading voor morgen 07:00–09:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren maar € 0,22.",
+      "Why hold? The battery holds its charge for tomorrow 07:00–09:00. Power then costs € 0.34 per kWh on average, against € 0.22 in these hours.",
+      "Why hold? Good things come to those who wait: the battery holds its charge for tomorrow 07:00–09:00. Power then costs € 0.34 per kWh on average, against just € 0.22 in these hours."
+    ],
+    [
+      "Waarom bewaren? De accu bewaart zijn lading voor later: ontladen levert in deze uren (gemiddeld € 0,21 per kWh) niet meer op dan straks.",
+      "Waarom bewaren? Geen haast: straks is de lading minstens zoveel waard, dus de accu bewaart hem nog even. Stroom kost in deze uren gemiddeld € 0,21 per kWh.",
+      "Why hold? The battery holds its charge for later: discharging in these hours (€ 0.21 per kWh on average) pays no more than it will later on.",
+      "Why hold? No rush: the charge will be worth at least as much later, so the battery hangs on to it a little longer. Power costs € 0.21 per kWh on average in these hours."
+    ],
+    [
+      "Waarom bewaren? Het weekschema vraagt om bewaren. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Waarom bewaren? Het weekschema zegt bewaren, dus de accu houdt zich netjes in. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Why hold? The weekly schedule is set to hold. Power then costs € 0.22 per kWh on average.",
+      "Why hold? The weekly schedule says hold, so the battery politely sits on its hands. Power then costs € 0.22 per kWh on average."
+    ],
+    [
+      "Waarom bewaren? Het weekschema vraagt voor een deel van deze uren om bewaren; de rest koos het plan zelf. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Waarom bewaren? Deels moeten, deels willen: een stuk bewaren komt van het weekschema, de rest koos het plan zelf. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Why hold? The weekly schedule is set to hold in part of these hours; the plan chose the rest itself. Power then costs € 0.22 per kWh on average.",
+      "Why hold? Part duty, part choice: some of the holding comes from the weekly schedule, the rest was the plan’s own idea. Power then costs € 0.22 per kWh on average."
+    ],
+    [
+      "Waarom bewaren? De accu levert niets meer: de noodstroomreserve van 20 % blijft bewaard.",
+      "Waarom bewaren? Je weet maar nooit: de accu houdt 20 % achter de hand voor als de stroom uitvalt, en ontlaadt dus niet verder.",
+      "Why hold? The battery does not discharge any further: the backup reserve of 20 % is kept.",
+      "Why hold? You never know: the battery keeps 20 % up its sleeve in case the power goes out, so it does not discharge any further."
+    ],
+    [
+      "Waarom levert de accu niets? Hij staat op zijn minimum (10 %) en kan niets leveren.",
+      "Waarom levert de accu niets? Op is op: hij staat op zijn minimum (10 %) en heeft niets meer te geven.",
+      "Why does the battery supply nothing? It is at its minimum (10 %) and cannot supply anything.",
+      "Why does the battery supply nothing? The cupboard is bare: it is at its minimum (10 %) and has nothing left to give."
+    ],
+    [
+      "Intussen laadt de zon de accu bij.",
+      "Ondertussen pikt de accu een zonnetje mee.",
+      "Meanwhile the sun tops up the battery.",
+      "Meanwhile the battery soaks up some sun."
+    ],
+    [
+      "Waarom laden? Stroom kost in deze uren gemiddeld € 0,18 per kWh en later € 0,31: 1,7 keer zo duur. Dat loont, ook al gaat bij laden en ontladen ± 17 % verloren.",
+      "Waarom laden? Het is uitverkoop: gemiddeld € 0,18 per kWh, en later is stroom 1,7 keer zo duur (€ 0,31). Zelfs met ± 17 % verlies bij laden en ontladen is dat een koopje.",
+      "Why charge? Power costs € 0.18 per kWh on average in these hours, and € 0.31 later: 1.7 times as much. That pays off, even though ± 17 % is lost in charging and discharging.",
+      "Why charge? Because the sale is on: € 0.18 per kWh on average, and later power costs 1.7 times as much (€ 0.31). Even with ± 17 % lost in charging and discharging, that is a bargain."
+    ],
+    [
+      "Waarom laden? De accu laadt voor gemiddeld € 0,24 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,25, dus voor ongeveer dezelfde prijs. Bij laden en ontladen gaat ± 17 % verloren.",
+      "Waarom laden? De accu laadt voor gemiddeld € 0,24 per kWh, en later kost stroom gemiddeld € 0,25. Qua prijs is dat lood om oud ijzer, en bij laden en ontladen raakt ook nog ± 17 % zoek.",
+      "Why charge? The battery charges at € 0.24 per kWh on average. The house uses that power later, when it costs € 0.25 on average, so about the same price. Charging and discharging lose ± 17 %.",
+      "Why charge? The battery charges at € 0.24 per kWh on average, and later power costs € 0.25 on average. Price-wise it is six of one and half a dozen of the other, and ± 17 % goes missing in charging and discharging."
+    ],
+    [
+      "Waarom laden? De accu laadt alvast voor later, voor gemiddeld € 0,18 per kWh.",
+      "Waarom laden? Voorraad inslaan voor later, voor gemiddeld € 0,18 per kWh.",
+      "Why charge? The battery charges for later use, at € 0.18 per kWh on average.",
+      "Why charge? Stocking up for later, at € 0.18 per kWh on average."
+    ],
+    [
+      "Waarom laden? Jij koos Laad vannacht: de accu laadt tot hij vol is, uiterlijk tot 07:00. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Waarom laden? Jouw wens is zijn bevel: je koos Laad vannacht, dus de accu laadt tot hij helemaal vol zit, uiterlijk tot 07:00. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Why charge? You chose Charge tonight: the battery charges until it is full, until 07:00 at the latest. Power then costs € 0.16 per kWh on average.",
+      "Why charge? Your wish is its command: you chose Charge tonight, so the battery charges until it is completely full, until 07:00 at the latest. Power then costs € 0.16 per kWh on average."
+    ],
+    [
+      "Waarom laden? Deels jouw keuze (Laad vannacht), deels de keuze van het plan. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Waarom laden? Jij en het plan zijn het eens: deels laadt de accu omdat jij Laad vannacht koos, deels omdat het plan het wil. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Why charge? Partly your choice (Charge tonight), partly the choice of the plan. Power then costs € 0.16 per kWh on average.",
+      "Why charge? You and the plan agree: the battery charges partly because you chose Charge tonight, partly because the plan wants it to. Power then costs € 0.16 per kWh on average."
+    ],
+    [
+      "Waarom laden? De accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "Waarom laden? Alle beetjes helpen: de accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "Why charge? The battery has been (almost) empty for more than 12 hours, so it charges a little. Power then costs € 0.17 per kWh on average.",
+      "Why charge? Every little helps: the battery has been (almost) empty for more than 12 hours, so it charges a little. Power then costs € 0.17 per kWh on average."
+    ],
+    [
+      "Waarom laden? Alleen nog bijvullen: er gaat bijna niets meer in de accu. Meestal is hij dan zo goed als vol.",
+      "Waarom laden? Dit zijn de laatste druppels: er gaat bijna niets meer in de accu, en meestal is hij dan zo goed als vol.",
+      "Why charge? Just topping up: almost nothing more goes into the battery. It is usually as good as full by then.",
+      "Why charge? These are the last few drops: almost nothing more goes into the battery, and by then it is usually as good as full."
+    ],
+    [
+      "Waarom verkopen aan het net? Verkopen aan het net levert in deze uren het meest op. De stroomprijs is dan gemiddeld € 0,42 per kWh.",
+      "Waarom verkopen aan het net? Kassa! Aan het net levert de lading in deze uren het meest op, bij een stroomprijs van gemiddeld € 0,42 per kWh.",
+      "Why sell to the grid? Selling to the grid pays best in these hours. The power price is then € 0.42 per kWh on average.",
+      "Why sell to the grid? Ka-ching! Selling to the grid pays best in these hours, with a power price of € 0.42 per kWh on average."
+    ],
+    [
+      "Waarom ontladen? Het weekschema vraagt om ontladen met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "Waarom ontladen? Het weekschema is de baas, dus de accu stroopt z’n mouwen op en ontlaadt met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "Why discharge? The weekly schedule is set to discharge at a fixed power. Power then costs € 0.31 per kWh on average.",
+      "Why discharge? The weekly schedule is the boss, so the battery rolls up its sleeves and discharges at a fixed power. Power then costs € 0.31 per kWh on average."
+    ],
+    [
+      "Van 00:00 tot 08:00 is de accu vol, dus het huis gebruikt stroom uit het net (gemiddeld € 0,16 per kWh).",
+      "Van 00:00 tot 08:00 zit de accu tjokvol, dus het huis haalt zijn stroom even uit het net (gemiddeld € 0,16 per kWh).",
+      "From 00:00 to 08:00 the battery is full, so the house uses power from the grid (€ 0.16 per kWh on average).",
+      "From 00:00 to 08:00 the battery is full to the brim, so the house gets its power from the grid for a while (€ 0.16 per kWh on average)."
+    ]
+  ],
+  "plan.changed": [
+    [
+      "Het plan is aangepast sinds het bericht van 08:02.",
+      "Eureka! Nieuwe inzichten: het plan is bijgesteld sinds het bericht van 08:02.",
+      "The plan has changed since the message from 08:02.",
+      "Eureka! Fresh insights: the plan has been adjusted since the message from 08:02."
+    ]
+  ],
+  "plan.changed_nowhen": [
+    [
+      "Het plan is aangepast sinds het vorige bericht.",
+      "Eureka! Nieuwe inzichten: het plan is bijgesteld sinds het vorige bericht.",
+      "The plan has changed since the previous message.",
+      "Eureka! Fresh insights: the plan has been adjusted since the previous message."
+    ]
+  ],
+  "plan.previous_when": [
+    [
+      "08:02  /  gisteren om 20:01  /  zondag 20-12 om 20:01",
+      "08:02  /  gisteravond om 20:01  /  zondag 20-12 om 20:01",
+      "08:02  /  yesterday at 20:01  /  Sunday 20-12 at 20:01",
+      "08:02  /  last night at 20:01  /  Sunday 20-12 at 20:01"
+    ],
+    [
+      "gisteren om 14:01",
+      "gisteren om 14:01",
+      "yesterday at 14:01",
+      "yesterday at 14:01"
+    ]
+  ],
+  "plan.sun_expected": [
+    [
+      "Vandaag wordt 1,2 kWh zonnestroom verwacht.",
+      "De zon belooft vandaag 1,2 kWh.",
+      "1.2 kWh of solar power is expected today.",
+      "The sun promises 1.2 kWh today."
+    ],
+    [
+      "Vandaag wordt er zo goed als geen zonnestroom verwacht (0,0 kWh).",
+      "De zon heeft zich vandaag ziek gemeld (0,0 kWh verwacht).",
+      "Next to no solar power is expected today (0.0 kWh).",
+      "The sun has called in sick today (0.0 kWh expected)."
+    ]
+  ],
+  "plan.sun_measured": [
+    [
+      "De zon gaf vandaag 0,9 kWh: 75 % van de verwachte 1,2 kWh.",
+      "De zon maakte vandaag 75 % van haar belofte waar: 0,9 van de 1,2 kWh.",
+      "The sun gave 0.9 kWh today: 75 % of the expected 1.2 kWh.",
+      "The sun kept 75 % of its promise today: 0.9 of the 1.2 kWh."
+    ],
+    [
+      "De zon gaf vandaag 1,5 kWh: 125 % van de verwachte 1,2 kWh.",
+      "De zon deed er vandaag een schepje bovenop: 1,5 kWh, dat is 125 % van de beloofde 1,2 kWh.",
+      "The sun gave 1.5 kWh today: 125 % of the expected 1.2 kWh.",
+      "The sun went the extra mile today: 1.5 kWh, that’s 125 % of the promised 1.2 kWh."
+    ],
+    [
+      "De zon gaf vandaag 1,2 kWh: 100 % van de verwachte 1,2 kWh.",
+      "Belofte maakt schuld, en de zon hield woord: 1,2 kWh, precies 100 % van de beloofde 1,2 kWh.",
+      "The sun gave 1.2 kWh today: 100 % of the expected 1.2 kWh.",
+      "A promise is a promise, and the sun kept its word: 1.2 kWh, exactly 100 % of the promised 1.2 kWh."
+    ],
+    [
+      "De zon gaf vandaag 0,1 kWh; er werd zo goed als niets verwacht (0,0 kWh).",
+      "De zon had niets beloofd (0,0 kWh) en gaf toch nog 0,1 kWh.",
+      "The sun gave 0.1 kWh today; next to nothing was expected (0.0 kWh).",
+      "The sun had promised nothing (0.0 kWh) and still gave 0.1 kWh."
+    ],
+    [
+      "De zon gaf vandaag niets (0,0 kWh); er werd ook niets verwacht (0,0 kWh).",
+      "De zon had niets beloofd (0,0 kWh) en hield zich daar keurig aan (0,0 kWh).",
+      "The sun gave nothing today (0.0 kWh); nothing was expected either (0.0 kWh).",
+      "The sun had promised nothing (0.0 kWh) and stuck to it nicely (0.0 kWh)."
+    ],
+    [
+      "De zon gaf vandaag tot nu toe 0,9 kWh: 75 % van de verwachte 1,2 kWh.",
+      "De zon maakte vandaag al 75 % van haar belofte waar: 0,9 van de 1,2 kWh, en ze is nog niet klaar.",
+      "The sun has given 0.9 kWh so far today: 75 % of the expected 1.2 kWh.",
+      "The sun has already kept 75 % of its promise today: 0.9 of the 1.2 kWh, and it isn’t done yet."
+    ]
+  ],
+  "plan.mode_live": [
+    [
+      "De app stuurt de accu (Live).",
+      "De app zit aan het stuur.",
+      "The app steers the battery (Live).",
+      "The app is at the wheel."
+    ]
+  ],
+  "plan.mode_shadow": [
+    [
+      "De app rekent mee, maar stuurt de accu niet (Schaduw).",
+      "Schaduwstand: de app kijkt over je schouder mee en houdt z’n handen thuis.",
+      "The app plans but does not steer the battery (Shadow).",
+      "Shadow mode: the app looks over your shoulder and keeps its hands to itself."
+    ]
+  ],
+  "plan.mode_off": [
+    [
+      "De app staat uit en stuurt de accu niet.",
+      "De app staat uit en laat de accu met rust.",
+      "The app is off and does not steer the battery.",
+      "The app is off and leaves the battery in peace."
+    ]
+  ],
+  "plan.full": [
+    [
+      "08:02 – De accu is 26 % vol; daarvan blijft 20 % bewaard voor noodstroom. Vandaag: 08:00–14:00 levert de accu niets; de zon laadt hem bij tot 40 %. 14:00–17:00 helpt hij het huis (NOM) en eindigt op 40 %. 17:00–18:30 levert hij 800 W, tot 23 %. 18:30–24:00 bewaart hij zijn noodstroomreserve van 20 % en levert niets (stand 23 %). Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh). Vandaag wordt 1,2 kWh zonnestroom verwacht. De app stuurt de accu (Live).",
+      "08:02 – De accu zit op 26 %, waarvan 20 % in het noodstroompotje. Het plan voor vandaag: 08:00–14:00 rust de accu en tankt hij zon tot 40 %. 14:00–17:00 springt hij bij waar nodig voor een recht 0-lijntje (eindstand 40 %). 17:00–18:30 schiet hij te hulp met 800 W, tot 23 %. 18:30–24:00 blijft hij van zijn 20 % noodstroom af (stand 23 %). Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh); wat in ’t vat zit, verzuurt niet. De zon belooft vandaag 1,2 kWh. ☀️ De app zit aan het stuur.",
+      "08:02 – The battery is 26 % full; 20 % of that is kept for backup power. Today: 08:00–14:00 the battery supplies nothing; the sun tops it up to 40 %. 14:00–17:00 it helps the house, keeps the meter near zero and ends at 40 %. 17:00–18:30 it supplies 800 W, down to 23 %. 18:30–24:00 it keeps its backup reserve of 20 % and supplies nothing (level 23 %). Why hold? Discharging pays too little now (€ 0.24 per kWh on average). 1.2 kWh of solar power is expected today. The app steers the battery (Live).",
+      "08:02 – The battery sits at 26 %, with 20 % of that in the backup piggy bank. The plan for today: 08:00–14:00 the battery puts its feet up and soaks up the sun to 40 %. 14:00–17:00 it chips in where needed for a nice flat zero line (ends at 40 %). 17:00–18:30 it comes to the rescue with 800 W, down to 23 %. 18:30–24:00 it keeps its paws off the 20 % backup power (level 23 %). Why hold? Discharging pays too little now (€ 0.24 per kWh on average); waste not, want not. The sun promises 1.2 kWh today. ☀️ The app is at the wheel."
+    ],
+    [
+      "20:01 – De accu is 31 % vol; daarvan blijft 20 % bewaard voor noodstroom. Vandaag: 20:00–24:00 helpt de accu het huis (NOM) en eindigt op 24 %. Morgen: 02:00–05:00 laadt de accu met 2.400 W uit het net, tot 90 %. 05:00–24:00 helpt hij het huis (NOM) en eindigt op 35 %. Waarom laden van 02:00 tot 05:00? Stroom kost dan gemiddeld € 0,21 per kWh en later € 0,31: 1,5 keer zo duur. Dat loont, ook al gaat bij laden en ontladen ± 17 % verloren. Het plan is aangepast sinds het bericht van 08:02. De zon gaf vandaag 0,9 kWh: 75 % van de verwachte 1,2 kWh. De app stuurt de accu (Live).",
+      "20:01 – De accu zit op 31 %, waarvan 20 % in het noodstroompotje. Het plan voor vandaag: 20:00–24:00 springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 24 %). Vooruitblik op morgen: 02:00–05:00 snoept de accu 2.400 W uit het net, tot 90 %. 05:00–24:00 springt hij weer bij waar nodig (eindstand 35 %). Waarom laden van 02:00 tot 05:00? Dan is het uitverkoop: gemiddeld € 0,21 per kWh, en later is stroom 1,5 keer zo duur (€ 0,31). Zelfs met ± 17 % verlies bij laden en ontladen is dat een koopje. Eureka! Nieuwe inzichten: het plan is bijgesteld sinds het bericht van 08:02. De zon maakte vandaag 75 % van haar belofte waar: 0,9 van de 1,2 kWh. ☀️ De app zit aan het stuur.",
+      "20:01 – The battery is 31 % full; 20 % of that is kept for backup power. Today: 20:00–24:00 the battery helps the house, keeps the meter near zero and ends at 24 %. Tomorrow: 02:00–05:00 the battery charges from the grid at 2,400 W, up to 90 %. 05:00–24:00 it helps the house, keeps the meter near zero and ends at 35 %. Why charge from 02:00 to 05:00? Power then costs € 0.21 per kWh on average, and € 0.31 later: 1.5 times as much. That pays off, even though ± 17 % is lost in charging and discharging. The plan has changed since the message from 08:02. The sun gave 0.9 kWh today: 75 % of the expected 1.2 kWh. The app steers the battery (Live).",
+      "20:01 – The battery sits at 31 %, with 20 % of that in the backup piggy bank. The plan for today: 20:00–24:00 the battery chips in where needed to keep a nice flat line around 0 W (ends at 24 %). A peek at tomorrow: 02:00–05:00 the battery nibbles 2,400 W from the grid, up to 90 %. 05:00–24:00 it chips in again where needed (ends at 35 %). Why charge from 02:00 to 05:00? Because the sale is on: € 0.21 per kWh on average, and later power costs 1.5 times as much (€ 0.31). Even with ± 17 % lost in charging and discharging, that is a bargain. Eureka! Fresh insights: the plan has been adjusted since the message from 08:02. The sun kept 75 % of its promise today: 0.9 of the 1.2 kWh. ☀️ The app is at the wheel."
+    ],
+    [
+      "14:02 – De accu is 40 % vol. Vandaag: 14:00–24:00 helpt de accu het huis (NOM) en eindigt op 23 %. De app stuurt de accu (Live).",
+      "14:02 – De accu heeft nog 40 % in de tank. Het plan voor vandaag: 14:00–24:00 springt de accu bij waar nodig om een recht lijntje rond de 0 W te houden (eindstand 23 %). De app zit aan het stuur. 🔋",
+      "14:02 – The battery is 40 % full. Today: 14:00–24:00 the battery helps the house, keeps the meter near zero and ends at 23 %. The app steers the battery (Live).",
+      "14:02 – The battery has 40 % left in the tank. The plan for today: 14:00–24:00 the battery chips in where needed to keep a nice flat line around 0 W (ends at 23 %). The app is at the wheel. 🔋"
+    ]
+  ],
+  "day.net_only": [
+    [
+      "Gisteren (zondag 20-12) kostte je stroom netto € 2,14.",
+      "Gisteren (zondag 20-12) in één bedrag: je stroom kostte netto € 2,14. 💶",
+      "Yesterday (Sunday 20-12) your power cost € 2.14 net.",
+      "Yesterday (Sunday 20-12) in a single number: your power cost € 2.14 net. 💶"
+    ],
+    [
+      "Gisteren (zondag 20-12) verdiende je netto € 0,40 aan je stroom.",
+      "Gisteren (zondag 20-12) was een dag om in te lijsten: je stroom leverde netto € 0,40 op. 💶",
+      "Yesterday (Sunday 20-12) you earned € 0.40 net on your power.",
+      "Yesterday (Sunday 20-12) was one to frame: your power earned you € 0.40 net. 💶"
+    ],
+    [
+      "Gisteren (zondag 20-12) kostte je stroom met de app netto € 2,14 (berekend, niet gemeten).",
+      "Gisteren (zondag 20-12) in één bedrag: met de app netto € 2,14. Berekend, want de meter keek niet mee. 💶",
+      "Yesterday (Sunday 20-12) your power cost € 2.14 net with the app (calculated, not measured).",
+      "Yesterday (Sunday 20-12) in a single number: € 2.14 net with the app. Calculated, as the meter wasn’t watching. 💶"
+    ]
+  ],
+  "day.report_measured": [
+    [
+      "Gisteren (zondag 20-12) kostte je stroom € 0,212 per kWh (gemeten), over 11,4 kWh verbruik. Zonder accu was dat € 0,268 geweest, met alleen zelfconsumptie € 0,231. De app had € 0,205 berekend; de gemiddelde stroomprijs bleek € 0,254 te zijn.",
+      "Het bonnetje van gisteren (zondag 20-12): € 0,212 per kWh (gemeten) voor 11,4 kWh. Zonder accu had je € 0,268 betaald, met alleen zelfconsumptie € 0,231. De app rekende op € 0,205; de stroomprijs was zo’n beetje € 0,254 gemiddeld. 📊",
+      "Yesterday (Sunday 20-12) your power cost € 0.212 per kWh (measured), over 11.4 kWh used. Without a battery that would have been € 0.268, with self-consumption only € 0.231. The app had calculated € 0.205; the average electricity price turned out to be € 0.254.",
+      "Yesterday’s receipt (Sunday 20-12): € 0.212 per kWh (measured) for 11.4 kWh. Without a battery you’d have paid € 0.268, with self-consumption only € 0.231. The app was counting on € 0.205; the electricity price hovered around € 0.254 on average. 📊"
+    ],
+    [
+      "Gisteren (zondag 20-12) leverde je stroom € 0,012 per kWh op (gemeten), over 11,4 kWh verbruik.",
+      "Het bonnetje van gisteren (zondag 20-12) is er een met geld terug: € 0,012 per kWh (gemeten) voor 11,4 kWh.",
+      "Yesterday (Sunday 20-12) your power earned you € 0.012 per kWh (measured), over 11.4 kWh used.",
+      "Yesterday’s receipt (Sunday 20-12) is one with money back: € 0.012 per kWh (measured) for 11.4 kWh."
+    ]
+  ],
+  "day.report_calc": [
+    [
+      "Gisteren (zondag 20-12) kostte een kWh met de app € 0,205, over 11,4 kWh verbruik (berekend, niet gemeten). Zonder accu was dat € 0,268 geweest, met alleen zelfconsumptie € 0,231. De gemiddelde stroomprijs bleek € 0,254 te zijn.",
+      "De rekensom van gisteren (zondag 20-12): met de app € 0,205 per kWh voor 11,4 kWh. Berekend, want de meter keek niet mee. Zonder accu had je € 0,268 betaald, met alleen zelfconsumptie € 0,231. De stroomprijs was zo’n beetje € 0,254 gemiddeld. 📊",
+      "Yesterday (Sunday 20-12) a kWh cost € 0.205 with the app, over 11.4 kWh used (calculated, not measured). Without a battery that would have been € 0.268, with self-consumption only € 0.231. The average electricity price turned out to be € 0.254.",
+      "Yesterday’s sums (Sunday 20-12): € 0.205 per kWh with the app for 11.4 kWh. Calculated, as the meter wasn’t watching. Without a battery you’d have paid € 0.268, with self-consumption only € 0.231. The electricity price hovered around € 0.254 on average. 📊"
+    ]
+  ],
+  "day.store": [
+    [
+      "De accu leverde 4,8 kWh voor € 0,182 per kWh, inclusief laden, verlies en stand-by. Uit het net had die stroom toen € 0,312 per kWh gekost.",
+      "Huismerkstroom was weer goedkoper, uit de accu: 4,8 kWh voor € 0,182 per kWh, alles meegerekend. Het net vroeg op die momenten € 0,312.",
+      "The battery supplied 4.8 kWh for € 0.182 per kWh, including charging, losses and standby. From the grid that power would have cost € 0.312 per kWh at the time.",
+      "House-brand power was the better deal again, straight from the battery: 4.8 kWh for € 0.182 per kWh, everything included. The grid was asking € 0.312 at those moments."
+    ],
+    [
+      "De accu leverde 4,8 kWh voor € 0,262 per kWh, inclusief laden, verlies en stand-by. Uit het net had die stroom toen € 0,241 per kWh gekost.",
+      "Huismerkstroom was dit keer niet de koopjeshoek: 4,8 kWh uit de accu voor € 0,262 per kWh, alles meegerekend. Het net vroeg op die momenten € 0,241.",
+      "The battery supplied 4.8 kWh for € 0.262 per kWh, including charging, losses and standby. From the grid that power would have cost € 0.241 per kWh at the time.",
+      "House-brand power wasn’t the bargain this time: 4.8 kWh from the battery for € 0.262 per kWh, everything included. The grid was asking € 0.241 at those moments."
+    ],
+    [
+      "De accu leverde 4,8 kWh voor € 0,241 per kWh, inclusief laden, verlies en stand-by. Uit het net had die stroom toen net zoveel gekost.",
+      "Huismerk of A-merk, het maakte niets uit: 4,8 kWh uit de accu voor € 0,241 per kWh, alles meegerekend. Het net vroeg op die momenten precies hetzelfde.",
+      "The battery supplied 4.8 kWh for € 0.241 per kWh, including charging, losses and standby. From the grid that power would have cost just as much at the time.",
+      "House brand or big brand, it made no difference: 4.8 kWh from the battery for € 0.241 per kWh, everything included. The grid was asking exactly the same at those moments."
+    ]
+  ],
+  "week.report": [
+    [
+      "Week 14-12 t/m 20-12 (7 dagen): met de app was je € 4,93 goedkoper uit dan zonder accu, en € 2,15 goedkoper dan met alleen zelfconsumptie. Een kWh kostte € 0,218 (gemeten; de app had € 0,209 berekend). Zonder accu was dat € 0,271 geweest, met alleen zelfconsumptie € 0,236. De gemiddelde stroomprijs bleek € 0,258 te zijn, over 79,6 kWh verbruik.",
+      "Weekrapport 14-12 t/m 20-12 (7 dagen): met de app hield je € 4,93 meer over dan zonder accu, en € 2,15 meer dan met alleen zelfconsumptie. Mooi meegenomen! Per kWh betaalde je € 0,218 (gemeten; de app rekende op € 0,209). Zonder accu was dat € 0,271 geweest, met alleen zelfconsumptie € 0,236. De stroomprijs was zo’n beetje € 0,258 gemiddeld, over 79,6 kWh. 💶",
+      "Week 14-12 to 20-12 (7 days): with the app you paid € 4.93 less than without a battery, and € 2.15 less than with self-consumption only. A kWh cost € 0.218 (measured; the app had calculated € 0.209). Without a battery that would have been € 0.271, with self-consumption only € 0.236. The average electricity price turned out to be € 0.258, over 79.6 kWh used.",
+      "Week report 14-12 to 20-12 (7 days): with the app you kept € 4.93 more in your pocket than without a battery, and € 2.15 more than with self-consumption only. Not to be sneezed at! You paid € 0.218 per kWh (measured; the app was counting on € 0.209). Without a battery that would have been € 0.271, with self-consumption only € 0.236. The electricity price hovered around € 0.258 on average, over 79.6 kWh. 💶"
+    ],
+    [
+      "Een kWh kostte met de app € 0,209 (berekend, niet gemeten).",
+      "Per kWh kwam je met de app op € 0,209 uit (berekend, want de meter keek niet de hele week mee).",
+      "A kWh cost € 0.209 with the app (calculated, not measured).",
+      "With the app you ended up at € 0.209 per kWh (calculated, as the meter wasn’t watching all week)."
+    ],
+    [
+      "Week 14-12 t/m 20-12 (7 dagen): met de app was je € 0,35 duurder uit dan zonder accu, en € 1,40 duurder dan met alleen zelfconsumptie. Een kWh kostte € 0,262 (gemeten; de app had € 0,255 berekend). Zonder accu was dat € 0,251 geweest, met alleen zelfconsumptie € 0,237. De gemiddelde stroomprijs bleek € 0,258 te zijn, over 79,6 kWh verbruik.",
+      "Weekrapport 14-12 t/m 20-12 (7 dagen): het zat deze week niet mee. Met de app was je € 0,35 duurder uit dan zonder accu, en € 1,40 duurder dan met alleen zelfconsumptie. Per kWh betaalde je € 0,262 (gemeten; de app rekende op € 0,255). Zonder accu was dat € 0,251 geweest, met alleen zelfconsumptie € 0,237. De stroomprijs was zo’n beetje € 0,258 gemiddeld, over 79,6 kWh. 📊",
+      "Week 14-12 to 20-12 (7 days): with the app you paid € 0.35 more than without a battery, and € 1.40 more than with self-consumption only. A kWh cost € 0.262 (measured; the app had calculated € 0.255). Without a battery that would have been € 0.251, with self-consumption only € 0.237. The average electricity price turned out to be € 0.258, over 79.6 kWh used.",
+      "Week report 14-12 to 20-12 (7 days): luck wasn’t on your side this week. With the app you paid € 0.35 more than without a battery, and € 1.40 more than with self-consumption only. You paid € 0.262 per kWh (measured; the app was counting on € 0.255). Without a battery that would have been € 0.251, with self-consumption only € 0.237. The electricity price hovered around € 0.258 on average, over 79.6 kWh. 📊"
+    ]
+  ],
+  "week.compared_cheaper": [
+    [
+      "Met de app was je € 4,93 goedkoper uit dan zonder accu, en € 2,15 goedkoper dan met alleen zelfconsumptie.",
+      "Met de app hield je € 4,93 meer over dan zonder accu, en € 2,15 meer dan met alleen zelfconsumptie. Mooi meegenomen!",
+      "With the app you paid € 4.93 less than without a battery, and € 2.15 less than with self-consumption only.",
+      "With the app you kept € 4.93 more in your pocket than without a battery, and € 2.15 more than with self-consumption only. Not to be sneezed at!"
+    ]
+  ],
+  "week.compared_dearer": [
+    [
+      "Met de app was je € 0,35 duurder uit dan zonder accu, en € 1,40 duurder dan met alleen zelfconsumptie.",
+      "Het zat deze week niet mee: met de app was je € 0,35 duurder uit dan zonder accu, en € 1,40 duurder dan met alleen zelfconsumptie.",
+      "With the app you paid € 0.35 more than without a battery, and € 1.40 more than with self-consumption only.",
+      "Luck wasn’t on your side this week: with the app you paid € 0.35 more than without a battery, and € 1.40 more than with self-consumption only."
+    ]
+  ],
+  "week.compared_same": [
+    [
+      "Met de app was je € 4,93 goedkoper uit dan zonder accu, en net zo duur uit als met alleen zelfconsumptie.",
+      "Met de app hield je € 4,93 meer over dan zonder accu; tegen alleen zelfconsumptie werd het een keurig gelijkspel.",
+      "With the app you paid € 4.93 less than without a battery, and the same as with self-consumption only.",
+      "With the app you kept € 4.93 more in your pocket than without a battery; against self-consumption only it ended in a neat draw."
+    ],
+    [
+      "Met de app was je € 4,93 goedkoper uit dan zonder accu, maar € 1,40 duurder dan met alleen zelfconsumptie.",
+      "Met de app hield je € 4,93 meer over dan zonder accu. Met alleen zelfconsumptie was je nog beter af: dat had je € 1,40 gescheeld.",
+      "With the app you paid € 4.93 less than without a battery, but € 1.40 more than with self-consumption only.",
+      "With the app you kept € 4.93 more in your pocket than without a battery. Self-consumption only would have been the smarter move this week, though: it would have saved you € 1.40."
+    ],
+    [
+      "Met de app was je € 0,35 duurder uit dan zonder accu, maar € 2,15 goedkoper dan met alleen zelfconsumptie.",
+      "Met de app was je € 0,35 duurder uit dan zonder accu. Een schrale troost: met alleen zelfconsumptie had je nog eens € 2,15 meer betaald.",
+      "With the app you paid € 0.35 more than without a battery, but € 2.15 less than with self-consumption only.",
+      "With the app you paid € 0.35 more than without a battery. Small comfort: self-consumption only would have cost you another € 2.15."
+    ],
+    [
+      "Met de app was je € 0,35 duurder uit dan zonder accu, en net zo duur uit als met alleen zelfconsumptie.",
+      "Het zat deze week niet mee: met de app was je € 0,35 duurder uit dan zonder accu, en met alleen zelfconsumptie was dat precies zo geweest.",
+      "With the app you paid € 0.35 more than without a battery, and the same as with self-consumption only.",
+      "Luck wasn’t on your side this week: with the app you paid € 0.35 more than without a battery, and self-consumption only would have done no better."
+    ],
+    [
+      "Met de app was je net zo duur uit als zonder accu, en € 2,15 goedkoper dan met alleen zelfconsumptie.",
+      "Met de app werd het gelijkspel tegen geen accu, en van alleen zelfconsumptie won je met € 2,15.",
+      "With the app you paid the same as without a battery, and € 2.15 less than with self-consumption only.",
+      "With the app it ended in a draw against no battery, and you beat self-consumption only by € 2.15."
+    ],
+    [
+      "Met de app was je net zo duur uit als zonder accu, en € 1,40 duurder dan met alleen zelfconsumptie.",
+      "Met de app werd het gelijkspel tegen geen accu. Met alleen zelfconsumptie was je beter af: dat had je € 1,40 gescheeld.",
+      "With the app you paid the same as without a battery, and € 1.40 more than with self-consumption only.",
+      "With the app it ended in a draw against no battery. Self-consumption only would have been smarter: it would have saved you € 1.40."
+    ],
+    [
+      "Met de app was je net zo duur uit als zonder accu en als met alleen zelfconsumptie.",
+      "Drie manieren, één prijs: met de app was je net zo duur uit als zonder accu en als met alleen zelfconsumptie.",
+      "With the app you paid the same as without a battery and as with self-consumption only.",
+      "Three ways, one price: with the app you paid the same as without a battery and as with self-consumption only."
+    ]
+  ],
+  "year.title": [
+    [
+      "Jaaroverzicht 2026, vanaf 5 november.",
+      "Jaaroverzicht 2026: het jaar van je accu in cijfers, vanaf 5 november. 🎉",
+      "Year overview 2026, from 5 November.",
+      "Year overview 2026: your battery’s year in numbers, from 5 November. 🎉"
+    ],
+    [
+      "Jaaroverzicht 2026.",
+      "Jaaroverzicht 2026: het jaar van je accu in cijfers. 🎉",
+      "Year overview 2026.",
+      "Year overview 2026: your battery’s year in numbers. 🎉"
+    ]
+  ],
+  "year.house": [
+    [
+      "Het huis gebruikte 627 kWh.",
+      "Het huis slurpte 627 kWh op.",
+      "The house used 627 kWh.",
+      "The house gulped down 627 kWh."
+    ]
+  ],
+  "year.sun": [
+    [
+      "De zon gaf 84,5 kWh; daarvan gebruikte je 71 % zelf.",
+      "De zon schonk je 84,5 kWh, en 71 % werd daarvan lekker thuis opgesnabbeld.",
+      "The sun gave 84.5 kWh; you used 71 % of that yourself.",
+      "The sun treated you to 84.5 kWh, and 71 % of it was happily munched up at home."
+    ],
+    [
+      "De zon gaf 84,5 kWh.",
+      "De zon schonk je 84,5 kWh.",
+      "The sun gave 84.5 kWh.",
+      "The sun treated you to 84.5 kWh."
+    ]
+  ],
+  "year.grid": [
+    [
+      "Je nam 590 kWh uit het net en leverde 25,0 kWh terug.",
+      "Het net leverde je 590 kWh; jij gaf er 25,0 kWh terug. Lief van je, maar wordt helaas minder gewaardeerd dan je zou willen.",
+      "You took 590 kWh from the grid and fed 25.0 kWh back.",
+      "The grid supplied you with 590 kWh; you gave 25.0 kWh back. Sweet of you, but sadly it’s appreciated less than you’d like."
+    ],
+    [
+      "Je nam 590 kWh uit het net en leverde niets terug (0,0 kWh).",
+      "Het net leverde je 590 kWh; jij gaf er 0,0 kWh terug. Alles netjes zelf gehouden.",
+      "You took 590 kWh from the grid and fed nothing back (0.0 kWh).",
+      "The grid supplied you with 590 kWh; you gave 0.0 kWh back. You kept it all to yourself."
+    ]
+  ],
+  "year.battery": [
+    [
+      "De accu leverde 210 kWh. Dat is 84 % van wat erin ging, inclusief zijn eigen verbruik.",
+      "De accu leverde 210 kWh. Van wat erin ging kwam 84 % er weer uit, z’n eigen kopjes koffie meegerekend.",
+      "The battery supplied 210 kWh. That is 84 % of what went in, its own use included.",
+      "The battery supplied 210 kWh. Of everything that went in, 84 % came back out, its own cups of coffee included."
+    ],
+    [
+      "De accu leverde 210 kWh.",
+      "De accu droeg z’n steentje bij met 210 kWh.",
+      "The battery supplied 210 kWh.",
+      "The battery did its bit with 210 kWh."
+    ]
+  ],
+  "year.days_measured": [
+    [
+      "Deze cijfers zijn gemeten op 52 van de 57 dagen.",
+      "De meters keken 52 van de 57 dagen mee; de rest hebben ze gemist.",
+      "These figures were measured on 52 of the 57 days.",
+      "The meters were watching on 52 of the 57 days; they missed the rest."
+    ],
+    [
+      "Binnen die dagen ontbreekt samen 14 uur; die tijd telt niet mee.",
+      "Binnen die dagen zaten de meters samen 14 uur te suffen; die tijd telt niet mee.",
+      "Within those days 14 hours are missing in total; that time does not count.",
+      "Within those days the meters dozed off for 14 hours in total; that time does not count."
+    ]
+  ],
+  "year.cost": [
+    [
+      "Je betaalde € 140,30 voor 627 kWh, gemiddeld € 0,224 per kWh (gemeten). Dat is € 22,50 minder dan zonder accu (€ 162,80).",
+      "Je stroom kostte € 140,30 voor 627 kWh (gemiddeld € 0,224 per kWh, gemeten). Zonder accu was het € 162,80 geweest: € 22,50 bleef mooi in eigen zak zitten.",
+      "You paid € 140.30 for 627 kWh, € 0.224 per kWh on average (measured). That is € 22.50 less than without a battery (€ 162.80).",
+      "Your power cost € 140.30 for 627 kWh (€ 0.224 per kWh on average, measured). Without a battery it would have been € 162.80: € 22.50 stayed nicely in your own pocket."
+    ],
+    [
+      "Je betaalde € 140,30 voor 627 kWh, gemiddeld € 0,224 per kWh (gemeten). Dat is € 3,10 meer dan zonder accu (€ 137,20).",
+      "Je stroom kostte € 140,30 voor 627 kWh (gemiddeld € 0,224 per kWh, gemeten). Zonder accu was het € 137,20 geweest; die € 3,10 verschil verdient hij hopelijk nog terug.",
+      "You paid € 140.30 for 627 kWh, € 0.224 per kWh on average (measured). That is € 3.10 more than without a battery (€ 137.20).",
+      "Your power cost € 140.30 for 627 kWh (€ 0.224 per kWh on average, measured). Without a battery it would have been € 137.20; here’s hoping it earns back that € 3.10."
+    ],
+    [
+      "Je betaalde € 140,30 voor 627 kWh, gemiddeld € 0,224 per kWh (gemeten). Zonder accu was dat net zoveel geweest.",
+      "Je stroom kostte € 140,30 voor 627 kWh (gemiddeld € 0,224 per kWh, gemeten). Zonder accu was je precies hetzelfde kwijt geweest: gelijkspel.",
+      "You paid € 140.30 for 627 kWh, € 0.224 per kWh on average (measured). Without a battery it would have been just as much.",
+      "Your power cost € 140.30 for 627 kWh (€ 0.224 per kWh on average, measured). Without a battery you’d have paid exactly the same: a draw."
+    ]
+  ],
+  "year.extremes": [
+    [
+      "De goedkoopste dag was zondag 6 december (€ 0,42), de duurste donderdag 26 november (€ 4,85).",
+      "Topdag: zondag 6 december, met € 0,42. Tobdag: donderdag 26 november, met € 4,85.",
+      "The cheapest day was Sunday 6 December (€ 0.42), the most expensive Thursday 26 November (€ 4.85).",
+      "Best day for your wallet: Sunday 6 December, with € 0.42. Worst: Thursday 26 November, with € 4.85."
+    ],
+    [
+      "De goedkoopste dag was zondag 6 december: die leverde € 0,42 op. De duurste was donderdag 26 november (€ 4,85).",
+      "Topdag: zondag 6 december, toen verdiende je zelfs € 0,42. Tobdag: donderdag 26 november, met € 4,85.",
+      "The cheapest day was Sunday 6 December: it earned you € 0.42. The most expensive was Thursday 26 November (€ 4.85).",
+      "Best day for your wallet: Sunday 6 December, when you even earned € 0.42. Worst: Thursday 26 November, with € 4.85."
+    ]
+  ],
+  "year.missing": [
+    [
+      "Dagen in de kosten: 50; 7 dagen tellen niet mee, omdat ze niet helemaal gemeten zijn of nog geen plan van de app hadden.",
+      "Dagen in de kosten: 50; 7 dagen zaten op de reservebank (niet helemaal gemeten, of nog zonder plan van de app).",
+      "Days in the costs: 50; 7 days do not count, because they were not measured completely or had no plan of the app yet.",
+      "Days in the costs: 50; 7 days sat on the bench (not measured completely, or still without a plan of the app)."
+    ],
+    [
+      "Dagen in de kosten: 50; 1 dag telt niet mee, omdat die niet helemaal gemeten is of nog geen plan van de app had.",
+      "Dagen in de kosten: 50; 1 dag zat op de reservebank (niet helemaal gemeten, of nog zonder plan van de app).",
+      "Days in the costs: 50; 1 day does not count, because it was not measured completely or had no plan of the app yet.",
+      "Days in the costs: 50; 1 day sat on the bench (not measured completely, or still without a plan of the app)."
+    ]
+  ],
+  "export.reminder_import": [
+    [
+      "De saldering is gestopt op 01-01-2027. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,05 per kWh (kaart Tarief). Homey Energie rekent teruglevering nog met de inkoopprijs ([[importPrice]] + 0); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "De saldering is gestopt op 01-01-2027: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot die tijd houdt hij het op een vaste € 0,05 per kWh (kaart Tarief). Homey Energie leeft nog in de goede oude tijd en rekent met de inkoopprijs ([[importPrice]] + 0): zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}). 💶",
+      "Net metering ended on 01-01-2027. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.05 per kWh (card Tariff). Homey Energy still values feed-in at the import price ([[importPrice]] + 0); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "Net metering ended on 01-01-2027: the end of an era. Choose your supplier in the calculator under Set up, Power contract, and the app gets feed-in right straight away. Until then it sticks to a fixed € 0.05 per kWh (card Tariff). Homey Energy is still living in the good old days and uses the import price ([[importPrice]] + 0): in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}). 💶"
+    ]
+  ],
+  "export.reminder_unusable": [
+    [
+      "De saldering is gestopt op 01-01-2027. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,05 per kWh (kaart Tarief). Homey Energie rekent teruglevering met een formule die de app niet kan gebruiken ([[spot]] * 2); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "De saldering is gestopt op 01-01-2027: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot die tijd houdt hij het op een vaste € 0,05 per kWh (kaart Tarief). Van de formule in Homey Energie kan de app geen chocola maken ([[spot]] * 2): zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}). 💶",
+      "Net metering ended on 01-01-2027. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.05 per kWh (card Tariff). Homey Energy values feed-in with a formula the app cannot use ([[spot]] * 2); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "Net metering ended on 01-01-2027: the end of an era. Choose your supplier in the calculator under Set up, Power contract, and the app gets feed-in right straight away. Until then it sticks to a fixed € 0.05 per kWh (card Tariff). The app can’t make head or tail of the formula in Homey Energy ([[spot]] * 2): in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}). 💶"
+    ]
+  ],
+  "export.reminder_supplier": [
+    [
+      "De saldering is gestopt op 01-01-2027. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]] + 0. Dan kloppen ook de bedragen in Homey.",
+      "De saldering is gestopt op 01-01-2027. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van Zonneplan. Alleen Homey Energie moet nog even bijleren: zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }} (nu nog [[importPrice]] + 0). Dan kloppen ook de bedragen in Homey. 💶",
+      "Net metering ended on 01-01-2027. The app already values feed-in correctly, using Zonneplan’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }}; now it still says [[importPrice]] + 0. Then the amounts in Homey are right too.",
+      "Net metering ended on 01-01-2027. Good news: the app has already done its homework and values feed-in correctly, using Zonneplan’s rules. Only Homey Energy still has some catching up to do: in the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }} (now still [[importPrice]] + 0). Then the amounts in Homey are right too. 💶"
+    ],
+    [
+      "met de regels van je leverancier",
+      "met de regels van je leverancier",
+      "using your supplier’s rules",
+      "using your supplier’s rules"
+    ]
+  ],
+  "export.reminder_supplier_byday": [
+    [
+      "De saldering is gestopt op 01-01-2027. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]] + 0. Dan kloppen de bedragen in Homey overdag. ’s Avonds en ’s nachts toont Homey iets te veel, omdat het maar één formule voor dag en nacht kent.",
+      "De saldering is gestopt op 01-01-2027. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van Zonneplan. Alleen Homey Energie moet nog even bijleren: zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }} (nu nog [[importPrice]] + 0). Dan kloppen de bedragen in Homey overdag. ’s Avonds en ’s nachts overdrijft Homey een beetje: het kent maar één formule voor dag en nacht. 💶",
+      "Net metering ended on 01-01-2027. The app already values feed-in correctly, using Zonneplan’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }}; now it still says [[importPrice]] + 0. Then the amounts in Homey are right during the day. In the evening and at night Homey shows a little too much, because it has only one formula for day and night.",
+      "Net metering ended on 01-01-2027. Good news: the app has already done its homework and values feed-in correctly, using Zonneplan’s rules. Only Homey Energy still has some catching up to do: in the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }} (now still [[importPrice]] + 0). Then the amounts in Homey are right during the day. In the evening and at night Homey exaggerates a little: it has only one formula for day and night. 💶"
+    ]
+  ],
+  "steer.protect": [
+    [
+      "05:40 – De accu staat op 7 % en laadt zelf met 700 W uit het net. Dat is zijn eigen beveiliging: onder de 8 % laadt hij zichzelf bij, ook als de app om 0 W vraagt. Het is geen fout, en er stuurt geen andere app.",
+      "05:40 – De accu zit bijna op de bodem (7 %) en pakt zelf een hapje van 700 W uit het net. Dat is z’n eigen beveiliging: onder de 8 % doet hij dat, ook als de app om 0 W vraagt. Niks aan de hand dus, en er zit geen andere app aan het stuur. 🔋",
+      "05:40 – The battery is at 7 % and is charging itself from the grid at 700 W. That is its own protection: below 8 % it tops itself up, even when the app asks for 0 W. It is not a fault, and no other app is steering.",
+      "05:40 – The battery is nearly scraping the bottom (7 %) and is helping itself to a 700 W snack from the grid. That is its own protection: below 8 % it does so, even when the app asks for 0 W. Nothing to worry about, and no other app is at the wheel. 🔋"
+    ]
+  ],
+  "problem.foreign_schedule": [
+    [
+      "21:15 – Let op: ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02, geldig tot dinsdag 22-12 om 00:00). De accu volgt het plan dat het laatst binnenkwam. Zet Sunpura AI uit in de app van de fabrikant, dan stuurt alleen deze app.",
+      "21:15 – Let op: er zit een bijrijder aan het stuur. Ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02, geldig tot dinsdag 22-12 om 00:00), en de accu volgt wie het laatst iets zei. Zet Sunpura AI uit in de app van de fabrikant, dan heeft deze app het rijk alleen. ⚠️",
+      "21:15 – Please note: the manufacturer’s app is also sending a plan to the battery (read at 21:02, valid until Tuesday 22-12 at 00:00). The battery follows the plan that came in last. Turn off Sunpura AI in the manufacturer’s app, then only this app steers.",
+      "21:15 – Heads up: there is a backseat driver. The manufacturer’s app is also sending a plan to the battery (read at 21:02, valid until Tuesday 22-12 at 00:00), and the battery listens to whoever spoke last. Turn off Sunpura AI in the manufacturer’s app, then this app has the wheel to itself. ⚠️"
+    ],
+    [
+      "21:15 – Let op: ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02). De accu volgt het plan dat het laatst binnenkwam. Zet Sunpura AI uit in de app van de fabrikant, dan stuurt alleen deze app.",
+      "21:15 – Let op: er zit een bijrijder aan het stuur. Ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02), en de accu volgt wie het laatst iets zei. Zet Sunpura AI uit in de app van de fabrikant, dan heeft deze app het rijk alleen. ⚠️",
+      "21:15 – Please note: the manufacturer’s app is also sending a plan to the battery (read at 21:02). The battery follows the plan that came in last. Turn off Sunpura AI in the manufacturer’s app, then only this app steers.",
+      "21:15 – Heads up: there is a backseat driver. The manufacturer’s app is also sending a plan to the battery (read at 21:02), and the battery listens to whoever spoke last. Turn off Sunpura AI in the manufacturer’s app, then this app has the wheel to itself. ⚠️"
+    ]
+  ],
+  "problem.foreign_schedule_ai": [
+    [
+      "Zet ook op tab Sturing de keuze “Als de accu alleen je huis volgt” op Zelfconsumptie (zonder AI).",
+      "Zet ook op tab Sturing de keuze “Als de accu alleen je huis volgt” op Zelfconsumptie (zonder AI), dan bemoeit AI zich nergens meer mee.",
+      "Also set the choice “When the battery only follows your house” on the Steering tab to Self-consumption (without AI).",
+      "Also set the choice “When the battery only follows your house” on the Steering tab to Self-consumption (without AI), and AI will keep its nose out of it."
+    ],
+    [
+      "21:15 – Let op: ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02, geldig tot dinsdag 22-12 om 00:00). De accu volgt het plan dat het laatst binnenkwam. Zet Sunpura AI uit in de app van de fabrikant, dan stuurt alleen deze app. Zet ook op tab Sturing de keuze “Als de accu alleen je huis volgt” op Zelfconsumptie (zonder AI).",
+      "21:15 – Let op: er zit een bijrijder aan het stuur. Ook de app van de fabrikant stuurt een plan naar de accu (gelezen om 21:02, geldig tot dinsdag 22-12 om 00:00), en de accu volgt wie het laatst iets zei. Zet Sunpura AI uit in de app van de fabrikant, dan heeft deze app het rijk alleen. Zet ook op tab Sturing de keuze “Als de accu alleen je huis volgt” op Zelfconsumptie (zonder AI), dan bemoeit AI zich nergens meer mee. ⚠️",
+      "21:15 – Please note: the manufacturer’s app is also sending a plan to the battery (read at 21:02, valid until Tuesday 22-12 at 00:00). The battery follows the plan that came in last. Turn off Sunpura AI in the manufacturer’s app, then only this app steers. Also set the choice “When the battery only follows your house” on the Steering tab to Self-consumption (without AI).",
+      "21:15 – Heads up: there is a backseat driver. The manufacturer’s app is also sending a plan to the battery (read at 21:02, valid until Tuesday 22-12 at 00:00), and the battery listens to whoever spoke last. Turn off Sunpura AI in the manufacturer’s app, then this app has the wheel to itself. Also set the choice “When the battery only follows your house” on the Steering tab to Self-consumption (without AI), and AI will keep its nose out of it. ⚠️"
+    ]
+  ],
+  "frag.valid_until": [
+    [
+      "dinsdag 22-12 om 00:00",
+      "dinsdag 22-12 om 00:00",
+      "Tuesday 22-12 at 00:00",
+      "Tuesday 22-12 at 00:00"
+    ]
+  ],
+  "problem.export_reminder": [
+    [
+      "De saldering is gestopt op 01-01-2027. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,07 per kWh (kaart Tarief). Homey Energie rekent teruglevering nog met de inkoopprijs ([[importPrice]]); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "De saldering is gestopt op 01-01-2027: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot die tijd houdt hij het op een vaste € 0,07 per kWh (kaart Tarief). Homey Energie leeft nog in de goede oude tijd en rekent met de inkoopprijs ([[importPrice]]): zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}). 💶",
+      "Net metering ended on 01-01-2027. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.07 per kWh (card Tariff). Homey Energy still values feed-in at the import price ([[importPrice]]); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "Net metering ended on 01-01-2027: the end of an era. Choose your supplier in the calculator under Set up, Power contract, and the app gets feed-in right straight away. Until then it sticks to a fixed € 0.07 per kWh (card Tariff). Homey Energy is still living in the good old days and uses the import price ([[importPrice]]): in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}). 💶"
+    ],
+    [
+      "De saldering is gestopt op 01-01-2027. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,07 per kWh (kaart Tarief). Homey Energie rekent teruglevering met een formule die de app niet kan gebruiken ([[spot]] * 2); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "De saldering is gestopt op 01-01-2027: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot die tijd houdt hij het op een vaste € 0,07 per kWh (kaart Tarief). Van de formule in Homey Energie kan de app geen chocola maken ([[spot]] * 2): zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}). 💶",
+      "Net metering ended on 01-01-2027. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.07 per kWh (card Tariff). Homey Energy values feed-in with a formula the app cannot use ([[spot]] * 2); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).",
+      "Net metering ended on 01-01-2027: the end of an era. Choose your supplier in the calculator under Set up, Power contract, and the app gets feed-in right straight away. Until then it sticks to a fixed € 0.07 per kWh (card Tariff). The app can’t make head or tail of the formula in Homey Energy ([[spot]] * 2): in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}). 💶"
+    ]
+  ],
+  "problem.export_reminder_supplier": [
+    [
+      "De saldering is gestopt op 01-01-2027. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]]. Dan kloppen ook de bedragen in Homey.",
+      "De saldering is gestopt op 01-01-2027. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van Zonneplan. Alleen Homey Energie moet nog even bijleren: zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }} (nu nog [[importPrice]]). Dan kloppen ook de bedragen in Homey. 💶",
+      "Net metering ended on 01-01-2027. The app already values feed-in correctly, using Zonneplan’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }}; now it still says [[importPrice]]. Then the amounts in Homey are right too.",
+      "Net metering ended on 01-01-2027. Good news: the app has already done its homework and values feed-in correctly, using Zonneplan’s rules. Only Homey Energy still has some catching up to do: in the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }} (now still [[importPrice]]). Then the amounts in Homey are right too. 💶"
+    ],
+    [
+      "De saldering is gestopt op 01-01-2027. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]]. Dan kloppen de bedragen in Homey overdag. ’s Avonds en ’s nachts toont Homey iets te veel, omdat het maar één formule voor dag en nacht kent.",
+      "De saldering is gestopt op 01-01-2027. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van Zonneplan. Alleen Homey Energie moet nog even bijleren: zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }} (nu nog [[importPrice]]). Dan kloppen de bedragen in Homey overdag. ’s Avonds en ’s nachts overdrijft Homey een beetje: het kent maar één formule voor dag en nacht. 💶",
+      "Net metering ended on 01-01-2027. The app already values feed-in correctly, using Zonneplan’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }}; now it still says [[importPrice]]. Then the amounts in Homey are right during the day. In the evening and at night Homey shows a little too much, because it has only one formula for day and night.",
+      "Net metering ended on 01-01-2027. Good news: the app has already done its homework and values feed-in correctly, using Zonneplan’s rules. Only Homey Energy still has some catching up to do: in the Homey app under Energy → electricity price, set feed-in to {{ ([[price]] + 0.0165) * 1.1 }} (now still [[importPrice]]). Then the amounts in Homey are right during the day. In the evening and at night Homey exaggerates a little: it has only one formula for day and night. 💶"
+    ],
+    [
+      "met de regels van je leverancier",
+      "met de regels van je leverancier",
+      "using your supplier’s rules",
+      "using your supplier’s rules"
+    ]
+  ],
+  "start.first": [
+    [
+      "Home Battery Manager 0.6.0 is gestart en alles werkt: opslag, database en de koppeling met Homey (142 apparaten).",
+      "Home Battery Manager 0.6.0 is wakker, heeft koffie gehad en alles werkt: opslag, database en de koppeling met Homey (142 apparaten). ✅",
+      "Home Battery Manager 0.6.0 has started and everything works: storage, database and the link with Homey (142 devices).",
+      "Home Battery Manager 0.6.0 is awake, has had its coffee and everything works: storage, database and the link with Homey (142 devices). ✅"
+    ],
+    [
+      "Home Battery Manager 0.6.0 is gestart en alles werkt: opslag, database en de koppeling met Homey.",
+      "Home Battery Manager 0.6.0 is wakker, heeft koffie gehad en alles werkt: opslag, database en de koppeling met Homey. ✅",
+      "Home Battery Manager 0.6.0 has started and everything works: storage, database and the link with Homey.",
+      "Home Battery Manager 0.6.0 is awake, has had its coffee and everything works: storage, database and the link with Homey. ✅"
+    ]
+  ],
+  "start.update": [
+    [
+      "Home Battery Manager is bijgewerkt naar versie 0.6.0 en draait weer.",
+      "Vers van de pers: Home Battery Manager is bijgewerkt naar versie 0.6.0 en draait weer als een zonnetje. ✅",
+      "Home Battery Manager was updated to version 0.6.0 and is running again.",
+      "Hot off the press: Home Battery Manager was updated to version 0.6.0 and is purring along again. ✅"
+    ]
+  ],
+  "start.problem": [
+    [
+      "Home Battery Manager 0.6.0 is gestart, maar de database werkt niet. Kijk bij Hulp, Systeem in de instellingen van de app.",
+      "Home Battery Manager 0.6.0 is gestart, maar nog niet helemaal fit: de database werkt niet. Kijk even bij Hulp, Systeem in de instellingen van de app. ⚠️",
+      "Home Battery Manager 0.6.0 has started, but the database does not work. Check Help, System in the app settings.",
+      "Home Battery Manager 0.6.0 has started, but is not quite fit yet: the database does not work. Have a look under Help, System in the app settings. ⚠️"
+    ],
+    [
+      "Home Battery Manager 0.6.0 is gestart, maar de opslag van de app (/userdata) en de database (SQLite) werken niet. Kijk bij Hulp, Systeem in de instellingen van de app.",
+      "Home Battery Manager 0.6.0 is gestart, maar nog niet helemaal fit: de opslag van de app (/userdata) en de database (SQLite) werken niet. Kijk even bij Hulp, Systeem in de instellingen van de app. ⚠️",
+      "Home Battery Manager 0.6.0 has started, but the app storage (/userdata) and the database (SQLite) do not work. Check Help, System in the app settings.",
+      "Home Battery Manager 0.6.0 has started, but is not quite fit yet: the app storage (/userdata) and the database (SQLite) do not work. Have a look under Help, System in the app settings. ⚠️"
+    ],
+    [
+      "Home Battery Manager 0.6.0 is gestart, maar de zelftest ging niet goed. Kijk bij Hulp, Systeem in de instellingen van de app.",
+      "Home Battery Manager 0.6.0 is gestart, maar nog niet helemaal fit: de zelftest ging niet goed. Kijk even bij Hulp, Systeem in de instellingen van de app. ⚠️",
+      "Home Battery Manager 0.6.0 has started, but the self test did not go well. Check Help, System in the app settings.",
+      "Home Battery Manager 0.6.0 has started, but is not quite fit yet: the self test did not go well. Have a look under Help, System in the app settings. ⚠️"
+    ],
+    [
+      "Home Battery Manager 0.6.0 is gestart, maar er werkt iets niet; wat precies, is niet bekend. Kijk bij Hulp, Systeem in de instellingen van de app.",
+      "Home Battery Manager 0.6.0 is gestart, maar nog niet helemaal fit; wat er precies scheelt, is niet bekend. Kijk even bij Hulp, Systeem in de instellingen van de app. ⚠️",
+      "Home Battery Manager 0.6.0 has started, but something does not work; what exactly is not known. Check Help, System in the app settings.",
+      "Home Battery Manager 0.6.0 has started, but is not quite fit yet; what exactly is wrong is not known. Have a look under Help, System in the app settings. ⚠️"
+    ]
+  ],
+  "start.firmware": [
+    [
+      "Je accu heeft nieuwe software (firmware) gekregen: 1.4.9 werd 1.5.0. Dat deed deze app niet. Let een dag op of de accu het plan nog volgt. Doet hij dat niet, zet de app dan op Schaduw (tab Sturing).",
+      "Je accu heeft nieuwe software (firmware) gekregen: 1.4.9 werd 1.5.0. Deze app zat er niet achter. Nieuwe software, nieuwe kuren? Let een dag op of de accu het plan nog volgt. Doet hij dat niet, zet de app dan op Schaduw (tab Sturing). 🔋",
+      "Your battery has new software (firmware): 1.4.9 became 1.5.0. This app did not do that. Keep an eye out for a day to see whether the battery still follows the plan. If it does not, set the app to Shadow (Steering tab).",
+      "Your battery has new software (firmware): 1.4.9 became 1.5.0. This app had nothing to do with it. New software, new moods? Keep an eye out for a day to see whether the battery still follows the plan. If it does not, set the app to Shadow (Steering tab). 🔋"
+    ],
+    [
+      "Je accu “Zolder” heeft nieuwe software (firmware) gekregen: 1.4.9 werd 1.5.0. Dat deed deze app niet. Let een dag op of de accu het plan nog volgt. Doet hij dat niet, zet de app dan op Schaduw (tab Sturing).",
+      "Je accu “Zolder” heeft nieuwe software (firmware) gekregen: 1.4.9 werd 1.5.0. Deze app zat er niet achter. Nieuwe software, nieuwe kuren? Let een dag op of de accu het plan nog volgt. Doet hij dat niet, zet de app dan op Schaduw (tab Sturing). 🔋",
+      "Your battery “Zolder” has new software (firmware): 1.4.9 became 1.5.0. This app did not do that. Keep an eye out for a day to see whether the battery still follows the plan. If it does not, set the app to Shadow (Steering tab).",
+      "Your battery “Zolder” has new software (firmware): 1.4.9 became 1.5.0. This app had nothing to do with it. New software, new moods? Keep an eye out for a day to see whether the battery still follows the plan. If it does not, set the app to Shadow (Steering tab). 🔋"
+    ]
+  ],
+  "reason.span": [
+    [
+      "de hele dag · 21:00 tot middernacht",
+      "de hele dag door · 21:00 tot middernacht",
+      "all day · 21:00 to midnight",
+      "all day long · 21:00 till midnight"
+    ],
+    [
+      "van 13:00 tot 15:00",
+      "van 13:00 tot 15:00",
+      "from 13:00 to 15:00",
+      "from 13:00 to 15:00"
+    ],
+    ["17:00–20:00", "17:00–20:00", "17:00–20:00", "17:00–20:00"]
+  ],
+  "reason.in_plan_message": [
+    [
+      "Waarom laden van 13:00 tot 15:00? Stroom kost dan gemiddeld € 0,18 per kWh en later € 0,31: 1,7 keer zo duur. Dat loont, ook al gaat bij laden en ontladen ± 17 % verloren.",
+      "Waarom laden van 13:00 tot 15:00? Dan is het uitverkoop: gemiddeld € 0,18 per kWh, en later is stroom 1,7 keer zo duur (€ 0,31). Zelfs met ± 17 % verlies bij laden en ontladen is dat een koopje.",
+      "Why charge from 13:00 to 15:00? Power then costs € 0.18 per kWh on average, and € 0.31 later: 1.7 times as much. That pays off, even though ± 17 % is lost in charging and discharging.",
+      "Why charge from 13:00 to 15:00? Because the sale is on: € 0.18 per kWh on average, and later power costs 1.7 times as much (€ 0.31). Even with ± 17 % lost in charging and discharging, that is a bargain."
+    ],
+    [
+      "Waarom de hele dag laden?",
+      "Waarom de hele dag laden?",
+      "Why charge all day?",
+      "Why charge all day long?"
+    ],
+    [
+      "Waarom laden van 21:00 tot middernacht?",
+      "Waarom laden van 21:00 tot middernacht?",
+      "Why charge from 21:00 to midnight?",
+      "Why charge from 21:00 till midnight?"
+    ],
+    [
+      "Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh).",
+      "Waarom bewaren? Ontladen levert nu te weinig op (gemiddeld € 0,24 per kWh); wat in ’t vat zit, verzuurt niet.",
+      "Why hold? Discharging pays too little now (€ 0.24 per kWh on average).",
+      "Why hold? Discharging pays too little now (€ 0.24 per kWh on average); waste not, want not."
+    ],
+    [
+      "Waarom bewaren? De accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren € 0,22.",
+      "Waarom bewaren? Geduld is een schone zaak: de accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren maar € 0,22.",
+      "Why hold? The battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against € 0.22 in these hours.",
+      "Why hold? Good things come to those who wait: the battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against just € 0.22 in these hours."
+    ],
+    [
+      "Waarom verkopen van 18:00 tot 19:00? Verkopen aan het net levert in deze uren het meest op. De stroomprijs is dan gemiddeld € 0,42 per kWh.",
+      "Waarom verkopen van 18:00 tot 19:00? Kassa! Aan het net levert de lading in deze uren het meest op, bij een stroomprijs van gemiddeld € 0,42 per kWh.",
+      "Why sell from 18:00 to 19:00? Selling to the grid pays best in these hours. The power price is then € 0.42 per kWh on average.",
+      "Why sell from 18:00 to 19:00? Ka-ching! Selling to the grid pays best in these hours, with a power price of € 0.42 per kWh on average."
+    ],
+    [
+      "Waarom ontladen van 17:00 tot 18:30? Het weekschema vraagt om ontladen met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "Waarom ontladen van 17:00 tot 18:30? Het weekschema is de baas, dus de accu stroopt z’n mouwen op en ontlaadt met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "Why discharge from 17:00 to 18:30? The weekly schedule is set to discharge at a fixed power. Power then costs € 0.31 per kWh on average.",
+      "Why discharge from 17:00 to 18:30? The weekly schedule is the boss, so the battery rolls up its sleeves and discharges at a fixed power. Power then costs € 0.31 per kWh on average."
+    ],
+    [
+      "Van 00:00 tot 08:00 is de accu vol, dus het huis gebruikt stroom uit het net (gemiddeld € 0,16 per kWh).",
+      "Van 00:00 tot 08:00 zit de accu tjokvol, dus het huis haalt zijn stroom even uit het net (gemiddeld € 0,16 per kWh).",
+      "From 00:00 to 08:00 the battery is full, so the house uses power from the grid (€ 0.16 per kWh on average).",
+      "From 00:00 to 08:00 the battery is full to the brim, so the house gets its power from the grid for a while (€ 0.16 per kWh on average)."
+    ]
+  ],
+  "reason.charge_later": [
+    [
+      "De accu laadt alvast voor later, voor gemiddeld € 0,18 per kWh. De zon doet er ± 1,2 kWh bij.",
+      "Voorraad inslaan voor later, voor gemiddeld € 0,18 per kWh. De zon doet er gratis en voor niks ± 1,2 kWh bij.",
+      "The battery charges for later use, at € 0.18 per kWh on average. The sun adds ± 1.2 kWh.",
+      "Stocking up for later, at € 0.18 per kWh on average. The sun throws in ± 1.2 kWh, free of charge."
+    ],
+    [
+      "De accu laadt alvast voor later, voor gemiddeld € 0,18 per kWh.",
+      "Voorraad inslaan voor later, voor gemiddeld € 0,18 per kWh.",
+      "The battery charges for later use, at € 0.18 per kWh on average.",
+      "Stocking up for later, at € 0.18 per kWh on average."
+    ]
+  ],
+  "reason.charge_cheap": [
+    [
+      "De accu laadt goedkoop, voor gemiddeld € 0,18 per kWh, en de zon doet er ± 1,2 kWh bij. Het huis gebruikt die stroom later bij gemiddeld € 0,31: 1,7 keer zo duur. Bij laden en ontladen gaat ± 17 % verloren.",
+      "Het is uitverkoop: gemiddeld € 0,18 per kWh, en de zon doet er ± 1,2 kWh bij. Later, als stroom gemiddeld € 0,31 kost (1,7 keer zo duur), eet het huis lekker uit eigen voorraad. Bij laden en ontladen gaat ± 17 % verloren, maar dat mag de pret niet drukken.",
+      "The battery charges cheaply, at € 0.18 per kWh on average, and the sun adds ± 1.2 kWh. The house uses that power later, when it costs € 0.31 on average: 1.7 times as much. Charging and discharging lose ± 17 %.",
+      "The sale is on: € 0.18 per kWh on average, and the sun throws in ± 1.2 kWh. Later, when power costs € 0.31 on average (1.7 times as much), the house happily lives off its own stock. Charging and discharging lose ± 17 %, but that does not spoil the fun."
+    ],
+    [
+      "De accu laadt goedkoop, voor gemiddeld € 0,18 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,31: 1,7 keer zo duur. Bij laden en ontladen gaat ± 17 % verloren.",
+      "Het is uitverkoop: gemiddeld € 0,18 per kWh. Later, als stroom gemiddeld € 0,31 kost (1,7 keer zo duur), eet het huis lekker uit eigen voorraad. Bij laden en ontladen gaat ± 17 % verloren, maar dat mag de pret niet drukken.",
+      "The battery charges cheaply, at € 0.18 per kWh on average. The house uses that power later, when it costs € 0.31 on average: 1.7 times as much. Charging and discharging lose ± 17 %.",
+      "The sale is on: € 0.18 per kWh on average. Later, when power costs € 0.31 on average (1.7 times as much), the house happily lives off its own stock. Charging and discharging lose ± 17 %, but that does not spoil the fun."
+    ]
+  ],
+  "reason.charge_plain": [
+    [
+      "De accu laadt voor gemiddeld € 0,24 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,25, dus voor ongeveer dezelfde prijs. Bij laden en ontladen gaat ± 17 % verloren.",
+      "De accu laadt voor gemiddeld € 0,24 per kWh, en later kost stroom gemiddeld € 0,25. Qua prijs is dat lood om oud ijzer, en bij laden en ontladen raakt ook nog ± 17 % zoek.",
+      "The battery charges at € 0.24 per kWh on average. The house uses that power later, when it costs € 0.25 on average, so about the same price. Charging and discharging lose ± 17 %.",
+      "The battery charges at € 0.24 per kWh on average, and later power costs € 0.25 on average. Price-wise it is six of one and half a dozen of the other, and ± 17 % goes missing in charging and discharging."
+    ],
+    [
+      "De accu laadt voor gemiddeld € 0,24 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,28: 1,2 keer zo duur. Dat verschil gaat op aan het verlies bij laden en ontladen (± 17 %).",
+      "De accu laadt voor gemiddeld € 0,24 per kWh, en later kost stroom gemiddeld € 0,28 (1,2 keer zo duur). Rijk word je er niet van: het verlies bij laden en ontladen (± 17 %) snoept dat verschil weer op.",
+      "The battery charges at € 0.24 per kWh on average. The house uses that power later, when it costs € 0.28 on average: 1.2 times as much. The loss in charging and discharging (± 17 %) uses up that difference.",
+      "The battery charges at € 0.24 per kWh on average, and later power costs € 0.28 on average (1.2 times as much). It will not make you rich: the loss in charging and discharging (± 17 %) gobbles up the difference."
+    ],
+    [
+      "De accu laadt voor gemiddeld € 0,24 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,20, dus als stroom goedkoper is. Bij laden en ontladen gaat ± 17 % verloren.",
+      "De accu laadt voor gemiddeld € 0,24 per kWh, terwijl stroom later gemiddeld maar € 0,20 kost. Voor de prijs hoeft hij het dus niet te doen, want bij laden en ontladen gaat ook nog ± 17 % verloren.",
+      "The battery charges at € 0.24 per kWh on average. The house uses that power later, when it costs € 0.20 on average, so when power is cheaper. Charging and discharging lose ± 17 %.",
+      "The battery charges at € 0.24 per kWh on average, while power later costs just € 0.20 on average. So it is not doing this for the price, as charging and discharging lose another ± 17 %."
+    ],
+    [
+      "De accu laadt voor gemiddeld € −0,02 per kWh. Het huis gebruikt die stroom later bij gemiddeld € 0,25.",
+      "Stroom voor gemiddeld € −0,02 per kWh: daar zegt de accu geen nee tegen. Het huis gebruikt die later, bij gemiddeld € 0,25.",
+      "The battery charges at € −0.02 per kWh on average. The house uses that power later, when it costs € 0.25 on average.",
+      "Power at € −0.02 per kWh on average: the battery does not say no to that. The house uses it later, when power costs € 0.25 on average."
+    ],
+    [
+      "De zon doet er ± 1,2 kWh bij.",
+      "De zon doet er gratis en voor niks ± 1,2 kWh bij.",
+      "The sun adds ± 1.2 kWh.",
+      "The sun throws in ± 1.2 kWh, free of charge."
+    ]
+  ],
+  "reason.dis_trade": [
+    [
+      "Verkopen aan het net levert in deze uren het meest op. De stroomprijs is dan gemiddeld € 0,42 per kWh.",
+      "Kassa! Aan het net levert de lading in deze uren het meest op, bij een stroomprijs van gemiddeld € 0,42 per kWh.",
+      "Selling to the grid pays best in these hours. The power price is then € 0.42 per kWh on average.",
+      "Ka-ching! Selling to the grid pays best in these hours, with a power price of € 0.42 per kWh on average."
+    ]
+  ],
+  "reason.dis_schedule": [
+    [
+      "Het weekschema vraagt om ontladen met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "Het weekschema is de baas, dus de accu stroopt z’n mouwen op en ontlaadt met een vast vermogen. Stroom kost dan gemiddeld € 0,31 per kWh.",
+      "The weekly schedule is set to discharge at a fixed power. Power then costs € 0.31 per kWh on average.",
+      "The weekly schedule is the boss, so the battery rolls up its sleeves and discharges at a fixed power. Power then costs € 0.31 per kWh on average."
+    ]
+  ],
+  "reason.self_full": [
+    [
+      "De accu levert wat het huis vraagt (NOM): naar verwachting ± 2,4 kWh, bij gemiddeld € 0,31 per kWh. De zon op het dak geeft ± 0,8 kWh. Het meeste gaat naar Wasmachine en Vaatwasser.",
+      "De accu neemt het huis voor zijn rekening en houdt een recht lijntje rond de 0 W: naar verwachting ± 2,4 kWh, bij gemiddeld € 0,31 per kWh. De zon op het dak helpt een handje met ± 0,8 kWh. Wasmachine en Vaatwasser lusten er wel pap van.",
+      "The battery supplies what the house asks for and keeps the meter near zero: ± 2.4 kWh expected, at € 0.31 per kWh on average. The sun on the roof gives ± 0.8 kWh. Most of it goes to Wasmachine and Vaatwasser.",
+      "The battery has the house covered and keeps a nice flat line around 0 W: ± 2.4 kWh expected, at € 0.31 per kWh on average. The sun on the roof lends a hand with ± 0.8 kWh. Wasmachine and Vaatwasser have the biggest appetite."
+    ],
+    [
+      "De accu levert wat het huis vraagt (NOM), en dat is bijna niets.",
+      "Het huis vraagt bijna niets, dus dit doet de accu op z’n sloffen.",
+      "The battery supplies what the house asks for and keeps the meter near zero. That is almost nothing.",
+      "The house asks for next to nothing, so the battery can do this with its eyes closed."
+    ],
+    [
+      "De accu levert wat het huis vraagt (NOM): naar verwachting ± 2,4 kWh, bij gemiddeld € 0,31 per kWh.",
+      "De accu neemt het huis voor zijn rekening en houdt een recht lijntje rond de 0 W: naar verwachting ± 2,4 kWh, bij gemiddeld € 0,31 per kWh.",
+      "The battery supplies what the house asks for and keeps the meter near zero: ± 2.4 kWh expected, at € 0.31 per kWh on average.",
+      "The battery has the house covered and keeps a nice flat line around 0 W: ± 2.4 kWh expected, at € 0.31 per kWh on average."
+    ],
+    [
+      "Het meeste gaat naar Wasmachine.",
+      "Wasmachine lust er wel pap van.",
+      "Most of it goes to Wasmachine.",
+      "Wasmachine has the biggest appetite."
+    ],
+    [
+      "Het meeste gaat naar Wasmachine, Vaatwasser en Wasdroger.",
+      "Wasmachine, Vaatwasser en Wasdroger lusten er wel pap van.",
+      "Most of it goes to Wasmachine, Vaatwasser and Wasdroger.",
+      "Wasmachine, Vaatwasser and Wasdroger have the biggest appetite."
+    ]
+  ],
+  "reason.self_empty": [
+    [
+      "De accu staat op zijn minimum, dus het huis haalt ± 1,6 kWh uit het net, voor gemiddeld € 0,29 per kWh. Het meeste gaat naar Wasmachine. De zon op het dak geeft ± 0,3 kWh.",
+      "De accu staat op zijn minimum en heeft even niets te bieden, dus het huis haalt ± 1,6 kWh uit het net, voor gemiddeld € 0,29 per kWh. Wasmachine is de grootste slokop. De zon op het dak doet ook een duit in het zakje: ± 0,3 kWh.",
+      "The battery is at its minimum, so the house takes ± 1.6 kWh from the grid, at € 0.29 per kWh on average. Most of it goes to Wasmachine. The sun on the roof gives ± 0.3 kWh.",
+      "The battery is at its minimum and has nothing to offer for now, so the house takes ± 1.6 kWh from the grid, at € 0.29 per kWh on average. Wasmachine is the biggest guzzler. The sun on the roof chips in ± 0.3 kWh."
+    ],
+    [
+      "De accu staat op zijn minimum, dus het huis gebruikt een klein beetje stroom uit het net, voor gemiddeld € 0,29 per kWh.",
+      "De accu staat op zijn minimum en heeft even niets te bieden, dus het huis haalt een klein beetje stroom uit het net, voor gemiddeld € 0,29 per kWh.",
+      "The battery is at its minimum, so the house uses a little power from the grid, at € 0.29 per kWh on average.",
+      "The battery is at its minimum and has nothing to offer for now, so the house takes a little power from the grid, at € 0.29 per kWh on average."
+    ],
+    [
+      "De accu staat op zijn minimum, dus het huis haalt ± 1,6 kWh uit het net, voor gemiddeld € 0,29 per kWh.",
+      "De accu staat op zijn minimum en heeft even niets te bieden, dus het huis haalt ± 1,6 kWh uit het net, voor gemiddeld € 0,29 per kWh.",
+      "The battery is at its minimum, so the house takes ± 1.6 kWh from the grid, at € 0.29 per kWh on average.",
+      "The battery is at its minimum and has nothing to offer for now, so the house takes ± 1.6 kWh from the grid, at € 0.29 per kWh on average."
+    ],
+    [
+      "Het meeste gaat naar Wasmachine en Vaatwasser.",
+      "Wasmachine en Vaatwasser zijn de grootste slokoppen.",
+      "Most of it goes to Wasmachine and Vaatwasser.",
+      "Wasmachine and Vaatwasser are the biggest guzzlers."
+    ]
+  ],
+  "reason.self_part": [
+    [
+      "Het huis vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh, vooral voor Wasdroger. De accu levert daarvan ± 1,9 kWh, de rest komt uit het net. De zon op het dak geeft ± 0,4 kWh.",
+      "Wasdroger heeft trek: het huis vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh. De accu zet ± 1,9 kWh op tafel, het net vult de rest aan en de zon op het dak strooit er ± 0,4 kWh overheen.",
+      "The house asks for ± 3.1 kWh at € 0.31 per kWh on average, mostly for Wasdroger. The battery supplies ± 1.9 kWh of that, the rest comes from the grid. The sun on the roof gives ± 0.4 kWh.",
+      "Wasdroger is hungry: the house asks for ± 3.1 kWh at € 0.31 per kWh on average. The battery dishes up ± 1.9 kWh, the grid tops up the rest and the sun on the roof sprinkles ± 0.4 kWh on top."
+    ],
+    [
+      "Het huis vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh. De accu levert daarvan ± 1,9 kWh, de rest komt uit het net. De zon op het dak geeft ± 0,4 kWh.",
+      "Het huis heeft trek en vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh. De accu zet ± 1,9 kWh op tafel, het net vult de rest aan en de zon op het dak strooit er ± 0,4 kWh overheen.",
+      "The house asks for ± 3.1 kWh at € 0.31 per kWh on average. The battery supplies ± 1.9 kWh of that, the rest comes from the grid. The sun on the roof gives ± 0.4 kWh.",
+      "The house is hungry and asks for ± 3.1 kWh at € 0.31 per kWh on average. The battery dishes up ± 1.9 kWh, the grid tops up the rest and the sun on the roof sprinkles ± 0.4 kWh on top."
+    ],
+    [
+      "Het huis vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh, vooral voor Wasdroger en Vaatwasser. De accu levert daarvan ± 1,9 kWh, de rest komt uit het net.",
+      "Wasdroger en Vaatwasser hebben trek: het huis vraagt ± 3,1 kWh bij gemiddeld € 0,31 per kWh. De accu zet ± 1,9 kWh op tafel en het net vult de rest aan.",
+      "The house asks for ± 3.1 kWh at € 0.31 per kWh on average, mostly for Wasdroger and Vaatwasser. The battery supplies ± 1.9 kWh of that, the rest comes from the grid.",
+      "Wasdroger and Vaatwasser are hungry: the house asks for ± 3.1 kWh at € 0.31 per kWh on average. The battery dishes up ± 1.9 kWh and the grid tops up the rest."
+    ]
+  ],
+  "reason.self_part_passon": [
+    [
+      "Het huis vraagt ± 1,4 kWh bij gemiddeld € 0,22 per kWh. De accu staat op zijn minimum, maar geeft ± 0,3 kWh zon van zijn eigen panelen door; de rest komt uit het net.",
+      "De accu staat op zijn minimum, maar speelt voor doorgeefluik: ± 0,3 kWh zon van zijn eigen panelen gaat zo het huis in. Het huis vraagt ± 1,4 kWh bij gemiddeld € 0,22 per kWh, dus de rest komt uit het net.",
+      "The house asks for ± 1.4 kWh at € 0.22 per kWh on average. The battery is at its minimum, but passes on ± 0.3 kWh of sun from its own panels; the rest comes from the grid.",
+      "The battery is at its minimum, but plays go-between: ± 0.3 kWh of sun from its own panels goes straight into the house. The house asks for ± 1.4 kWh at € 0.22 per kWh on average, so the rest comes from the grid."
+    ],
+    [
+      "Het meeste gaat naar Wasmachine. De zon op het dak geeft ± 0,4 kWh.",
+      "Wasmachine is de grootste slokop, en de zon op het dak doet er ± 0,4 kWh bij.",
+      "Most of it goes to Wasmachine. The sun on the roof gives ± 0.4 kWh.",
+      "Wasmachine is the biggest guzzler, and the sun on the roof adds ± 0.4 kWh."
+    ]
+  ],
+  "reason.hold_reserve": [
+    [
+      "De accu levert niets meer: de noodstroomreserve van 20 % blijft bewaard.",
+      "Je weet maar nooit: de accu houdt 20 % achter de hand voor als de stroom uitvalt, en ontlaadt dus niet verder.",
+      "The battery does not discharge any further: the backup reserve of 20 % is kept.",
+      "You never know: the battery keeps 20 % up its sleeve in case the power goes out, so it does not discharge any further."
+    ]
+  ],
+  "reason.hold_empty": [
+    [
+      "De accu staat op zijn minimum (10 %) en kan niets leveren.",
+      "Op is op: de accu staat op zijn minimum (10 %) en heeft niets meer te geven.",
+      "The battery is at its minimum (10 %) and cannot supply anything.",
+      "The cupboard is bare: the battery is at its minimum (10 %) and has nothing left to give."
+    ]
+  ],
+  "reason.hold_schedule": [
+    [
+      "Het weekschema vraagt om bewaren. Stroom kost dan gemiddeld € 0,22 per kWh. Intussen laadt de zon de accu bij.",
+      "Het weekschema zegt bewaren, dus de accu houdt zich netjes in. Stroom kost dan gemiddeld € 0,22 per kWh. Ondertussen pikt de accu een zonnetje mee.",
+      "The weekly schedule is set to hold. Power then costs € 0.22 per kWh on average. Meanwhile the sun tops up the battery.",
+      "The weekly schedule says hold, so the battery politely sits on its hands. Power then costs € 0.22 per kWh on average. Meanwhile the battery soaks up some sun."
+    ],
+    [
+      "Het weekschema vraagt om bewaren. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Het weekschema zegt bewaren, dus de accu houdt zich netjes in. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "The weekly schedule is set to hold. Power then costs € 0.22 per kWh on average.",
+      "The weekly schedule says hold, so the battery politely sits on its hands. Power then costs € 0.22 per kWh on average."
+    ]
+  ],
+  "reason.hold_schedule_part": [
+    [
+      "Het weekschema vraagt voor een deel van deze uren om bewaren; de rest koos het plan zelf. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "Deels moeten, deels willen: een stuk bewaren komt van het weekschema, de rest koos het plan zelf. Stroom kost dan gemiddeld € 0,22 per kWh.",
+      "The weekly schedule is set to hold in part of these hours; the plan chose the rest itself. Power then costs € 0.22 per kWh on average.",
+      "Part duty, part choice: some of the holding comes from the weekly schedule, the rest was the plan’s own idea. Power then costs € 0.22 per kWh on average."
+    ]
+  ],
+  "reason.hold_pays_little": [
+    [
+      "Ontladen levert nu te weinig op (gemiddeld € 0,19 per kWh).",
+      "Ontladen levert nu te weinig op (gemiddeld € 0,19 per kWh); wat in ’t vat zit, verzuurt niet.",
+      "Discharging pays too little now (€ 0.19 per kWh on average).",
+      "Discharging pays too little now (€ 0.19 per kWh on average); waste not, want not."
+    ],
+    [
+      "Ontladen levert dan te weinig op (gemiddeld € 0,19 per kWh).",
+      "Ontladen levert dan te weinig op (gemiddeld € 0,19 per kWh); wat in ’t vat zit, verzuurt niet.",
+      "Discharging pays too little then (€ 0.19 per kWh on average).",
+      "Discharging pays too little then (€ 0.19 per kWh on average); waste not, want not."
+    ]
+  ],
+  "reason.hold_later": [
+    [
+      "De accu bewaart zijn lading voor later: ontladen levert in deze uren (gemiddeld € 0,21 per kWh) niet meer op dan straks.",
+      "Geen haast: straks is de lading minstens zoveel waard, dus de accu bewaart hem nog even. Stroom kost in deze uren gemiddeld € 0,21 per kWh.",
+      "The battery holds its charge for later: discharging in these hours (€ 0.21 per kWh on average) pays no more than it will later on.",
+      "No rush: the charge will be worth at least as much later, so the battery hangs on to it a little longer. Power costs € 0.21 per kWh on average in these hours."
+    ]
+  ],
+  "reason.hold_for_dear": [
+    [
+      "De accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren € 0,22. Intussen laadt de zon de accu bij.",
+      "Geduld is een schone zaak: de accu bewaart zijn lading voor 17:00–20:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren maar € 0,22. Ondertussen pikt de accu een zonnetje mee.",
+      "The battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against € 0.22 in these hours. Meanwhile the sun tops up the battery.",
+      "Good things come to those who wait: the battery holds its charge for 17:00–20:00. Power then costs € 0.34 per kWh on average, against just € 0.22 in these hours. Meanwhile the battery soaks up some sun."
+    ],
+    [
+      "De accu bewaart zijn lading voor morgen 07:00–09:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren € 0,22.",
+      "Geduld is een schone zaak: de accu bewaart zijn lading voor morgen 07:00–09:00. Dan kost stroom gemiddeld € 0,34 per kWh, in deze uren maar € 0,22.",
+      "The battery holds its charge for tomorrow 07:00–09:00. Power then costs € 0.34 per kWh on average, against € 0.22 in these hours.",
+      "Good things come to those who wait: the battery holds its charge for tomorrow 07:00–09:00. Power then costs € 0.34 per kWh on average, against just € 0.22 in these hours."
+    ],
+    [
+      "De accu bewaart zijn lading voor 21:00 tot middernacht.",
+      "Geduld is een schone zaak: de accu bewaart zijn lading voor 21:00 tot middernacht.",
+      "The battery holds its charge for 21:00 to midnight.",
+      "Good things come to those who wait: the battery holds its charge for 21:00 till midnight."
+    ]
+  ],
+  "reason.sun_adds": [
+    [
+      "… Intussen laadt de zon de accu bij.",
+      "… Ondertussen pikt de accu een zonnetje mee.",
+      "… Meanwhile the sun tops up the battery.",
+      "… Meanwhile the battery soaks up some sun."
+    ]
+  ],
+  "protect.words": [
+    [
+      "03:15 – De accu staat op 7 % en laadt zelf met 300 W uit het net. Dat is zijn eigen beveiliging: onder de 8 % laadt hij zichzelf bij, ook als de app om 0 W vraagt. Het is geen fout, en er stuurt geen andere app.",
+      "03:15 – De accu zit bijna op de bodem (7 %) en pakt zelf een hapje van 300 W uit het net. Dat is z’n eigen beveiliging: onder de 8 % doet hij dat, ook als de app om 0 W vraagt. Niks aan de hand dus, en er zit geen andere app aan het stuur. 🔋",
+      "03:15 – The battery is at 7 % and is charging itself from the grid at 300 W. That is its own protection: below 8 % it tops itself up, even when the app asks for 0 W. It is not a fault, and no other app is steering.",
+      "03:15 – The battery is nearly scraping the bottom (7 %) and is helping itself to a 300 W snack from the grid. That is its own protection: below 8 % it does so, even when the app asks for 0 W. Nothing to worry about, and no other app is at the wheel. 🔋"
+    ]
+  ],
+  "export.import_tax": [
+    [
+      "Per 1 januari 2027 is de energiebelasting lager: € 0,08802 per kWh (was € 0,09161, zonder btw). Zet in de Homey-app bij Energie → stroomprijs de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur.",
+      "Gelukkig nieuwjaar, met een klein cadeautje: per 1 januari 2027 zakt de energiebelasting naar € 0,08802 per kWh (was € 0,09161, zonder btw). Uitpakken doe je zelf: zet in de Homey-app bij Energie → stroomprijs de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur. 🎉",
+      "From 1 January 2027 the energy tax is lower: € 0.08802 per kWh (was € 0.09161, excluding VAT). In the Homey app under Energy → electricity price, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents.",
+      "Happy New Year, and here’s a little present: from 1 January 2027 the energy tax drops to € 0.08802 per kWh (was € 0.09161, excluding VAT). You do have to unwrap it yourself: in the Homey app under Energy → electricity price, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents. 🎉"
+    ],
+    [
+      "Ook de inkoop verandert: per 1 januari 2027 is de energiebelasting € 0,08802 per kWh (was € 0,09161, zonder btw). Zet op dezelfde plek de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur.",
+      "En nu je er toch bent, een meevallertje: per 1 januari 2027 zakt de energiebelasting naar € 0,08802 per kWh (was € 0,09161, zonder btw). Zet op dezelfde plek de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur.",
+      "The purchase price changes too: from 1 January 2027 the energy tax is € 0.08802 per kWh (was € 0.09161, excluding VAT). In the same place, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents.",
+      "And while you’re there, a little windfall: from 1 January 2027 the energy tax drops to € 0.08802 per kWh (was € 0.09161, excluding VAT). In the same place, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents."
+    ],
+    [
+      "Sinds 1 januari 2027 is de energiebelasting lager: € 0,08802 per kWh (was € 0,09161, zonder btw). Zet in de Homey-app bij Energie → stroomprijs de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur.",
+      "Er ligt nog een cadeautje op je te wachten: sinds 1 januari 2027 is de energiebelasting gezakt naar € 0,08802 per kWh (was € 0,09161, zonder btw). Uitpakken doe je zelf: zet in de Homey-app bij Energie → stroomprijs de inkoop op {{ (0.1045 + [[price]]) * 1.21 }}. Tot dan rekent de app elke kWh 0,44 cent te duur. 💶",
+      "Since 1 January 2027 the energy tax is lower: € 0.08802 per kWh (was € 0.09161, excluding VAT). In the Homey app under Energy → electricity price, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents.",
+      "There’s still a little present waiting for you: since 1 January 2027 the energy tax has dropped to € 0.08802 per kWh (was € 0.09161, excluding VAT). You do have to unwrap it yourself: in the Homey app under Energy → electricity price, set the purchase price to {{ (0.1045 + [[price]]) * 1.21 }}. Until then the app overstates every kWh by 0.44 cents. 💶"
+    ]
+  ],
+  "block.full": [
+    [
+      "00:00–08:00 is de accu vol; het huis gebruikt stroom uit het net",
+      "00:00–08:00 zit de accu bomvol en hoeft hij even niets; het huis gebruikt stroom uit het net",
+      "00:00–08:00 the battery is full; the house uses power from the grid",
+      "00:00–08:00 the battery is full to the brim and can put its feet up; the house uses power from the grid"
+    ],
+    [
+      "00:00–08:00 is hij vol; het huis gebruikt stroom uit het net",
+      "00:00–08:00 zit hij bomvol en hoeft hij even niets; het huis gebruikt stroom uit het net",
+      "00:00–08:00 it is full; the house uses power from the grid",
+      "00:00–08:00 it is full to the brim and can take it easy; the house uses power from the grid"
+    ],
+    [
+      "De hele dag is de accu vol; het huis gebruikt stroom uit het net",
+      "De hele dag zit de accu bomvol en hoeft hij even niets; het huis gebruikt stroom uit het net",
+      "All day the battery is full; the house uses power from the grid",
+      "All day the battery is full to the brim and can put its feet up; the house uses power from the grid"
+    ]
+  ],
+  "plan.estimate": [
+    [
+      "De prijzen van morgen zijn er nog niet. Dit plan rekent met een schatting.",
+      "De prijzen van morgen laten op zich wachten. Dit plan is dus een goed onderbouwde gok.",
+      "Tomorrow’s prices are not in yet. This plan works with an estimate.",
+      "Tomorrow’s prices are taking their time. So this plan is an educated guess."
+    ]
+  ],
+  "reason.full": [
+    [
+      "De accu is vol, dus het huis gebruikt stroom uit het net (gemiddeld € 0,16 per kWh).",
+      "De accu zit tjokvol, dus het huis haalt zijn stroom even uit het net (gemiddeld € 0,16 per kWh).",
+      "The battery is full, so the house uses power from the grid (€ 0.16 per kWh on average).",
+      "The battery is full to the brim, so the house gets its power from the grid for a while (€ 0.16 per kWh on average)."
+    ]
+  ],
+  "reason.tonight": [
+    [
+      "Jij koos Laad vannacht: de accu laadt tot hij vol is, uiterlijk tot 07:00. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Jouw wens is zijn bevel: je koos Laad vannacht, dus de accu laadt tot hij helemaal vol zit, uiterlijk tot 07:00. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "You chose Charge tonight: the battery charges until it is full, until 07:00 at the latest. Power then costs € 0.16 per kWh on average.",
+      "Your wish is its command: you chose Charge tonight, so the battery charges until it is completely full, until 07:00 at the latest. Power then costs € 0.16 per kWh on average."
+    ],
+    [
+      "Deels jouw keuze (Laad vannacht), deels de keuze van het plan. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Jij en het plan zijn het eens: deels laadt de accu omdat jij Laad vannacht koos, deels omdat het plan het wil. Stroom kost dan gemiddeld € 0,16 per kWh.",
+      "Partly your choice (Charge tonight), partly the choice of the plan. Power then costs € 0.16 per kWh on average.",
+      "You and the plan agree: the battery charges partly because you chose Charge tonight, partly because the plan wants it to. Power then costs € 0.16 per kWh on average."
+    ]
+  ],
+  "reason.empty_charge": [
+    [
+      "De accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "Alle beetjes helpen: de accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "The battery has been (almost) empty for more than 12 hours, so it charges a little. Power then costs € 0.17 per kWh on average.",
+      "Every little helps: the battery has been (almost) empty for more than 12 hours, so it charges a little. Power then costs € 0.17 per kWh on average."
+    ],
+    [
+      "De accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij; de rest koos het plan zelf. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "Alle beetjes helpen: de accu is al meer dan 12 uur (bijna) leeg en laadt daarom een beetje bij. De rest van dit laden koos het plan zelf. Stroom kost dan gemiddeld € 0,17 per kWh.",
+      "The battery has been (almost) empty for more than 12 hours, so it charges a little; the plan chose the rest itself. Power then costs € 0.17 per kWh on average.",
+      "Every little helps: the battery has been (almost) empty for more than 12 hours, so it charges a little. The rest of this charging was the plan’s own choice. Power then costs € 0.17 per kWh on average."
+    ]
+  ],
+  "reason.almost_nothing": [
+    [
+      "Alleen nog bijvullen: er gaat bijna niets meer in de accu. Meestal is hij dan zo goed als vol.",
+      "Dit zijn de laatste druppels: er gaat bijna niets meer in de accu, en meestal is hij dan zo goed als vol.",
+      "Just topping up: almost nothing more goes into the battery. It is usually as good as full by then.",
+      "These are the last few drops: almost nothing more goes into the battery, and by then it is usually as good as full."
+    ]
+  ],
+  "reason.guessed": [
+    [
+      "De accu laadt goedkoop, voor gemiddeld € 0,17 per kWh, voor morgen: dan kost stroom gemiddeld € 0,30. De prijzen zijn nog een schatting.",
+      "Het is uitverkoop: gemiddeld € 0,17 per kWh, en morgen kost stroom gemiddeld € 0,30. Wel met een slag om de arm, want de prijzen zijn nog een schatting.",
+      "The battery charges cheaply, at € 0.17 per kWh on average, for tomorrow: power then costs € 0.30 on average. The prices are still an estimate.",
+      "The sale is on: € 0.17 per kWh on average, and tomorrow power costs € 0.30 on average. Take that with a pinch of salt, as the prices are still an estimate."
+    ],
+    [
+      "De prijzen zijn nog een schatting.",
+      "Wel met een slag om de arm, want de prijzen zijn nog een schatting.",
+      "The prices are still an estimate.",
+      "Take that with a pinch of salt, as the prices are still an estimate."
+    ]
+  ]
+}

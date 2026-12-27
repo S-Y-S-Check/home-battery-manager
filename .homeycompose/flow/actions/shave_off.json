@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Switch Peak shaving off",
+    "nl": "Zet Pieken afvlakken uit"
+  },
+  "hint": {
+    "en": "The battery follows the plan again, without looking at your limit.",
+    "nl": "De accu laadt weer zoals het plan wil, zonder op jouw grens te letten."
+  }
+}

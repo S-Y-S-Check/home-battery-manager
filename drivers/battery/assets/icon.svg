@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- The home battery as the page draws it since 0.7.2 (settings/tower.js)
+       and as it stands in the house: a dark head with a strip of light, three
+       modules with a raised panel, small feet. In the proportions of the
+       device and seen a little from the side, as Athom asks (guideline 1.6,
+       with its line widths: outline 40, detail 20, minor detail 10 px).
+       The edges lie on steps of 40 px, so at 24 px the strip is one clean row
+       in the head. Own drawing, fill only: Homey shows driver icons in one
+       colour, so this is flat black with no background. Not the app icon
+       (that one is a house with letters). -->
+  <path
+    fill-rule="evenodd"
+    d="M360 40H742a18 18 0 0 1 18 18V920H360L200 876V102Q200 84 218 79z
+       M417 123H703a17 17 0 0 1 0 34H417a17 17 0 0 1 0-34z
+       M380 200H720V413H380z M380 433H720V647H380z M380 667H720V880H380z
+       M360 200V413L240 418V221z M360 433V647L240 634V437z
+       M360 667V880L240 850V653z"
+  />
+  <path
+    fill-rule="evenodd"
+    d="M404 224H696V389H404z M414 234H686V379H414z
+       M404 457H696V623H404z M414 467H686V613H414z
+       M404 691H696V856H404z M414 701H686V846H414z"
+  />
+  <path d="M396 916H444V950H396z M676 916H724V950H676z M224 878L262 888V912L224 902z" />
+</svg>

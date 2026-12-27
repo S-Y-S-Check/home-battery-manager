@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": { "en": "Energy today", "nl": "Energie vandaag" },
+  "desc": {
+    "en": "kWh since midnight, from the counters of the meter",
+    "nl": "kWh sinds middernacht, uit de tellers van de meter"
+  },
+  "units": { "en": "kWh", "nl": "kWh" },
+  "getable": true,
+  "setable": false,
+  "decimals": 3,
+  "uiComponent": "sensor",
+  "insights": true,
+  "chartType": "spline"
+}

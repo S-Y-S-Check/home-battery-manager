@@ -1,0 +1,29 @@
+{
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 80,
+  "endOfLine": "lf",
+  "arrowParens": "avoid",
+  "overrides": [
+    {
+      "files": [
+        "settings/zone.js",
+        "settings/symbols.js",
+        "settings/report.js",
+        "settings/wide.js",
+        "settings/shell.js",
+        "settings/sheet.js",
+        "settings/tower.js",
+        "settings/today.js",
+        "settings/find.js",
+        "settings/change.js",
+        "settings/backup.js",
+        "widgets/*/public/symbols.js"
+      ],
+      "options": { "printWidth": 74 }
+    }
+  ]
+}

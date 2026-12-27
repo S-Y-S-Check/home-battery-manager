@@ -1,0 +1,230 @@
+{
+  "weer.morgen_grijs": [
+    {
+      "case": "",
+      "nl": "Morgen wordt het grijs, met maar 0,8 kWh zon. Daarom laadt de accu vannacht (02:00–04:00) uit het net, voor gemiddeld € 0,21 per kWh. ☁️",
+      "nlFun": "Morgen blijft de zon in bed (0,8 kWh), dus tankt de accu vannacht alvast 02:00–04:00 bij uit het net, voor gemiddeld € 0,21 per kWh. ☁️",
+      "en": "Tomorrow will be grey, with only 0.8 kWh of sun. So the battery tops up from the grid tonight 02:00–04:00, for € 0.21 per kWh on average. ☁️",
+      "enFun": "The sun is having a lie-in tomorrow (0.8 kWh), so the battery tops up from the grid tonight 02:00–04:00, for € 0.21 per kWh on average. ☁️"
+    }
+  ],
+  "weer.morgen_zonnig": [
+    {
+      "case": "",
+      "nl": "Morgen komt er veel zon: 5,6 kWh. Daarom laadt de accu vannacht niet uit het net, zodat er plek is voor de zon. ☀️",
+      "nlFun": "Morgen zet de zon haar beste beentje voor (5,6 kWh), dus houdt de accu vannacht een plekje vrij voor gratis zonnestroom. ☀️",
+      "en": "Plenty of sun tomorrow: 5.6 kWh. So the battery does not charge from the grid tonight, to leave room for the sun. ☀️",
+      "enFun": "The sun is putting its best foot forward tomorrow (5.6 kWh), so the battery is saving some room tonight for free sunshine. ☀️"
+    }
+  ],
+  "weer.zon_valt_tegen": [
+    {
+      "case": "",
+      "nl": "Minder zon dan verwacht: het laatste uur maar 50 % van de verwachting. Het plan houdt er de komende 3 uur rekening mee. ☁️",
+      "nlFun": "De wolken waren het weerbericht te slim af: het laatste uur kwam er maar 50 % van de verwachte zon. Het plan houdt er de komende 3 uur rekening mee. ☁️",
+      "en": "Less sun than expected: only 50 % of the forecast in the last hour. The plan takes that into account for the next 3 hours. ☁️",
+      "enFun": "The clouds outsmarted the weather forecast: only 50 % of the expected sun turned up in the last hour. The plan takes that into account for the next 3 hours. ☁️"
+    }
+  ],
+  "weer.zon_meevaller": [
+    {
+      "case": "",
+      "nl": "Meer zon dan verwacht: het laatste uur 140 % van de verwachting. Het plan houdt er de komende 3 uur rekening mee. ☀️",
+      "nlFun": "De zon heeft er zin in: het laatste uur gaf ze 140 % van de verwachting. Het plan rekent de komende 3 uur op wat extra’s. ☀️",
+      "en": "More sun than expected: 140 % of the forecast in the last hour. The plan takes that into account for the next 3 hours. ☀️",
+      "enFun": "The sun is in a good mood: it gave 140 % of the forecast in the last hour. The plan counts on a little extra for the next 3 hours. ☀️"
+    }
+  ],
+  "weer.dag_terugblik": [
+    {
+      "case": "",
+      "nl": "De zon viel vandaag tegen: 1,6 van de verwachte 3,2 kWh (50 %). Daardoor staat de accu op 42 % in plaats van 70 %. ☁️",
+      "nlFun": "De zon had vandaag een luie dag: 1,6 van de verwachte 3,2 kWh (50 %). Daardoor staat de accu op 42 % in plaats van 70 %. ☁️",
+      "en": "The sun was disappointing today: 1.6 of the expected 3.2 kWh (50 %). That is why the battery is at 42 % instead of 70 %. ☁️",
+      "enFun": "The sun had a lazy day today: 1.6 of the expected 3.2 kWh (50 %). That’s why the battery is at 42 % instead of 70 %. ☁️"
+    },
+    {
+      "case": "meer zon dan verwacht",
+      "nl": "De zon viel vandaag mee: 4,5 kWh, terwijl er 3,2 kWh verwacht was (141 %). Daardoor staat de accu op 95 % in plaats van 70 %. ☀️",
+      "nlFun": "De zon maakte vandaag overuren: 4,5 kWh, terwijl er 3,2 kWh verwacht was (141 %). Daardoor staat de accu op 95 % in plaats van 70 %. ☀️",
+      "en": "The sun did better than expected today: 4.5 kWh, while 3.2 kWh was expected (141 %). That is why the battery is at 95 % instead of 70 %. ☀️",
+      "enFun": "The sun put in some overtime today: 4.5 kWh, while 3.2 kWh was expected (141 %). That’s why the battery is at 95 % instead of 70 %. ☀️"
+    },
+    {
+      "case": "de stand uit het ochtendplan is niet bekend, of het verschil komt niet (alleen) door de zon",
+      "nl": "De zon viel vandaag tegen: 1,6 van de verwachte 3,2 kWh (50 %). ☁️",
+      "nlFun": "De zon had vandaag een luie dag: 1,6 van de verwachte 3,2 kWh (50 %). ☁️",
+      "en": "The sun was disappointing today: 1.6 of the expected 3.2 kWh (50 %). ☁️",
+      "enFun": "The sun had a lazy day today: 1.6 of the expected 3.2 kWh (50 %). ☁️"
+    }
+  ],
+  "weer.koude_accu": [
+    {
+      "case": "",
+      "nl": "De accu is koud (6,2 °C) en laadt vannacht eerst trager: 45 minuten met 1.440 W, daarna met 2.400 W. Het plan houdt er rekening mee. 🥶",
+      "nlFun": "Brrr, de accu is maar 6,2 °C. Hij komt traag op gang: 45 minuten met 1.440 W, daarna met 2.400 W. Het plan houdt er rekening mee. 🥶",
+      "en": "The battery is cold (6.2 °C) and will charge more slowly at first tonight: 45 minutes at 1,440 W, then at 2,400 W. The plan takes that into account. 🥶",
+      "enFun": "Brrr, the battery is only 6.2 °C. It’s slow to get going: 45 minutes at 1,440 W, then at 2,400 W. The plan takes that into account. 🥶"
+    },
+    {
+      "case": "de kou remt het hele laadblok",
+      "nl": "De accu is koud (6,2 °C) en laadt vannacht trager: met 1.440 W in plaats van 2.400 W. Het plan houdt er rekening mee. 🥶",
+      "nlFun": "Brrr, de accu is maar 6,2 °C. Hij blijft vannacht traag laden, met 1.440 W in plaats van 2.400 W. Het plan houdt er rekening mee. 🥶",
+      "en": "The battery is cold (6.2 °C) and will charge more slowly tonight: at 1,440 W instead of 2,400 W. The plan takes that into account. 🥶",
+      "enFun": "Brrr, the battery is only 6.2 °C. It will take its time charging tonight, at 1,440 W instead of 2,400 W. The plan takes that into account. 🥶"
+    },
+    {
+      "case": "er staat geen laadblok in het plan",
+      "nl": "De accu is koud (6,2 °C) en kan nu met hooguit 1.440 W laden. 🥶",
+      "nlFun": "Brrr, de accu is maar 6,2 °C. Harder laden dan 1.440 W zit er nu niet in. 🥶",
+      "en": "The battery is cold (6.2 °C) and can charge at no more than 1,440 W now. 🥶",
+      "enFun": "Brrr, the battery is only 6.2 °C. Charging faster than 1,440 W is not on the cards right now. 🥶"
+    }
+  ],
+  "weer.vorstnacht": [
+    {
+      "case": "",
+      "nl": "Vannacht vriest het (−3 °C). De accu koelt af tot 4,5 °C rond 06:00 en laadt dan trager. 🥶",
+      "nlFun": "Vannacht vriest het (−3 °C) en daar wordt de accu niet vrolijk van: rond 06:00 is hij nog maar 4,5 °C en laadt hij trager. 🥶",
+      "en": "It will freeze tonight (−3 °C). The battery cools down to 4.5 °C around 06:00 and charges more slowly then. 🥶",
+      "enFun": "It will freeze tonight (−3 °C), and the battery isn’t thrilled about it: around 06:00 it’s down to 4.5 °C and charges more slowly. 🥶"
+    }
+  ],
+  "weer.accu_onder_nul": [
+    {
+      "case": "",
+      "nl": "Let op: de accu is onder nul (−1,5 °C). Laden gaat nu heel traag, met hooguit 720 W. Leveren werkt gewoon. 🥶",
+      "nlFun": "Let op: de accu is onder nul (−1,5 °C). Laden gaat nu heel traag, met hooguit 720 W; leveren werkt gewoon. Een warmer plekje zou hem goed doen. 🥶",
+      "en": "Please note: the battery is below zero (−1.5 °C). Charging is very slow now, at no more than 720 W. Discharging works as usual. 🥶",
+      "enFun": "Heads up: the battery is below zero (−1.5 °C). Charging is very slow now, at no more than 720 W; discharging works as usual. A warmer spot would do it good. 🥶"
+    },
+    {
+      "case": "het plan verwacht het pas later",
+      "nl": "Let op: de accu zakt rond 06:00 onder nul (−1,5 °C). Laden gaat dan heel traag, met hooguit 720 W. Leveren werkt gewoon. 🥶",
+      "nlFun": "Let op: de accu zakt rond 06:00 onder nul (−1,5 °C). Laden gaat dan heel traag, met hooguit 720 W; leveren werkt gewoon. Een warmer plekje zou hem goed doen. 🥶",
+      "en": "Please note: the battery drops below zero around 06:00 (−1.5 °C). Charging is very slow then, at no more than 720 W. Discharging works as usual. 🥶",
+      "enFun": "Heads up: the battery drops below zero around 06:00 (−1.5 °C). Charging is very slow then, at no more than 720 W; discharging works as usual. A warmer spot would do it good. 🥶"
+    }
+  ],
+  "weer.koud_verbruik": [
+    {
+      "case": "",
+      "nl": "Morgen wordt het koud (gemiddeld 1 °C). Het huis gebruikt naar verwachting 1,2 kWh meer; het plan houdt er rekening mee. 🥶",
+      "nlFun": "Morgen een extra trui aan (gemiddeld 1 °C): het huis vraagt naar verwachting 1,2 kWh meer en het plan telt dat al mee. 🥶",
+      "en": "It will be cold tomorrow (1 °C on average). The house is expected to use 1.2 kWh more; the plan takes that into account. 🥶",
+      "enFun": "Time for an extra jumper tomorrow (1 °C on average): the house is expected to ask for 1.2 kWh more, and the plan already counts that in. 🥶"
+    }
+  ],
+  "weer.sneeuw": [
+    {
+      "case": "",
+      "nl": "Ligt er sneeuw op de panelen? Tot 13:00 kwam er maar 0,2 van de verwachte 2,1 kWh, terwijl de lucht vrij helder was. ❄️",
+      "nlFun": "Liggen je panelen onder een sneeuwdekentje te slapen? Tot 13:00 kwam er maar 0,2 van de verwachte 2,1 kWh, terwijl de lucht vrij helder was. ❄️",
+      "en": "Is there snow on the panels? Until 13:00 only 0.2 of the expected 2.1 kWh came in, while the sky was fairly clear. ❄️",
+      "enFun": "Are your panels asleep under a blanket of snow? Until 13:00 only 0.2 of the expected 2.1 kWh came in, while the sky was fairly clear. ❄️"
+    }
+  ],
+  "weer.mist": [
+    {
+      "case": "",
+      "nl": "Vanochtend is het mistig tot ongeveer 11:00. Daarna komt er nog 2,4 kWh zon, vooral 12:00–15:00; het plan wacht daarop. 🌫️",
+      "nlFun": "De zon houdt de gordijnen nog even dicht: mist tot ongeveer 11:00. Daarna komt er nog 2,4 kWh, vooral 12:00–15:00; het plan wacht er geduldig op. 🌫️",
+      "en": "It is foggy this morning until about 11:00. After that another 2.4 kWh of sun is expected, mostly 12:00–15:00; the plan waits for it. 🌫️",
+      "enFun": "The sun still has its curtains drawn: fog until about 11:00. After that another 2.4 kWh is on its way, mostly 12:00–15:00; the plan is waiting patiently. 🌫️"
+    },
+    {
+      "case": "het plan laadt ’s ochtends wel uit het net: niet zeggen dat het wacht",
+      "nl": "Vanochtend is het mistig tot ongeveer 11:00. Daarna komt er nog 2,4 kWh zon, vooral 12:00–15:00. 🌫️",
+      "nlFun": "De zon houdt de gordijnen nog even dicht: mist tot ongeveer 11:00. Daarna komt er nog 2,4 kWh, vooral 12:00–15:00. 🌫️",
+      "en": "It is foggy this morning until about 11:00. After that another 2.4 kWh of sun is expected, mostly 12:00–15:00. 🌫️",
+      "enFun": "The sun still has its curtains drawn: fog until about 11:00. After that another 2.4 kWh is on its way, mostly 12:00–15:00. 🌫️"
+    }
+  ],
+  "weer.accu_vol_zon": [
+    {
+      "case": "",
+      "nl": "Zonnige dag: de accu is om 12:30 vol. De rest van de zon, ± 2,1 kWh, gaat naar het net voor € 0,05 per kWh. ☀️",
+      "nlFun": "Om 12:30 heeft de accu z’n buikje al vol. De rest van de zon (± 2,1 kWh) gaat het net op, voor € 0,05 per kWh. ☀️",
+      "en": "Sunny day: the battery is full at 12:30. The rest of the sun, ± 2.1 kWh, goes to the grid for € 0.05 per kWh. ☀️",
+      "enFun": "By 12:30 the battery has already eaten its fill. The rest of the sun (± 2.1 kWh) goes to the grid, for € 0.05 per kWh. ☀️"
+    },
+    {
+      "case": "panelen direct op de accu (DC): die stroom kan niet terug naar het net",
+      "nl": "Zonnige dag: de accu is om 12:30 vol. De rest van de zon, ± 2,1 kWh, past er niet meer bij en gaat verloren. ☀️",
+      "nlFun": "Om 12:30 heeft de accu z’n buikje al vol. De rest van de zon (± 2,1 kWh) past er niet meer bij en gaat helaas verloren. ☀️",
+      "en": "Sunny day: the battery is full at 12:30. It cannot store the rest of the sun, ± 2.1 kWh, and that is lost. ☀️",
+      "enFun": "By 12:30 the battery has already eaten its fill. The rest of the sun (± 2.1 kWh) won’t fit and sadly goes to waste. ☀️"
+    },
+    {
+      "case": "de terugleverprijs is niet bekend",
+      "nl": "Zonnige dag: de accu is om 12:30 vol. De rest van de zon, ± 2,1 kWh, gaat naar het net. ☀️",
+      "nlFun": "Om 12:30 heeft de accu z’n buikje al vol. De rest van de zon (± 2,1 kWh) gaat het net op. ☀️",
+      "en": "Sunny day: the battery is full at 12:30. The rest of the sun, ± 2.1 kWh, goes to the grid. ☀️",
+      "enFun": "By 12:30 the battery has already eaten its fill. The rest of the sun (± 2.1 kWh) goes to the grid. ☀️"
+    }
+  ],
+  "weer.negatieve_prijs_zon": [
+    {
+      "case": "",
+      "nl": "Morgen 12:00–15:00 is er zon en is de stroomprijs negatief (€ −0,03 per kWh). De accu levert ’s ochtends, zodat hij daarna kan laden. 💶",
+      "nlFun": "Morgen betaalt het net jóú: 12:00–15:00 is de prijs € −0,03 per kWh. De accu maakt er ’s ochtends alvast plaats voor. 💶",
+      "en": "Tomorrow 12:00–15:00 there is sun and the electricity price is negative (€ −0.03 per kWh). The battery discharges in the morning, so that it can charge later. 💶",
+      "enFun": "Tomorrow the grid pays you for a change: 12:00–15:00 the price is € −0.03 per kWh. The battery is already making room for it in the morning. 💶"
+    },
+    {
+      "case": "de prijs is precies nul",
+      "nl": "Morgen 12:00–15:00 is er zon en is de stroomprijs € 0,00 per kWh. De accu levert ’s ochtends, zodat hij daarna kan laden. 💶",
+      "nlFun": "Morgen krijg je stroom voor nop: 12:00–15:00 is de prijs € 0,00 per kWh. De accu maakt er ’s ochtends alvast plaats voor. 💶",
+      "en": "Tomorrow 12:00–15:00 there is sun and the electricity price is € 0.00 per kWh. The battery discharges in the morning, so that it can charge later. 💶",
+      "enFun": "Tomorrow there’s power for nothing: 12:00–15:00 the price is € 0.00 per kWh. The battery is already making room for it in the morning. 💶"
+    }
+  ],
+  "weer.hitte": [
+    {
+      "case": "",
+      "nl": "Heet vandaag (33 °C): de accu is 46 °C en laadt daarom met hooguit 1.200 W. Het plan houdt er rekening mee. 🥵",
+      "nlFun": "Tropisch vandaag (33 °C): de accu is 46 °C en doet het daarom kalm aan, met hooguit 1.200 W laden. Het plan houdt er rekening mee. 🥵",
+      "en": "Hot today (33 °C): the battery is 46 °C and therefore charges at no more than 1,200 W. The plan takes that into account. 🥵",
+      "enFun": "Tropical today (33 °C): the battery is 46 °C and is taking it easy, charging at no more than 1,200 W. The plan takes that into account. 🥵"
+    }
+  ],
+  "weer.onweer": [
+    {
+      "case": "",
+      "nl": "Onweer verwacht rond 16:00. Je noodstroomreserve staat op 20 % (1,4 kWh); de accu zit nu op 65 %. ⛈️",
+      "nlFun": "Rond 16:00 kan het gaan rommelen daar boven. De noodstroomreserve staat klaar voor ’t geval het net gek doet: 20 % (1,4 kWh); de accu zit nu op 65 %. ⛈️",
+      "en": "Thunderstorm expected around 16:00. Your backup reserve is set to 20 % (1.4 kWh); the battery is at 65 % now. ⛈️",
+      "enFun": "It may start rumbling up there around 16:00. The backup reserve is ready in case the grid acts up: 20 % (1.4 kWh); the battery is at 65 % now. ⛈️"
+    },
+    {
+      "case": "de accu zit onder de reserve: \"staat klaar\" zou niet kloppen",
+      "nl": "Onweer verwacht rond 16:00. De accu zit nu op 15 %, onder je noodstroomreserve van 20 % (1,4 kWh). ⛈️",
+      "nlFun": "Rond 16:00 kan het gaan rommelen daar boven. Het noodstroompotje is niet helemaal gevuld: de accu zit nu op 15 %, en de reserve hoort 20 % (1,4 kWh) te zijn. ⛈️",
+      "en": "Thunderstorm expected around 16:00. The battery is at 15 % now, below your backup reserve of 20 % (1.4 kWh). ⛈️",
+      "enFun": "It may start rumbling up there around 16:00. The backup piggy bank isn’t quite full: the battery is at 15 % now, and the reserve should be 20 % (1.4 kWh). ⛈️"
+    }
+  ],
+  "weer.geen_weerbericht": [
+    {
+      "case": "",
+      "nl": "Geen weerbericht: Open-Meteo is sinds 09:15 niet bereikbaar. Het plan gebruikt de verwachting van 08:30. 📡",
+      "nlFun": "Het weerbericht heeft zich verstopt: Open-Meteo reageert sinds 09:15 niet. Als ’ie klaar is met verstoppertje spelen weten we meer. Het plan gebruikt tot die tijd de verwachting van 08:30. 📡",
+      "en": "No weather forecast: Open-Meteo has been unreachable since 09:15. The plan uses the forecast from 08:30. 📡",
+      "enFun": "The weather forecast has gone into hiding: Open-Meteo hasn’t responded since 09:15. Once it’s done playing hide and seek we’ll know more. Until then the plan uses the forecast from 08:30. 📡"
+    },
+    {
+      "case": "de verwachting is ouder dan 24 uur: het plan rekent zonder zon",
+      "nl": "Al ruim 24 uur geen weerbericht: Open-Meteo is sinds gisteren 09:15 niet bereikbaar. Het plan rekent nu zonder zon. 📡",
+      "nlFun": "Het weerbericht is al ruim 24 uur zoek: Open-Meteo reageert sinds gisteren 09:15 niet. Tot het weer opduikt rekent het plan zonder zon. 📡",
+      "en": "No weather forecast for over 24 hours: Open-Meteo has been unreachable since yesterday 09:15. The plan now works without any sun. 📡",
+      "enFun": "The weather forecast has been missing for over 24 hours: Open-Meteo hasn’t responded since yesterday 09:15. Until it turns up, the plan works without any sun. 📡"
+    },
+    {
+      "case": "Open-Meteo antwoordt wel, maar met een fout",
+      "nl": "Geen weerbericht: Open-Meteo geeft sinds 09:15 een fout. Het plan gebruikt de verwachting van 08:30. 📡",
+      "nlFun": "Het weerbericht is de weg kwijt: Open-Meteo geeft sinds 09:15 een fout. Het plan gebruikt zolang de verwachting van 08:30. 📡",
+      "en": "No weather forecast: Open-Meteo has been giving an error since 09:15. The plan uses the forecast from 08:30. 📡",
+      "enFun": "The weather forecast has lost its way: Open-Meteo has been giving an error since 09:15. Until that’s sorted, the plan uses the forecast from 08:30. 📡"
+    }
+  ]
+}

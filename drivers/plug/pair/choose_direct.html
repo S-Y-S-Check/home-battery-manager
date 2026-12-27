@@ -1,0 +1,110 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.plug.direct.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.plug.direct.intro"></p>
+  <p class="homey-subtitle" data-i18n="pair.plug.direct.safety"></p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <p
+    class="homey-subtitle"
+    id="searching"
+    data-i18n="pair.plug.direct.searching"
+  ></p>
+  <div class="homey-form-group" id="plug-group" hidden>
+    <label
+      class="homey-form-label"
+      for="plug"
+      data-i18n="pair.plug.direct.found"
+    ></label>
+    <select class="homey-form-select" id="plug"></select>
+  </div>
+  <p class="homey-subtitle" id="message" hidden></p>
+  <div class="homey-form-group">
+    <label
+      class="homey-form-label"
+      for="host"
+      data-i18n="pair.plug.direct.host"
+    ></label>
+    <input class="homey-form-input" id="host" type="text" value="" />
+  </div>
+  <div class="homey-form-group">
+    <label
+      class="homey-form-label"
+      for="port"
+      data-i18n="pair.plug.direct.port"
+    ></label>
+    <input class="homey-form-input" id="port" type="number" value="80" />
+  </div>
+  <p class="homey-subtitle" data-i18n="pair.plug.direct.host_hint"></p>
+</fieldset>
+
+<button
+  id="btn-add"
+  class="homey-button-primary-full"
+  data-i18n="pair.plug.direct.add"
+></button>
+
+<script type="application/javascript">
+  const plugGroup = document.getElementById('plug-group');
+  const plugSelect = document.getElementById('plug');
+  const searching = document.getElementById('searching');
+  const message = document.getElementById('message');
+  const add = document.getElementById('btn-add');
+
+  function showMessage(text) {
+    message.textContent = text || '';
+    message.hidden = !text;
+  }
+
+  (async () => {
+    let reply;
+    try {
+      reply = await Homey.emit('list_direct');
+    } catch (error) {
+      searching.hidden = true;
+      showMessage((error && error.message) || Homey.__('pair.plug.failed'));
+      return;
+    }
+    searching.hidden = true;
+    const options = (reply && reply.options) || [];
+    let first = null;
+    for (const item of options) {
+      const option = document.createElement('option');
+      option.value = item.key;
+      option.textContent = item.label;
+      option.disabled = !!item.disabled;
+      if (!option.disabled && first === null) first = option.value;
+      plugSelect.appendChild(option);
+    }
+    plugGroup.hidden = options.length === 0;
+    if (first !== null) plugSelect.value = first;
+    showMessage(reply && reply.message);
+  })();
+
+  add.addEventListener('click', async () => {
+    const host = document.getElementById('host').value.trim();
+    const port = document.getElementById('port').value.trim();
+    const option = plugSelect.options[plugSelect.selectedIndex];
+    const key = option && !option.disabled ? option.value : '';
+    if (!host && !key) {
+      Homey.alert(Homey.__('pair.plug.direct.choice_required'));
+      return;
+    }
+
+    add.classList.add('is-loading', 'is-disabled');
+
+    try {
+      // A typed address goes before the list. The driver reads the plug once
+      // and returns the device to create, or throws why it cannot be read.
+      const device = await Homey.emit(
+        'direct_selected',
+        host ? { host, port } : { key }
+      );
+      await Homey.createDevice(device);
+      Homey.done();
+    } catch (error) {
+      add.classList.remove('is-loading', 'is-disabled');
+      Homey.alert((error && error.message) || Homey.__('pair.plug.failed'));
+    }
+  });
+</script>

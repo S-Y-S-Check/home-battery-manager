@@ -1,0 +1,224 @@
+{
+  "triggers": [
+    {
+      "id": "control_write_failed",
+      "title": {
+        "en": "Battery command failed",
+        "nl": "Opdracht aan accu mislukt"
+      },
+      "hint": {
+        "en": "When the battery still has not confirmed a command after all attempts.",
+        "nl": "Als de accu een opdracht na alle pogingen nog niet heeft bevestigd."
+      },
+      "tokens": [
+        {
+          "name": "operation",
+          "type": "string",
+          "title": { "en": "Command", "nl": "Opdracht" }
+        },
+        {
+          "name": "attempts",
+          "type": "number",
+          "title": { "en": "Attempts", "nl": "Pogingen" }
+        }
+      ]
+    },
+    {
+      "id": "control_drift_corrected",
+      "title": {
+        "en": "Battery command restored",
+        "nl": "Opdracht in accu hersteld"
+      },
+      "hint": {
+        "en": "When the battery held a different command from the last one the app gave, and the app restored it.",
+        "nl": "Als er een andere opdracht in de accu stond dan de app het laatst gaf, en de app dat heeft hersteld."
+      },
+      "tokens": [
+        {
+          "name": "expected",
+          "type": "number",
+          "title": { "en": "Expected power", "nl": "Verwacht vermogen" }
+        },
+        {
+          "name": "found",
+          "type": "number",
+          "title": { "en": "Found power", "nl": "Gevonden vermogen" }
+        }
+      ]
+    },
+    {
+      "id": "readings_became_stale",
+      "title": {
+        "en": "Readings became stale",
+        "nl": "Metingen verouderd"
+      },
+      "hint": {
+        "en": "When no new readings come from the battery any more. Once, not repeatedly while it stays unreachable.",
+        "nl": "Als er geen nieuwe metingen van de accu meer komen. Eén keer, niet steeds opnieuw zolang hij onbereikbaar blijft."
+      },
+      "tokens": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "title": {
+            "en": "Seconds since last reading",
+            "nl": "Seconden sinds laatste meting"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "readings_are_fresh",
+      "title": {
+        "en": "Data !{{is|is not}} fresh",
+        "nl": "Meting !{{is|is niet}} vers"
+      },
+      "titleFormatted": {
+        "en": "Data !{{is|is not}} less than [[seconds]] seconds old",
+        "nl": "Meting !{{is|is niet}} jonger dan [[seconds]] seconden"
+      },
+      "hint": {
+        "en": "Fresh means a successful reading arrived within the given number of seconds. Use this to guard other actions from running on stale data.",
+        "nl": "Vers betekent: de laatste goede meting is niet ouder dan dit aantal seconden. Zo voorkom je dat je flow iets doet op grond van oude metingen."
+      },
+      "args": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "title": { "en": "Seconds", "nl": "Seconden" },
+          "min": 5,
+          "max": 3600,
+          "step": 5
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_charge_power",
+      "title": {
+        "en": "Charge at a set power",
+        "nl": "Laad met een vast vermogen"
+      },
+      "titleFormatted": {
+        "en": "Charge at [[power]]",
+        "nl": "Laad met [[power]]"
+      },
+      "hint": {
+        "en": "Sets the mode to Homey control and charges at this power. Also callable from HomeyScript. Anything above the device's Max charge power setting is reduced to it.",
+        "nl": "Zet de accu op Homey-besturing en laadt met dit vermogen, hooguit met het Max. laadvermogen uit de instellingen van het apparaat. Werkt ook vanuit HomeyScript."
+      },
+      "args": [
+        {
+          "name": "power",
+          "type": "number",
+          "title": { "en": "Power", "nl": "Vermogen" },
+          "min": 0,
+          "max": 2500,
+          "step": 10,
+          "label": { "en": "W", "nl": "W" }
+        }
+      ]
+    },
+    {
+      "id": "set_discharge_power",
+      "title": {
+        "en": "Discharge at a set power",
+        "nl": "Ontlaad met een vast vermogen"
+      },
+      "titleFormatted": {
+        "en": "Discharge at [[power]]",
+        "nl": "Ontlaad met [[power]]"
+      },
+      "hint": {
+        "en": "Sets the mode to Homey control and discharges at this power. Also callable from HomeyScript. Anything above the device's Max discharge power setting is reduced to it.",
+        "nl": "Zet de accu op Homey-besturing en ontlaadt met dit vermogen, hooguit met het Max. ontlaadvermogen uit de instellingen van het apparaat. Werkt ook vanuit HomeyScript."
+      },
+      "args": [
+        {
+          "name": "power",
+          "type": "number",
+          "title": { "en": "Power", "nl": "Vermogen" },
+          "min": 0,
+          "max": 2500,
+          "step": 10,
+          "label": { "en": "W", "nl": "W" }
+        }
+      ]
+    },
+    {
+      "id": "stop_battery",
+      "title": {
+        "en": "Stop",
+        "nl": "Stop"
+      },
+      "hint": {
+        "en": "The battery neither charges nor discharges (0 W) and stays under Homey control. In self-consumption the battery decides for itself again.",
+        "nl": "De accu laadt en ontlaadt niet (0 W) en blijft onder Homey-besturing. Dat is iets anders dan zelfconsumptie, want dan regelt de accu het weer zelf."
+      }
+    },
+    {
+      "id": "set_soc_limits",
+      "title": {
+        "en": "Set charge and discharge limits",
+        "nl": "Stel laad- en ontlaadlimiet in"
+      },
+      "titleFormatted": {
+        "en": "Set discharge limit to [[min_soc]] and charge limit to [[max_soc]]",
+        "nl": "Stel ontlaadlimiet in op [[min_soc]] en laadlimiet op [[max_soc]]"
+      },
+      "args": [
+        {
+          "name": "min_soc",
+          "type": "number",
+          "title": { "en": "Discharge limit", "nl": "Ontlaadlimiet" },
+          "min": 5,
+          "max": 50,
+          "step": 5,
+          "label": { "en": "%", "nl": "%" }
+        },
+        {
+          "name": "max_soc",
+          "type": "number",
+          "title": { "en": "Charge limit", "nl": "Laadlimiet" },
+          "min": 50,
+          "max": 100,
+          "step": 5,
+          "label": { "en": "%", "nl": "%" }
+        }
+      ]
+    },
+    {
+      "id": "reapply_setpoint",
+      "title": {
+        "en": "Give the command again",
+        "nl": "Opdracht opnieuw geven"
+      },
+      "hint": {
+        "en": "Sends the battery once more what its tile shows: self-consumption, or under Homey control the target power. Useful when a command failed, or when the battery does nothing after a power cut.",
+        "nl": "Stuurt de accu nog een keer wat zijn tegel toont: zelfconsumptie, of onder Homey-besturing het doelvermogen. Handig als een opdracht mislukte, of als de accu na een stroomstoring niets doet."
+      }
+    },
+    {
+      "id": "measure_settings",
+      "title": {
+        "en": "Read how the battery is set",
+        "nl": "Lees hoe de accu is ingesteld"
+      },
+      "hint": {
+        "en": "Reads the battery's own settings (such as AI on or off) and its power, and gives them as one text. Changes nothing. The app's settings keep the last 30, under Help, System.",
+        "nl": "Leest de eigen instellingen van de accu (zoals AI aan of uit) en zijn vermogens, en geeft ze als één tekst. Verandert niets. De laatste 30 staan in de instellingen van de app, bij Hulp, Systeem."
+      },
+      "tokens": [
+        {
+          "name": "text",
+          "type": "string",
+          "title": { "en": "Settings (text)", "nl": "Instellingen (tekst)" },
+          "example": "Switches: AIEnabled=0  MeterEnabled=1"
+        }
+      ]
+    }
+  ]
+}

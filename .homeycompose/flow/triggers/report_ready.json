@@ -1,0 +1,152 @@
+{
+  "title": {
+    "en": "A report is ready",
+    "nl": "Een rapport is klaar"
+  },
+  "titleFormatted": {
+    "en": "A report is ready: [[kind]]",
+    "nl": "Een rapport is klaar: [[kind]]"
+  },
+  "hint": {
+    "en": "When the week, month or year is over and the figures are complete. First tick a box under Insight, Report in the app's settings. You open the report itself there. For your phone: under Then, in Mobile, choose “Send a push notification”, with the tag Summary. E-mail needs a separate Homey app.",
+    "nl": "Als de week, de maand of het jaar voorbij is en de cijfers compleet zijn. Zet eerst bij Inzicht, Rapport van de app-instellingen een vinkje aan. Het rapport zelf open je daar. Voor je telefoon: kies bij Dan onder Mobile “Stuur een pushmelding”, met de tag Samenvatting. E-mail kan alleen met een aparte Homey-app."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Kind",
+        "nl": "Soort"
+      },
+      "values": [
+        {
+          "id": "any",
+          "label": {
+            "en": "any report",
+            "nl": "elk rapport"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "week",
+            "nl": "week"
+          }
+        },
+        {
+          "id": "month",
+          "label": {
+            "en": "month",
+            "nl": "maand"
+          }
+        },
+        {
+          "id": "year",
+          "label": {
+            "en": "year",
+            "nl": "jaar"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Summary",
+        "nl": "Samenvatting"
+      },
+      "example": {
+        "en": "November 2026: house 312 kWh, sun 41 kWh, from the grid 265 kWh. Electricity € 78.20. Battery saved € 6.40. See Insight, Report in the app.",
+        "nl": "November 2026: huis 312 kWh, zon 41 kWh, van het net 265 kWh. Stroomkosten € 78,20. Accu scheelde € 6,40. Zie Inzicht, Rapport in de app."
+      }
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "title": {
+        "en": "Period",
+        "nl": "Periode"
+      },
+      "example": {
+        "en": "November 2026",
+        "nl": "november 2026"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "title": {
+        "en": "Kind",
+        "nl": "Soort"
+      },
+      "example": {
+        "en": "month",
+        "nl": "month"
+      }
+    },
+    {
+      "name": "house_kwh",
+      "type": "number",
+      "title": {
+        "en": "Use of the house (kWh)",
+        "nl": "Verbruik huis (kWh)"
+      },
+      "example": 312.4
+    },
+    {
+      "name": "sun_kwh",
+      "type": "number",
+      "title": {
+        "en": "Solar power (kWh)",
+        "nl": "Zonnestroom (kWh)"
+      },
+      "example": 41.2
+    },
+    {
+      "name": "grid_in_kwh",
+      "type": "number",
+      "title": {
+        "en": "From the grid (kWh)",
+        "nl": "Van het net (kWh)"
+      },
+      "example": 265.1
+    },
+    {
+      "name": "grid_out_kwh",
+      "type": "number",
+      "title": {
+        "en": "To the grid (kWh)",
+        "nl": "Naar het net (kWh)"
+      },
+      "example": 6.3
+    },
+    {
+      "name": "costs",
+      "type": "string",
+      "title": {
+        "en": "Electricity costs",
+        "nl": "Stroomkosten"
+      },
+      "example": {
+        "en": "€ 78.20",
+        "nl": "€ 78,20"
+      }
+    },
+    {
+      "name": "battery",
+      "type": "string",
+      "title": {
+        "en": "Battery benefit (calculated)",
+        "nl": "Voordeel accu (berekend)"
+      },
+      "example": {
+        "en": "€ 6.40",
+        "nl": "€ 6,40"
+      }
+    }
+  ]
+}

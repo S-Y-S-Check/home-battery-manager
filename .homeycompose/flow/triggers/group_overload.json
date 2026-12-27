@@ -1,0 +1,63 @@
+{
+  "title": {
+    "en": "The battery’s circuit is overloaded",
+    "nl": "De groep van de accu is overbelast"
+  },
+  "hint": {
+    "en": "When the battery's charging takes its circuit in the fuse box over the limit (Set up, Fuse box). If the app lowers the charging itself (while it steers, or when you chose so), the flow starts at once. Otherwise after 2 minutes, and at most every 30 minutes. For example for a push message.",
+    "nl": "Als het laden van de accu zijn groep in de meterkast boven de grens brengt (Instellen, Meterkast). Verlaagt de app het laden zelf (als hij stuurt, of als je dat koos), dan start de flow meteen. Anders na 2 minuten, en hooguit elke 30 minuten. Bijvoorbeeld voor een pushmelding."
+  },
+  "tokens": [
+    {
+      "name": "amps",
+      "type": "number",
+      "title": {
+        "en": "Circuit current (A)",
+        "nl": "Stroom van de groep (A)"
+      },
+      "example": 20.6
+    },
+    {
+      "name": "watts",
+      "type": "number",
+      "title": {
+        "en": "Circuit power (W)",
+        "nl": "Vermogen van de groep (W)"
+      },
+      "example": 4737
+    },
+    {
+      "name": "battery_watts",
+      "type": "number",
+      "title": {
+        "en": "Battery charging (W)",
+        "nl": "Accu laadt (W)"
+      },
+      "example": 2451
+    },
+    {
+      "name": "devices",
+      "type": "string",
+      "title": {
+        "en": "Biggest devices",
+        "nl": "Grootste apparaten"
+      },
+      "example": {
+        "en": "Washing machine 2,286 W",
+        "nl": "Wasmachine 2.286 W"
+      }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding"
+      },
+      "example": {
+        "en": "03:32 – The battery’s circuit draws 20.6 A …",
+        "nl": "03:32 – De groep van de accu trekt 20,6 A …"
+      }
+    }
+  ]
+}

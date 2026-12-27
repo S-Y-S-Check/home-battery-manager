@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Set the limit of Peak shaving",
+    "nl": "Zet de grens van Pieken afvlakken"
+  },
+  "titleFormatted": {
+    "en": "Set the limit of Peak shaving to [[watts]] W",
+    "nl": "Zet de grens van Pieken afvlakken op [[watts]] W"
+  },
+  "hint": {
+    "en": "What the house and charging the battery may take from the grid together. This card does not switch Peak shaving on. In Live; in Shadow only on paper.",
+    "nl": "Wat het huis en het laden van de accu samen uit het net mogen halen. Deze kaart zet Pieken afvlakken niet aan. In Live; in Schaduw alleen op papier."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "watts",
+      "title": {
+        "en": "Limit (W)",
+        "nl": "Grens (W)"
+      },
+      "min": 1500,
+      "max": 17000,
+      "step": 100,
+      "placeholder": {
+        "en": "3000",
+        "nl": "3000"
+      }
+    }
+  ]
+}

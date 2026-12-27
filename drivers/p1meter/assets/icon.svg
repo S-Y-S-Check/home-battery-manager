@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- 0.5.1: the P1 meter as in its photo, a rounded box with a flat cable
+       and an RJ plug on top, a status light and two ports below. Homey
+       renders driver icons as a monochrome mask, so this is flat black with
+       no background, like the other driver icons. -->
+  <path
+    fill-rule="evenodd"
+    d="M419 60h122a24 24 0 0 1 24 24v142a24 24 0 0 1 -24 24H419a24 24 0 0 1 -24 -24V84a24 24 0 0 1 24 -24z
+       M439 96h82a8 8 0 0 1 8 8v102a8 8 0 0 1 -8 8H439a8 8 0 0 1 -8 -8V104a8 8 0 0 1 8 -8z"
+  />
+  <rect x="447" y="116" width="16" height="50" rx="6" />
+  <rect x="472" y="116" width="16" height="50" rx="6" />
+  <rect x="497" y="116" width="16" height="50" rx="6" />
+  <rect x="450" y="250" width="60" height="150" />
+  <path
+    fill-rule="evenodd"
+    d="M310 390h340a110 110 0 0 1 110 110v300a110 110 0 0 1 -110 110H310a110 110 0 0 1 -110 -110V500a110 110 0 0 1 110 -110z
+       M310 434h340a66 66 0 0 1 66 66v300a66 66 0 0 1 -66 66H310a66 66 0 0 1 -66 -66V500a66 66 0 0 1 66 -66z"
+  />
+  <circle cx="480" cy="545" r="26" />
+  <rect x="300" y="786" width="100" height="28" rx="14" />
+  <circle cx="586" cy="800" r="24" />
+  <circle cx="662" cy="800" r="24" />
+</svg>

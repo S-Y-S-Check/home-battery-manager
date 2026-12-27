@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Not at home !{{is on|is off}}",
+    "nl": "Niet thuis !{{staat aan|staat uit}}"
+  },
+  "hint": {
+    "en": "Not at home in the app (Steering tab): on while a period runs.",
+    "nl": "Niet thuis in de app (tab Sturing): aan zolang een periode loopt."
+  }
+}
