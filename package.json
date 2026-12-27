@@ -1,6 +1,6 @@
 {
   "name": "nl.syscheck.ems",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "private": true,
   "description": "Home Battery Manager: plans and steers a Sunpura home battery on dynamic prices (based on the AECC Battery app by StekkerDeal)",
   "main": "app.js",

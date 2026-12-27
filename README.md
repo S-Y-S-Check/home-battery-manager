@@ -867,7 +867,7 @@ help with it.
 
 ## Reporting a problem
 
-Open an issue in this repository ([Issues](../../issues)) with:
+Open an issue in this repository ([Issues](../../issues)), or mail to info@syscheck.nl, with:
 
 - the Homey firmware version and the version of this app;
 - the brand and model of the battery, and what the app says about it: tested, not tested or not supported (Help, System, heading

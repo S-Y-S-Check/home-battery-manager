@@ -13,6 +13,14 @@ Until 0.5.6 the app was called "Thuisaccu Manager". A number that is missing (su
 
 Five tabs instead of fourteen: simple for who begins, extended for who wants to see everything.
 
+### 0.7.5 — How to reach the maker
+
+_27 December 2026_
+
+**New**
+
+- An e-mail address and a website with the app in the Homey App Store: info@syscheck.nl and syscheck.nl. Bugs and wishes can still go to GitHub.
+
 ### 0.7.4 — Clearer after restoring a backup
 
 _27 December 2026_

@@ -318,5 +318,9 @@
   "0.7.4": {
     "en": "After you restore a backup, Today says in plain words what is left: is everything right, then switch Live on again. When something in your house goes off and a bit of power goes to the grid for some seconds, the app no longer says that the battery does something else than planned.",
     "nl": "Heb je een back-up teruggezet, dan zegt Vandaag in gewone woorden wat er nog over is: klopt alles, zet dan Live weer aan. Gaat er in huis iets uit en loopt er een paar seconden wat stroom naar het net, dan zegt de app niet meer dat de accu iets anders doet dan gepland."
+  },
+  "0.7.5": {
+    "en": "First public test version. Home Battery Manager works out for every quarter of an hour what your Sunpura battery should do, and tells you in plain words why. It starts in Shadow: it only looks on, until you switch it to Live. New here: how to reach the maker, by e-mail or on his website.",
+    "nl": "Eerste openbare testversie. Home Battery Manager rekent voor elk kwartier uit wat je Sunpura-accu het best kan doen, en vertelt in gewone woorden waarom. Hij begint in Schaduw: dan kijkt hij alleen mee, tot jij hem op Live zet. Nieuw: hoe je de maker bereikt, per e-mail of via zijn website."
   }
 }

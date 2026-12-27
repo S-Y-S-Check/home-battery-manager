@@ -13,6 +13,14 @@ Tot en met 0.5.6 heette de app "Thuisaccu Manager". Een nummer dat ontbreekt (zo
 
 Vijf tabbladen in plaats van veertien: eenvoudig voor wie begint, uitgebreid voor wie alles wil zien.
 
+### 0.7.5 — Hoe je de maker bereikt
+
+_27 december 2026_
+
+**Nieuw**
+
+- Een e-mailadres en een website bij de app in de Homey App Store: info@syscheck.nl en syscheck.nl. Fouten en wensen kunnen ook nog steeds naar GitHub.
+
 ### 0.7.4 — Duidelijker na het terugzetten van een back-up
 
 _27 december 2026_

@@ -877,7 +877,7 @@ mensen die ermee helpen.
 
 ## Een probleem melden
 
-Maak een issue aan in deze repository ([Issues](../../issues)) met:
+Maak een issue aan in deze repository ([Issues](../../issues)), of mail naar info@syscheck.nl, met:
 
 - de firmwareversie van Homey en de versie van deze app;
 - het merk en model van de accu, en wat de app erover zegt: getest, niet getest of niet ondersteund (Hulp, Systeem, kopje

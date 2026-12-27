@@ -234,9 +234,22 @@ describe('his name and his address', () => {
   });
 
   it('each address stands on one place in the code', () => {
-    expect(having(/syscheck\.nl/i)).toEqual([
-      `settings/index.html: var MAKER_SITE = 'https://sysc`,
-    ]);
+    // 0.7.5 (owner, 27-12-2026): and with the app in the store: how to reach him.
+    const code = having(/syscheck\.nl/i).filter(
+      l => !/^(README|CHANGELOG|\.homeychangelog)/.test(l)
+    );
+    const store = [
+      '"support": "mailto:info@syscheck.nl",',
+      '"homepage": "https://syscheck.nl",',
+    ];
+    expect(code.sort()).toEqual(
+      [
+        `settings/index.html: var MAKER_SITE = 'https://sysc`,
+        ...['.homeycompose/app.json', 'app.json'].flatMap(f =>
+          store.map(l => `${f}: ${l.slice(0, 30)}`)
+        ),
+      ].sort()
+    );
     const page = readFileSync('settings/index.html', 'utf8');
     expect(page.match(/var MAKER_STORY = /g)).toHaveLength(1);
   });

@@ -1,6 +1,6 @@
 {
   "id": "nl.syscheck.ems",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "platforms": [
@@ -123,7 +123,8 @@
       }
     ]
   },
-  "support": "https://github.com/S-Y-S-Check/home-battery-manager/issues",
+  "support": "mailto:info@syscheck.nl",
+  "homepage": "https://syscheck.nl",
   "source": "https://github.com/S-Y-S-Check/home-battery-manager",
   "bugs": {
     "url": "https://github.com/S-Y-S-Check/home-battery-manager/issues"
