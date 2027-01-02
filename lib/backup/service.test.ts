@@ -1245,7 +1245,8 @@ describe('an hour, and then it goes away', () => {
     expect(no).toBeUndefined();
     expect(job!.id).not.toBe(id);
     await w.until('made');
-    expect(temp()).toHaveLength(1);
+    // The file of before goes away behind the answer.
+    await vi.waitFor(() => expect(temp()).toHaveLength(1), 60_000);
   });
   it('made, and nobody fetched it', async () => {
     const { w } = await before();

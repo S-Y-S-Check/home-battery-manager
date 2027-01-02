@@ -37,6 +37,7 @@ export const PAGE_SETTINGS_KEYS: readonly string[] = [
   'emsSunHold',
   'pageLevel',
   'pageShut',
+  'pageTheme',
   'recEnabled',
   'recRawRetentionDays',
   'recSelection',

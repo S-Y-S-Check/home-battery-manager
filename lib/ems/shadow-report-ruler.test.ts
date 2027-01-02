@@ -87,6 +87,7 @@ function storage(extra: ContextRow[] = []): Storage {
 const prices: PriceSummary = {
   intervalMin: 15,
   formula: null,
+  line: null,
   exportFormula: null,
   now: null,
   days: [

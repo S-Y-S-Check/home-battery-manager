@@ -1,6 +1,6 @@
 # Contributing
 
-Home Battery Manager is made and maintained by SYSCheck as a spare-time project. Help is welcome.
+HBM for Sunpura is made and maintained by SYSCheck as a spare-time project. Help is welcome.
 
 ## Issues
 
@@ -41,6 +41,6 @@ You need Node.js 24 or newer. After `npm install`:
 | `npm run coverage`     | Runs the tests with a coverage report, as CI does         |
 | `npm run validate`     | Validates the app with the Homey CLI                      |
 
-On Windows `.\scripts\check.ps1` runs format, lint, typecheck, tests and validation in one go.
+`bash scripts/check.sh` (on Windows `.\scripts\check.ps1`) runs format, lint, typecheck, tests and validation in one go.
 
 `npm run dev` is switched off on purpose in this repository.

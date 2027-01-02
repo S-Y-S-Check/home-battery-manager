@@ -5,11 +5,13 @@ import { addDays } from '../roles/battery-periods';
 import type { WeekStart } from '../week';
 import { aliasLookup, parseAliases, SIGNAL_ALIASES_META } from './alias';
 import { REPORT_KEY, REPORT_SOURCE, reportDays, type ReportDay } from './day';
+import { dayDetail, type ReportDaySource } from './hours';
 import { reportRange } from './keeper';
 import {
   Accumulator,
   comparable,
   comparableCosts,
+  daysBeforeDay,
   daysIn,
   isWhole,
   listPeriods,
@@ -30,6 +32,9 @@ import {
  * rows per day (`report:day`, `ems:eval`), one calendar month at a time:
  * each month is added up and let go, and other work gets a turn before the
  * next one. Nothing is kept: a new question is worked out again.
+ *
+ * 0.7.7 (M178): a report of one day also reads the quarters of that day
+ * (`hours.ts`), and nothing of them of any other day.
  */
 
 /**
@@ -71,6 +76,8 @@ export interface ReportAsk {
   off?: boolean;
   /** Without the periods to compare with (the signal needs none). */
   alone?: boolean;
+  /** 0.7.7 (M178): for the hours of one day; absent or null = no hours. */
+  daySource?: () => ReportDaySource | null;
 }
 
 /**
@@ -157,6 +164,9 @@ async function countWhole(
   }
 }
 
+const aliasesOf = (storage: Storage): ReturnType<typeof aliasLookup> =>
+  aliasLookup(parseAliases(storage.getMeta(SIGNAL_ALIASES_META)));
+
 /**
  * Adds the kept days of a period up, a calendar month at a time. The table
  * is found by time only, and holds every plan run as well: the row of a day
@@ -170,15 +180,16 @@ async function addUp(
   period: ReportPeriod,
   last: string,
   timeZone: string,
-  evals: boolean
+  evals: boolean,
+  seen: (day: ReportDay) => void = () => undefined
 ): Promise<Accumulator> {
-  const sum = new Accumulator(
-    period,
-    last,
-    aliasLookup(parseAliases(storage.getMeta(SIGNAL_ALIASES_META)))
-  );
+  const sum = new Accumulator(period, last, aliasesOf(storage));
   const at = (date: string): number => localDateStart(date, timeZone)!;
   const files = storage.kind === 'files';
+  const addDay = (day: ReportDay): void => {
+    sum.addDay(day);
+    seen(day);
+  };
   // In the order written, so the newest evaluation of a day counts. Those of
   // days outside the period are left out by `addEval`.
   const addEvals = (rows: readonly ContextRow[]): void => {
@@ -204,11 +215,11 @@ async function addUp(
         toS,
         REPORT_KEY
       );
-      for (const day of reportDays(rows)) sum.addDay(day);
+      for (const day of reportDays(rows)) addDay(day);
       addEvals(rows);
       continue;
     }
-    for (const day of daysOfMonth(storage, month, timeZone)) sum.addDay(day);
+    for (const day of daysOfMonth(storage, month, timeZone)) addDay(day);
     if (evals) {
       addEvals(storage.readContextFor([EVAL_SOURCE], fromS, toS, EVAL_KEY));
     }
@@ -238,12 +249,19 @@ export async function readReport(
   const yesterday = yesterdayOf(Math.floor(ask.nowMs / 1000), timeZone);
   if (period.from > yesterday) return null;
   const last = period.to < yesterday ? period.to : yesterday;
-  const sum = await addUp(storage, period, last, timeZone, true);
+  const day = period.kind === 'day';
+  const of: { row: ReportDay | null } = { row: null }; // 0.7.7 (M178)
+  const sum = await addUp(storage, period, last, timeZone, true, d => {
+    if (day && d.date === period.from) of.row = d;
+  });
   const own = sum.totals();
   if (own.days === 0) return null;
   const span = daysIn(period.from, last);
   // Without SQLite the files of those months would come on top (memory).
-  const fair = comparable(own, span) && storage.kind !== 'files';
+  const fair =
+    (day ? own.fullDays === 1 : comparable(own, span)) &&
+    storage.kind !== 'files';
+  const fairCosts = day ? own.netDays === 1 : comparableCosts(own, span);
   const beside = async (
     other: ReportPeriod | null
   ): Promise<ReportTotals | null> => {
@@ -252,19 +270,34 @@ export async function readReport(
     const otherSpan = daysIn(other.from, other.to);
     if (!comparable(t, otherSpan)) return null;
     // The costs only when both know the prices of enough whole days.
-    return comparableCosts(own, span) && comparableCosts(t, otherSpan)
+    return fairCosts && comparableCosts(t, otherSpan)
       ? t
       : { ...t, netPerDay: null };
   };
-  return sum.finish({
-    prev: await beside(prevPeriod(period)),
+  const names = new Map(
+    storage.listSignals().map(s => [s.id, s.deviceName] as const)
+  );
+  const data = sum.finish({
+    prev: await beside(day ? daysBeforeDay(period) : prevPeriod(period)),
     lastYear: await beside(sameLastYear(period)),
     app: ask.app,
     madeAt: ask.nowMs,
     weekStart: ask.weekStart,
     capKwh: ask.capKwh,
-    names: new Map(storage.listSignals().map(s => [s.id, s.deviceName])),
+    names,
   });
+  if (data === null || of.row === null) return data;
+  await pause();
+  const detail = await dayDetail(
+    storage,
+    ask.daySource?.() ?? null,
+    of.row,
+    localDateStart(period.from, timeZone)!,
+    Math.floor(ask.nowMs / 1000),
+    timeZone,
+    { names, idOf: aliasesOf(storage) }
+  );
+  return { ...data, ...detail };
 }
 
 /** What the route answers. Never throws: `failed` gets the error. */

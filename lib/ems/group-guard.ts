@@ -154,6 +154,12 @@ export interface GroupInput {
   settings: GroupSettings;
   /** The battery's socket (W, + = charging); null = no reading. */
   batteryW: number | null;
+  /**
+   * 0.7.8: Homey cannot reach that socket, and `batteryW` is what the battery
+   * itself says. It answers on its own cells as well, so for an outage the
+   * socket is silent; only while it charges there is power on the group.
+   */
+  plugAway?: boolean;
   /** The battery's socket by name (for the outage message). */
   batteryName: string;
   plugs: readonly GroupPlugReading[];
@@ -573,8 +579,14 @@ export function groupStep(
     s.p1.push([now, input.p1W]);
   }
   s.p1 = s.p1.filter(([t]) => now - t <= LOST_WINDOW_MS);
+  const away = input.plugAway === true;
+  const charges = away && (input.batteryW ?? 0) > CHARGING_W;
   const members = [
-    { id: '__socket', name: input.batteryName, w: input.batteryW },
+    {
+      id: '__socket',
+      name: input.batteryName,
+      w: away ? null : input.batteryW,
+    },
     ...input.plugs.filter(p => p.gone !== true),
   ];
   for (const m of members) {
@@ -590,6 +602,7 @@ export function groupStep(
   let outMessage: string | null = null;
   if (s.out === null) {
     if (
+      !charges &&
       members.length >= 2 &&
       known.length >= 2 &&
       lost.length >= Math.max(2, Math.ceil(known.length * 0.75)) &&
@@ -616,9 +629,11 @@ export function groupStep(
     const back = members.filter(
       m => m.w !== null && Number.isFinite(m.w)
     ).length;
-    if (back >= Math.ceil(members.length / 2)) {
+    if (charges || back >= Math.ceil(members.length / 2)) {
       outMessage = groupOnText(hm, now - s.out.atMs, lang);
       s.out = null;
+      // 0.7.8: the plugs are still silent: no new outage when the charge ends.
+      if (charges) s.seen = {};
     }
   }
   if (s.out !== null) {

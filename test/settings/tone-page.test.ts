@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { switchedText } from '../../lib/ems/live-say';
+import { readTone, setTone } from '../../lib/ems/text-lang';
 import {
   giveUp,
   nl,
@@ -11,7 +13,7 @@ import {
 } from './page-runner';
 
 /**
- * 0.6.10: "Toon van de berichten" on tab Meldingen: plain or playful, saved
+ * 0.6.10: "Toon van de berichten" on tab Meldingen: plain, playful or short, saved
  * at once, with an example of the tone that is chosen.
  */
 
@@ -31,7 +33,7 @@ function open(tone?: unknown): SettingsPage {
   s.settings.emsTone = tone;
   s.api['GET /messages'] = () => ({
     settings: structuredClone(SETTINGS),
-    tone: s.settings.emsTone === 'fun' ? 'fun' : 'plain',
+    tone: readTone(s.settings.emsTone),
     defaults: SETTINGS,
     recent: [],
     advice: [],
@@ -51,12 +53,42 @@ describe('the tone bij Instellen, Meldingen', () => {
     expect(choice(s)).toEqual([
       ['Gewoon', 'true'],
       ['Speels', 'false'],
+      ['Kort', 'false'],
     ]);
     expect(plain(s.byId('ntToneEx').textContent)).toBe(t('ex_plain'));
     expect(s.byId('ntToneCard').textContent).toContain(t('where'));
     const f = open('fun');
     expect(choice(f)[1]).toEqual(['Speels', 'true']);
     expect(plain(f.byId('ntToneEx').textContent)).toBe(t('ex_fun'));
+    const k = open('short');
+    expect(choice(k)[2]).toEqual(['Kort', 'true']);
+    expect(plain(k.byId('ntToneEx').textContent)).toBe(t('ex_short'));
+  });
+
+  it('short is saved as such, with a way back', () => {
+    const s = open('fun');
+    s.byId('ntTone').press('Kort');
+    expect(s.settings.emsTone).toBe('short');
+    expect(choice(s).map(c => c[1])).toEqual(['false', 'false', 'true']);
+    expect(said(s)).toBe(`${t('title')}: Kort. ${t('saved')}`);
+    takeBack(s);
+    expect(s.settings.emsTone).toBe('fun');
+    expect(choice(s)[1]).toEqual(['Speels', 'true']);
+  });
+
+  it('the short example is a message the app makes itself', () => {
+    setTone('short');
+    for (const lang of ['nl', 'en'] as const)
+      expect(read(lang).tone_ex_short).toBe(
+        switchedText(
+          '04:46',
+          { mode: 'homey', sp: 2400 },
+          { mode: 'homey', sp: 0 },
+          'Q',
+          lang
+        )
+      );
+    setTone('plain');
   });
 
   it('a choice is saved at once; the example goes with it', () => {

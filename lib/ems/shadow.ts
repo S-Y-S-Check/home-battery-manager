@@ -19,8 +19,6 @@ import { PROFILE_KEY, readProfileOptions } from './profile-options';
 import { temperatureInput, tempPlanDays } from './profile-temp';
 import {
   countedPlugs,
-  keptPrices,
-  keptSpots,
   USAGE_DAYS,
   usageView,
   withBatteryBase,
@@ -45,10 +43,8 @@ import { UnknownPeaks, type PeakView } from './unknown-peaks';
 import {
   energyToday,
   plugEnergyWh,
-  salderingView,
   splitHouseByPlugs,
   type EnergyTotals,
-  type SalderingView,
 } from './day-energy';
 import { describeError } from '../logger';
 import {
@@ -80,7 +76,14 @@ import {
   type Formula,
 } from '../webapi/homey-energy';
 import { sdkErrorText, isNotThere } from '../webapi/homey-web-api';
-import { AWAY_KEY } from './away';
+import {
+  aheadHours,
+  aheadRuns,
+  dueAhead,
+  type AheadInput,
+} from './appliance-ahead';
+import { aheadText } from './appliance-ahead-text';
+import { AWAY_KEY, awayAt, readAway } from './away';
 import {
   AwayRun,
   type AwayChange,
@@ -442,16 +445,17 @@ import {
 } from './unrecorded';
 import { ownLabel } from './app-steered';
 import {
+  awayDevices,
   newPlugMessageText,
   readIds,
   readSeen,
   readTold,
-  replaceHints,
   seenStep,
   staleDevices,
   staleEpisodes,
   staleMessageText,
   staleScope,
+  swapHints,
   trackUnavailable,
   type ReplaceHint,
   type StaleDevice,
@@ -481,6 +485,7 @@ import {
   type ReportFrom,
 } from '../report/keeper';
 import { REPORT_SETTINGS_KEY } from '../report/ready';
+import type { ReportDaySource } from '../report/hours';
 import { reportSignals, type ReportReady } from '../report/signal';
 import { readWeekStart, WEEK_START_KEY } from '../week';
 import {
@@ -494,6 +499,7 @@ import {
 } from './grid-failover';
 import { firstPart, houseLoad, profilePartW } from './house-load';
 import { shownNet, showPlan } from './plan-show';
+import { completeDay, WHOLE_DAY_QUARTERS } from './steering';
 import {
   dayKind,
   holidayDates,
@@ -801,6 +807,32 @@ function capValue(
   return Number.isFinite(v) ? v : null;
 }
 
+/**
+ * 0.7.8: Homey has this plug of a battery but cannot reach it: it then keeps
+ * its last value for as long as that lasts. The steering counts that as a plug
+ * Homey no longer has (0.7.1). A battery without a meter is its own "plug":
+ * there is nothing else to ask then.
+ */
+const plugAway = (d: DeviceSnapshot | null | undefined): boolean =>
+  !!d && d.available === false && batteriesOf([d]).length === 0;
+
+/** The reading of the plug of a battery (W), or null while it is away. */
+const plugValue = (
+  byId: Map<string, DeviceSnapshot>,
+  ref: RoleRef
+): number | null =>
+  plugAway(byId.get(ref.deviceId)) ? null : capValue(byId, ref);
+
+/**
+ * 0.7.8: this battery does not report its power. That is no 0 W: without its
+ * plug nobody then knows what it takes.
+ */
+const noPower = (d: DeviceSnapshot | null | undefined): boolean => {
+  const caps = d?.capabilities;
+  const own = caps?.[HOUSE_SIDE] ?? caps?.measure_power;
+  return own !== undefined && own.value === null;
+};
+
 /** The battery's last data (ms), or NaN: when Homey says, else its value. */
 function lastDataMs(
   d: DeviceSnapshot['capabilities'] | undefined,
@@ -880,7 +912,27 @@ export function houseNow(
   devices: readonly DeviceSnapshot[],
   pvZero: readonly boolean[] = []
 ): number | null {
-  return houseFrom(sources.houseKeys, devices, pvZero);
+  // 0.7.8: with the last value of a plug that is away, what the battery charges
+  // would count as the house, and the plan charges with less. The battery says
+  // it itself; when it is away too (or in a set) the plan goes by the usual use.
+  const keys = sources.houseKeys;
+  if (
+    devices.some(
+      d => plugAway(d) && keys.batteryAc.some(r => r.deviceId === d.id)
+    )
+  ) {
+    if (keys.batteryAc.length !== 1) return null;
+    const { id, available, capabilities } = sources.battery;
+    if (
+      available === false ||
+      (capabilities[HOUSE_SIDE]?.value ?? null) === null
+    ) {
+      return null;
+    }
+    const batteryAc = [{ deviceId: id, capability: HOUSE_SIDE }];
+    return houseFrom({ ...keys, batteryAc }, devices, pvZero);
+  }
+  return houseFrom(keys, devices, pvZero);
 }
 
 /**
@@ -1406,6 +1458,10 @@ export interface ShadowDeps {
   awayChanged?: (change: AwayChange) => void;
   /** 0.6.2: fire the flow trigger "a report is ready" (and the timeline). */
   reportReady?: ReportReady;
+  /** 0.7.7: after every plan run, also one without a plan (flow cards). */
+  ran?: () => void;
+  /** 0.7.7: the figures of yesterday are in: once a day (flow card). */
+  dayReady?: (e: EvalDay, text: string) => void;
   /** 0.5.6: Homey's language, for the texts of Not at home. */
   language?: () => string;
   /** 0.7.2: `homey.platformVersion` (`live-needs.ts`); absent: a new Homey. */
@@ -1688,8 +1744,6 @@ export interface ShadowStatus {
   away?: AwayView | null;
   /** 0.4.15: today so far in kWh, self-sufficiency, own sun used. */
   today?: EnergyTotals | null;
-  /** 0.4.15: the end of net metering, from the last 30 days. */
-  saldering?: SalderingView | null;
   /**
    * 0.4.27: which percentage of the solar forecast would have earned
    * the most over the past days (`solar-replay.ts`).
@@ -1830,8 +1884,6 @@ export class ShadowService implements ReplaceHost {
   private readonly peaks = new UnknownPeaks();
   /** 0.7.2: the names of peaks as this app stored them itself. */
   private peakNamesKept: string | null = null;
-  // 0.4.15: the end of net metering, once an hour.
-  private saldering: { at: number; view: SalderingView | null } | null = null;
   // 0.4.27: what the battery takes in the cold (meta `cold_learned`);
   // undefined = not read from the database yet.
   private cold: ColdLearned | null | undefined;
@@ -1883,6 +1935,8 @@ export class ShadowService implements ReplaceHost {
   private readonly heavy = new HeavyTurn();
   /** 0.6.2: the meters of the last run, for a day of the report. */
   private reportFrom: ReportFrom | null = null;
+  /** 0.7.7 (M178): the same of the last run that knew it, for `reportDaySource`. */
+  private reportDayFrom: ReportFrom | null = null;
   private reportStarted = false;
   private reportBusy = false;
   private reportError: string | null = null;
@@ -3195,6 +3249,11 @@ export class ShadowService implements ReplaceHost {
       away: !ready,
       unknown: b?.mode() === TILE_UNKNOWN,
       heldW: this.live.heldW(),
+      // Storing the sun while it waits is self-consumption to the battery, and
+      // holding to the user.
+      ...(this.live.isActive()
+        ? { orderW: this.sun.phase() === 'on' ? 0 : this.live.powerW() }
+        : {}),
       groupMayAct: this.state.steer?.groupMayAct === true,
       groupShared: g.shared,
       baseW: this.usage?.view?.baseW ?? null,
@@ -3710,9 +3769,13 @@ export class ShadowService implements ReplaceHost {
         return;
       }
       this.sawCharge(this.deps.now());
-      const read = async (r: RoleRef | null): Promise<number | null> => {
+      const read = async (
+        r: RoleRef | null,
+        plug = false
+      ): Promise<number | null> => {
         if (r === null) return null;
         const d = await this.deps.device!(r.deviceId);
+        if (plug && plugAway(d)) return null;
         const v = Number(d?.capabilities[r.capability]?.value);
         return d && Number.isFinite(v) ? v : null;
       };
@@ -3737,7 +3800,7 @@ export class ShadowService implements ReplaceHost {
         },
         () => this.deps.now()
       );
-      let socketW = await read(this.minuteRefs.socket);
+      let socketW = await read(this.minuteRefs.socket, true);
       // 0.6.4: only while a new plug of the battery has not proved itself, and
       // only for the overload check of a charge.
       const proving = this.provingSocket(this.minuteRefs.socket);
@@ -3746,10 +3809,11 @@ export class ShadowService implements ReplaceHost {
         socketW = overloadSocketW(socketW, own.low);
       }
       // 0.7.1: no such plug in Homey any more. Before, this check then did
-      // nothing, or failed, for as long as that lasted.
+      // nothing, or failed, for as long as that lasted. 0.7.8: nor one that
+      // Homey cannot reach.
       if (socketW === null) {
         socketW = missingSocketW(
-          battery === null ? null : await this.ownAtPlug(battery, tryRead),
+          battery === null ? null : await this.ownNoPlug(battery, tryRead),
           this.live.powerW(),
           this.lastExec.ownW
         );
@@ -4172,6 +4236,9 @@ export class ShadowService implements ReplaceHost {
           d === null || (!!d && d.capabilities[r.capability] === undefined)
         );
       };
+      // 0.7.8: or is it there, and can Homey not reach it?
+      const isAway = async (r: RoleRef): Promise<boolean> =>
+        plugAway(await this.deps.device?.(r.deviceId).catch(() => null));
       const plugs: GroupPlugReading[] = [];
       if (settings.shared) {
         for (const id of settings.plugs) {
@@ -4190,21 +4257,22 @@ export class ShadowService implements ReplaceHost {
         refs.socket === null
           ? null
           : await valueOf(refs.socket.deviceId, refs.socket.capability);
+      const noPlug = settings.shared && batteryW === null ? refs.socket : null;
+      const ownW = async (): Promise<number | null> =>
+        refs.soc === undefined
+          ? null
+          : ((await this.ownNoPlug(refs.soc.deviceId, valueOf))?.w ?? null);
       // 0.7.1: without its plug the battery itself says what it takes.
-      if (
-        settings.shared &&
-        batteryW === null &&
-        refs.socket !== null &&
-        refs.soc !== undefined &&
-        (await isGone(refs.socket))
-      ) {
-        batteryW = (await this.ownAtPlug(refs.soc.deviceId, valueOf)).w;
-      }
+      if (noPlug !== null && (await isGone(noPlug))) batteryW = await ownW();
+      const away =
+        noPlug !== null && batteryW === null && (await isAway(noPlug));
       // 0.6.4: only while a new plug of the battery has not proved itself.
       const proving = this.provingSocket(refs.socket);
       if (proving !== null) {
         batteryW = await this.provedW(proving, batteryW, valueOf, now);
       }
+      // 0.7.8: after that: a plug that is away does not prove itself.
+      if (away) batteryW = await ownW();
       const p1W =
         refs.p1 === null
           ? null
@@ -4285,6 +4353,7 @@ export class ShadowService implements ReplaceHost {
               hmOf: ms => localTime(ms, zone).hm,
               settings,
               batteryW,
+              ...(away ? { plugAway: true } : {}),
               batteryName:
                 this.socketName ??
                 pick(this.msgLang(), 'accu-stekker', 'battery plug'),
@@ -4600,6 +4669,18 @@ export class ShadowService implements ReplaceHost {
   }
 
   /**
+   * 0.7.8: the same while there is no plug to ask; null when the battery does
+   * not report its power.
+   */
+  private async ownNoPlug(
+    battery: string,
+    valueOf: (deviceId: string, cap: string) => Promise<number | null>
+  ): Promise<ReturnType<typeof batteryOwnW> | null> {
+    const d = await this.deps.device?.(battery).catch(() => null);
+    return noPower(d) ? null : this.ownAtPlug(battery, valueOf);
+  }
+
+  /**
    * What the group guard counts for the battery until its new plug and the
    * battery itself agree: the higher of the two (`socketCheckStep`).
    */
@@ -4710,6 +4791,10 @@ export class ShadowService implements ReplaceHost {
 
   replaceHints(): readonly ReplaceHint[] {
     return this.state.plugHints ?? [];
+  }
+
+  awaySince(id: string): number | null {
+    return this.unavailableSince[id] ?? null;
   }
 
   /**
@@ -5062,6 +5147,34 @@ export class ShadowService implements ReplaceHost {
     }
   }
 
+  /**
+   * 0.7.7 (M178): what the report of one day needs beyond the database
+   * (`report/hours.ts`), as `reportStep` gives it to the keeper; null before
+   * the first plan run. Reads only: the worth of power fed back is that of the
+   * last run, nothing is worked out again here.
+   */
+  reportDaySource(): ReportDaySource | null {
+    const from = this.reportDayFrom;
+    const storage = this.houseStorage();
+    if (from === null || storage === null) return null;
+    const { values } = readPlanSettings(
+      this.deps.settings().get(PLAN_SETTINGS_KEY)
+    );
+    const dark = this.darkFn();
+    return {
+      storage,
+      from,
+      salderingEnd: String(values.salderingEnd),
+      worth: this.worth,
+      ...(dark ? { dark } : {}),
+      prices: (date, startS, endS) =>
+        this.inTime(
+          this.pricesFor(storage, date, startS, endS, from.priceKey),
+          REPORT_PRICES_MS
+        ),
+    };
+  }
+
   /** 0.6.2: what `work` gives, or an error after `ms`. */
   private inTime<T>(work: Promise<T>, ms: number): Promise<T> {
     return new Promise<T>((resolve, reject) => {
@@ -5259,6 +5372,7 @@ export class ShadowService implements ReplaceHost {
         devices,
         this.ownBatteries(storage, devices)
       );
+      this.reportDayFrom = this.reportFrom;
       const names = new Map(devices.map(d => [d.id, d.name]));
       this.state.sources = {
         price:
@@ -5596,7 +5710,7 @@ export class ShadowService implements ReplaceHost {
       const socketNow =
         bySocket === null
           ? null
-          : capValue(new Map(devices.map(d => [d.id, d])), bySocket);
+          : plugValue(new Map(devices.map(d => [d.id, d])), bySocket);
       const powerNow = bat.measure_power?.value;
       const cellsNow =
         set === null && typeof powerNow === 'number' ? powerNow : null;
@@ -5845,9 +5959,9 @@ export class ShadowService implements ReplaceHost {
       memProbe.run('planrun · onbekende pieken', () =>
         this.findPeaks(storage, now, zone, dark)
       );
-      // 0.4.15: today in kWh, and the end of net metering.
-      const energy = memProbe.run('planrun · energie', () =>
-        this.energyViews(storage, sources, roles, values, now, zone, dark)
+      // 0.4.15: today in kWh.
+      const today = memProbe.run('planrun · energie', () =>
+        this.energyViews(storage, sources, roles, now, zone, dark)
       );
       // 0.5.6: and once more before the past days are valued.
       if (hot) await this.breathe();
@@ -6008,8 +6122,7 @@ export class ShadowService implements ReplaceHost {
         profile: this.learned?.profile ?? null,
         holidays: holidayNotes(now, planEnd, zone),
         away: this.away.view,
-        today: energy.today,
-        saldering: energy.saldering,
+        today,
         strategies,
       };
       // With the plan itself: what is said of it is of that plan.
@@ -6095,6 +6208,7 @@ export class ShadowService implements ReplaceHost {
     } finally {
       this.setSteerStatus();
       this.running = false;
+      this.deps.ran?.(); // 0.7.7: the flow cards; it never throws
     }
   }
 
@@ -6397,11 +6511,13 @@ export class ShadowService implements ReplaceHost {
       this.paper.setConfig(exec);
       const grid = sources.houseKeys.grid;
       const socket = sources.houseKeys.batteryAc[0] ?? null;
-      const plugW = socket === null ? null : capValue(byId, socket);
+      const plugW = socket === null ? null : plugValue(byId, socket);
       // 0.7.1: Homey has no such plug any more: the guard of the steering then
-      // looks at what the battery itself says, or it would see nothing.
+      // looks at what the battery itself says, or it would see nothing. 0.7.8:
+      // nor can Homey reach it: its last value ended Live, or hid a battery
+      // that did nothing.
       const own =
-        plugW === null
+        plugW === null && !noPower(sources.battery)
           ? batteryOwnW(
               (deviceId, capability) =>
                 capValue(byId, { deviceId, capability }),
@@ -6852,6 +6968,7 @@ export class ShadowService implements ReplaceHost {
       const why = planWhy(reasonIn, lang);
       const whyPlain = inPlain(() => planWhy(reasonIn, lang));
       this.goodMoments(storage, views, now, zone, appSettings);
+      this.tellAhead(storage, views, now, zone, appSettings, adviceIn, busy);
       return {
         reasons,
         because: becauseOf(reasonIn),
@@ -6975,6 +7092,7 @@ export class ShadowService implements ReplaceHost {
       }
       const seen = seenStep(readSeen(storage.getMeta(SEEN_META)), devices, now);
       storage.setMeta(SEEN_META, JSON.stringify(seen.seen));
+      const away = awayDevices(devices, scope, this.unavailableSince, now);
       const open = new Set(unrecorded.map(p => p.id));
       const fresh = seen.added.filter(id => open.has(id));
       if (fresh.length > 0) {
@@ -6989,10 +7107,11 @@ export class ShadowService implements ReplaceHost {
       }
       return {
         stale,
-        hints: replaceHints(
+        hints: swapHints(
           unrecorded.map(p => p.id),
           seen.seen,
-          stale
+          stale,
+          away
         ),
       };
     } catch (error) {
@@ -7088,12 +7207,11 @@ export class ShadowService implements ReplaceHost {
 
   /**
    * 0.4.7: when the cheapest start of the coming hours begins now
-   * for a device that can wait: the flow trigger and the message of the
-   * kind 'advice', once a day per device (kept in the meta table).
+   * for a device that can wait: the flow trigger, once a day per device
+   * (kept in the meta table). The message comes ahead: `tellAhead`.
    * 0.5.8: not for a device the user took out of the advice (tab
-   * Meldingen) or hid: neither the flow trigger nor the message. Such a
-   * device is not marked as sent either, so ticking the advice back on
-   * the same day still gives both.
+   * Meldingen) or hid. Such a device is not marked as sent either, so
+   * ticking the advice back on the same day still gives the trigger.
    */
   private goodMoments(
     storage: Storage,
@@ -7132,9 +7250,89 @@ export class ShadowService implements ReplaceHost {
           `${messageHead(null, lang)}${goodMomentText(v, zone, lang, tell)}`
       );
       this.deps.applianceGood?.(v, text);
-      void this.deps.message?.('advice', text);
     }
     if (changed) storage.setMeta(GOOD_META, JSON.stringify(sent));
+  }
+
+  /**
+   * The message of the kind 'advice' (`appliance-ahead.ts`): in the evening
+   * what to set ready for the night, in the morning for the day. Not while
+   * nobody is home, and not for a device that runs or is set ready. Words
+   * only; never throws.
+   */
+  private tellAhead(
+    storage: Storage,
+    views: readonly ApplianceView[],
+    now: number,
+    zone: string,
+    settings: ApplianceSettings,
+    prices: Pick<
+      AheadInput,
+      'prices' | 'quarterMs' | 'surplusKwh' | 'exportPrice'
+    > | null,
+    busy: Readonly<Record<string, readonly number[]>>
+  ): void {
+    if (!this.deps.message || prices === null) return;
+    try {
+      const st = this.deps.settings();
+      const hours = aheadHours(readNotify(st.get(NOTIFY_KEY)));
+      const sent = readSent(storage.getMeta(SENT_META));
+      const L = localTime(now, zone);
+      const due = dueAhead(
+        hours,
+        sent,
+        L.date,
+        Number(L.hm.slice(0, 2)),
+        Number(L.hm.slice(3, 5))
+      );
+      if (due === null) return;
+      const wanted = views.filter(
+        v =>
+          v.role === 'shift' && v.learn !== null && !adviceOff(settings, v.id)
+      );
+      if (wanted.length === 0) return;
+      if (awayAt(readAway(st.get(AWAY_KEY), now), now) !== null) return;
+      const planned = readPlanned(st.get(PLANNED_KEY));
+      const group = readGroupSettings(st.get(GROUP_KEY));
+      const runs = aheadRuns({
+        ...prices,
+        part: due.part,
+        hours,
+        zone,
+        views: wanted.filter(
+          v =>
+            (this.deps.running?.(v.id) ?? null) === null &&
+            (this.deps.waiting?.(v.id) ?? null) === null &&
+            !planned.some(p => p.id === v.id && p.off !== true)
+        ),
+        group: group.shared
+          ? {
+              plugs: group.plugs,
+              limitW: groupLimitW(group),
+              parents: this.parentsNow(now),
+            }
+          : null,
+        busy: Object.entries(busy).map(([id, heatW]) => ({
+          id,
+          name: views.find(v => v.id === id)?.name ?? id,
+          heatW,
+        })),
+      });
+      if (runs === null) return; // the next run may know the prices
+      sent.ahead = due.key;
+      storage.setMeta(SENT_META, JSON.stringify(sent));
+      if (runs.length === 0) return;
+      void this.deps
+        .message(
+          'advice',
+          aheadText(runs, { part: due.part, nowMs: now, zone }, this.msgLang())
+        )
+        .catch(error =>
+          this.deps.error('Advice message failed:', describeError(error))
+        );
+    } catch (error) {
+      this.deps.error('Advice ahead failed:', describeError(error));
+    }
   }
 
   /** 0.6.10: what the messages about the weather look at; null = nothing. */
@@ -7264,8 +7462,11 @@ export class ShadowService implements ReplaceHost {
             // a broken row is skipped
           }
         }
+        // Without panels in the app (no meter, no roof plane) that forecast is
+        // zeros only: then there is no sun to tell of (owner, 01-01-2027).
+        const panels = keys.length > 0 || weather?.weather.planesSet !== 0;
         const sun =
-          expected === null || (hour >= 12 && hour < 17)
+          expected === null || !panels || (hour >= 12 && hour < 17)
             ? null
             : {
                 expectedKwh: expected,
@@ -7299,6 +7500,10 @@ export class ShadowService implements ReplaceHost {
             // Said by the sentence about the weather already.
             sun: line?.id === 'dag_terugblik' ? null : sun,
             weather: line?.text ?? null,
+            sunDays: {
+              today: sun,
+              tomorrowKwh: weather?.weather.tomorrowKwh ?? null,
+            },
             why,
             lang: this.msgLang(),
             min: record.min ?? null,
@@ -7309,7 +7514,8 @@ export class ShadowService implements ReplaceHost {
           })
         );
         await this.deps.message('plan', said.text);
-        if (line !== null) toldNow(storage, line.id, L.date);
+        if (line !== null && said.weatherSaid)
+          toldNow(storage, line.id, L.date);
         if (said.jokes.said.length > 0) sent.jokes = said.jokes;
         sent.plan = planKey;
         sent.planBlocks = record.blocks;
@@ -7317,6 +7523,11 @@ export class ShadowService implements ReplaceHost {
         changed = true;
       }
       const wantDay = dueDay(s, sent, L.date, hour);
+      // 0.7.7: for the flow card, also when the day report is switched off.
+      const wantFigures =
+        this.deps.dayReady !== undefined &&
+        hour >= s.reportHour &&
+        sent.figures !== L.date;
       const wantWeek = dueWeek(
         s,
         sent,
@@ -7324,7 +7535,7 @@ export class ShadowService implements ReplaceHost {
         hour,
         readWeekStart(this.deps.settings().get(WEEK_START_KEY))
       );
-      if (wantDay || wantWeek !== null) {
+      if (wantDay || wantFigures || wantWeek !== null) {
         const evals = (
           evaluationRows(
             storage.readContextFor(
@@ -7337,6 +7548,22 @@ export class ShadowService implements ReplaceHost {
           ) as EvalDay[]
         ).filter(e => e.v === EVAL_VERSION);
         const late = hour >= s.reportHour + 3; // give up for today
+        if (wantFigures) {
+          const yesterday = localDate(dayS - 43200, zone);
+          const ev = evals.find(e => e.date === yesterday);
+          // A day that was measured whole needs no plan; the sums on paper do.
+          const whole =
+            ev !== undefined &&
+            (ev.measured === null
+              ? completeDay(ev)
+              : ev.quarters >= WHOLE_DAY_QUARTERS);
+          if (ev && whole)
+            this.deps.dayReady?.(ev, dayReportText(ev, this.msgLang()));
+          if (ev || late) {
+            sent.figures = L.date;
+            changed = true;
+          }
+        }
         if (wantDay) {
           const yesterday = localDate(dayS - 43200, zone);
           const ev = evals.find(e => e.date === yesterday);
@@ -7518,8 +7745,8 @@ export class ShadowService implements ReplaceHost {
    * supplier chosen on tab Prijzen en kosten, else Homey Energie's formula,
    * else the fixed price. The kWh of this year only for a rule with a
    * yearly limit, read once a day (from 02:00, when yesterday's total is
-   * there). When the user chooses another supplier or amount, the card
-   * Einde saldering and the past days are worked out again in this run.
+   * there). When the user chooses another supplier or amount, the past
+   * days are worked out again in this run.
    */
   private updateWorth(
     storage: Storage,
@@ -7552,7 +7779,6 @@ export class ShadowService implements ReplaceHost {
     }
     const worth = exportWorth(use, this.exportRuleCur, fixed, soldAt);
     if ((use?.key ?? null) !== (this.feedInCur?.key ?? null)) {
-      this.saldering = null;
       this.evaluatedAt = 0;
     }
     this.feedInCur = use;
@@ -8985,19 +9211,17 @@ export class ShadowService implements ReplaceHost {
    */
   /**
    * 0.4.15: where today's energy went (each run, the quarters
-   * so far) and the end of net metering (once an hour, the last 30
-   * completed days, one read per day). 0.4.29: also keeps the finished days
-   * (`year-energy.ts`). Never throws.
+   * so far). 0.4.29: also keeps the finished days (`year-energy.ts`).
+   * Never throws.
    */
   private energyViews(
     storage: Storage,
     sources: ShadowSources,
     roles: Roles | null,
-    values: Record<string, number | string>,
     now: number,
     zone: string,
     dark: ((startS: number, endS: number) => boolean) | undefined
-  ): { today: EnergyTotals | null; saldering: SalderingView | null } {
+  ): EnergyTotals | null {
     const keys: YearEnergyKeys = {
       grid: sources.learnKeys.gridPower,
       pvAc: sources.learnKeys.pvAc,
@@ -9044,46 +9268,6 @@ export class ShadowService implements ReplaceHost {
     } catch (error) {
       this.deps.error('Energy today failed:', describeError(error));
     }
-    if (this.saldering === null || now - this.saldering.at >= LEARN_EVERY_MS) {
-      let view: SalderingView | null = null;
-      try {
-        const days: Array<{ date: string; fromS: number; toS: number }> = [];
-        for (let i = 30; i >= 1; i--) {
-          const fromS = localDayStart(todayS - i * 86400 + 43200, zone);
-          days.push({
-            date: localTime(fromS * 1000, zone).date,
-            fromS,
-            toS: nextLocalDayStart(fromS, zone),
-          });
-        }
-        const rte =
-          (Number(values.etaCPct) / 100) * (Number(values.etaDPct) / 100);
-        const exportEur = Number(values.exportEur);
-        const firstS = days[0]!.fromS;
-        const lastS = days[days.length - 1]!.fromS;
-        view = salderingView(
-          storage,
-          keys,
-          days,
-          keptPrices(storage, firstS, lastS),
-          {
-            exportEur: Number.isFinite(exportEur) ? exportEur : 0,
-            rte: Number.isFinite(rte) && rte > 0 ? rte : 0.83,
-            endDate: String(values.salderingEnd),
-            ...(dark ? { dark } : {}),
-            // 0.4.22: Homey Energie's feed-in formula on the
-            // market prices kept per quarter, instead of the fixed price.
-            exportRule: this.exportRuleCur,
-            // 0.4.27: the chosen supplier's rule goes first.
-            ...(this.worth.supplier === null ? {} : { worth: this.worth }),
-            spots: keptSpots(storage, firstS, lastS),
-          }
-        );
-      } catch (error) {
-        this.deps.error('Saldering view failed:', describeError(error));
-      }
-      this.saldering = { at: now, view };
-    }
     // 0.4.29: the finished days, kept for the year overview.
     const date = localTime(now, zone).date;
     if (this.energyKept !== date) {
@@ -9095,7 +9279,7 @@ export class ShadowService implements ReplaceHost {
         this.deps.error('Energy per day failed:', describeError(error));
       }
     }
-    return { today, saldering: this.saldering.view };
+    return today;
   }
 
   private storeForecast(

@@ -3,31 +3,31 @@
     "id": "live.stand.charge",
     "texts": [
       {
-        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
-        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
-        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was holding its charge.",
-        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. Until now it was sitting neatly on its charge. 🔋"
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W. Before that it was holding its charge.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W. Until now it was sitting neatly on its charge. 🔋"
       },
       {
         "case": "daarvoor zelfconsumptie",
-        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
-        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
-        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
-        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. Until now it was helping out around the house. 🔋"
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W. Before that it was keeping the meter near zero.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W. Until now it was helping out around the house. 🔋"
       },
       {
         "case": "daarvoor leverde hij een vast vermogen",
-        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
-        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
-        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour. Before that it was supplying 800 W.",
-        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net. Daarvoor leverde hij 800 W.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W. Before that it was supplying 800 W.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
       },
       {
         "case": "vorige stand onbekend",
-        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier.",
-        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net, precies volgens plan. 🔋",
-        "en": "01:00 – The battery is now charging from the grid at 2,400 W, as planned for this quarter of an hour.",
-        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W, right on plan. 🔋"
+        "nl": "01:00 – De accu laadt nu met 2.400 W uit het net.",
+        "nlFun": "01:00 – Tanken maar! De accu laadt nu met 2.400 W uit het net. 🔋",
+        "en": "01:00 – The battery is now charging from the grid at 2,400 W.",
+        "enFun": "01:00 – Fill ’er up! The battery is now charging from the grid at 2,400 W. 🔋"
       },
       {
         "case": "reden V (plan bijgesteld)",
@@ -49,24 +49,24 @@
     "id": "live.stand.self",
     "texts": [
       {
-        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Het laden uit het net (2.400 W) is gestopt.",
-        "nlFun": "06:00 – Klaar met tanken (2.400 W uit het net). De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
-        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Charging from the grid (2,400 W) has stopped.",
-        "enFun": "06:00 – Done filling up (2,400 W from the grid). The battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+        "nl": "06:00 – De accu helpt nu het huis (NOM). Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "06:00 – Klaar met tanken (2.400 W uit het net). De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "06:00 – Done filling up (2,400 W from the grid). The battery is back to helping out wherever needed and keeping the meter near zero. 🔋"
       },
       {
         "case": "daarvoor bewaren",
-        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
-        "nlFun": "06:00 – Genoeg gespaard: de accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
-        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Before that it was holding its charge.",
-        "enFun": "06:00 – Enough saving for now: the battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+        "nl": "06:00 – De accu helpt nu het huis (NOM). Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "06:00 – Genoeg gespaard: de accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero. Before that it was holding its charge.",
+        "enFun": "06:00 – Enough saving for now: the battery is back to helping out wherever needed and keeping the meter near zero. 🔋"
       },
       {
         "case": "daarvoor leverde hij een vast vermogen",
-        "nl": "06:00 – De accu helpt nu het huis (NOM), zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
-        "nlFun": "06:00 – De 800 W op bestelling zit erop. De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden, precies volgens plan. 🔋",
-        "en": "06:00 – The battery now keeps the meter near zero, as planned for this quarter of an hour. Before that it was supplying 800 W.",
-        "enFun": "06:00 – That was 800 W, made to order. The battery is back to helping out wherever needed and keeping the meter near zero, right on plan. 🔋"
+        "nl": "06:00 – De accu helpt nu het huis (NOM). Daarvoor leverde hij 800 W.",
+        "nlFun": "06:00 – De 800 W op bestelling zit erop. De accu springt nu weer bij waar nodig om een recht lijntje rond de 0 W te houden. 🔋",
+        "en": "06:00 – The battery now keeps the meter near zero. Before that it was supplying 800 W.",
+        "enFun": "06:00 – That was 800 W, made to order. The battery is back to helping out wherever needed and keeping the meter near zero. 🔋"
       },
       {
         "case": "een andere reden, hier F (huis gebruikte te veel)",
@@ -81,24 +81,24 @@
     "id": "live.stand.hold",
     "texts": [
       {
-        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Daarvoor hielp hij het huis (NOM).",
-        "nlFun": "16:45 – De accu gaat lekker op z’n lading zitten en bewaart hem voor later, precies volgens plan. Het huis neemt zolang stroom uit het net; tot nu toe sprong de accu bij waar nodig. 🔋",
-        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Before that the battery was keeping the meter near zero.",
-        "enFun": "16:45 – The battery is settling down on its charge and holding it for later, right on plan. Meanwhile the house takes power from the grid; until now the battery was helping out wherever needed. 🔋"
+        "nl": "16:45 – De accu bewaart nu zijn lading. Het huis neemt zolang stroom uit het net. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "16:45 – De accu gaat lekker op z’n lading zitten en bewaart hem voor later. Het huis neemt zolang stroom uit het net; tot nu toe sprong de accu bij waar nodig. 🔋",
+        "en": "16:45 – The battery is now holding its charge. Meanwhile the house takes power from the grid. Before that the battery was keeping the meter near zero.",
+        "enFun": "16:45 – The battery is settling down on its charge and holding it for later. Meanwhile the house takes power from the grid; until now the battery was helping out wherever needed. 🔋"
       },
       {
         "case": "daarvoor laden uit het net",
-        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Het laden uit het net (2.400 W) is gestopt.",
-        "nlFun": "16:45 – Klaar met tanken (2.400 W uit het net). De accu gaat lekker op z’n lading zitten en bewaart hem voor later, precies volgens plan. Het huis neemt zolang stroom uit het net. 🔋",
-        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Charging from the grid (2,400 W) has stopped.",
-        "enFun": "16:45 – Done filling up (2,400 W from the grid). The battery is settling down on its charge and holding it for later, right on plan. Meanwhile the house takes power from the grid. 🔋"
+        "nl": "16:45 – De accu bewaart nu zijn lading. Het huis neemt zolang stroom uit het net. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "16:45 – Klaar met tanken (2.400 W uit het net). De accu gaat lekker op z’n lading zitten en bewaart hem voor later. Het huis neemt zolang stroom uit het net. 🔋",
+        "en": "16:45 – The battery is now holding its charge. Meanwhile the house takes power from the grid. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "16:45 – Done filling up (2,400 W from the grid). The battery is settling down on its charge and holding it for later. Meanwhile the house takes power from the grid. 🔋"
       },
       {
         "case": "daarvoor leverde hij een vast vermogen",
-        "nl": "16:45 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Daarvoor leverde hij 800 W.",
-        "nlFun": "16:45 – Genoeg uitgedeeld (800 W): de accu gaat lekker op z’n lading zitten en bewaart de rest voor later, precies volgens plan. Het huis neemt zolang stroom uit het net. 🔋",
-        "en": "16:45 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Before that the battery was supplying 800 W.",
-        "enFun": "16:45 – Enough handed out (800 W): the battery is settling down and holding the rest for later, right on plan. Meanwhile the house takes power from the grid. 🔋"
+        "nl": "16:45 – De accu bewaart nu zijn lading. Het huis neemt zolang stroom uit het net. Daarvoor leverde hij 800 W.",
+        "nlFun": "16:45 – Genoeg uitgedeeld (800 W): de accu gaat lekker op z’n lading zitten en bewaart de rest voor later. Het huis neemt zolang stroom uit het net. 🔋",
+        "en": "16:45 – The battery is now holding its charge. Meanwhile the house takes power from the grid. Before that the battery was supplying 800 W.",
+        "enFun": "16:45 – Enough handed out (800 W): the battery is settling down and holding the rest for later. Meanwhile the house takes power from the grid. 🔋"
       },
       {
         "case": "een andere reden, hier R (verkoop gestopt)",
@@ -113,24 +113,24 @@
     "id": "live.stand.discharge",
     "texts": [
       {
-        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
-        "nlFun": "18:00 – Aan de bak! De accu levert nu 800 W, precies volgens plan. Daar heeft hij z’n lading netjes voor bewaard. 🔋",
-        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Before that it was holding its charge.",
-        "enFun": "18:00 – Time to earn its keep! The battery is now supplying 800 W, right on plan. This is what it was holding its charge for. 🔋"
+        "nl": "18:00 – De accu levert nu 800 W. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "18:00 – Aan de bak! De accu levert nu 800 W. Daar heeft hij z’n lading netjes voor bewaard. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W. Before that it was holding its charge.",
+        "enFun": "18:00 – Time to earn its keep! The battery is now supplying 800 W. This is what it was holding its charge for. 🔋"
       },
       {
         "case": "daarvoor zelfconsumptie",
-        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
-        "nlFun": "18:00 – Aan de bak! De accu levert nu een vaste 800 W, precies volgens plan. Tot nu toe sprong hij alleen bij waar nodig. 🔋",
-        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
-        "enFun": "18:00 – Time to earn its keep! The battery is now supplying a steady 800 W, right on plan. Until now it only helped out where needed. 🔋"
+        "nl": "18:00 – De accu levert nu 800 W. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "18:00 – Aan de bak! De accu levert nu een vaste 800 W. Tot nu toe sprong hij alleen bij waar nodig. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W. Before that it was keeping the meter near zero.",
+        "enFun": "18:00 – Time to earn its keep! The battery is now supplying a steady 800 W. Until now it only helped out where needed. 🔋"
       },
       {
         "case": "daarvoor laden uit het net",
-        "nl": "18:00 – De accu levert nu 800 W, zoals gepland voor dit kwartier. Het laden uit het net (2.400 W) is gestopt.",
-        "nlFun": "18:00 – Aan de bak! Het tanken (2.400 W uit het net) zit erop en de accu levert nu 800 W, precies volgens plan. 🔋",
-        "en": "18:00 – The battery is now supplying 800 W, as planned for this quarter of an hour. Charging from the grid (2,400 W) has stopped.",
-        "enFun": "18:00 – Time to earn its keep! Filling up (2,400 W from the grid) is done and the battery is now supplying 800 W, right on plan. 🔋"
+        "nl": "18:00 – De accu levert nu 800 W. Het laden uit het net (2.400 W) is gestopt.",
+        "nlFun": "18:00 – Aan de bak! Het tanken (2.400 W uit het net) zit erop en de accu levert nu 800 W. 🔋",
+        "en": "18:00 – The battery is now supplying 800 W. Charging from the grid (2,400 W) has stopped.",
+        "enFun": "18:00 – Time to earn its keep! Filling up (2,400 W from the grid) is done and the battery is now supplying 800 W. 🔋"
       }
     ]
   },
@@ -138,17 +138,17 @@
     "id": "live.setpoint",
     "texts": [
       {
-        "nl": "02:15 – De accu laadt nu langzamer: met 1.800 W uit het net in plaats van 2.400 W. Het laadvermogen volgt het plan.",
-        "nlFun": "02:15 – Een tandje terug: de accu laadt nu met 1.800 W uit het net in plaats van 2.400 W. Het plan geeft het tempo aan en de accu loopt netjes mee. 🔋",
-        "en": "02:15 – The battery is now charging more slowly: 1,800 W from the grid instead of 2,400 W. The charging power follows the plan.",
-        "enFun": "02:15 – Down a gear: the battery is now charging from the grid at 1,800 W instead of 2,400 W. The plan sets the pace and the battery keeps in step. 🔋"
+        "nl": "02:15 – De accu laadt nu langzamer: met 1.800 W uit het net in plaats van 2.400 W.",
+        "nlFun": "02:15 – Een tandje terug: de accu laadt nu met 1.800 W uit het net in plaats van 2.400 W. 🔋",
+        "en": "02:15 – The battery is now charging more slowly: 1,800 W from the grid instead of 2,400 W.",
+        "enFun": "02:15 – Down a gear: the battery is now charging from the grid at 1,800 W instead of 2,400 W. 🔋"
       },
       {
         "case": "het laadvermogen gaat omhoog",
-        "nl": "02:15 – De accu laadt nu sneller: met 2.400 W uit het net in plaats van 1.800 W. Het laadvermogen volgt het plan.",
-        "nlFun": "02:15 – Een tandje erbij: de accu laadt nu met 2.400 W uit het net in plaats van 1.800 W. Het plan geeft het tempo aan en de accu loopt netjes mee. 🔋",
-        "en": "02:15 – The battery is now charging faster: 2,400 W from the grid instead of 1,800 W. The charging power follows the plan.",
-        "enFun": "02:15 – Up a gear: the battery is now charging from the grid at 2,400 W instead of 1,800 W. The plan sets the pace and the battery keeps in step. 🔋"
+        "nl": "02:15 – De accu laadt nu sneller: met 2.400 W uit het net in plaats van 1.800 W.",
+        "nlFun": "02:15 – Een tandje erbij: de accu laadt nu met 2.400 W uit het net in plaats van 1.800 W. 🔋",
+        "en": "02:15 – The battery is now charging faster: 2,400 W from the grid instead of 1,800 W.",
+        "enFun": "02:15 – Up a gear: the battery is now charging from the grid at 2,400 W instead of 1,800 W. 🔋"
       },
       {
         "case": "reden Q of V (achter een komma)",
@@ -1382,31 +1382,31 @@
     "id": "live.switch_message",
     "texts": [
       {
-        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).",
-        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
-        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was keeping the meter near zero.",
-        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. Until now it was helping out around the house. 🔋"
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net. Daarvoor hielp hij het huis (NOM).",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net. Tot nu toe sprong hij in huis bij waar nodig. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W. Before that it was keeping the meter near zero.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W. Until now it was helping out around the house. 🔋"
       },
       {
         "case": "daarvoor bewaren",
-        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor bewaarde hij zijn lading.",
-        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
-        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was holding its charge.",
-        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. Until now it was sitting neatly on its charge. 🔋"
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net. Daarvoor bewaarde hij zijn lading.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net. Tot nu toe zat hij keurig op z’n lading te passen. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W. Before that it was holding its charge.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W. Until now it was sitting neatly on its charge. 🔋"
       },
       {
         "case": "daarvoor een vast vermogen",
-        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier. Daarvoor leverde hij 800 W.",
-        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
-        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour. Before that it was supplying 800 W.",
-        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net. Daarvoor leverde hij 800 W.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net. Net leverde hij nog 800 W, dus dat heeft hij wel verdiend. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W. Before that it was supplying 800 W.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W. A moment ago it was still supplying 800 W, so it has earned this. 🔋"
       },
       {
         "case": "vorige stand onbekend",
-        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net, zoals gepland voor dit kwartier.",
-        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net, precies volgens plan. 🔋",
-        "en": "14:00 – The battery is now charging from the grid at 1,200 W, as planned for this quarter of an hour.",
-        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W, right on plan. 🔋"
+        "nl": "14:00 – De accu laadt nu met 1.200 W uit het net.",
+        "nlFun": "14:00 – Tanken maar! De accu laadt nu met 1.200 W uit het net. 🔋",
+        "en": "14:00 – The battery is now charging from the grid at 1,200 W.",
+        "enFun": "14:00 – Fill ’er up! The battery is now charging from the grid at 1,200 W. 🔋"
       },
       {
         "case": "andere reden, hier V (plan bijgesteld)",

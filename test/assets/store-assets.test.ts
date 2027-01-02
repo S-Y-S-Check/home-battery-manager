@@ -161,57 +161,27 @@ describe('driver images (guideline 1.4.3)', () => {
 });
 
 /**
- * 0.7.2: the pictures show the battery that settings/tower.js draws on the
- * page: a dark head with a strip of light on it and modules of light metal.
- * Up to 0.7.1 they showed an invented tower: nearly black, and a head as high
- * as a module.
+ * The store wants the device itself, not a drawing of it (guidelines of Athom,
+ * 01-01-2027). Up to 0.7.7 these were drawings. What a photo has and the
+ * drawings had not: hundreds of colours.
  */
-describe('the battery in the pictures is the one of the page', () => {
-  type Kind = 'white' | 'dark' | 'green' | 'metal' | 'other';
-  const kind = ([r, g, b]: number[]): Kind => {
-    const low = Math.min(r!, g!, b!);
-    const high = Math.max(r!, g!, b!);
-    if (low > 250) return 'white';
-    if (g! > r! + 40 && g! > b! + 10) return 'green';
-    if (high < 90) return 'dark';
-    return low > 170 && high - low < 45 ? 'metal' : 'other';
+describe('the pictures are photos', () => {
+  const colours = (...rel: string[]): number => {
+    const p = pngPixels(readFileSync(file(...rel)));
+    const seen = new Set<string>();
+    for (let y = 0; y < p.height; y += 5)
+      for (let x = 0; x < p.width; x += 5)
+        seen.add(pixelAt(p, x, y).slice(0, 3).join());
+    return seen.size;
   };
-
-  it('device picture: a low dark head, a strip of light, three equal modules', () => {
-    const p = pngPixels(
-      readFileSync(file('drivers', 'battery', 'assets', 'images', 'xlarge.png'))
-    );
-    // down through the middle of the front
-    const runs: Array<{ kind: Kind; rows: number }> = [];
-    for (let y = 0; y < p.height; y++) {
-      const k = kind(pixelAt(p, 550, y));
-      const last = runs[runs.length - 1];
-      if (last?.kind === k) last.rows++;
-      else runs.push({ kind: k, rows: 1 });
-    }
-    const light = runs.findIndex(r => r.kind === 'green' && r.rows >= 10);
-    expect(light).toBeGreaterThan(0);
-    const head = runs
-      .slice(0, light)
-      .filter(r => r.kind === 'dark')
-      .reduce((sum, r) => sum + r.rows, 0);
-    const modules = runs
-      .slice(light)
-      .filter(r => r.kind === 'metal' && r.rows >= 100)
-      .map(r => r.rows);
-    expect(modules).toHaveLength(3);
-    expect(Math.max(...modules) - Math.min(...modules)).toBeLessThan(10);
-    // the head is two thirds of a module, not as high as one
-    expect(head).toBeGreaterThan(100);
-    expect(head / modules[0]!).toBeLessThan(0.8);
+  it.each(DRIVERS)('%s', driver => {
+    // The P1 meter is white on white: few colours, and still a picture of it.
+    expect(
+      colours('drivers', driver, 'assets', 'images', 'xlarge.png')
+    ).toBeGreaterThan(driver === 'p1meter' ? 60 : 300);
   });
-
-  it('app image: the same head and metal, with the charge in it', () => {
-    const p = pngPixels(readFileSync(file('assets', 'images', 'xlarge.png')));
-    expect(kind(pixelAt(p, 740, 140))).toBe('dark');
-    expect(kind(pixelAt(p, 790, 235))).toBe('metal');
-    expect(kind(pixelAt(p, 790, 360))).toBe('green');
-    expect(kind(pixelAt(p, 790, 470))).toBe('green');
+  it('the app', () => {
+    expect(colours('assets', 'images', 'xlarge.png')).toBeGreaterThan(1000);
   });
 });
 

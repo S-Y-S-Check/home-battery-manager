@@ -368,6 +368,48 @@ describe('group out (13-12 04:24)', () => {
   });
 });
 
+describe('0.7.8: the plug of the battery cannot be reached', () => {
+  const none = { w: null, v: null, k: null };
+  const away = { plugAway: true };
+
+  it('its own number counts for the limit, not for an outage', () => {
+    const r = replay([
+      input(0, 38, { w: 2300 }),
+      // Everything silent, and the battery answers on its own cells.
+      input(1, 0, none, away),
+      input(2, 0, none, away),
+      input(3, 2400, none, away),
+      input(4, 2400, none, away),
+      input(5, 0, none, away),
+      input(6, 0, none, away),
+    ]);
+    expect(r[1]!.message).toContain('uitgevallen');
+    expect(r[1]!.reading.batteryW).toBe(0);
+    expect(r[2]!.message).toBeNull();
+    // It charges, so there is power: the guard goes on at once.
+    expect(r[3]!.message).toContain('is weer aan');
+    expect(r[3]!.action).toEqual({ kind: 'cap', w: 1150 });
+    expect(r[3]!.state.out).toBeNull();
+    for (const x of r.slice(4)) {
+      expect(x.message ?? '').not.toContain('uitgevallen');
+      expect(x.state.out).toBeNull();
+    }
+  });
+
+  it('while it charges, plugs that fall silent are no outage', () => {
+    const r = replay([
+      input(0, 2438, { w: 300 }),
+      input(1, 2400, none, away),
+      input(2, 2400, none, away),
+      // The fuse: now the charging stops as well.
+      input(3, 0, none, away),
+    ]);
+    expect(r[1]!.state.out).toBeNull();
+    expect(r[2]!.state.out).toBeNull();
+    expect(r[3]!.message).toContain('uitgevallen');
+  });
+});
+
 describe('0.4.28: a plug behind another plug counts once', () => {
   // The owner, 15-12: the clock sits behind the desk, the shed behind the garden
   // socket; all ticked on the group.

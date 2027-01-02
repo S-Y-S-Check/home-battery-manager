@@ -2,6 +2,7 @@
 /docs
 /test
 /scripts
+/settings/*.js
 /coverage
 README.md
 README.nl.md

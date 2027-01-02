@@ -66,6 +66,11 @@ export interface Because {
   from?: number;
   to?: number;
   later?: number;
+  /**
+   * 0.7.6: with `little`, dearer than `p`: what it gives now it charges again
+   * in the next charge, and that costs this per kWh given, with the loss.
+   */
+  back?: number;
   /** The backup reserve, or the lower limit (%). */
   pct?: number;
   /** One of these prices is a guess. */
@@ -155,7 +160,16 @@ export function blockBecause(i: ReasonInput): Array<Because | null> {
     const p = r4(b.avgPrice);
     const end = chargeAfter(i, charges, to);
     const next = selfAfter(i, sp, k, end);
-    if (next < 0) return { k: 'little', p, ...g };
+    if (next < 0) {
+      // Nothing is given before the next charge: what it gives now has to go
+      // in again then. Said only when that is dearer in whole cents as well.
+      const c = charges.find(x => x.from >= to && x.kwh >= REAL_KWH);
+      const back =
+        c && c.price > 0 && !guessed(c.from, c.to) ? c.price / i.rte : 0;
+      return Math.round(back * 100) > Math.round(p * 100)
+        ? { k: 'little', p, back: r4(back), ...g }
+        : { k: 'little', p, ...g };
+    }
     const hours = later(sp[next]![0], end, b.avgPrice);
     return hours.from === undefined
       ? { k: 'same', p, ...g }

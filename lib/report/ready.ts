@@ -5,7 +5,8 @@ import { weekNo, type WeekStart } from '../week';
 /**
  * 0.6.2: when the signal "a report is ready" goes out (flow card
  * `report_ready`): at most once per week, month or year, never for a period
- * that ended before its tick was set, and not for one that is long gone.
+ * that ended before its tick was set, and not for one that is long gone. A
+ * report of one day (0.7.7, M178) has no signal: it would come every day.
  *
  * Pure: no Homey, no clock, no storage.
  */
@@ -95,9 +96,9 @@ export function dueReports(
   state: ReportSent,
   settings: ReportSettings,
   ask: ReadyAsk
-): { fire: ReportPeriod[]; state: ReportSent } {
+): { fire: Array<ReportPeriod<ReportKind>>; state: ReportSent } {
   const { today, hour, reportHour, weekStart } = ask;
-  const fire: ReportPeriod[] = [];
+  const fire: Array<ReportPeriod<ReportKind>> = [];
   const next = { ...state };
   for (const kind of REPORT_KINDS) {
     const p = prevPeriod(periodAt(kind, today, weekStart));

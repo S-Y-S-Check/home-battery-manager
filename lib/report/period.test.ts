@@ -13,6 +13,7 @@ import {
   Accumulator,
   comparable,
   comparableCosts,
+  daysBeforeDay,
   daysIn,
   listPeriods,
   monthSlices,
@@ -106,13 +107,41 @@ describe('the periods', () => {
     ['year', '26'],
     ['year', '1970'],
     ['year', '2026 '],
-    ['day', '2026-12-10'],
+    // 0.7.7 (M178): a day that is no day.
+    ['day', '2026-02-29'],
+    ['day', '2026-04-31'],
+    ['day', '2026-13-01'],
+    ['day', '2026-12-10\n'],
+    ['day', '2026-12'],
+    ['day', 'all'],
     ['constructor', '2026'],
     ['', ''],
     [undefined, undefined],
     ['year', 2026],
   ])('refuses %s %j', (kind, key) => {
     expect(periodOf(kind, key)).toBeNull();
+  });
+
+  it('0.7.7: one day, and the seven before it', () => {
+    const day = periodOf('day', '2028-02-29')!;
+    expect(day).toEqual({
+      kind: 'day',
+      key: '2028-02-29',
+      from: '2028-02-29',
+      to: '2028-02-29',
+    });
+    expect(prevPeriod(periodAt('day', '2027-01-01')).key).toBe('2026-12-31');
+    expect(daysBeforeDay(periodAt('day', '2027-01-03'))).toMatchObject({
+      from: '2026-12-27',
+      to: '2027-01-02',
+    });
+    expect(sameLastYear(day)).toBeNull();
+    // The list of the app has no days: the page makes them (first to last).
+    expect(Object.keys(listPeriods('2026-12-01', '2026-12-10'))).toEqual([
+      'weeks',
+      'months',
+      'years',
+    ]);
   });
 
   it('0.6.3: a week from Sunday has its own key and the same number', () => {

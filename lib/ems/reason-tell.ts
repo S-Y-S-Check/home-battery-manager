@@ -15,7 +15,7 @@ export function reasonTeller(i: ReasonInput, lang: TextLang): () => string[] {
     const said = blockReasons(i, lang);
     // Which ones name an amount is read from the plain texts.
     const plain =
-      textTone() === 'plain' ? said : inPlain(() => blockReasons(i, lang));
+      textTone() === 'fun' ? inPlain(() => blockReasons(i, lang)) : said;
     return guessReasons(said, i, lang, plain);
   };
 }

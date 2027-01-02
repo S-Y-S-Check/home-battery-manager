@@ -62,6 +62,14 @@ interface Options {
   busyFrom?: number;
   /** From this minute on Homey no longer has the old plug of the battery. */
   goneFrom?: number;
+  /**
+   * 0.7.8: from this minute on that plug is out of the wall. As a HomeWizard
+   * plug: two minutes later Homey calls it unavailable, and its app writes
+   * every minute why it cannot reach it, one reason after the other.
+   */
+  pulledFrom?: number;
+  /** 0.7.8: only in this minute Homey cannot reach it. */
+  blinkAt?: number;
 }
 
 class House {
@@ -178,8 +186,33 @@ class House {
       dev(next(WASH), 'Wasmachine 2', { measure_power: this.washW }, at),
     ]) as Record<string, unknown>;
     if (this.m >= (this.o.goneFrom ?? Infinity)) delete all[SOCK];
+    if (this.m === this.o.blinkAt) {
+      (all[SOCK] as { available: boolean }).available = false;
+    }
+    const pulled = this.o.pulledFrom ?? Infinity;
+    this.sockW = this.m < pulled ? this.batteryW + 38 : this.sockW;
+    if (this.m >= pulled) {
+      const [, d] = dev(
+        SOCK,
+        'Accu stekker',
+        { measure_power: this.sockW },
+        START + pulled * MIN - 4000,
+        { available: this.m < pulled + 2 }
+      ) as [string, { capabilitiesObj: Record<string, unknown> }];
+      d.capabilitiesObj.connection_error = {
+        type: 'string',
+        title: 'Verbindingsfout',
+        units: null,
+        value: this.m % 2 === 0 ? 'TIMEOUT' : 'connect EHOSTUNREACH',
+        getable: true,
+        lastUpdated: new Date(START + this.m * MIN).toISOString(),
+      };
+      all[SOCK] = d;
+    }
     return all;
   }
+
+  private sockW = 38;
 
   private readonly dir = mkdtempSync(path.join(os.tmpdir(), 'ems-replace-'));
   /** From this write of a replacement on nothing gets through: killed. */
@@ -552,6 +585,51 @@ describe('a plug replaced while the app charges the battery', () => {
       for (const id of [SOCK, WASH, P1]) expect(text, key).not.toContain(id);
     }
   }, 300_000);
+
+  // The owner, 02-01-2027: "meet nog", for as long as the old plug was there.
+  it('0.7.8: the old one is pulled out and its app goes on writing errors', async () => {
+    const h = new House({ pulledFrom: 20 });
+    const same = new House();
+    await h.start();
+    await same.start();
+    await h.until(25);
+    const ask = () => h.recorder.checkReplacement(SOCK, next(SOCK));
+    const soon = await ask();
+    expect(soon.blocks).toEqual(['old_alive']);
+    const lastMs = START + 20 * MIN - 4000;
+    expect(soon.old).toMatchObject({ lastMs, freeMs: lastMs + 10 * MIN });
+    await h.until(41);
+    await same.until(41);
+    // Live goes on by what the battery itself says.
+    expect(h.tp).toBeGreaterThan(1000);
+    expect(h.writes).toEqual(same.writes);
+    // What the old one measured ends where it was pulled out.
+    const check = await ask();
+    expect(check).toMatchObject({ ok: true, blocks: [] });
+    expect(check.cutS).toBe(START / 1000 + 30 * 60);
+    expect(await h.replace(SOCK)).toMatchObject({ ok: true, state: 'done' });
+    const from = h.group.length;
+    await h.until(60);
+    await same.until(60);
+    expect(h.writes).toEqual(same.writes);
+    for (const g of h.group.slice(from)) {
+      expect(g.w!, `minute ${g.m}`).toBeGreaterThanOrEqual(g.real - 1);
+    }
+    expect(h.messages.filter(x => x.kind === 'problem')).toEqual([]);
+    expect(h.errors).toEqual([]);
+  }, 120_000);
+
+  it('0.7.8: away at two looks, measuring in between: it still measures', async () => {
+    const h = new House({ blinkAt: 30 });
+    await h.start();
+    await h.until(30);
+    // The plan service, that looks once every few minutes, saw it away twice.
+    h.shadow.awaySince = () => h.now - 60 * MIN;
+    // Its app writes the power of a plug that it cannot reach, too.
+    const r = await h.recorder.checkReplacement(SOCK, next(SOCK));
+    expect(r.blocks).toEqual(['old_alive']);
+    expect(r.old!.lastMs).toBeGreaterThan(h.now - 2 * MIN);
+  }, 60_000);
 
   it('the app stops at any moment of it, and goes on with the new plug', async () => {
     let stops = 0;

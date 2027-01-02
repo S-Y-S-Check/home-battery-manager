@@ -48,6 +48,7 @@ const summary = (
 ): PriceSummary => ({
   intervalMin: 15,
   formula: null,
+  line: null,
   exportFormula: null,
   now: null,
   days: days.map(d => ({

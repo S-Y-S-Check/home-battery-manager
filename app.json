@@ -1,15 +1,15 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.syscheck.ems",
-  "version": "0.7.5",
+  "version": "0.7.8",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "Home Battery Manager",
-    "nl": "Home Battery Manager"
+    "en": "HBM for Sunpura",
+    "nl": "HBM for Sunpura"
   },
   "description": {
     "en": "Charges when power is cheap, supplies your home when it is expensive, and explains why",
@@ -220,6 +220,7 @@
       }
     ]
   },
+  "homeyCommunityTopicId": 164395,
   "support": "mailto:info@syscheck.nl",
   "homepage": "https://syscheck.nl",
   "source": "https://github.com/S-Y-S-Check/home-battery-manager",
@@ -228,6 +229,115 @@
   },
   "flow": {
     "triggers": [
+      {
+        "title": {
+          "en": "A device begins at an expensive moment",
+          "nl": "Een apparaat begint op een duur moment"
+        },
+        "titleFormatted": {
+          "en": "[[device]] begins, and later is at least [[cents]] cents cheaper",
+          "nl": "[[device]] begint, en straks is het minstens [[cents]] cent goedkoper"
+        },
+        "hint": {
+          "en": "A few minutes after you switch on a device that can wait (washing machine, dryer, dishwasher), so you can still stop or delay it. The app has to have seen a few runs first. It counts with the electricity price, not with power from the battery.",
+          "nl": "Een paar minuten nadat je een apparaat aanzet dat kan wachten (wasmachine, droger, vaatwasser). Zo kun je het nog uitzetten of uitstellen. De app moet eerst een paar beurten hebben gezien. Hij rekent met de stroomprijs, niet met stroom uit de accu."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "device",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Dryer",
+              "nl": "Droger"
+            }
+          },
+          {
+            "type": "number",
+            "name": "cents",
+            "title": {
+              "en": "Cents",
+              "nl": "Cent"
+            },
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "placeholder": {
+              "en": "10",
+              "nl": "10"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "example": {
+              "en": "Dryer",
+              "nl": "Droger"
+            }
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "Dryer: starting now costs € 0.52, this evening 22:15 € 0.31. Waiting saves € 0.21.",
+              "nl": "Droger: nu starten kost € 0,52, vanavond 22:15 € 0,31. Wachten scheelt € 0,21."
+            }
+          },
+          {
+            "name": "saving",
+            "type": "number",
+            "title": {
+              "en": "Waiting saves (€)",
+              "nl": "Wachten scheelt (€)"
+            },
+            "example": 0.21
+          },
+          {
+            "name": "cost_now",
+            "type": "number",
+            "title": {
+              "en": "Cost now (€)",
+              "nl": "Kosten nu (€)"
+            },
+            "example": 0.52
+          },
+          {
+            "name": "cost_best",
+            "type": "number",
+            "title": {
+              "en": "Cost later (€)",
+              "nl": "Kosten straks (€)"
+            },
+            "example": 0.31
+          },
+          {
+            "name": "best_time",
+            "type": "string",
+            "title": {
+              "en": "Best moment",
+              "nl": "Beste moment"
+            },
+            "example": {
+              "en": "this evening 22:15",
+              "nl": "vanavond 22:15"
+            }
+          }
+        ],
+        "id": "appliance_dear_start"
+      },
       {
         "title": {
           "en": "A run of a device is done",
@@ -366,10 +476,10 @@
             "name": "saving",
             "type": "number",
             "title": {
-              "en": "Saving by waiting (€)",
-              "nl": "Wachten scheelt (€)"
+              "en": "Saving on the dearest moment (€)",
+              "nl": "Scheelt met het duurste moment (€)"
             },
-            "example": 0
+            "example": 0.19
           }
         ],
         "id": "appliance_good"
@@ -444,6 +554,103 @@
           }
         ],
         "id": "away_started"
+      },
+      {
+        "title": {
+          "en": "The figures of yesterday are ready",
+          "nl": "De cijfers van gisteren zijn klaar"
+        },
+        "hint": {
+          "en": "Once a day, from the hour of the day report (Set up, Messages). Also when you switched that report off, but not when the app is Off or when the day was not measured whole. What was more or less in the battery at the end is counted in the cost. So it can differ from the report, and still change by a few cents later.",
+          "nl": "Eén keer per dag, vanaf het uur van het dagrapport (Instellen, Meldingen). Ook als je dat rapport zelf hebt uitgezet, maar niet als de app op Uit staat of als de dag niet volledig gemeten is. In de kosten is verrekend wat er aan het eind meer of minder in de accu zat. Ze kunnen dus anders zijn dan in het rapport, en later nog een paar cent veranderen."
+        },
+        "tokens": [
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date",
+              "nl": "Datum"
+            },
+            "example": "2027-01-01"
+          },
+          {
+            "name": "cost",
+            "type": "number",
+            "title": {
+              "en": "Electricity cost, battery counted in (€)",
+              "nl": "Stroomkosten, accu meegerekend (€)"
+            },
+            "example": 2.41
+          },
+          {
+            "name": "saved",
+            "type": "number",
+            "title": {
+              "en": "Saved by the battery (€)",
+              "nl": "Voordeel van de accu (€)"
+            },
+            "example": 0.16
+          },
+          {
+            "name": "cost_kwh",
+            "type": "number",
+            "title": {
+              "en": "Cost per kWh (€)",
+              "nl": "Kosten per kWh (€)"
+            },
+            "example": 0.227
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "title": {
+              "en": "Mean electricity price (€ per kWh)",
+              "nl": "Gemiddelde stroomprijs (€ per kWh)"
+            },
+            "example": 0.214
+          },
+          {
+            "name": "house_kwh",
+            "type": "number",
+            "title": {
+              "en": "Used by the house (kWh)",
+              "nl": "Verbruik huis (kWh)"
+            },
+            "example": 10.6
+          },
+          {
+            "name": "battery_kwh",
+            "type": "number",
+            "title": {
+              "en": "From the battery (kWh)",
+              "nl": "Uit de accu (kWh)"
+            },
+            "example": 1.6
+          },
+          {
+            "name": "measured",
+            "type": "boolean",
+            "title": {
+              "en": "Measured",
+              "nl": "Gemeten"
+            },
+            "example": true
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Day report",
+              "nl": "Dagrapport"
+            },
+            "example": {
+              "en": "Yesterday (Friday 01-01) your power cost …",
+              "nl": "Gisteren (vrijdag 01-01) kostte je stroom …"
+            }
+          }
+        ],
+        "id": "day_result"
       },
       {
         "title": {
@@ -694,6 +901,148 @@
       },
       {
         "title": {
+          "en": "The battery begins a new step",
+          "nl": "De accu begint aan een nieuwe stap"
+        },
+        "titleFormatted": {
+          "en": "The battery begins a new step: [[step]]",
+          "nl": "De accu begint aan een nieuwe stap: [[step]]"
+        },
+        "hint": {
+          "en": "When the battery goes on to something else in Live: charge from the grid, help the house, keep its charge or supply. Another power is no new step. When Live goes off, the card does not start. For example to turn the car charger down while the battery charges.",
+          "nl": "Als de accu in Live iets anders gaat doen: laden uit het net, het huis helpen, zijn lading bewaren of leveren. Een ander vermogen is geen nieuwe stap. Gaat Live uit, dan gaat de kaart niet af. Bijvoorbeeld om de laadpaal lager te zetten zolang de accu laadt."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "step",
+            "title": {
+              "en": "Step",
+              "nl": "Stap"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "every step",
+                  "nl": "elke stap"
+                }
+              },
+              {
+                "id": "charge",
+                "title": {
+                  "en": "charge from the grid",
+                  "nl": "laden uit het net"
+                }
+              },
+              {
+                "id": "help",
+                "title": {
+                  "en": "help the house",
+                  "nl": "het huis helpen"
+                }
+              },
+              {
+                "id": "hold",
+                "title": {
+                  "en": "keep its charge",
+                  "nl": "zijn lading bewaren"
+                }
+              },
+              {
+                "id": "supply",
+                "title": {
+                  "en": "supply at a fixed power",
+                  "nl": "leveren met een vast vermogen"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "step",
+            "type": "string",
+            "title": {
+              "en": "Step",
+              "nl": "Stap"
+            },
+            "example": {
+              "en": "charging from the grid",
+              "nl": "laden uit het net"
+            }
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "title": {
+              "en": "Step as a code",
+              "nl": "Stap als code"
+            },
+            "example": "charge"
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Power (W)",
+              "nl": "Vermogen (W)"
+            },
+            "example": 2400
+          },
+          {
+            "name": "until",
+            "type": "string",
+            "title": {
+              "en": "Until",
+              "nl": "Tot"
+            },
+            "example": "05:00"
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Time left (min)",
+              "nl": "Duurt nog (min)"
+            },
+            "example": 120
+          },
+          {
+            "name": "soc_end",
+            "type": "number",
+            "title": {
+              "en": "Charge at the end (%)",
+              "nl": "Lading aan het eind (%)"
+            },
+            "example": 100
+          },
+          {
+            "name": "price",
+            "type": "number",
+            "title": {
+              "en": "Mean electricity price (€ per kWh)",
+              "nl": "Gemiddelde stroomprijs (€ per kWh)"
+            },
+            "example": 0.205
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "nl": "Melding"
+            },
+            "example": {
+              "en": "The battery now charges from the grid (2,400 W) until 05:00.",
+              "nl": "De accu laadt nu uit het net (2.400 W) tot 05:00."
+            }
+          }
+        ],
+        "id": "plan_step"
+      },
+      {
+        "title": {
           "en": "A report is ready",
           "nl": "Een rapport is klaar"
         },
@@ -877,6 +1226,62 @@
         "id": "shave_house_over"
       },
       {
+        "title": {
+          "en": "The app steers the battery again",
+          "nl": "De app stuurt de accu weer"
+        },
+        "hint": {
+          "en": "After “The app no longer steers the battery”, as soon as Live steers the battery again.",
+          "nl": "Na “De app stuurt de accu niet meer”, zodra Live de accu weer stuurt."
+        },
+        "tokens": [
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Took (min)",
+              "nl": "Duurde (min)"
+            },
+            "example": 270
+          }
+        ],
+        "id": "steering_back"
+      },
+      {
+        "title": {
+          "en": "The app no longer steers the battery",
+          "nl": "De app stuurt de accu niet meer"
+        },
+        "hint": {
+          "en": "In Live, when the app cannot steer the battery for a quarter of an hour: the battery is away, there is no plan, or the safety lock holds it back. Also at once when the app falls back to self-consumption. Not when you choose Shadow or Off. When the app does not run at all, this card cannot start either.",
+          "nl": "In Live, als de app de accu een kwartier niet kan sturen: de accu is weg, er is geen plan, of de beveiliging houdt het tegen. Ook meteen als de app zelf terugvalt op zelfconsumptie. Niet als je zelf Schaduw of Uit kiest. Draait de app helemaal niet, dan kan deze kaart ook niet afgaan."
+        },
+        "tokens": [
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden"
+            },
+            "example": {
+              "en": "The battery cannot be reached.",
+              "nl": "De accu is niet bereikbaar."
+            }
+          },
+          {
+            "name": "since",
+            "type": "string",
+            "title": {
+              "en": "Since",
+              "nl": "Sinds"
+            },
+            "example": "02:10"
+          }
+        ],
+        "id": "steering_stopped"
+      },
+      {
         "id": "control_write_failed",
         "title": {
           "en": "Battery command failed",
@@ -988,8 +1393,8 @@
           "nl": "Nu !{{is een|is geen}} goed moment voor [[device]]"
         },
         "hint": {
-          "en": "Good: starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours. Based on prices per quarter-hour (after net metering also the expected solar surplus).",
-          "nl": "Goed: nu starten kost hooguit € 0,02 of 5 % meer dan de goedkoopste start van de komende uren. Gerekend met de prijs per kwartier (na de saldering ook het verwachte zonoverschot)."
+          "en": "Good: starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours. Based on prices per quarter-hour and the expected solar surplus.",
+          "nl": "Goed: nu starten kost hooguit € 0,02 of 5 % meer dan de goedkoopste start van de komende uren. Gerekend met de prijs per kwartier en het verwachte zonoverschot."
         },
         "args": [
           {
@@ -1017,6 +1422,38 @@
           "nl": "Niet thuis in de app (tab Sturing): aan zolang een periode loopt."
         },
         "id": "away_is_on"
+      },
+      {
+        "title": {
+          "en": "The battery can still supply !{{at least|less than}} so many kWh",
+          "nl": "De accu kan nog !{{minstens|minder dan}} zoveel kWh leveren"
+        },
+        "titleFormatted": {
+          "en": "The battery can still supply !{{at least|less than}} [[kwh]] kWh",
+          "nl": "De accu kan nog !{{minstens|minder dan}} [[kwh]] kWh leveren"
+        },
+        "hint": {
+          "en": "What can still come out for the house, down to the lower limit or your backup reserve. The loss of discharging is taken off. A run of a washing machine or dishwasher takes about 1 kWh.",
+          "nl": "Wat er nog uit kan voor het huis, tot de onderste grens of je reserve voor stroomuitval. Het verlies bij ontladen is eraf. Een was- of vaatwasbeurt kost ongeveer 1 kWh."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "kwh",
+            "title": {
+              "en": "kWh",
+              "nl": "kWh"
+            },
+            "min": 0.5,
+            "max": 100,
+            "step": 0.5,
+            "placeholder": {
+              "en": "2",
+              "nl": "2"
+            }
+          }
+        ],
+        "id": "battery_has"
       },
       {
         "title": {
@@ -1064,6 +1501,113 @@
       },
       {
         "title": {
+          "en": "The battery !{{will|will not}} charge, help, keep or supply",
+          "nl": "De accu !{{gaat|gaat niet}} laden, helpen, bewaren of leveren"
+        },
+        "titleFormatted": {
+          "en": "The battery !{{will|will not}} [[step]] [[when]]",
+          "nl": "De accu !{{gaat|gaat niet}} [[when]] [[step]]"
+        },
+        "hint": {
+          "en": "Now: what the battery does. Within so many hours: what the plan says, and that can change every five minutes. In Shadow it is what the app would do. When the app does not know, such as when it cannot steer the battery or around noon when the prices of tomorrow are not there yet, the card gives an error, so neither yes nor no.",
+          "nl": "Nu: wat de accu doet. Binnen zoveel uur: wat het plan zegt, en dat kan elke vijf minuten veranderen. In Schaduw is het wat de app zou doen. Weet de app het niet, zoals als hij de accu niet kan sturen of rond de middag als de prijzen van morgen er nog niet zijn, dan geeft de kaart een fout en dus geen ja of nee."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "when",
+            "title": {
+              "en": "When",
+              "nl": "Wanneer"
+            },
+            "values": [
+              {
+                "id": "now",
+                "title": {
+                  "en": "now",
+                  "nl": "nu"
+                }
+              },
+              {
+                "id": "1",
+                "title": {
+                  "en": "within 1 hour",
+                  "nl": "binnen 1 uur"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "within 2 hours",
+                  "nl": "binnen 2 uur"
+                }
+              },
+              {
+                "id": "3",
+                "title": {
+                  "en": "within 3 hours",
+                  "nl": "binnen 3 uur"
+                }
+              },
+              {
+                "id": "6",
+                "title": {
+                  "en": "within 6 hours",
+                  "nl": "binnen 6 uur"
+                }
+              },
+              {
+                "id": "12",
+                "title": {
+                  "en": "within 12 hours",
+                  "nl": "binnen 12 uur"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "step",
+            "title": {
+              "en": "Step",
+              "nl": "Stap"
+            },
+            "values": [
+              {
+                "id": "charge",
+                "title": {
+                  "en": "charge from the grid",
+                  "nl": "laden uit het net"
+                }
+              },
+              {
+                "id": "help",
+                "title": {
+                  "en": "help the house",
+                  "nl": "het huis helpen"
+                }
+              },
+              {
+                "id": "hold",
+                "title": {
+                  "en": "keep its charge",
+                  "nl": "zijn lading bewaren"
+                }
+              },
+              {
+                "id": "supply",
+                "title": {
+                  "en": "supply at a fixed power",
+                  "nl": "leveren met een vast vermogen"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "plan_within"
+      },
+      {
+        "title": {
           "en": "Peak shaving !{{is on|is off}}",
           "nl": "Pieken afvlakken !{{staat aan|staat uit}}"
         },
@@ -1072,6 +1616,17 @@
           "nl": "De keuze op tab Sturing van de instellingen van de app."
         },
         "id": "shave_is_on"
+      },
+      {
+        "title": {
+          "en": "The app !{{steers|does not steer}} the battery now",
+          "nl": "De app stuurt de accu nu !{{wel|niet}}"
+        },
+        "hint": {
+          "en": "Yes when the app is set to Live and really steers the battery. No in Off and in Shadow, in the first minutes after a start, and when the battery is away or there is no plan.",
+          "nl": "Ja als de app op Live staat en de accu ook echt stuurt. Nee in Uit en in Schaduw, in de eerste minuten na een start, en als de accu weg is of er geen plan is."
+        },
+        "id": "steers_now"
       },
       {
         "id": "readings_are_fresh",
@@ -1185,6 +1740,17 @@
           }
         ],
         "id": "away_on_for"
+      },
+      {
+        "title": {
+          "en": "Charge the battery full tonight",
+          "nl": "Laad de accu vannacht vol"
+        },
+        "hint": {
+          "en": "The same as the button Charge tonight: full once, in the cheapest hours between 22:00 and 07:00. Only in Live, and at most once a night. Do not use it every evening: the plan charges by itself when that pays, and otherwise it costs money.",
+          "nl": "Hetzelfde als de knop Laad vannacht: één keer vol, in de goedkoopste uren tussen 22:00 en 07:00. Alleen in Live, en hooguit één keer per nacht. Gebruik hem niet elke avond: het plan laadt zelf al als dat loont, en anders kost het geld."
+        },
+        "id": "charge_tonight"
       },
       {
         "title": {
@@ -1309,6 +1875,49 @@
           }
         ],
         "id": "ems_set_strategy"
+      },
+      {
+        "title": {
+          "en": "Put the backup reserve back",
+          "nl": "Zet de reserve voor stroomuitval terug"
+        },
+        "hint": {
+          "en": "Back to what the reserve was before a flow or the button on Today changed it. Does nothing when there is nothing to put back.",
+          "nl": "Terug naar wat de reserve was voordat een flow of de knop op Vandaag hem veranderde. Doet niets als er niets terug te zetten is."
+        },
+        "id": "reserve_back"
+      },
+      {
+        "title": {
+          "en": "Set the backup reserve",
+          "nl": "Zet de reserve voor stroomuitval"
+        },
+        "titleFormatted": {
+          "en": "Set the backup reserve to [[pct]] %",
+          "nl": "Zet de reserve voor stroomuitval op [[pct]] %"
+        },
+        "hint": {
+          "en": "For example before a storm. Only works while the app is set to Live. The battery is not that full at once: the plan fills it with sun or cheap power, and that can take a day. With “No charging from the grid” or “Hold” it does not fill from the grid. In a block of your weekly schedule that keeps the meter at zero or discharges, the reserve does not count. Only useful when something is connected to the backup outlet of your battery.",
+          "nl": "Bijvoorbeeld voor een storm. Werkt alleen als de app op Live staat. De accu is niet meteen zo vol: het plan vult bij met zon of goedkope stroom, en dat kan een dag duren. Met “Niet laden uit het net” of “Bewaren” laadt hij niet bij uit het net. In een blok van je weekschema dat nul op de meter houdt of ontlaadt, telt de reserve niet. Heeft alleen zin als er iets op de noodstroomuitgang van je accu zit."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "pct",
+            "title": {
+              "en": "Reserve (%)",
+              "nl": "Reserve (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "placeholder": {
+              "en": "50",
+              "nl": "50"
+            }
+          }
+        ],
+        "id": "reserve_set"
       },
       {
         "title": {
@@ -1578,8 +2187,8 @@
   "drivers": [
     {
       "name": {
-        "en": "Home battery",
-        "nl": "Thuisaccu"
+        "en": "Sunpura home battery",
+        "nl": "Sunpura-thuisaccu"
       },
       "class": "battery",
       "platforms": [
@@ -1977,8 +2586,8 @@
     },
     {
       "name": {
-        "en": "P1 meter",
-        "nl": "P1-meter"
+        "en": "Sunpura P1 meter",
+        "nl": "Sunpura P1-meter"
       },
       "class": "sensor",
       "platforms": [
@@ -2289,8 +2898,8 @@
     },
     {
       "name": {
-        "en": "Smart Socket",
-        "nl": "Smart Socket"
+        "en": "Sunpura Smart Socket",
+        "nl": "Sunpura Smart Socket"
       },
       "class": "socket",
       "platforms": [
@@ -2437,8 +3046,8 @@
     },
     {
       "name": {
-        "en": "Home battery PV input",
-        "nl": "PV-ingang thuisaccu"
+        "en": "Sunpura battery PV input",
+        "nl": "PV-ingang Sunpura-accu"
       },
       "class": "solarpanel",
       "platforms": [

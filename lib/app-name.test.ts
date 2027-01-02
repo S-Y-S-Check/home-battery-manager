@@ -7,8 +7,8 @@ describe('app name', () => {
   // 19-12-2026; up to 0.5.6 Dutch had its own name). Change these lines together with lib/app-name.ts.
   it('is one fixed name in both languages (0.5.7)', () => {
     expect(APP_NAME).toEqual({
-      nl: 'Home Battery Manager',
-      en: 'Home Battery Manager',
+      nl: 'HBM for Sunpura',
+      en: 'HBM for Sunpura',
     });
   });
 

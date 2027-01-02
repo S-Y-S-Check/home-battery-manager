@@ -3,8 +3,10 @@ import { decodeValidUntil } from '../diag/control-periods';
 import { decimalText, euroText } from './amount';
 import type { EvalDay } from './evaluate';
 import { wText } from './group-guard';
-import { completeDay } from './steering';
+import { completeDay, WHOLE_DAY_QUARTERS } from './steering';
 import { jokeOnce, type JokesSaid } from './joke-once';
+import { MANY_BLOCKS, shortDays, toldBlocks } from './plan-short';
+import { allTimesText, busyPlanText, shortPlanText } from './plan-short-text';
 import { inPlain, pick, textTone, toned, type TextLang } from './text-lang';
 import { usualWords, type Tell } from './wording';
 import type { Slot } from './wordings';
@@ -40,7 +42,7 @@ export type MessageKind =
   | 'steer'
   | 'problem'
   | 'start'
-  // 0.4.7: a good moment for a big consumer begins.
+  // 0.4.7: the big consumers: what to set ready for the night or the day.
   | 'advice'
   // 0.4.16: a run of a device that can wait is done.
   | 'done'
@@ -629,6 +631,14 @@ export interface PlanSummaryInput {
    * (`weather-plan.ts`): that is the emoji of the whole message then.
    */
   weather?: string | null;
+  /**
+   * For the short tone, which has the sun in numbers and no sentence about the
+   * weather: the sun of today, also when that sentence has it, and of tomorrow.
+   */
+  sunDays?: {
+    today: PlanSummaryInput['sun'];
+    tomorrowKwh: number | null;
+  };
 }
 
 /** From this charge on, and up to it, the playful text says full and empty. */
@@ -801,14 +811,25 @@ export function planSummaryText(i: PlanSummaryInput): string {
   return planSummary(i).text;
 }
 
-/** The same, with the jokes of the day after this message. */
+/**
+ * The same, with the jokes of the day after this message, and whether the
+ * sentence about the weather is in it. A plan of many blocks, and in the short
+ * tone every plan, is told in stretches (`plan-short.ts`).
+ */
 export function planSummary(i: PlanSummaryInput): {
   text: string;
   jokes: JokesSaid;
+  weatherSaid: boolean;
 } {
   const lang = i.lang ?? 'nl';
   const tell = i.tell ?? usualWords;
   let jokes = i.jokes ?? { date: '', said: [] };
+  const short = textTone() === 'short';
+  const count = toldBlocks(i).length;
+  const days = short || count > MANY_BLOCKS ? shortDays(i) : null;
+  if (short && days !== null) {
+    return { text: shortPlanText(i, days, count), jokes, weatherSaid: false };
+  }
   const once = (make: () => string): string => {
     const r = jokeOnce(make(), inPlain(make), jokes);
     jokes = r.today;
@@ -826,10 +847,8 @@ export function planSummary(i: PlanSummaryInput): {
   const tomorrow: string[] = [];
   let prev = i.soc;
   let lineSaid = false;
-  for (const b of i.blocks.split(' · ').filter(Boolean)) {
-    const isToday = b.startsWith(`${i.today} `);
-    if (!isToday && !i.withTomorrow) continue;
-    const list = isToday ? today : tomorrow;
+  for (const b of days === null ? toldBlocks(i) : []) {
+    const list = b.startsWith(`${i.today} `) ? today : tomorrow;
     const w = blockWords(b, i.res, prev, lang, i.min ?? null, {
       later: list.length > 0,
       lineSaid,
@@ -843,19 +862,22 @@ export function planSummary(i: PlanSummaryInput): {
   parts.push(
     today.length
       ? `${pick(lang, 'Vandaag', 'Today', 'Het plan voor vandaag', 'The plan for today')}: ${dayBlocks(today)}`
-      : pick(
-          lang,
-          'Voor de rest van vandaag staat er niets meer gepland.',
-          'Nothing more is planned for the rest of today.',
-          'Voor vandaag zit het plan erop: de accu heeft vrij gekregen.',
-          'That’s a wrap for today: the battery has been given the rest of the day off.'
-        )
+      : days !== null && days.today !== null
+        ? ''
+        : pick(
+            lang,
+            'Voor de rest van vandaag staat er niets meer gepland.',
+            'Nothing more is planned for the rest of today.',
+            'Voor vandaag zit het plan erop: de accu heeft vrij gekregen.',
+            'That’s a wrap for today: the battery has been given the rest of the day off.'
+          )
   );
   if (tomorrow.length) {
     parts.push(
       `${pick(lang, 'Morgen', 'Tomorrow', 'Vooruitblik op morgen', 'A peek at tomorrow')}: ${dayBlocks(tomorrow)}`
     );
   }
+  if (days !== null) parts.push(busyPlanText(days, i.hm, lang));
   if (i.guessed) {
     // At 08:00 the prices of tomorrow are never there: then those of today
     // are what is missing.
@@ -875,7 +897,7 @@ export function planSummary(i: PlanSummaryInput): {
     );
   }
   const { why, whyPlain } = i;
-  if (why) {
+  if (why && days === null) {
     const r = jokeOnce(why, whyPlain ?? why, jokes);
     jokes = r.today;
     parts.push(r.text);
@@ -912,17 +934,19 @@ export function planSummary(i: PlanSummaryInput): {
   }
   parts.push(
     i.mode === 'live'
-      ? tell(
-          'plan.live',
-          lang,
-          pick(
+      ? days !== null
+        ? ''
+        : tell(
+            'plan.live',
             lang,
-            'De app stuurt de accu (Live).',
-            'The app steers the battery (Live).',
-            'De app zit aan het stuur.',
-            'The app is at the wheel.'
+            pick(
+              lang,
+              'De app stuurt de accu (Live).',
+              'The app steers the battery (Live).',
+              'De app zit aan het stuur.',
+              'The app is at the wheel.'
+            )
           )
-        )
       : i.mode === 'shadow'
         ? tell(
             'plan.shadow',
@@ -943,10 +967,12 @@ export function planSummary(i: PlanSummaryInput): {
             'The app is off and leaves the battery in peace.'
           )
   );
+  if (days !== null) parts.push(allTimesText(lang));
   if (!i.sun && weather === '') parts.push(toned('', '🔋'));
   return {
     text: `${messageHead(i.hm, lang)}${parts.filter(Boolean).join(' ')}`,
     jokes,
+    weatherSaid: weather !== '',
   };
 }
 
@@ -986,6 +1012,20 @@ export function dayReportText(e: EvalDay, lang: TextLang = 'nl'): string {
   const e3 = (v: number): string => eur(v, 3, lang);
   const used = kwh1(e.houseKwh ?? 0, lang);
   const mean = e3(e.meanPrice ?? 0);
+  // 0.7.7 (owner, 02-01: "0,227 gemeten, en dan gemiddeld 0,214?"): two
+  // averages in one message. This one has nothing to do with the house: every
+  // quarter of the day counts the same.
+  // Of a day that was not measured whole it is the mean of those hours.
+  const [nl, en] =
+    e.quarters >= WHOLE_DAY_QUARTERS
+      ? ['over de hele dag', 'over the whole day']
+      : ['over de uren met gegevens', 'over the hours with data'];
+  const priceItself = [
+    `De stroomprijs zelf was ${nl} gemiddeld ${mean}, los van wanneer je iets gebruikte.`,
+    `The electricity price itself averaged ${mean} ${en}, no matter when you used anything.`,
+    `De stroomprijs zelf was ${nl} gemiddeld ${mean}, of je nu iets aanzette of niet.`,
+    `The electricity price itself averaged ${mean} ${en}, whether you switched anything on or not.`,
+  ] as const;
   const others = pick(
     lang,
     `Zonder accu was dat ${e3(c.none)} geweest, met alleen zelfconsumptie ${e3(c.self)}.`,
@@ -1004,13 +1044,7 @@ export function dayReportText(e: EvalDay, lang: TextLang = 'nl'): string {
         `Yesterday’s sums (${day}): ${e3(c.app)} per kWh with the app for ${used}. Calculated, as the meter wasn’t watching.`
       ),
       others,
-      pick(
-        lang,
-        `De gemiddelde stroomprijs bleek ${mean} te zijn.`,
-        `The average electricity price turned out to be ${mean}.`,
-        `De stroomprijs was zo’n beetje ${mean} gemiddeld.`,
-        `The electricity price hovered around ${mean} on average.`
-      )
+      pick(lang, ...priceItself)
     );
   } else {
     const back = earned(c.measured, 3);
@@ -1019,26 +1053,27 @@ export function dayReportText(e: EvalDay, lang: TextLang = 'nl'): string {
       back
         ? pick(
             lang,
-            `Gisteren (${day}) leverde je stroom ${m} per kWh op (gemeten), over ${used} verbruik.`,
-            `Yesterday (${day}) your power earned you ${m} per kWh (measured), over ${used} used.`,
-            `Het bonnetje van gisteren (${day}) is er een met geld terug: ${m} per kWh (gemeten) voor ${used}.`,
-            `Yesterday’s receipt (${day}) is one with money back: ${m} per kWh (measured) for ${used}.`
+            `Gisteren (${day}) leverde je stroom gemiddeld ${m} per kWh op, over ${used} verbruik (gemeten, met de accu meegerekend).`,
+            `Yesterday (${day}) your power earned you ${m} per kWh on average, over ${used} used (measured, with the battery counted in).`,
+            `Het bonnetje van gisteren (${day}) is er een met geld terug: gemiddeld ${m} per kWh voor ${used} (gemeten, de accu telt mee).`,
+            `Yesterday’s receipt (${day}) is one with money back: ${m} per kWh on average for ${used} (measured, battery included).`
           )
         : pick(
             lang,
-            `Gisteren (${day}) kostte je stroom ${m} per kWh (gemeten), over ${used} verbruik.`,
-            `Yesterday (${day}) your power cost ${m} per kWh (measured), over ${used} used.`,
-            `Het bonnetje van gisteren (${day}): ${m} per kWh (gemeten) voor ${used}.`,
-            `Yesterday’s receipt (${day}): ${m} per kWh (measured) for ${used}.`
+            `Gisteren (${day}) kostte je stroom gemiddeld ${m} per kWh, over ${used} verbruik (gemeten, met de accu meegerekend).`,
+            `Yesterday (${day}) your power cost ${m} per kWh on average, over ${used} used (measured, with the battery counted in).`,
+            `Het bonnetje van gisteren (${day}): gemiddeld ${m} per kWh voor ${used} (gemeten, de accu telt mee).`,
+            `Yesterday’s receipt (${day}): ${m} per kWh on average for ${used} (measured, battery included).`
           ),
       others,
       pick(
         lang,
-        `De app had ${e3(c.app)} berekend; de gemiddelde stroomprijs bleek ${mean} te zijn.`,
-        `The app had calculated ${e3(c.app)}; the average electricity price turned out to be ${mean}.`,
-        `De app rekende op ${e3(c.app)}; de stroomprijs was zo’n beetje ${mean} gemiddeld.`,
-        `The app was counting on ${e3(c.app)}; the electricity price hovered around ${mean} on average.`
-      )
+        `Het plan van de app kwam uit op ${e3(c.app)} (berekend).`,
+        `The app’s plan came to ${e3(c.app)} (calculated).`,
+        `De app rekende op ${e3(c.app)}.`,
+        `The app was counting on ${e3(c.app)}.`
+      ),
+      pick(lang, ...priceItself)
     );
   }
   parts.push(storeText(e.store, lang), toned('', '📊'));
@@ -1279,7 +1314,11 @@ export function weekReportText(
     ? sum(d => d.measured!.net)
     : null;
   const e3 = (v: number): string => eur(v, 3, lang);
-  const mean = e3(sum(d => (d.meanPrice ?? 0) * (d.houseKwh ?? 0)) / h);
+  // 0.7.7: the price itself: every day counts the same, as in the day report.
+  const priced = use.filter(d => typeof d.meanPrice === 'number');
+  const mean = e3(
+    priced.reduce((s, d) => s + d.meanPrice!, 0) / Math.max(1, priced.length)
+  );
   const span = `${dayMonth(use[0]!.date)} ${pick(lang, 't/m', 'to')} ${dayMonth(use[use.length - 1]!.date)}`;
   const one = use.length === 1;
   const kwh = kwh1(h, lang);
@@ -1315,10 +1354,10 @@ export function weekReportText(
     others,
     pick(
       lang,
-      `De gemiddelde stroomprijs bleek ${mean} te zijn, over ${kwh} verbruik.`,
-      `The average electricity price turned out to be ${mean}, over ${kwh} used.`,
-      `De stroomprijs was zo’n beetje ${mean} gemiddeld, over ${kwh}. ${app - none <= -0.005 ? '💶' : '📊'}`,
-      `The electricity price hovered around ${mean} on average, over ${kwh}. ${app - none <= -0.005 ? '💶' : '📊'}`
+      `De stroomprijs zelf was gemiddeld ${mean}. Je gebruikte ${kwh}.`,
+      `The electricity price itself averaged ${mean}. You used ${kwh}.`,
+      `De stroomprijs zelf was zo’n beetje ${mean} gemiddeld. Jij gebruikte ${kwh}. ${app - none <= -0.005 ? '💶' : '📊'}`,
+      `The electricity price itself hovered around ${mean} on average. You used ${kwh}. ${app - none <= -0.005 ? '💶' : '📊'}`
     ),
   ].join(' ');
 }
@@ -1330,6 +1369,8 @@ export interface SentState {
   plan?: string;
   /** "YYYY-MM-DD" of the last day report. */
   day?: string;
+  /** 0.7.7: the same for the flow card with the figures of that day. */
+  figures?: string;
   /**
    * The first day after the last week that was told: a Monday, or a Sunday
    * when the week began on Sunday (0.6.3). Up to 0.6.2 the day it was sent,
@@ -1343,6 +1384,8 @@ export interface SentState {
   /** The blocks and time of the last plan summary. */
   planBlocks?: string;
   planHm?: string;
+  /** "YYYY-MM-DD HH" of the last advice ahead (`appliance-ahead.ts`). */
+  ahead?: string;
   /** 0.4.22: the end date the feed-in reminder was sent for. */
   exportEnd?: string;
   /** 0.6.9: the year the new energy tax was told for, "2027". */
@@ -1455,19 +1498,19 @@ export function exportReminderText(
   const [nl, en] = HOMEY_PRICE;
   const text = pick(
     lang,
-    `De saldering is gestopt op ${d}. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, ` +
+    `Sinds ${d} krijg je voor teruglevering wat je leverancier betaalt. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, ` +
       `dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste ${x} per kWh (kaart Tarief). ` +
       `Homey Energie rekent teruglevering ${old ? 'nog met de inkoopprijs' : 'met een formule die de app niet kan gebruiken'} (${formula}); ` +
       `zet ${nl} de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: ${FEED_IN_EXAMPLE}).`,
-    `Net metering ended on ${d}. Choose your supplier in the calculator under Set up, Power contract, ` +
+    `Since ${d} you get what your supplier pays for feed-in. Choose your supplier in the calculator under Set up, Power contract, ` +
       `and the app values feed-in correctly right away. Until then the app uses a fixed ${x} per kWh (card Tariff). ` +
       `Homey Energy ${old ? 'still values feed-in at the import price' : 'values feed-in with a formula the app cannot use'} (${formula}); ` +
       `${en}, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: ${FEED_IN_EXAMPLE}).`,
-    `De saldering is gestopt op ${d}: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, ` +
+    `Sinds ${d} krijg je voor teruglevering wat je leverancier betaalt: het einde van een tijdperk. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, ` +
       `dan rekent de app teruglevering meteen goed. Tot die tijd houdt hij het op een vaste ${x} per kWh (kaart Tarief). ` +
       `${old ? 'Homey Energie leeft nog in de goede oude tijd en rekent met de inkoopprijs' : 'Van de formule in Homey Energie kan de app geen chocola maken'} (${formula}): ` +
       `zet ${nl} de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: ${FEED_IN_EXAMPLE}).`,
-    `Net metering ended on ${d}: the end of an era. Choose your supplier in the calculator under Set up, Power contract, ` +
+    `Since ${d} you get what your supplier pays for feed-in: the end of an era. Choose your supplier in the calculator under Set up, Power contract, ` +
       `and the app gets feed-in right straight away. Until then it sticks to a fixed ${x} per kWh (card Tariff). ` +
       `${old ? 'Homey Energy is still living in the good old days and uses the import price' : 'The app can’t make head or tail of the formula in Homey Energy'} (${formula}): ` +
       `${en}, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: ${FEED_IN_EXAMPLE}).`
@@ -1512,13 +1555,13 @@ export function exportReminderSupplierText(
       );
   const text = pick(
     lang,
-    `De saldering is gestopt op ${d}. De app rekent teruglevering al goed, met de regels van ${supplier}. ` +
+    `Sinds ${d} krijg je voor teruglevering wat je leverancier betaalt. De app rekent teruglevering al goed, met de regels van ${supplier}. ` +
       `Wil je dat Homey Energie ook klopt? Zet ${nl} de teruglevering op ${newFormula}; nu staat er nog ${formula}.`,
-    `Net metering ended on ${d}. The app already values feed-in correctly, using ${supplier}’s rules. ` +
+    `Since ${d} you get what your supplier pays for feed-in. The app already values feed-in correctly, using ${supplier}’s rules. ` +
       `Want Homey Energy to be right too? ${upperFirst(en)}, set feed-in to ${newFormula}; now it still says ${formula}.`,
-    `De saldering is gestopt op ${d}. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van ${supplier}. ` +
+    `Sinds ${d} krijg je voor teruglevering wat je leverancier betaalt. Goed nieuws: de app heeft z’n huiswerk al gedaan en rekent teruglevering goed, met de regels van ${supplier}. ` +
       `Alleen Homey Energie moet nog even bijleren: zet ${nl} de teruglevering op ${newFormula} (nu nog ${formula}).`,
-    `Net metering ended on ${d}. Good news: the app has already done its homework and values feed-in correctly, using ${supplier}’s rules. ` +
+    `Since ${d} you get what your supplier pays for feed-in. Good news: the app has already done its homework and values feed-in correctly, using ${supplier}’s rules. ` +
       `Only Homey Energy still has some catching up to do: ${en}, set feed-in to ${newFormula} (now still ${formula}).`
   );
   return reminder(`${text} ${right}`, more, lang);

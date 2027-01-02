@@ -413,26 +413,26 @@
   "newplug.one": [
     {
       "case": "",
-      "nl": "Nieuwe stekker in Homey: Airco. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat dit apparaat gebruikt en wanneer het draait.",
-      "nlFun": "Welkom, Airco! Er is een nieuwe stekker in Homey. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app hem kennen: wat hij gebruikt en wanneer hij draait. 🔌",
-      "en": "New plug in Homey: Airco. Choose Record under Insight, Devices, and the app learns what this device uses and when it runs.",
-      "enFun": "Welcome, Airco! There is a new plug in Homey. Choose Record under Insight, Devices and the app will get to know it: what it uses and when it runs. 🔌"
+      "nl": "Nieuwe stekker in Homey: Airco. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat dit apparaat gebruikt en wanneer het draait. Zit hij op de plek van een andere stekker? Kies daar dan “Vervangt hij een andere?”, niet Opnemen.",
+      "nlFun": "Welkom, Airco! Er is een nieuwe stekker in Homey. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app hem kennen: wat hij gebruikt en wanneer hij draait. Neemt hij de plek van een andere stekker over? Kies daar dan “Vervangt hij een andere?”, niet Opnemen. 🔌",
+      "en": "New plug in Homey: Airco. Choose Record under Insight, Devices, and the app learns what this device uses and when it runs. Is it in the place of another plug? Then choose “Does it replace another one?” there, not Record.",
+      "enFun": "Welcome, Airco! There is a new plug in Homey. Choose Record under Insight, Devices and the app will get to know it: what it uses and when it runs. Is it taking over from another plug? Then choose “Does it replace another one?” there, not Record. 🔌"
     }
   ],
   "newplug.many": [
     {
       "case": "",
-      "nl": "Nieuwe stekkers in Homey: Airco en Boiler. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien.",
-      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco en Boiler! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. 🔌",
-      "en": "New plugs in Homey: Airco and Boiler. Choose Record under Insight, Devices, and the app learns what they use and when they run.",
-      "enFun": "New faces in Homey: the plugs Airco and Boiler! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. 🔌"
+      "nl": "Nieuwe stekkers in Homey: Airco en Boiler. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien. Zit er een op de plek van een andere stekker? Kies daar dan “Vervangt hij een andere?”, niet Opnemen.",
+      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco en Boiler! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. Neemt er een de plek van een andere stekker over? Kies daar dan “Vervangt hij een andere?”, niet Opnemen. 🔌",
+      "en": "New plugs in Homey: Airco and Boiler. Choose Record under Insight, Devices, and the app learns what they use and when they run. Is one of them in the place of another plug? Then choose “Does it replace another one?” there, not Record.",
+      "enFun": "New faces in Homey: the plugs Airco and Boiler! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. Is one of them taking over from another plug? Then choose “Does it replace another one?” there, not Record. 🔌"
     },
     {
       "case": "drie of meer: komma's en 'en' voor de laatste",
-      "nl": "Nieuwe stekkers in Homey: Airco, Boiler en Oven. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien.",
-      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco, Boiler en Oven! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. 🔌",
-      "en": "New plugs in Homey: Airco, Boiler and Oven. Choose Record under Insight, Devices, and the app learns what they use and when they run.",
-      "enFun": "New faces in Homey: the plugs Airco, Boiler and Oven! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. 🔌"
+      "nl": "Nieuwe stekkers in Homey: Airco, Boiler en Oven. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien. Zit er een op de plek van een andere stekker? Kies daar dan “Vervangt hij een andere?”, niet Opnemen.",
+      "nlFun": "Nieuwe gezichten in Homey: de stekkers Airco, Boiler en Oven! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. Neemt er een de plek van een andere stekker over? Kies daar dan “Vervangt hij een andere?”, niet Opnemen. 🔌",
+      "en": "New plugs in Homey: Airco, Boiler and Oven. Choose Record under Insight, Devices, and the app learns what they use and when they run. Is one of them in the place of another plug? Then choose “Does it replace another one?” there, not Record.",
+      "enFun": "New faces in Homey: the plugs Airco, Boiler and Oven! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. Is one of them taking over from another plug? Then choose “Does it replace another one?” there, not Record. 🔌"
     }
   ],
   "socket.differs": [

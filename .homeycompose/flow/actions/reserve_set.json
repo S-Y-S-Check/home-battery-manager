@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Set the backup reserve",
+    "nl": "Zet de reserve voor stroomuitval"
+  },
+  "titleFormatted": {
+    "en": "Set the backup reserve to [[pct]] %",
+    "nl": "Zet de reserve voor stroomuitval op [[pct]] %"
+  },
+  "hint": {
+    "en": "For example before a storm. Only works while the app is set to Live. The battery is not that full at once: the plan fills it with sun or cheap power, and that can take a day. With “No charging from the grid” or “Hold” it does not fill from the grid. In a block of your weekly schedule that keeps the meter at zero or discharges, the reserve does not count. Only useful when something is connected to the backup outlet of your battery.",
+    "nl": "Bijvoorbeeld voor een storm. Werkt alleen als de app op Live staat. De accu is niet meteen zo vol: het plan vult bij met zon of goedkope stroom, en dat kan een dag duren. Met “Niet laden uit het net” of “Bewaren” laadt hij niet bij uit het net. In een blok van je weekschema dat nul op de meter houdt of ontlaadt, telt de reserve niet. Heeft alleen zin als er iets op de noodstroomuitgang van je accu zit."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "pct",
+      "title": {
+        "en": "Reserve (%)",
+        "nl": "Reserve (%)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "placeholder": {
+        "en": "50",
+        "nl": "50"
+      }
+    }
+  ]
+}

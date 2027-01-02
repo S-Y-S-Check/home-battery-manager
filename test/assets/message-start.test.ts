@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { APP_NAME } from '../../lib/app-name';
 import { goodMomentText, type ApplianceView } from '../../lib/ems/appliances';
 import { doneText } from '../../lib/ems/run-watch';
 import { staleMessageText } from '../../lib/ems/stale-devices';
@@ -49,7 +50,8 @@ describe('how a message begins', () => {
     for (const [id, text] of files.flatMap(textsOf)) {
       const at = `${id}: ${text}`;
       expect(text, at).toMatch(/^\S/);
-      expect(text, at).not.toContain('HBM');
+      // 0.7.8: only in the name of the app, where a sentence is about the app.
+      expect(text.split(APP_NAME.en).join(''), at).not.toContain('HBM');
       if (PART.test(id) || FEW_WORDS.test(text)) continue;
       expect(text, at).toMatch(MESSAGE_START);
       count[/^\d\d:\d\d – /.test(text) ? 'timed' : 'untimed']++;

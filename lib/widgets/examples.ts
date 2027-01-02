@@ -264,7 +264,6 @@ function exampleToday() {
     flows,
     selfPct: 34,
     sunUsedPct: 98,
-    salderingEur: null,
   };
 }
 

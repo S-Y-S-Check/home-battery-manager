@@ -176,6 +176,32 @@ describe('a fixed contract', () => {
     expect(own).not.toContain(says('pricehelp.now_bare'));
   });
 
+  // 0.7.7: "([[price]]+ 0.1045) * 1.21" was said to be wrong (01-01-2027).
+  it('the same formula written another way is the same', () => {
+    const s = openSettings({ nowMs: Date.parse('2027-01-01T22:27:00+01:00') });
+    s.page.feedIn = { presets: [], choice: null, unclear: [], checked: '' };
+    const draw = (p: object | null): FakeEl => {
+      s.page.renderPriceHelp(s.homey, p, true);
+      return s.byId('priceHelp');
+    };
+    const code = draw(null).querySelector('.ph-code')!.textContent;
+    const [, fix, times] = /\(([0-9.]+) \+ .*\* ([0-9.]+)/.exec(code)!;
+    const formula = `([[price]]+ ${fix}) * ${times}`;
+    const says2 = (line: object | null): string =>
+      seen(draw({ formula, line, days: [] }));
+    const start = says('pricehelp.now_diff').split('{')[0]!;
+    const same = says('pricehelp.now_same').split('{')[0]!;
+    const line = { fix: Number(fix), times: Number(times) };
+    expect(says2(line)).toContain(same);
+    expect(says2(line)).not.toContain('pas Homey Energie aan');
+    for (const other of [
+      { ...line, fix: line.fix + 0.0036 },
+      { ...line, times: 1.09 },
+      null,
+    ])
+      expect(says2(other), JSON.stringify(other)).toContain(start);
+  });
+
   it('a formula, and no prices for a while: no word about the contract', () => {
     const { card } = today({ code: 'no_prices', hasFormula: true });
     expect(step(card, 'price')).toContain(says('firststeps.price'));

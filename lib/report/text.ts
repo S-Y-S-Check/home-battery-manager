@@ -1,6 +1,6 @@
 import { euroText, intText } from '../ems/amount';
 import { pick, type TextLang } from '../ems/text-lang';
-import type { ReportData, ReportKind } from './period';
+import type { AnyReportKind, ReportData } from './period';
 
 /**
  * 0.6.2: a report in one short text and in the tags of the flow card
@@ -19,7 +19,7 @@ const NO_SUN_KWH = 0.05;
 export type ReportTokens = {
   text: string;
   period: string;
-  kind: ReportKind;
+  kind: AnyReportKind;
   house_kwh: number;
   sun_kwh: number;
   grid_in_kwh: number;
@@ -60,7 +60,7 @@ export const MONTHS: Record<TextLang, readonly string[]> = {
   ],
 };
 
-/** "week 50 van 2026", "november 2026", "2026". */
+/** "week 50 van 2026", "november 2026", "2026", "10 december 2026". */
 export function periodName(
   p: Pick<ReportData, 'kind' | 'key'>,
   lang: TextLang
@@ -68,6 +68,9 @@ export function periodName(
   const year = p.key.slice(0, 4);
   if (p.kind === 'year') return year;
   const n = Number(p.key.slice(-2));
+  if (p.kind === 'day') {
+    return `${n} ${MONTHS[lang][Number(p.key.slice(5, 7)) - 1]} ${year}`;
+  }
   if (p.kind === 'month') return `${MONTHS[lang][n - 1]} ${year}`;
   return pick(lang, `week ${n} van ${year}`, `week ${n} of ${year}`);
 }

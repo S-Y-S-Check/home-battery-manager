@@ -8,7 +8,12 @@ import {
 import { energyTaxChange } from '../../lib/ems/energy-tax';
 import type { EnergyDay } from '../../lib/ems/year-energy';
 import { yearOverview, yearTitle } from '../../lib/ems/year-overview';
-import { nl, openSettings, type SettingsPage } from './page-runner';
+import {
+  nl,
+  openSettings,
+  type FakeEl,
+  type SettingsPage,
+} from './page-runner';
 
 /** 0.4.29: the public holidays, the year overview and the tax of 2027. */
 
@@ -194,8 +199,10 @@ describe('the card Jaaroverzicht', () => {
 });
 
 describe('the energy tax of 2027', () => {
-  const card = (year: string): string => {
-    const s = openSettings();
+  /** The years the calculator offers, of the last card. */
+  let years: string[] = [];
+  const card = (year: string, now = '2027-01-01T23:30:00+01:00'): string => {
+    const s = openSettings({ nowMs: Date.parse(now) });
     s.settings.feedIn = { supplier: 'zonneplan', overrides: {} };
     s.api['GET /feedin'] = () => ({
       presets: FEED_IN_PRESETS,
@@ -211,6 +218,7 @@ describe('the energy tax of 2027', () => {
       .byId('priceHelp')
       .all()
       .filter(x => x.tag === 'select')[1]!;
+    years = (select.children as FakeEl[]).map(o => o.textContent);
     select.value = year;
     select.fire('change');
     const inputs = s
@@ -225,8 +233,14 @@ describe('the energy tax of 2027', () => {
     const text = card('2027');
     expect(text).toContain('{{ (0.1045 + [[price]]) * 1.21 }}');
     expect(text).toContain('2027: 0,08802');
-    // 2026 is as it was.
-    expect(card('2026')).toContain('{{ (0.1081 + [[price]]) * 1.21 }}');
+    // 0.7.7: a year that is over is no choice any more (owner, 01-01-2027).
+    expect(years).toEqual(['2027', nl('settings.pricehelp.year_other')]);
+    expect(text).not.toContain('0,09161');
+    // In 2026 it was as it was.
+    expect(card('2026', '2026-12-15T12:00:00+01:00')).toContain(
+      '{{ (0.1081 + [[price]]) * 1.21 }}'
+    );
+    expect(years.slice(0, 2)).toEqual(['2026', '2027']);
   });
 
   it('says for whom the double energy tax matters', () => {

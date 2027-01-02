@@ -60,6 +60,8 @@ export function quickWorld(
     keeps: null as number | null,
     /** Its own power (the cells) goes with its plug, as on a real one. */
     cells: false,
+    /** Homey cannot reach its plug, and keeps this last value (W). */
+    plugAway: null as number | null,
     /** Its lower limit (%). */
     minSoc: 10,
     /** Runs in the middle of a plan run, once its devices were read. */
@@ -72,7 +74,8 @@ export function quickWorld(
       const list = await devices0();
       for (const q of list) {
         const c = q.capabilities;
-        if (q.id === ID.sock) c.measure_power!.value = real;
+        if (q.id === ID.sock) c.measure_power!.value = state.plugAway ?? real;
+        if (q.id === ID.sock && state.plugAway !== null) q.available = false;
         if (q.id === ID.bat && state.cells) c.measure_power!.value = real - 37;
         if (q.id === ID.bat && state.away) q.available = false;
         if (q.id === ID.bat && state.noSoc) c.measure_battery!.value = null;

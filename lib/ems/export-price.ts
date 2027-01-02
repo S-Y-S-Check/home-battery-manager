@@ -71,8 +71,8 @@ export function exportRule(
       usable: false,
       note: pick(
         lang,
-        'de terugleverformule rekent met de inkoopprijs (saldering); na het einde van de saldering rekent de app met de vaste terugleverprijs tot je de formule in Homey Energie aanpast',
-        'the feed-in formula uses the import price (net metering); after net metering ends the app uses the fixed feed-in price until you change the formula in Homey Energy'
+        'de terugleverformule in Homey Energie rekent nog met de inkoopprijs',
+        'the feed-in formula in Homey Energy still uses the import price'
       ),
     };
   }
@@ -110,19 +110,6 @@ export function exportAfter(
  */
 export function exportKey(rule: ExportRule): string | null {
   return rule.usable && rule.formula !== null ? rule.text : null;
-}
-
-/**
- * The worth of a kWh fed back per quarter, from the market prices (null =
- * unknown: the fixed price), or null when the rule is not used at all.
- */
-export function exportValues(
-  rule: ExportRule,
-  spots: ReadonlyArray<number | null> | null,
-  fixed: number
-): number[] | null {
-  if (exportKey(rule) === null || spots === null) return null;
-  return spots.map(s => exportAfter(rule, s, fixed));
 }
 
 /**

@@ -1018,19 +1018,6 @@ describe('the list of Instellen: how each line stands', () => {
       'calm',
     ],
     ['contract', { contract: { tax: 2027 } }, 'Nieuwe belasting 2027', 'do'],
-    [
-      'contract',
-      { contract: { ends: '1 januari' } },
-      'Verandert 1 januari',
-      'do',
-    ],
-    // Chosen, but the formula in Homey Energie changes on that day.
-    [
-      'contract',
-      { contract: { supplier: 'Zonneplan', ends: '1 januari' } },
-      'Zonneplan, verandert 1 januari',
-      'calm',
-    ],
     ['contract', { contract: {} }, 'Geen leverancier gekozen', 'calm'],
     ['fuse', { group: { chosen: false } }, 'Nog kiezen', 'do'],
     ['fuse', { group: { chosen: true } }, 'Eigen groep', 'ok'],

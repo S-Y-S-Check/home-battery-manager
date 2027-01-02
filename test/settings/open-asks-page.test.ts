@@ -122,25 +122,21 @@ const fold = (s: SettingsPage): FakeEl | undefined =>
     .querySelectorAll('details')
     .find(d => /vra(ag|gen)/.test(d.querySelector('summary')!.textContent));
 
-describe('no supplier chosen, around the end of net metering', () => {
+describe('no supplier chosen', () => {
   const setup = {
     capStored: 2.4,
     grid: true,
     supplier: null,
-    end: '2027-01-01',
     group: { chosen: true, shared: false, plugs: 0, out: false },
   };
   const at = (nowMs: number, asked: OpenAsk[]): SettingsPage =>
     draw({ nowMs, asks: asked, more: { setup } });
   const text = (s: SettingsPage): string => read(card(s).textContent);
 
-  it('one line about it: the change ahead, and the question once it is there', () => {
-    // The app asks from the day itself (lib/view/open-asks.ts).
-    const eve = at(new Date(2026, 11, 31, 23, 30).getTime(), []);
-    expect(text(eve)).toContain('Stroomcontract: verandert 1 januari.');
+  it('one line about it: the question', () => {
     const day = at(new Date(2027, 0, 1, 0, 30).getTime(), [SUPPLIER]);
     expect(title(day)).toBe('1 vraag voor je');
-    expect(text(day)).not.toContain('verandert');
+    expect(text(day)).not.toContain('Stroomcontract:');
     asks(day)[0]!.press('Naar Instellen, Stroomcontract');
     expect(day.page.activeTab).toBe('contract');
   });
@@ -271,7 +267,7 @@ describe('the words of each question', () => {
     [MODEL, 'Welk model accu heb je?'],
     [
       SUPPLIER,
-      'Het salderen is gestopt. Welke leverancier heb je? Dan weet de app wat je krijgt voor stroom die je teruglevert.',
+      'Welke leverancier heb je? Dan weet de app wat je krijgt voor stroom die je teruglevert.',
     ],
     [
       OTHER,

@@ -69,6 +69,8 @@ describe('the tone of the messages in the app', () => {
   it('is the stored one from the start', () => {
     start('fun');
     expect(textLang.textTone()).toBe('fun');
+    start('short');
+    expect(textLang.textTone()).toBe('short');
     start('other');
     expect(textLang.textTone()).toBe('plain');
     start();

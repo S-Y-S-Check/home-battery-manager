@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Put the backup reserve back",
+    "nl": "Zet de reserve voor stroomuitval terug"
+  },
+  "hint": {
+    "en": "Back to what the reserve was before a flow or the button on Today changed it. Does nothing when there is nothing to put back.",
+    "nl": "Terug naar wat de reserve was voordat een flow of de knop op Vandaag hem veranderde. Doet niets als er niets terug te zetten is."
+  }
+}

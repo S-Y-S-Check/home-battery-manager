@@ -47,14 +47,18 @@ export const errorIn = (
  * It only changes words that people read (timeline, push messages, the
  * reasons of the plan). Code never looks in such a text: what has to be found
  * again gets a mark or a code (`message-event.ts`), or is made with `inPlain`.
+ *
+ * The third tone, short (owner, 31-12-2026), is only for the messages that
+ * have words of their own for it (`live-short.ts`); every other text is the
+ * plain one then.
  */
-export type TextTone = 'plain' | 'fun';
+export type TextTone = 'plain' | 'fun' | 'short';
 
 export const TONE_KEY = 'emsTone';
 
-/** The stored setting; anything but 'fun' is plain. */
+/** The stored setting; anything but 'fun' and 'short' is plain. */
 export const readTone = (raw: unknown): TextTone =>
-  raw === 'fun' ? 'fun' : 'plain';
+  raw === 'fun' || raw === 'short' ? raw : 'plain';
 
 let tone: TextTone = 'plain';
 

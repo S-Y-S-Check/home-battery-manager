@@ -134,6 +134,12 @@ describe('the text of a report', () => {
     }
   });
 
+  it('0.7.7: a day by its date', () => {
+    const day = { kind: 'day', key: '2026-12-10' } as const;
+    expect(periodName(day, 'nl')).toBe('10 december 2026');
+    expect(periodName(day, 'en')).toBe('10 December 2026');
+  });
+
   it('the names of the periods', () => {
     const name = (kind: 'week' | 'month' | 'year', key: string) => [
       periodName({ kind, key }, 'nl'),

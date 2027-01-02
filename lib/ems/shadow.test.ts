@@ -1906,6 +1906,7 @@ describe('ShadowService', () => {
     expect(s2.status().prices).toEqual({
       intervalMin: 15,
       formula: '(0.1081 + [[price]]) * 1.21',
+      line: { fix: 0.1081, times: 1.21 }, // 0.7.7
       exportFormula: '[[importPrice]] + 0',
       now: { price: imp(0.05), rank: 1, of: 96 },
       days: [
@@ -2853,7 +2854,7 @@ describe('ShadowService', () => {
     );
     expect(sent[1]![1]).toMatch(
       new RegExp(
-        String.raw`^Gisteren \(vrijdag 04-12\) kostte je stroom € 0,\d{3} per kWh \(gemeten\)`
+        String.raw`^Gisteren \(vrijdag 04-12\) kostte je stroom gemiddeld € 0,\d{3} per kWh, over `
       )
     );
     // A few minutes later (a restart, say): not again.
@@ -3516,6 +3517,7 @@ describe('ShadowService', () => {
       className,
     });
     const fired: string[] = [];
+    const said: string[] = [];
     const messages: Array<[string, string]> = [];
     const svc = new ShadowService({
       ...base,
@@ -3524,7 +3526,10 @@ describe('ShadowService', () => {
         plug(DW, 'Vaatwasser', 'dishwasher'),
         plug(TV, 'TV', 'tv'),
       ],
-      applianceGood: v => fired.push(v.name),
+      applianceGood: (v, text) => {
+        fired.push(v.name);
+        said.push(text);
+      },
       message: async (kind, text) => {
         messages.push([kind, text]);
       },
@@ -3539,9 +3544,10 @@ describe('ShadowService', () => {
     expect(v.advice).toMatchObject({ startQ: 0, goodNow: true, cost: 0.39 });
     expect(st.appliances!.find(a => a.name === 'TV')!.role).toBe('fixed');
     expect(fired).toEqual(['Vaatwasser']);
-    const advice = messages.filter(m => m[0] === 'advice');
-    expect(advice).toHaveLength(1);
-    expect(advice[0]![1]).toMatch(
+    // The card at the moment itself; the message comes ahead of time.
+    expect(messages.filter(m => m[0] === 'advice')).toEqual([]);
+    expect(said).toHaveLength(1);
+    expect(said[0]).toMatch(
       new RegExp(
         String.raw`^Goed moment voor Vaatwasser: nu starten kost ± € 0,39`
       )
@@ -3563,7 +3569,7 @@ describe('ShadowService', () => {
     // Once a day per device.
     await svc.runOnce();
     expect(fired).toEqual(['Vaatwasser']);
-    expect(messages.filter(m => m[0] === 'advice')).toHaveLength(1);
+    expect(messages.filter(m => m[0] === 'advice')).toEqual([]);
   });
 
   // 0.5.8: the flow card stays away too (0.5.7 still fired it), and for a
@@ -3628,14 +3634,133 @@ describe('ShadowService', () => {
     expect(fired).toEqual([]);
     expect(messages.filter(m => m[0] === 'advice')).toEqual([]);
     // 0.5.8: while its advice was off the device was not marked as sent for
-    // the day: the tick back on the same day gives the card and the message.
+    // the day: the tick back on the same day gives the card.
     await run({ devices: {} });
     expect(fired).toEqual(['Vaatwasser']);
-    expect(messages.filter(m => m[0] === 'advice')).toHaveLength(1);
     // And from then on once a day, as before.
     await run({ devices: {} });
     expect(fired).toEqual(['Vaatwasser']);
-    expect(messages.filter(m => m[0] === 'advice')).toHaveLength(1);
+    expect(messages.filter(m => m[0] === 'advice')).toEqual([]);
+  });
+
+  // Owner, 31-12-2026: ahead of time, so the machine can be set ready.
+  describe('the advice for the big consumers ahead of time', () => {
+    const DW = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const EVENING = Date.parse('2026-12-05T19:01:30Z'); // Sat 20:01 local
+    const MORNING = Date.parse('2026-12-06T06:01:30Z'); // Sun 07:01 local
+
+    function home() {
+      const { s, base } = world();
+      const dw = s.ensureSignal(
+        { ...signal(`${DW}/measure_power`), deviceName: 'Vaatwasser' },
+        FRI - 14 * 86400
+      );
+      const rows: Aggregate[] = [];
+      for (const day of [FRI - 5 * 86400, FRI - 12 * 86400]) {
+        [0, 2200, 400, 200, 2400, 2000, 600, 0, 0, 0].forEach((w, k) =>
+          rows.push(agg(dw, day + 13 * 3600 + k * 900, w))
+        );
+      }
+      s.writeAggregates('quarter', rows);
+      const messages: Array<[string, string]> = [];
+      /** A start of the app at `now`; returns what this run told. */
+      const run = async (
+        now: number,
+        over: Record<string, unknown> = {},
+        known = 112
+      ): Promise<Array<[string, string]>> => {
+        const before = messages.length;
+        const q0 = now - (now % 900_000);
+        const svc = new ShadowService({
+          ...base,
+          now: () => now,
+          settings: () => ({
+            get: (k: string) =>
+              k in over
+                ? over[k]
+                : k === 'notifySettings'
+                  ? {
+                      kinds: { plan: { timeline: true, flow: false } },
+                      planHours: [8, 20],
+                    }
+                  : base.settings().get(k),
+          }),
+          devices: async () => [
+            ...devices(now),
+            {
+              ...dev(DW, 'Vaatwasser', 'homey:app:x:plug', {
+                measure_power: { value: 0 },
+              }),
+              className: 'dishwasher',
+            },
+          ],
+          dapPrices: async () =>
+            dap(
+              Array.from({ length: known }, (_, k) => {
+                const t = q0 + k * 900_000;
+                // Cheap from 03:00 to 06:00, and a little from 13:00 to 15:00.
+                const h = new Date(t).getUTCHours() + 1;
+                return {
+                  time: new Date(t).toISOString(),
+                  importPrice:
+                    h >= 3 && h < 6 ? 0.2 : h >= 13 && h < 15 ? 0.38 : 0.4,
+                  isForecast: false,
+                };
+              })
+            ),
+          message: async (kind, text) => {
+            messages.push([kind, text]);
+          },
+        });
+        await svc.runOnce();
+        expect(svc.status().lastError).toBeNull();
+        return messages.slice(before);
+      };
+      return { s, run };
+    }
+    const advice = (list: Array<[string, string]>): string[] =>
+      list.filter(m => m[0] === 'advice').map(m => m[1]);
+
+    it('in the evening for the night, before the plan message, and once', async () => {
+      const { run } = home();
+      const told = await run(EVENING);
+      expect(told.map(m => m[0]).slice(0, 2)).toEqual(['advice', 'plan']);
+      expect(advice(told)).toEqual([
+        '20:01 – Zet klaar voor vannacht: Vaatwasser om 03:00 (over 7 u), klaar ± 04:15. Scheelt ± € 0,39 met nu starten.',
+      ]);
+      // A restart in the same half hour does not tell it again.
+      expect(advice(await run(EVENING + 10 * 60_000))).toEqual([]);
+      // The night itself is quiet; the next one is that of the morning.
+      expect(advice(await run(Date.parse('2026-12-06T02:01:30Z')))).toEqual([]);
+      expect(advice(await run(MORNING))).toEqual([
+        '07:01 – Zet klaar voor vandaag: Vaatwasser om 13:00 (over 6 u), klaar ± 14:15. Scheelt ± € 0,04 met nu starten.',
+      ]);
+    });
+
+    it('not for a device without advice, nor one that is set ready, nor when nobody is home', async () => {
+      const startMs = EVENING + 8 * 3_600_000;
+      for (const over of [
+        { appliances: { devices: { [DW]: { noAdvice: true } } } },
+        { appliances: { devices: { [DW]: { hidden: true } } } },
+        { emsPlanned: [{ id: DW, startMs, setAtMs: EVENING, src: 'page' }] },
+        {
+          emsAway: {
+            periods: [
+              { fromMs: EVENING - 3_600_000, untilMs: null, src: 'page' },
+            ],
+          },
+        },
+      ]) {
+        const { run } = home();
+        expect(advice(await run(EVENING, over))).toEqual([]);
+      }
+    });
+
+    it('waits for the prices of the night', async () => {
+      const { run } = home();
+      expect(advice(await run(EVENING, {}, 16))).toEqual([]);
+      expect(advice(await run(EVENING + 10 * 60_000))).toHaveLength(1);
+    });
   });
 });
 
@@ -3728,16 +3853,16 @@ describe('after net metering (0.4.22)', () => {
   const NOW2 = Date.parse('2027-01-01T23:25:30Z'); // Sat 02-01 00:25 local
   const SAT = Date.parse('2027-01-01T23:00:00Z');
 
-  function world() {
-    const s = new SqliteStorage(sqlite, null);
-    const id = (k: string) => s.ensureSignal(signal(k), NEW_YEAR);
+  function world(day = NEW_YEAR, date = '2027-01-01', kept?: SqliteStorage) {
+    const s = kept ?? new SqliteStorage(sqlite, null);
+    const id = (k: string) => s.ensureSignal(signal(k), day);
     const p1 = id(`${ID.p1}/measure_power`);
     const pv = id(`${ID.pv}/measure_power`);
     const sock = id(`${ID.sock}/measure_power`);
     const soc = id(`${ID.bat}/measure_battery`);
     const rows: Aggregate[] = [];
     for (let slot = 0; slot < 96; slot++) {
-      const ts = NEW_YEAR + slot * 900;
+      const ts = day + slot * 900;
       // 12:00–14:00 the roof gives 700 W and 400 W goes to the grid.
       const sun = slot >= 48 && slot < 56;
       rows.push(
@@ -3750,18 +3875,18 @@ describe('after net metering (0.4.22)', () => {
     s.writeAggregates('quarter', rows);
     s.writeContext([
       {
-        ts: NEW_YEAR + 90,
+        ts: day + 90,
         source: SHADOW_SOURCE,
         key: 'run',
         value: JSON.stringify({ a0: 'HOLD' }),
       },
       // Kept the afternoon before by 0.4.22: import and market prices.
       {
-        ts: NEW_YEAR - 30000,
+        ts: day - 30000,
         source: 'ems:prices',
         key: 'actual',
         value: JSON.stringify({
-          date: '2027-01-01',
+          date,
           at: 0,
           prices: Array<number>(96).fill(0.3),
           spots: Array<number>(96).fill(0.1),
@@ -3859,15 +3984,6 @@ describe('after net metering (0.4.22)', () => {
       exportFormula: zp,
       measured: { cost: 1.88 },
     });
-    // The card "Einde saldering" uses the same formula on the kept spots.
-    expect(a.status().saldering).toMatchObject({
-      exportFormula: zp,
-      formulaDays: 1,
-      exportAvg: 0.13,
-      exportKwh: 0.8,
-      // 0,8 kWh × (€ 0,30 − € 0,13)
-      extraEur: 0.14,
-    });
     // Half an hour later, the same formula: not again.
     await service(s, zp, NOW2 + 31 * 60_000).runOnce();
     expect(evals(s)).toHaveLength(1);
@@ -3889,6 +4005,24 @@ describe('after net metering (0.4.22)', () => {
     });
   });
 
+  it('31-12-2026 keeps the price of its quarter, whatever the supplier pays', async () => {
+    // The same day twice: the last one that nets, and the first one after it.
+    const eve = world(NEW_YEAR - 86400, '2026-12-31');
+    const s = world(NEW_YEAR, '2027-01-01', eve);
+    for (const [k, supplier] of ['zonneplan', 'tibber'].entries())
+      for (let i = 0; i < 4; i++)
+        await service(s, '[[price]]', NOW2 + (4 * k + i) * 31 * 60_000, [], 7, {
+          supplier,
+        }).runOnce();
+    const of = (date: string) => evals(s).filter(e => e.date === date);
+    // 1,98 − 0,8 × € 0,30, and the other supplier does not work it out again.
+    expect(of('2026-12-31')).toHaveLength(1);
+    expect(of('2026-12-31')[0]).toMatchObject({ measured: { cost: 1.74 } });
+    // The day after it goes by the supplier, and again by the next one.
+    expect(of('2027-01-01')).toHaveLength(2);
+    expect(of('2027-01-01')[0]).toMatchObject({ measured: { cost: 1.88 } });
+  });
+
   it('reminds once when Homey Energie still nets after the end date', async () => {
     const s = world();
     const sent: Array<[string, string]> = [];
@@ -3902,7 +4036,7 @@ describe('after net metering (0.4.22)', () => {
     expect(problems).toHaveLength(1);
     expect(problems[0]![1]).toMatch(
       new RegExp(
-        String.raw`^De saldering is gestopt op 01-01-2027\. .*Homey Energie rekent teruglevering nog met de inkoopprijs \(\[\[importPrice\]\] \+ 0\)`
+        String.raw`^Sinds 01-01-2027 krijg je voor teruglevering wat je leverancier betaalt\. .*Homey Energie rekent teruglevering nog met de inkoopprijs \(\[\[importPrice\]\] \+ 0\)`
       )
     );
     expect(JSON.parse(s.getMeta(SENT_META)!)).toMatchObject({
@@ -3941,12 +4075,6 @@ describe('after net metering (0.4.22)', () => {
       soldKwh: null, // the counter is not recorded here
       soldFrom: null,
     });
-    expect(a.status().saldering).toMatchObject({
-      exportFormula: null,
-      exportSupplier: 'Zonneplan',
-      formulaDays: 1,
-      exportAvg: 0.128,
-    });
     // The same rule half an hour later, also when Homey's formula changes.
     await service(s, '[[price]]', NOW2 + 31 * 60_000, [], 7, zp).runOnce();
     expect(evals(s)).toHaveLength(1);
@@ -3963,7 +4091,6 @@ describe('after net metering (0.4.22)', () => {
     expect(e).toHaveLength(3);
     // 1,98 − 0,8 × (0,10 + 0,50) × 1,1
     expect(e[2]).toMatchObject({ measured: { cost: 1.45 } });
-    expect(b.status().saldering).toMatchObject({ exportAvg: 0.66 });
     // No supplier any more: Homey Energie's formula counts again.
     choice.supplier = '';
     await b.runOnce();
@@ -4044,7 +4171,7 @@ describe('after net metering (0.4.22)', () => {
     expect(worth(above)).toBeCloseTo(0.1, 6);
   });
 
-  it('0.4.28: the card Einde saldering and the year count with the meter’s counter', async () => {
+  it('0.4.28: the year counts with the meter’s counter', async () => {
     const s = world();
     const id = (k: string) => s.ensureSignal(signal(k, 'counter'), NEW_YEAR);
     const used = id(`${ID.p1}/meter_power.consumed`);
@@ -4071,13 +4198,6 @@ describe('after net metering (0.4.22)', () => {
     s.writeAggregates('day', [{ ...agg(back, NEW_YEAR, 0), delta: 1.5 }]);
     const svc = service(s, '[[price]]', NOW2, [], 7, { supplier: 'zonneplan' });
     await svc.runOnce();
-    expect(svc.status().saldering).toMatchObject({
-      exportKwh: 1.5,
-      // 1,5 kWh × (€ 0,30 − (0,10 + 0,0165) × 1,1)
-      extraEur: 0.26,
-      formulaDays: 1,
-      ruleAvg: 0.128,
-    });
     expect(svc.status().feedIn).toMatchObject({ soldKwh: 1.5 });
   });
 

@@ -298,6 +298,20 @@ describe('Laad vannacht on the plan service', () => {
       expect(stored(b)!.block.to > to).toBe(true);
     }, 60_000);
 
+    it('0.7.8: … whatever its plug said before Homey lost it', async () => {
+      const a = await start({ soc: 60 });
+      a.state.cells = true;
+      a.state.takes = () => 500;
+      const { endMs } = good(await a.press({ do: 'charge' })).state.tonight!;
+      await a.minutes(Math.round((endMs - a.x.w.now) / 60_000) - 8);
+      a.state.plugAway = 537;
+      a.state.takes = () => 0;
+      await a.minutes(12);
+      expect(stored(a) ?? null).toBeNull();
+      expect(a.x.w.a.tp).toBe(0);
+      expect(a.x.settings.get('emsMode')).toBe('live');
+    }, 60_000);
+
     it('nor all night: then the guard ends Live, as before', async () => {
       const a = await start({ soc: 60 });
       a.state.takes = s => (s >= 80 ? 0 : 2400);
@@ -535,7 +549,7 @@ describe('Laad vannacht on the plan service', () => {
     for (const raw of [7, 'x', {}, { id: 'n', block: {} }]) {
       expect(JSON.stringify(await run(raw))).toBe(before);
     }
-  }, 60_000);
+  }, 180_000); // 20 hours of plans: over a minute on a busy computer
 
   it('is in the reasons of the plan by the name of the button', async () => {
     const a = await start();

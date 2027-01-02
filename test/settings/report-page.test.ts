@@ -5,6 +5,7 @@ import {
   readReportSettings,
   REPORT_SETTINGS_KEY,
 } from '../../lib/report/ready';
+import { asked, recorded } from '../report-day-world';
 import { FIXTURE_2 } from '../report-rows';
 import {
   giveUp,
@@ -151,6 +152,97 @@ describe('choosing', () => {
     );
     const db = open({ ok: false, code: 'db' }).s;
     expect(msg(db).textContent).toBe(t('err_db'));
+  });
+});
+
+// 0.7.7 (M178): one day, before week, month and year.
+describe('one day', () => {
+  const press = (s: SettingsPage): void =>
+    s.byId('repKinds').press(t('pick_day'));
+  const options = (s: SettingsPage): FakeEl[] =>
+    s.byId('repPick').querySelectorAll('option');
+
+  it('is the first of the four; the tab starts as it did', () => {
+    const { s } = open();
+    const names = s
+      .byId('repKinds')
+      .querySelectorAll('button')
+      .map(b => b.textContent);
+    expect(names).toEqual(
+      ['day', 'week', 'month', 'year'].map(k => t(`pick_${k}`))
+    );
+    expect(s.byId('repPick').value).toBe('2026-11');
+  });
+
+  it('every day worked out, the newest first, per month', () => {
+    const { s } = open({ ...LIST, first: '2026-11-28', last: '2026-12-13' });
+    press(s);
+    // Up to the last day worked out, which is not yesterday here.
+    expect(s.byId('repPick').value).toBe('2026-12-13');
+    const list = options(s);
+    expect(list).toHaveLength(13 + 3);
+    expect(list[0]!.textContent).toBe('zondag 13 december 2026');
+    expect(list.at(-1)!.textContent).toBe('zaterdag 28 november 2026');
+    const groups = s.byId('repPick').querySelectorAll('optgroup');
+    expect(
+      groups.map(g => [
+        (g as unknown as { label: string }).label,
+        g.querySelectorAll('option').length,
+      ])
+    ).toEqual([
+      ['december 2026', 13],
+      ['november 2026', 3],
+    ]);
+    // The other kinds have no groups.
+    s.byId('repKinds').press(t('pick_week'));
+    expect(s.byId('repPick').querySelectorAll('optgroup')).toHaveLength(0);
+  });
+
+  it('is asked for by its date, and stays chosen', () => {
+    const { s } = open();
+    press(s);
+    const pick = s.byId('repPick');
+    pick.value = '2026-12-10';
+    pick.fire('change');
+    const asked: string[] = [];
+    s.api['GET /report/day/2026-12-10'] = () => {
+      asked.push('2026-12-10');
+      return { ok: false, code: 'none' };
+    };
+    s.byId('repMake').click();
+    expect(asked).toHaveLength(1);
+    expect(msg(s).textContent).toBe(t('err_none_day'));
+    s.page.showTab(s.homey, 'help');
+    s.page.showTab(s.homey, 'report');
+    expect(s.byId('repPick').value).toBe('2026-12-10');
+    // Of a week the sentence is the one it was.
+    s.api['GET /report/week/2026-W50'] = () => ({ ok: false, code: 'none' });
+    makeWeek(s);
+    expect(msg(s).textContent).toBe(t('err_none'));
+  });
+
+  it('stands on the page, with its text to copy', async () => {
+    const { s, blobs } = open();
+    const x = await recorded();
+    const data = await asked(x.s, x.nowS, x.date);
+    s.api['GET /report/day/2026-12-10'] = () => ({ ok: true, data });
+    press(s);
+    s.byId('repPick').value = '2026-12-10';
+    s.byId('repPick').fire('change');
+    s.byId('repMake').click();
+    expect(msg(s).hidden).toBe(true);
+    const sheet = s.byId('repOut').querySelector('.rep-sheet')!;
+    expect(plain(sheet.textContent)).toContain('Donderdag 10 december 2026');
+    expect(s.byId('repOut').querySelector('textarea')!.value).toContain(
+      '17:00–18:00 | 0,90'
+    );
+    expect(blobs[0]).toContain('<title>HBM rapport 2026-12-10 dag</title>');
+  });
+
+  it('has no tick for a signal', () => {
+    const { s } = open();
+    expect(s.byId('repTicks').querySelectorAll('input')).toHaveLength(4);
+    expect(readReportSettings({ day: true })).not.toHaveProperty('day');
   });
 });
 

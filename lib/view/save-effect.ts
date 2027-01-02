@@ -74,6 +74,8 @@ export const SAVE_EFFECT: Readonly<Record<string, SaveEffect>> = {
   'POST /messages/test': 'none',
   emsSteering: 'none',
   weekStart: 'none',
+  // 0.7.7: light, dark or as the phone.
+  pageTheme: 'none',
   // 0.7.0: Eenvoudig or Uitgebreid.
   pageLevel: 'none',
   // The sheets the user folded up whole.

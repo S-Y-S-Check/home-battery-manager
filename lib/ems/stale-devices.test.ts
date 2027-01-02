@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { messageHead } from '../app-name';
 import type { DeviceSnapshot } from '../webapi/devices';
 import {
+  AWAY_HINT_MS,
+  awayDevices,
+  lastMeasuredMs,
   newestUpdateMs,
   newPlugMessageText,
   QUIET_MS,
@@ -14,6 +17,7 @@ import {
   staleEpisodes,
   staleMessageText,
   staleScope,
+  swapHints,
   TELL_AGAIN_MS,
   trackUnavailable,
   UNAVAILABLE_MS,
@@ -65,6 +69,77 @@ describe('newestUpdateMs', () => {
       NOW - H
     );
     expect(newestUpdateMs(dev('a', [null, null]))).toBeNull();
+  });
+});
+
+describe('lastMeasuredMs (0.7.8)', () => {
+  const cap = (id: string, value: unknown, at: number) => ({
+    [id]: {
+      id,
+      type: 'string' as const,
+      title: id,
+      units: null,
+      value,
+      getable: true,
+      lastUpdated: iso(at),
+    },
+  });
+
+  it('the readings, not why the plug cannot be reached', () => {
+    const d = dev('a', [NOW - 5 * H, NOW - H]);
+    const all = {
+      ...d.capabilities,
+      ...cap('connection_error', 'TIMEOUT', NOW),
+      ...cap('alarm_connectivity', true, NOW),
+    };
+    expect(lastMeasuredMs({ ...d, capabilities: all })).toBe(NOW - H);
+    expect(newestUpdateMs({ ...d, capabilities: all })).toBe(NOW);
+  });
+
+  it('an emptied value is no reading; without readings by all it has', () => {
+    const empty = {
+      ...dev('a', []),
+      capabilities: cap('measure_power', null, NOW),
+    };
+    expect(lastMeasuredMs(empty)).toBe(NOW);
+    const both = {
+      ...empty,
+      capabilities: {
+        ...empty.capabilities,
+        ...cap('meter_power', 5, NOW - H),
+      },
+    };
+    expect(lastMeasuredMs(both)).toBe(NOW - H);
+    const only = { ...dev('a', []), capabilities: cap('onoff', true, NOW - H) };
+    expect(lastMeasuredMs(only)).toBe(NOW - H);
+  });
+});
+
+describe('awayDevices (0.7.8)', () => {
+  it('watched and out of reach for ten minutes to an hour', () => {
+    const off = (id: string) => dev(id, [NOW - H], { available: false });
+    const list = [off('a'), off('b'), off('c'), off('other'), dev('d', [NOW])];
+    const scope = scopeOf({ a: true, b: false, c: false, d: false });
+    const since = {
+      a: NOW - AWAY_HINT_MS,
+      b: NOW - AWAY_HINT_MS + 1,
+      c: NOW - UNAVAILABLE_MS, // told about by staleDevices
+      other: NOW - AWAY_HINT_MS,
+      d: NOW - AWAY_HINT_MS,
+    };
+    const got = awayDevices(list, scope, since, NOW);
+    expect(got).toEqual([
+      {
+        id: 'a',
+        name: 'Stekker a',
+        since: NOW - AWAY_HINT_MS,
+        why: 'unavailable',
+        important: true,
+      },
+    ]);
+    expect(replaceHints(['n'], { n: NOW - 2 * H }, got)).toEqual([
+      { id: 'n', oldId: 'a', oldName: 'Stekker a' },
+    ]);
   });
 });
 
@@ -357,6 +432,22 @@ describe('replaceHints (C): "Vervangt dit …?"', () => {
       { id: 'k', oldId: 'late', oldName: 'late' },
     ]);
     expect(replaceHints(['k'], seen, [old('later', NOW + 25 * H)])).toEqual([]);
+  });
+
+  // Found in the review of 0.7.8: it offered the grid meter for a washer's plug.
+  it('0.7.8: a short outage of another one does not take the place', () => {
+    const M = 60_000;
+    const seen = { n: NOW };
+    const names = (stale: StaleDevice[], away: StaleDevice[]) =>
+      swapHints(['n'], seen, stale, away).map(h => h.oldId);
+    const washer = old('washer', NOW - 3 * H);
+    expect(names([washer], [])).toEqual(['washer']);
+    expect(names([washer], [old('p1', NOW + 50 * M)])).toEqual(['washer']);
+    expect(names([], [old('p1', NOW + 50 * M)])).toEqual([]);
+    // The plug that is swapped now, while another one is long gone.
+    expect(names([washer], [old('battery', NOW - 6 * M)])).toEqual(['battery']);
+    // The new one was added to Homey first.
+    expect(names([], [old('battery', NOW + 20 * M)])).toEqual(['battery']);
   });
 
   // 0.7.2: it is still there; a new plug has nothing to take over from it.

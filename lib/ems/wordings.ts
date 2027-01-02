@@ -22,6 +22,9 @@ export const WORDINGS = {
       'De accu is begonnen met laden: {w} uit het net{why}.',
       'De accu wordt nu geladen met {w} uit het net{why}.',
       'Om te laden haalt de accu nu {w} uit het net{why}.',
+      'De accu gaat nu laden, met {w} uit het net{why}.',
+      'Op dit moment laadt de accu met {w} uit het net{why}.',
+      'Er gaat nu {w} uit het net naar de accu{why}.',
     ],
     en: [
       'Charging has begun: the battery is taking {w} from the grid{why}.',
@@ -29,6 +32,9 @@ export const WORDINGS = {
       'The battery is now drawing {w} from the grid to charge{why}.',
       'The battery has started charging from the grid at {w}{why}.',
       'Power from the grid is now charging the battery at {w}{why}.',
+      'The battery now starts charging, at {w} from the grid{why}.',
+      'Right now the battery is charging at {w} from the grid{why}.',
+      'The grid is now sending {w} to the battery{why}.',
     ],
     nlFun: [
       'De accu ontvangt nu met open armen {w} uit het net{why}.',
@@ -36,6 +42,9 @@ export const WORDINGS = {
       'De accu vult nu z’n rugzak met {w} uit het net{why}.',
       'Kom maar op met die stroom! De accu haalt nu {w} uit het net{why}.',
       'De accu zuigt nu als een spons {w} uit het net{why}.',
+      'Aan tafel! De accu krijgt nu {w} uit het net opgeschept{why}.',
+      'De accu slaat nu z’n slag en haalt {w} uit het net{why}.',
+      'De accu is aan het hamsteren geslagen: {w} uit het net{why}.',
     ],
     enFun: [
       'With open arms, the battery is now welcoming {w} from the grid{why}.',
@@ -43,6 +52,9 @@ export const WORDINGS = {
       'The battery is now filling its rucksack with {w} from the grid{why}.',
       'Bring it on! The battery is now taking {w} from the grid{why}.',
       'Like a sponge, the battery is now soaking up {w} from the grid{why}.',
+      'Dinner is served! The battery is now tucking into {w} from the grid{why}.',
+      'The battery is seizing its chance and taking {w} from the grid{why}.',
+      'The battery is on a shopping spree: {w} from the grid{why}.',
     ],
   },
   'live.self': {
@@ -100,6 +112,9 @@ export const WORDINGS = {
       'Op dit moment bewaart de accu zijn lading{why}.',
       'De accu is zijn lading gaan bewaren{why}.',
       'Vanaf nu bewaart de accu zijn lading{why}.',
+      'De accu spaart nu zijn lading{why}.',
+      'De accu levert nu niets en bewaart zijn lading{why}.',
+      'De lading blijft nu in de accu{why}.',
     ],
     en: [
       'The charge in the battery now stays put{why}.',
@@ -107,6 +122,9 @@ export const WORDINGS = {
       'The battery is now saving its charge{why}.',
       'As of now the battery holds its charge{why}.',
       'The battery is now set to hold its charge{why}.',
+      'The battery is now keeping its charge{why}.',
+      'The battery now supplies nothing and holds its charge{why}.',
+      'The charge stays in the battery for now{why}.',
     ],
     nlFun: [
       'Wie wat bewaart, die heeft wat: de accu zet z’n lading opzij voor later{why}.',
@@ -114,6 +132,9 @@ export const WORDINGS = {
       'Afblijven! De accu bewaart z’n lading voor later{why}.',
       'De accu let op de kleintjes en bewaart z’n lading voor later{why}.',
       'De accu bewaart z’n lading als een eekhoorn z’n nootjes: voor later{why}.',
+      'De accu stopt z’n lading in een oude sok en bewaart hem voor later{why}.',
+      'Zuinigheid met vlijt: de accu bewaart z’n lading voor later{why}.',
+      'De accu zet een hek om z’n lading en bewaart hem voor later{why}.',
     ],
     enFun: [
       'A penny saved is a penny earned: the battery puts its charge aside for later{why}.',
@@ -121,6 +142,9 @@ export const WORDINGS = {
       'Hands off! The battery is holding its charge for later{why}.',
       'The battery is keeping its powder dry and its charge for later{why}.',
       'The battery is squirrelling its charge away for later{why}.',
+      'The battery slips its charge into an old sock and saves it for later{why}.',
+      'Patience is a virtue: the battery is saving its charge for later{why}.',
+      'The battery puts a fence around its charge and saves it for later{why}.',
     ],
   },
   'live.hold_after_sale': {
@@ -196,6 +220,9 @@ export const WORDINGS = {
       'Stroom voor het huis komt zolang uit het net.',
       'Het huis draait zolang op stroom uit het net.',
       'Het huis gebruikt zolang stroom uit het net.',
+      'Het net levert zolang de stroom voor het huis.',
+      'Wat het huis nodig heeft, komt zolang uit het net.',
+      'In de tussentijd gebruikt het huis stroom uit het net.',
     ],
     en: [
       'For now the house gets its power from the grid.',
@@ -203,6 +230,9 @@ export const WORDINGS = {
       'During this time the house uses power from the grid.',
       'In the meantime power for the house comes from the grid.',
       'The house draws its power from the grid for the moment.',
+      'The grid supplies the house in the meantime.',
+      'Whatever the house needs comes from the grid for now.',
+      'For the time being the house uses power from the grid.',
     ],
     nlFun: [
       'Voor stroom klopt het huis zolang aan bij het net.',
@@ -210,6 +240,9 @@ export const WORDINGS = {
       'Stroom haalt ’t huis zolang om de hoek bij het net.',
       'Het net mag het huis zolang van stroom voorzien.',
       'Het huis doet het zolang met stroom uit het net.',
+      'Het huis is voor stroom zolang te gast bij het net.',
+      'Het net houdt het huis zolang met stroom op de been.',
+      'Voor stroom heeft het huis zolang een lijntje met het net.',
     ],
     enFun: [
       'Meanwhile the house knocks on the grid’s door for power.',
@@ -217,6 +250,9 @@ export const WORDINGS = {
       'Meanwhile the house pops round to the grid for power.',
       'The grid is on duty and powers the house for now.',
       'The house makes do with power from the grid for now.',
+      'For power, the house is a guest of the grid in the meantime.',
+      'The grid keeps the house on its feet with power for now.',
+      'Meanwhile the house has the grid on speed dial for power.',
     ],
   },
   'live.house_was_self': {
@@ -244,6 +280,9 @@ export const WORDINGS = {
       'Zojuist laadde hij nog met {old} uit het net.',
       'Eerst laadde hij met {old} uit het net.',
       'Tot zojuist laadde de accu met {old} uit het net.',
+      'Hiervoor laadde de accu met {old} uit het net.',
+      'Tot dit moment haalde de accu {old} uit het net.',
+      'Vlak hiervoor was de accu nog aan het laden met {old} uit het net.',
     ],
     en: [
       'Until now the battery charged at {old} from the grid.',
@@ -251,6 +290,9 @@ export const WORDINGS = {
       'Earlier the battery was taking {old} from the grid.',
       'Before that the battery drew {old} from the grid.',
       'Until just now the battery took {old} from the grid.',
+      'Just before this the battery charged at {old} from the grid.',
+      'Up to this moment the battery was taking {old} from the grid.',
+      'The battery was charging from the grid at {old} until this point.',
     ],
     nlFun: [
       'Zo, genoeg geladen ({old} uit het net).',
@@ -258,6 +300,9 @@ export const WORDINGS = {
       'Met dank aan het net: klaar met laden ({old}).',
       'Punt achter het laden ({old} uit het net).',
       'Het laden zit erop ({old} uit het net).',
+      'Tot zover het laden ({old} uit het net).',
+      'Het laden zwaait af ({old} uit het net).',
+      'Het doek valt voor het laden ({old} uit het net).',
     ],
     enFun: [
       'That will do for charging ({old} from the grid).',
@@ -265,6 +310,9 @@ export const WORDINGS = {
       'With thanks to the grid: done charging ({old}).',
       'Charging has had its turn ({old} from the grid).',
       'Curtain down on charging ({old} from the grid).',
+      'So much for charging ({old} from the grid).',
+      'Charging takes a bow ({old} from the grid).',
+      'That is a wrap for charging ({old} from the grid).',
     ],
   },
   'live.pause_charge': {
@@ -318,6 +366,9 @@ export const WORDINGS = {
       'Hij bewaart zijn lading niet langer.',
       'Tot zojuist bewaarde de accu zijn lading.',
       'Eerst was hij zijn lading nog aan het bewaren.',
+      'Hiervoor bewaarde de accu zijn lading.',
+      'Tot dit moment bewaarde hij zijn lading en leverde hij niets.',
+      'Vlak hiervoor was de accu zijn lading nog aan het bewaren.',
     ],
     en: [
       'Until now the battery was holding its charge.',
@@ -325,6 +376,9 @@ export const WORDINGS = {
       'Up to now the battery was saving its charge.',
       'Earlier the battery was holding its charge.',
       'The battery held its charge until now.',
+      'Just before this the battery was holding its charge.',
+      'Until this moment the battery held its charge and supplied nothing.',
+      'Up to this point the battery was keeping its charge.',
     ],
     nlFun: [
       'Eerst gold voor z’n lading nog: kijken mag, aankomen niet.',
@@ -332,6 +386,9 @@ export const WORDINGS = {
       'Tot dit moment was z’n lading verboden terrein.',
       'Zojuist lag hij nog lekker op z’n lading te luieren.',
       'Daarvoor bleef z’n lading mooi zitten waar hij zat.',
+      'Tot nu toe zat z’n lading achter slot en grendel.',
+      'Eerder had hij z’n lading nog stevig in de houdgreep.',
+      'Tot zojuist lag z’n lading nog in de watten.',
     ],
     enFun: [
       'Before that it was keeping its charge under lock and key.',
@@ -339,6 +396,9 @@ export const WORDINGS = {
       'Its charge was strictly off limits until now.',
       'A moment ago it was still lounging about on its charge.',
       'Earlier its charge stayed exactly where it was.',
+      'Until now it was watching over its charge like a hawk.',
+      'Earlier its charge was still wrapped in cotton wool.',
+      'Before that it had a firm grip on its charge.',
     ],
   },
   'live.was_supply': {
@@ -423,40 +483,6 @@ export const WORDINGS = {
       'More haste, less speed: charging from the grid drops from {old} to {w}{why}.',
     ],
   },
-  'why.Q': {
-    nl: [
-      'volgens het plan voor dit kwartier',
-      'want zo staat het voor dit kwartier in het plan',
-      'omdat dit kwartier zo gepland is',
-      'omdat het plan dat voor dit kwartier vraagt',
-      'want dat is het plan voor dit kwartier',
-      'zoals het plan voor dit kwartier aangeeft',
-    ],
-    en: [
-      'in line with the plan for this quarter of an hour',
-      'as the plan says for this quarter of an hour',
-      'following the plan for this quarter of an hour',
-      'since this quarter of an hour is planned that way',
-      'which is the plan for this quarter of an hour',
-      'just as the plan has it for this quarter of an hour',
-    ],
-    nlFun: [
-      'want zo staat het zwart op wit in het plan',
-      'want het plan heeft gesproken',
-      'tot grote tevredenheid van het plan',
-      'en zo loopt het plan op rolletjes',
-      'keurig in de pas met het plan',
-      'en het plan knikt goedkeurend',
-    ],
-    enFun: [
-      'on the plan’s orders',
-      'as the plan foretold',
-      'with the plan’s blessing',
-      'all part of the plan',
-      'neatly in step with the plan',
-      'with a nod of approval from the plan',
-    ],
-  },
   'why.V': {
     nl: [
       'want het plan is aangepast',
@@ -499,28 +525,6 @@ export const WORDINGS = {
       'the plan is itching for more power, and from the next quarter of an hour it gets its way',
       'the plan is raising the bar: more power from the next quarter of an hour',
       'the plan is upping the ante and asks for more power; that starts in the next quarter of an hour',
-    ],
-  },
-  'why.U': {
-    nl: [
-      'het plan bepaalt het laadvermogen',
-      'het laadvermogen past zich aan het plan aan',
-      'het laadvermogen beweegt mee met het plan',
-    ],
-    en: [
-      'the plan sets the charging power',
-      'the charging power adapts to the plan',
-      'the charging power moves with the plan',
-    ],
-    nlFun: [
-      'u vraagt, wij draaien, zegt de accu tegen het plan',
-      'zo het plan, zo het laadvermogen',
-      'de accu wikt, maar het plan beschikt over het laadvermogen',
-    ],
-    enFun: [
-      'at your service, says the battery to the plan',
-      'like plan, like charging power',
-      'the plan says jump and the battery asks how high',
     ],
   },
   'why.S': {

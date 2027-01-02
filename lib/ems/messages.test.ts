@@ -55,7 +55,7 @@ describe('the end of net metering (0.4.22)', () => {
   it('says what to do, with the example and the fixed price', () => {
     const t = exportReminderText('2027-01-01', '[[importPrice]] + 0', 0.05);
     expect(t).toBe(
-      'De saldering is gestopt op 01-01-2027. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,05 per kWh (kaart Tarief). Homey Energie rekent teruglevering nog met de inkoopprijs ([[importPrice]] + 0); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).'
+      'Sinds 01-01-2027 krijg je voor teruglevering wat je leverancier betaalt. Kies je leverancier in de Rekenhulp bij Instellen, Stroomcontract, dan rekent de app teruglevering meteen goed. Tot dan rekent de app met een vaste € 0,05 per kWh (kaart Tarief). Homey Energie rekent teruglevering nog met de inkoopprijs ([[importPrice]] + 0); zet in de Homey-app bij Energie → stroomprijs de teruglevering op de marktprijs met de vergoeding van je leverancier (voorbeeld Zonneplan 2027 overdag: {{ ([[price]] + 0.0165) * 1.1 }}).'
     );
     expect(exportReminderText('2027-01-01', '[[spot]] * 2', 0.07)).toMatch(
       /met een formule die de app niet kan gebruiken \(\[\[spot\]\] \* 2\)/
@@ -71,7 +71,7 @@ describe('the end of net metering (0.4.22)', () => {
         '{{ ([[price]] + 0.0165) * 1.1 }}'
       )
     ).toBe(
-      'De saldering is gestopt op 01-01-2027. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]] + 0. Dan kloppen ook de bedragen in Homey.'
+      'Sinds 01-01-2027 krijg je voor teruglevering wat je leverancier betaalt. De app rekent teruglevering al goed, met de regels van Zonneplan. Wil je dat Homey Energie ook klopt? Zet in de Homey-app bij Energie → stroomprijs de teruglevering op {{ ([[price]] + 0.0165) * 1.1 }}; nu staat er nog [[importPrice]] + 0. Dan kloppen ook de bedragen in Homey.'
     );
   });
 
@@ -382,9 +382,10 @@ describe('texts', () => {
 
   it('reports yesterday: what a kWh cost and the stored power', () => {
     expect(dayReportText(day('2026-12-10'))).toBe(
-      'Gisteren (donderdag 10-12) kostte je stroom € 0,380 per kWh (gemeten), over 10,0 kWh verbruik. ' +
+      'Gisteren (donderdag 10-12) kostte je stroom gemiddeld € 0,380 per kWh, over 10,0 kWh verbruik (gemeten, met de accu meegerekend). ' +
         'Zonder accu was dat € 0,340 geweest, met alleen zelfconsumptie € 0,370. ' +
-        'De app had € 0,360 berekend; de gemiddelde stroomprijs bleek € 0,350 te zijn. ' +
+        'Het plan van de app kwam uit op € 0,360 (berekend). ' +
+        'De stroomprijs zelf was over de hele dag gemiddeld € 0,350, los van wanneer je iets gebruikte. ' +
         'De accu leverde 2,4 kWh voor € 0,290 per kWh, inclusief laden, verlies en stand-by. ' +
         'Uit het net had die stroom toen € 0,410 per kWh gekost.'
     );
@@ -399,11 +400,29 @@ describe('texts', () => {
     ).toBe(
       'Gisteren (donderdag 10-12) kostte een kWh met de app € 0,360, over 10,0 kWh verbruik (berekend, niet gemeten). ' +
         'Zonder accu was dat € 0,340 geweest, met alleen zelfconsumptie € 0,370. ' +
-        'De gemiddelde stroomprijs bleek € 0,350 te zijn.'
+        'De stroomprijs zelf was over de hele dag gemiddeld € 0,350, los van wanneer je iets gebruikte.'
     );
     // Without the house's use (before 0.4.4): the net cost only.
     expect(dayReportText(day('2026-12-10', { houseKwh: 0 }))).toBe(
       'Gisteren (donderdag 10-12) kostte je stroom netto € 3,80.'
+    );
+  });
+
+  it('the price itself: of the measured hours, and every day the same', () => {
+    expect(dayReportText(day('2026-12-10', { quarters: 28 }))).toContain(
+      'De stroomprijs zelf was over de uren met gegevens gemiddeld € 0,350'
+    );
+    // Measured whole, without a plan for all of it: still the whole day.
+    expect(dayReportText(day('2026-12-10', { planned: 60 }))).toContain(
+      'over de hele dag'
+    );
+    const week = [7, 8, 9, 10, 11, 12].map(d =>
+      day(`2026-12-${String(d).padStart(2, '0')}`, { meanPrice: 0.2 })
+    );
+    // One dear day with a lot of use: the price itself does not know that.
+    week.push(day('2026-12-13', { meanPrice: 0.5, houseKwh: 60 }));
+    expect(weekReportText(week)).toContain(
+      'De stroomprijs zelf was gemiddeld € 0,243.'
     );
   });
 
@@ -415,7 +434,7 @@ describe('texts', () => {
       'Week 07-12 t/m 13-12 (7 dagen): met de app was je € 1,40 duurder uit dan zonder accu, maar € 0,70 goedkoper dan met alleen zelfconsumptie. ' +
         'Een kWh kostte € 0,380 (gemeten; de app had € 0,360 berekend). ' +
         'Zonder accu was dat € 0,340 geweest, met alleen zelfconsumptie € 0,370. ' +
-        'De gemiddelde stroomprijs bleek € 0,350 te zijn, over 70,0 kWh verbruik.'
+        'De stroomprijs zelf was gemiddeld € 0,350. Je gebruikte 70,0 kWh.'
     );
     // One day not measured: the week is not measured either.
     const mixed = [...week];
@@ -427,7 +446,7 @@ describe('texts', () => {
     const short = [...week];
     short[6] = day('2026-12-13', { quarters: 83, planned: 83 });
     expect(weekReportText(short)).toMatch(
-      /Week 07-12 t\/m 12-12 \(6 dagen\).*over 60,0 kWh verbruik\.$/
+      /Week 07-12 t\/m 12-12 \(6 dagen\).*Je gebruikte 60,0 kWh\.$/
     );
     expect(weekReportText(short.slice(6))).toBeNull();
     // Equal: "net zo duur".

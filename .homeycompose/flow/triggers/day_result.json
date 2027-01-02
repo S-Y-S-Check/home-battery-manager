@@ -1,0 +1,96 @@
+{
+  "title": {
+    "en": "The figures of yesterday are ready",
+    "nl": "De cijfers van gisteren zijn klaar"
+  },
+  "hint": {
+    "en": "Once a day, from the hour of the day report (Set up, Messages). Also when you switched that report off, but not when the app is Off or when the day was not measured whole. What was more or less in the battery at the end is counted in the cost. So it can differ from the report, and still change by a few cents later.",
+    "nl": "Eén keer per dag, vanaf het uur van het dagrapport (Instellen, Meldingen). Ook als je dat rapport zelf hebt uitgezet, maar niet als de app op Uit staat of als de dag niet volledig gemeten is. In de kosten is verrekend wat er aan het eind meer of minder in de accu zat. Ze kunnen dus anders zijn dan in het rapport, en later nog een paar cent veranderen."
+  },
+  "tokens": [
+    {
+      "name": "date",
+      "type": "string",
+      "title": {
+        "en": "Date",
+        "nl": "Datum"
+      },
+      "example": "2027-01-01"
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "title": {
+        "en": "Electricity cost, battery counted in (€)",
+        "nl": "Stroomkosten, accu meegerekend (€)"
+      },
+      "example": 2.41
+    },
+    {
+      "name": "saved",
+      "type": "number",
+      "title": {
+        "en": "Saved by the battery (€)",
+        "nl": "Voordeel van de accu (€)"
+      },
+      "example": 0.16
+    },
+    {
+      "name": "cost_kwh",
+      "type": "number",
+      "title": {
+        "en": "Cost per kWh (€)",
+        "nl": "Kosten per kWh (€)"
+      },
+      "example": 0.227
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "title": {
+        "en": "Mean electricity price (€ per kWh)",
+        "nl": "Gemiddelde stroomprijs (€ per kWh)"
+      },
+      "example": 0.214
+    },
+    {
+      "name": "house_kwh",
+      "type": "number",
+      "title": {
+        "en": "Used by the house (kWh)",
+        "nl": "Verbruik huis (kWh)"
+      },
+      "example": 10.6
+    },
+    {
+      "name": "battery_kwh",
+      "type": "number",
+      "title": {
+        "en": "From the battery (kWh)",
+        "nl": "Uit de accu (kWh)"
+      },
+      "example": 1.6
+    },
+    {
+      "name": "measured",
+      "type": "boolean",
+      "title": {
+        "en": "Measured",
+        "nl": "Gemeten"
+      },
+      "example": true
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Day report",
+        "nl": "Dagrapport"
+      },
+      "example": {
+        "en": "Yesterday (Friday 01-01) your power cost …",
+        "nl": "Gisteren (vrijdag 01-01) kostte je stroom …"
+      }
+    }
+  ]
+}

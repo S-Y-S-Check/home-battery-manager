@@ -1,9 +1,9 @@
-Home Battery Manager (nl.syscheck.ems): licence
+HBM for Sunpura, before 0.7.8 Home Battery Manager (nl.syscheck.ems): licence
 ================================================
 
 This software has two parts, each under its own licence.
 
-1. Everything written for Home Battery Manager by SYSCheck
+1. Everything written for HBM for Sunpura by SYSCheck
    Licence: PolyForm Noncommercial License 1.0.0 (block 1 below).
    This covers the planning, the steering, the settings page, the widgets,
    the Smart Socket and P1 meter drivers, the tests and documentation written

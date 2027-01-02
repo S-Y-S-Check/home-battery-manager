@@ -499,6 +499,13 @@ const TAPS: Array<{
     after: 'fun',
   },
   {
+    name: 'the short tone',
+    key: 'emsTone',
+    before: 'fun',
+    parts: [{ ...at(), value: 'short' }],
+    after: 'short',
+  },
+  {
     name: 'who steered, from when',
     key: 'emsSteering',
     before: [{ from: '2026-12-01 00:00', label: 'Sunpura AI' }],
@@ -516,6 +523,13 @@ const TAPS: Array<{
     before: 'mon',
     parts: [{ ...at(), value: 'sun' }],
     after: 'sun',
+  },
+  {
+    name: 'light or dark',
+    key: 'pageTheme',
+    before: 'auto',
+    parts: [{ ...at(), value: 'dark' }],
+    after: 'dark',
   },
   {
     name: 'a question put away',
@@ -662,6 +676,7 @@ describe('what the app would not read is refused, and nothing is stored', () => 
     ['emsTone', { ...at(), value: 'loud' }],
     ['emsSteering', { ...at(), value: { from: '20-12-2026', label: 'x' } }],
     ['weekStart', { ...at(), value: 'tue' }],
+    ['pageTheme', { ...at(), value: 'blue' }],
     ['reportSettings', { ...at('week'), value: 'on' }],
     ['reserve', { ...at(), value: 101 }],
     ['reserve', { ...at(), value: 12.5 }],

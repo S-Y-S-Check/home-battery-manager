@@ -21,7 +21,8 @@ import type { BatteryChoice } from '../pv/driver-pairing';
 export const PLUG_ID_PREFIX = 'plug:';
 
 /**
- * 0.5.1: the name of a new device, and of the driver, in both languages:
+ * 0.5.1: the name of a new device, in both languages (since 0.7.8 the list of
+ * Homey, where a device is added, has the brand in front of it):
  * the product's own name, as the owner asked. Devices added before keep
  * their own name.
  */

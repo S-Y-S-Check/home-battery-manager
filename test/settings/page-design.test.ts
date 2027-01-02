@@ -227,10 +227,49 @@ describe('lamps and plugs bij Inzicht, Apparaten', () => {
     expect(s.byId('applDevices').textContent).toContain(
       nl('settings.design.rooms_note')
     );
-    // Asked once, also when the tab opens again.
-    s.page.showTab(s.homey, 'overview');
-    s.page.showTab(s.homey, 'appliances');
-    expect(s.asked.filter(x => x === 'GET /recorder/devices')).toHaveLength(1);
+    // 0.7.8: asked again when the tab opens again: a plug that was put in
+    // another room stands there then, and the same rooms draw nothing anew.
+    const again = (): void => {
+      s.page.showTab(s.homey, 'overview');
+      s.page.showTab(s.homey, 'appliances');
+    };
+    const before = summaries(s, 'applDevices');
+    again();
+    const asked = s.asked.filter(x => x === 'GET /recorder/devices');
+    expect(asked).toHaveLength(2);
+    expect(summaries(s, 'applDevices')).toEqual(before);
+    s.api['GET /recorder/devices'] = () =>
+      Object.entries({ ...ZONES, dw: 'Home > Ongebruikt' }).map(
+        ([id, zone]) => ({ id, zone })
+      );
+    again();
+    expect(
+      summaries(s, 'applDevices').some(x => x.startsWith('Ongebruikt · 1'))
+    ).toBe(true);
+  });
+
+  it('0.7.8: the room of a plug that stopped measuring stands open', () => {
+    const s = open({
+      stale: [
+        { id: 'dw', name: 'x', since: 0, why: 'quiet', important: false },
+      ],
+    });
+    s.page.showTab(s.homey, 'plugs');
+    const open1 = (): number =>
+      s
+        .byId('applDevices')
+        .querySelectorAll('details')
+        .filter(d => d.open).length;
+    expect(open1()).toBe(1);
+    // Leaving the sheet folds what the user opened (foldSection), and opens
+    // again what says that it stands open by itself.
+    expect(
+      s
+        .byId('applDevices')
+        .querySelectorAll('details')
+        .map(d => d.attrs['data-open-default'] ?? '')
+        .filter(Boolean)
+    ).toEqual(['1']);
   });
 
   it('a plug that is not in Homey any more: where it is told what to do with it, that stands open', () => {
@@ -314,8 +353,8 @@ describe('lamps and plugs bij Inzicht, Apparaten', () => {
     const asked = s.asked.length;
     s.byId('applRefresh').fire('click');
     expect(s.byId('applDevices').querySelectorAll('details')).toHaveLength(4);
-    // Not asked again.
-    expect(s.asked.slice(asked)).not.toContain('GET /recorder/devices');
+    // 0.7.8: and asked again, for a device that was moved meanwhile.
+    expect(s.asked.slice(asked)).toContain('GET /recorder/devices');
     // Focus elsewhere on the page does not hold them back.
     const u = open({}, null);
     (u.page.document as { activeElement: FakeEl | null }).activeElement =

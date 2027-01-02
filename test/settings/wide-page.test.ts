@@ -19,14 +19,21 @@ interface Host {
   opened: number;
   ended: number;
   state: (s: string, why?: string) => void;
+  about: () => { saves?: boolean; exp?: unknown };
 }
 /** The page in the frame at my.homey.app, with a link we hold ourselves. */
 function inHomey(): SettingsPage & { host: Host; note: () => FakeEl } {
   const s = openSettings();
-  const host: Host = { opened: 0, ended: 0, state: () => undefined };
+  const host: Host = {
+    opened: 0,
+    ended: 0,
+    state: () => undefined,
+    about: () => ({}),
+  };
   s.page.HbmWide.canOpen = () => true;
-  s.page.HbmWide.host = (o: { state: Host['state'] }) => {
+  s.page.HbmWide.host = (o: { state: Host['state']; about: Host['about'] }) => {
     host.state = o.state;
+    host.about = o.about;
     return {
       open: () => {
         host.opened++;
@@ -454,6 +461,149 @@ describe('the page in a tab of its own', () => {
     s.page.open = () => null;
     b.fire('click');
     expect(box.textContent).toContain(nl('settings.report.print_no'));
+  });
+});
+
+// 0.7.7 (M186): an export was a right click away.
+describe('an export saved at one click', () => {
+  const ASKED = { table: 'quarter', from: '2026-12-28', to: '2027-01-02' };
+  /** The test page has the list without its lines. */
+  const tables = (s: SettingsPage): void => {
+    for (const k of ['day', 'quarter']) {
+      const o = s.page.el('option', k) as FakeEl;
+      o.value = k;
+      s.byId('exportTable').appendChild(o);
+    }
+  };
+  const fill = (s: SettingsPage, x = ASKED): void => {
+    tables(s);
+    s.byId('exportTable').value = x.table;
+    s.byId('exportFrom').value = x.from;
+    s.byId('exportTo').value = x.to;
+  };
+  /** The app answers in two parts; what the page saved lands in `files`. */
+  const answers = (s: SettingsPage): { asked: string[]; files: string[] } => {
+    const asked: string[] = [];
+    const files: string[] = [];
+    for (const k of [0, 1])
+      s.api[`GET /export/quarter/2026-12-28/2027-01-02/${k}`] = () => {
+        asked.push(String(k));
+        return {
+          csv: `part${k}\n`,
+          rows: 1,
+          parts: 2,
+          truncated: false,
+          fileName: 'quarter.csv',
+        };
+      };
+    s.page.URL = { createObjectURL: () => 'blob:1' };
+    s.page.Blob = class {
+      constructor(readonly parts: string[]) {}
+    };
+    const body = (s.page.document as { body: FakeEl }).body;
+    const add = body.appendChild.bind(body);
+    body.appendChild = ((x: FakeEl) => {
+      const a = x as unknown as { download?: string; click: () => void };
+      if (a.download) a.click = () => void files.push(a.download!);
+      return add(x);
+    }) as typeof body.appendChild;
+    return { asked, files };
+  };
+
+  it('in the wide window: made and saved on the spot', () => {
+    const s = inTab();
+    const { asked, files } = answers(s);
+    fill(s);
+    expect(s.byId('exportSave').hidden).toBe(false);
+    s.byId('exportSave').fire('click');
+    expect(asked).toEqual(['0', '1']);
+    expect(files).toEqual(['quarter.csv']);
+    const box = s.byId('exportResult');
+    expect(box.textContent).toContain(nl('settings.db.export_saved'));
+    expect(box.querySelector('textarea')!.value).toBe('part0\npart1\n');
+    // The old button shows it, and saves nothing by itself.
+    s.byId('exportBtn').fire('click');
+    expect(files).toHaveLength(1);
+    expect(box.textContent).not.toContain(nl('settings.db.export_saved'));
+  });
+
+  it('in Homey: the wide window gets the table and the days, once', () => {
+    const s = inHomey();
+    const { asked } = answers(s);
+    fill(s);
+    expect(s.byId('exportSave').hidden).toBe(false);
+    s.byId('exportSave').fire('click');
+    expect(s.host.opened).toBe(1);
+    expect(s.host.about().exp).toEqual(ASKED);
+    expect(asked).toEqual([]); // that window asks, not this one
+    expect(s.byId('exportResult').textContent).toBe(
+      nl('settings.db.export_there')
+    );
+    // The browser stopped that tab: said here too, not only at the top.
+    s.timeouts();
+    expect(s.byId('exportResult').textContent).toBe(w('no_tab'));
+    s.host.state('connected');
+    expect(s.host.about().exp).toBeNull(); // not again after F5 there
+    // Opened by its own button: no file.
+    s.host.state('closed', 'ended');
+    s.byId('wideOpen').fire('click');
+    expect(s.host.about().exp).toBeNull();
+  });
+
+  it('pressed twice while it is being made: one file', () => {
+    const s = inTab();
+    const { files } = answers(s);
+    fill(s);
+    const wait: Array<() => void> = [];
+    const api = (s.homey as { api: (...x: unknown[]) => void }).api;
+    (s.homey as { api: unknown }).api = (...x: unknown[]) =>
+      void wait.push(() => api.apply(s.homey, x));
+    const press = s.byId('exportSave') as FakeEl & { disabled?: boolean };
+    press.fire('click');
+    expect(press.disabled).toBe(true); // a browser gives no click then
+    while (wait.length) wait.shift()!();
+    expect(files).toHaveLength(1);
+    expect(press.disabled).toBe(false);
+  });
+
+  it('something not saved yet: says so, and opens nothing', () => {
+    const s = inHomey();
+    fill(s);
+    s.page.dirtyTab = 'settings';
+    s.byId('exportSave').fire('click');
+    expect(s.host.opened).toBe(0);
+    expect(s.byId('exportResult').textContent).toBe(w('unsaved'));
+  });
+
+  it('that window makes it by itself; never for what is not a table or a day', () => {
+    const begin = (exp: unknown): { asked: string[]; files: string[] } => {
+      const s = openSettings({ tab: 1440 });
+      const got = answers(s);
+      tables(s);
+      (s.homey as { wideExport?: unknown }).wideExport = exp;
+      Object.assign(s.byId('exportResult'), { scrollIntoView: () => 0 });
+      s.page.wideState = 'connected';
+      s.page.wideBegin(s.homey);
+      return got;
+    };
+    expect(begin(ASKED)).toEqual({ asked: ['0', '1'], files: ['quarter.csv'] });
+    for (const exp of [
+      null,
+      undefined,
+      {},
+      { ...ASKED, table: 'password' },
+      { ...ASKED, from: '../../x' },
+      { ...ASKED, to: '2027-01-02/0?x=1' },
+    ])
+      expect(begin(exp)).toEqual({ asked: [], files: [] });
+  });
+
+  it('not on a phone, and not where no wide window opens', () => {
+    expect(openSettings().byId('exportSave').hidden).toBe(true);
+    const s = openSettings();
+    s.page.location = { href: '/settings/index.html?webview=1' };
+    s.page.exportDoor();
+    expect(s.byId('exportSave').hidden).toBe(true);
   });
 });
 

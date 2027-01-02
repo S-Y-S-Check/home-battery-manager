@@ -67,6 +67,30 @@ export function newestUpdateMs(device: DeviceSnapshot): number | null {
   return best;
 }
 
+const isReading = (id: string): boolean => /^(measure|meter)_/.test(id);
+
+/**
+ * 0.7.8: when a device last measured something (epoch ms), or null when nothing
+ * says so: the newest of its readings. Not its other values: the app of a plug
+ * that is pulled out may go on writing there why it cannot reach it, now one
+ * reason and then another (HomeWizard: `connection_error`), so that the plug
+ * seemed to measure for ever. A device without any reading counts by all it has.
+ */
+export function lastMeasuredMs(device: DeviceSnapshot): number | null {
+  const readings = Object.entries(device.capabilities).filter(([id]) =>
+    isReading(id)
+  );
+  if (readings.length === 0) return newestUpdateMs(device);
+  // One that was emptied is no reading. All of them: then since that moment.
+  const kept = readings.filter(
+    ([, c]) => c.value !== null && c.value !== undefined
+  );
+  return newestUpdateMs({
+    ...device,
+    capabilities: Object.fromEntries(kept.length > 0 ? kept : readings),
+  });
+}
+
 /**
  * A device that is switched off, or measures about 0 W: its values need not
  * change for days (a heater out of season, a dryer off at the wall), so
@@ -307,19 +331,48 @@ export function newPlugMessageText(
     names.length === 1
       ? pick(
           lang,
-          `Nieuwe stekker in Homey: ${list}. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat dit apparaat gebruikt en wanneer het draait.`,
-          `New plug in Homey: ${list}. Choose Record under Insight, Devices, and the app learns what this device uses and when it runs.`,
-          `Welkom, ${list}! Er is een nieuwe stekker in Homey. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app hem kennen: wat hij gebruikt en wanneer hij draait. 🔌`,
-          `Welcome, ${list}! There is a new plug in Homey. Choose Record under Insight, Devices and the app will get to know it: what it uses and when it runs. 🔌`
+          `Nieuwe stekker in Homey: ${list}. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat dit apparaat gebruikt en wanneer het draait. Zit hij op de plek van een andere stekker? Kies daar dan “Vervangt hij een andere?”, niet Opnemen.`,
+          `New plug in Homey: ${list}. Choose Record under Insight, Devices, and the app learns what this device uses and when it runs. Is it in the place of another plug? Then choose “Does it replace another one?” there, not Record.`,
+          `Welkom, ${list}! Er is een nieuwe stekker in Homey. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app hem kennen: wat hij gebruikt en wanneer hij draait. Neemt hij de plek van een andere stekker over? Kies daar dan “Vervangt hij een andere?”, niet Opnemen. 🔌`,
+          `Welcome, ${list}! There is a new plug in Homey. Choose Record under Insight, Devices and the app will get to know it: what it uses and when it runs. Is it taking over from another plug? Then choose “Does it replace another one?” there, not Record. 🔌`
         )
       : pick(
           lang,
-          `Nieuwe stekkers in Homey: ${list}. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien.`,
-          `New plugs in Homey: ${list}. Choose Record under Insight, Devices, and the app learns what they use and when they run.`,
-          `Nieuwe gezichten in Homey: de stekkers ${list}! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. 🔌`,
-          `New faces in Homey: the plugs ${list}! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. 🔌`
+          `Nieuwe stekkers in Homey: ${list}. Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app wat ze gebruiken en wanneer ze draaien. Zit er een op de plek van een andere stekker? Kies daar dan “Vervangt hij een andere?”, niet Opnemen.`,
+          `New plugs in Homey: ${list}. Choose Record under Insight, Devices, and the app learns what they use and when they run. Is one of them in the place of another plug? Then choose “Does it replace another one?” there, not Record.`,
+          `Nieuwe gezichten in Homey: de stekkers ${list}! Kies bij Inzicht, Apparaten voor Opnemen, dan leert de app ze kennen: wat ze gebruiken en wanneer ze draaien. Neemt er een de plek van een andere stekker over? Kies daar dan “Vervangt hij een andere?”, niet Opnemen. 🔌`,
+          `New faces in Homey: the plugs ${list}! Choose Record under Insight, Devices and the app will get to know them: what they use and when they run. Is one of them taking over from another plug? Then choose “Does it replace another one?” there, not Record. 🔌`
         )
   }`;
+}
+
+/** Out of reach this long (ms): a new plug may have taken its place. */
+export const AWAY_HINT_MS = 10 * 60_000;
+/** … when that began at most this long after the new plug was first seen. */
+export const SWAP_MS = 30 * 60_000;
+
+/**
+ * 0.7.8: the watched devices that are out of reach, but not for long enough to
+ * be told about: who swaps a plug opens the app within that hour. Only for the
+ * question whether a new plug replaces one of them.
+ */
+export function awayDevices(
+  devices: readonly DeviceSnapshot[],
+  scope: ReadonlyMap<string, boolean>,
+  unavailableSince: Readonly<Record<string, number>>,
+  nowMs: number
+): StaleDevice[] {
+  return devices.flatMap(d => {
+    const important = scope.get(d.id);
+    const since = unavailableSince[d.id];
+    if (important === undefined || ownSource(d)) return [];
+    if (d.available || since === undefined) return [];
+    if (nowMs - since < AWAY_HINT_MS || nowMs - since >= UNAVAILABLE_MS) {
+      return [];
+    }
+    const { id, name } = d;
+    return [{ id, name, since, why: 'unavailable' as const, important }];
+  });
 }
 
 export interface ReplaceHint {
@@ -355,4 +408,23 @@ export function replaceHints(
     if (best !== null) out.push({ id, oldId: best.id, oldName: best.name });
   }
   return out;
+}
+
+/**
+ * 0.7.8: the same with the devices that are out of reach for less than an hour
+ * (`awayDevices`). Those count only when they went before the new plug came, or
+ * shortly after: a grid meter that drops out for a while is not replaced by the
+ * plug that was bought for the washing machine.
+ */
+export function swapHints(
+  plugIds: readonly string[],
+  seen: Readonly<Record<string, number>>,
+  stale: readonly StaleDevice[],
+  away: readonly StaleDevice[]
+): ReplaceHint[] {
+  return plugIds.flatMap(id => {
+    const until = (seen[id] ?? 0) + SWAP_MS;
+    const out = away.filter(a => a.since <= until);
+    return replaceHints([id], seen, [...stale, ...out]);
+  });
 }

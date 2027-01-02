@@ -648,6 +648,159 @@ describe('the moment the new device takes over', () => {
     expect(lastRealS(w.s, [], null, DAY + H)).toBeNull();
   });
 
+  it('0.7.8: out of reach: what was recorded, not what Homey still writes', () => {
+    const w = s();
+    w.run(DAY, DAY + H, [[def('old'), t => 100 + (t % 5)]]);
+    w.run(DAY + H, DAY + 3 * H, [[def('old'), () => null]]);
+    const at = (atS: number, available = false) =>
+      lastRealS(w.s, old(w), { ...paired(atS), available }, DAY + 3 * H);
+    expect(at(DAY + 3 * H)).toBe(DAY + H - 1);
+    // Its last change was before the end of that quarter.
+    expect(at(DAY + H - 400)).toBe(DAY + H - 400);
+    expect(at(DAY + 3 * H, true)).toBe(DAY + 3 * H);
+    // Its app goes on writing why it cannot reach it.
+    const d = paired(DAY + H - 400);
+    const c = d.capabilities.measure_power!;
+    const lastUpdated = new Date((DAY + 3 * H) * 1000).toISOString();
+    const capabilities = {
+      ...d.capabilities,
+      connection_error: {
+        ...c,
+        id: 'connection_error',
+        value: 'x',
+        lastUpdated,
+      },
+    };
+    const last = (available: boolean) =>
+      lastRealS(w.s, old(w), { ...d, available, capabilities }, DAY + 3 * H);
+    expect(last(false)).toBe(DAY + H - 1);
+    // In reach it is as it was: nothing says that it did not measure.
+    expect(last(true)).toBe(DAY + 3 * H);
+  });
+
+  // Found in a review of 0.7.8: a plug at exactly the same stand-by power for
+  // days did measure, and its counter went on.
+  it('0.7.8: out of reach after days at the same power: nothing is cut off', () => {
+    const w = s();
+    const kwh = (t: number) => (t - DAY) / 36_000;
+    const counter = def('old', 'meter_power', 'counter');
+    w.run(DAY, DAY + 60 * H, [
+      [def('old'), () => 3],
+      [counter, kwh],
+    ]);
+    w.run(DAY + 60 * H, DAY + 61 * H, [
+      [def('old'), () => null],
+      [counter, () => null],
+    ]);
+    const d = { ...paired(DAY + H, 3), available: false };
+    const c = d.capabilities.measure_power!;
+    const lastUpdated = new Date((DAY + 60 * H - 300) * 1000).toISOString();
+    const capabilities = {
+      ...d.capabilities,
+      meter_power: { ...c, id: 'meter_power', value: 6, lastUpdated },
+    };
+    const last = (x: DeviceSnapshot) => lastRealS(w.s, old(w), x, DAY + 61 * H);
+    expect(last({ ...d, capabilities })).toBe(DAY + 60 * H - 1);
+  });
+
+  // Found in the second review of 0.7.8, on random plugs.
+  describe('0.7.8: what was really measured after the last change in Homey', () => {
+    const out = (atS: number, w0: number | null, more = {}): DeviceSnapshot => {
+      const d = { ...paired(atS, w0 as number), available: false };
+      return { ...d, ...more };
+    };
+    const world = (w0: (t: number) => number | null, until = 70): World => {
+      const w = s();
+      w.run(DAY, DAY + 5 * H, [[def('old'), t => 100 + (t % 7)]]);
+      w.run(DAY + 5 * H, DAY + until * H, [[def('old'), w0]]);
+      w.run(DAY + until * H, DAY + (until + 1) * H, [[def('old'), () => null]]);
+      return w;
+    };
+    const stop = (w: World, d: DeviceSnapshot, h = 71): number =>
+      (lastRealS(w.s, old(w), d, DAY + h * H)! + 1 - DAY) / H;
+
+    it('days at 0 W, then out of the wall', () => {
+      expect(
+        stop(
+          world(() => 0),
+          out(DAY + 5 * H, 0)
+        )
+      ).toBe(70);
+    });
+
+    it('a power that was emptied when it went', () => {
+      const w = world(t => 1 + ((t / 60) % 5) / 10);
+      const d = out(DAY + 70 * H, null);
+      const c = d.capabilities.measure_power!;
+      const lastUpdated = new Date((DAY + 30 * H) * 1000).toISOString();
+      const counter = { ...c, id: 'meter_power', value: 5, lastUpdated };
+      const capabilities = { ...d.capabilities, meter_power: counter };
+      expect(stop(w, { ...d, capabilities })).toBe(70);
+    });
+
+    it('a plug that froze: still from where it froze', () => {
+      expect(
+        stop(
+          world(() => 800),
+          out(DAY + 5 * H, 800)
+        )
+      ).toBeCloseTo(5, 2);
+      expect(
+        stop(
+          world(() => 800, 15),
+          out(DAY + 5 * H, 800),
+          16
+        )
+      ).toBeCloseTo(5, 2);
+    });
+
+    it('at 0 W and in reach: by its last change, or both seem to measure', () => {
+      // A plug out of the wall that Homey still calls reachable.
+      const w = world(() => 0);
+      const d = { ...paired(DAY + 5 * H, 0), available: true };
+      expect(stop(w, d)).toBeCloseTo(5, 2);
+      // Switched two hours before: it was there then.
+      const c = d.capabilities.measure_power!;
+      const lastUpdated = new Date((DAY + 68 * H) * 1000).toISOString();
+      const onoff = { ...c, id: 'onoff', value: true, lastUpdated };
+      const capabilities = { ...d.capabilities, onoff };
+      expect(stop(w, { ...d, capabilities })).toBeCloseTo(68, 2);
+    });
+
+    it('no longer in Homey: a counter that went on proves that it measured', () => {
+      const w = s();
+      const counter = def('old', 'meter_power', 'counter');
+      const kwh = (t: number) => (t - DAY) / 36_000;
+      w.run(DAY, DAY + 60 * H, [
+        [def('old'), () => 3],
+        [counter, kwh],
+      ]);
+      expect(lastRealS(w.s, old(w), null, DAY + 61 * H)).toBe(DAY + 60 * H - 1);
+      // The power unticked after an hour, the counter not.
+      const v = s();
+      v.run(DAY, DAY + H, [
+        [def('old'), t => 50 + (t % 7)],
+        [counter, kwh],
+      ]);
+      v.run(DAY + H, DAY + 10 * H, [[counter, kwh]]);
+      expect(lastRealS(v.s, old(v), null, DAY + 11 * H)).toBe(DAY + 10 * H - 1);
+    });
+  });
+
+  it('0.7.8: out of reach, with the power unticked before: by its counter', () => {
+    const w = s();
+    const counter = def('old', 'meter_power', 'counter');
+    const kwh = (t: number) => (t - DAY) / 36_000;
+    w.run(DAY, DAY + H, [
+      [def('old'), t => 50 + (t % 7)],
+      [counter, kwh],
+    ]);
+    w.run(DAY + H, DAY + 10 * H + 300, [[counter, kwh]]);
+    const d = { ...paired(DAY + 11 * H), available: false };
+    // With the minutes that are in no quarter yet.
+    expect(lastRealS(w.s, old(w), d, DAY + 11 * H)).toBe(DAY + 10 * H + 240);
+  });
+
   it('minutes that are in no quarter yet count too', () => {
     const w = s();
     w.run(DAY, DAY + H + 300, [[def('old'), t => t % 7]]);

@@ -573,6 +573,17 @@ export const shownSaving = (a: Pick<StartAdvice, 'cost' | 'nowCost'>): number =>
   ) / 100;
 
 /**
+ * 0.7.7 (M184): for the flow card of a good moment: what a run now saves
+ * against the dearest start of the coming hours, in whole cents. What waiting
+ * saves is always 0 there, for the card starts when waiting saves nothing.
+ */
+export const savingOnDearest = (
+  a: Pick<StartAdvice, 'nowCost' | 'worstCost'>
+): number =>
+  Math.max(0, Math.round(a.worstCost * 100) - Math.round(a.nowCost * 100)) /
+  100;
+
+/**
  * 0.4.18 (owner, 13-12: "nu" after the cheapest moment of the day has
  * passed): with "now is a good moment", until when that holds: "de rest
  * van vandaag wordt het niet goedkoper; de prijzen van morgen komen in de
@@ -624,9 +635,10 @@ export const eurText = (v: number, lang: TextLang = 'nl'): string =>
   euroText(v, 2, lang);
 
 /**
- * The message when the cheapest start of the coming hours begins, e.g.
+ * The text when the cheapest start of the coming hours begins, e.g.
  * "Goed moment voor Vaatwasser: nu starten kost ± € 0,28 per beurt (klaar
  * ± 14:45). Op het duurste moment …". The caller puts the head before it.
+ * Only for the flow card; the message comes ahead (`appliance-ahead.ts`).
  */
 export function goodMomentText(
   v: ApplianceView,
@@ -743,7 +755,7 @@ export function adviceText(
 }
 
 /** "2 u", "3 u 30 min", "45 min" (rounded to 5 minutes). */
-function durText(ms: number, lang: TextLang = 'nl'): string {
+export function durText(ms: number, lang: TextLang = 'nl'): string {
   const min = Math.max(5, Math.round(ms / 300_000) * 5);
   const h = Math.floor(min / 60);
   const m = min % 60;

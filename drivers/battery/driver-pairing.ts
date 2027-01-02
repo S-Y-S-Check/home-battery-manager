@@ -104,6 +104,9 @@ export interface PairListDevice {
 
 // The default name of a new device; the driver passes the localised label
 // ("Thuisaccu" in Dutch). The user can rename the device afterwards.
+// 0.7.8: the list of Homey where a device is added has the brand in front
+// (driver.compose.json); the device itself not: it stands in many sentences,
+// and the battery may be of another brand.
 // 0.5.0: the address, never the serial: a serial does not belong in a name
 // (it ends up in logs, flows and screenshots).
 export const DEFAULT_DEVICE_LABEL = 'Home battery';

@@ -20,7 +20,11 @@ import { pick, type TextLang } from './text-lang';
  * Pure: no Homey, no clock.
  */
 
-/** €/kWh without VAT, use up to 10 000 kWh (as EB_YEAR on the page). */
+/**
+ * €/kWh without VAT, use up to 10 000 kWh (as EB_YEAR on the page). 2026 and
+ * 2027 checked in the table of the tax office on 01-01-2027; the reduction there
+ * is € 519.58 without VAT in 2027 (€ 628.69 with).
+ */
 export const ENERGY_TAX_NL: Readonly<Record<number, number>> = {
   2026: 0.09161,
   2027: 0.08802,

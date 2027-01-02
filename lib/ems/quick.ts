@@ -100,6 +100,12 @@ export interface QuickFacts {
    * null once it was handed back (`LiveSteer.heldW`).
    */
   heldW: number | null;
+  /**
+   * 0.7.7: what Live has the battery do now (W, + = charging, 0 = hold, null =
+   * self-consumption); absent while Live does not steer. After a write without
+   * an answer the higher of the old and the new one (`LiveSteer.powerW`).
+   */
+  orderW?: number | null;
   /** The guard of the group may lower the charging, also without Live. */
   groupMayAct: boolean;
   /** The battery shares its group in the fuse box. */

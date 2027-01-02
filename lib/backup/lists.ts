@@ -68,6 +68,7 @@ export const KEEP: readonly string[] = [
   'emsTone',
   'reportSettings',
   'weekStart',
+  'pageTheme',
   'pageLevel',
   'pageShut',
   'pageLater',
@@ -153,6 +154,7 @@ export const NOTES_SAID: readonly string[] = [
 /** What goes on: of now, or none, as after any start of the app. */
 export const NOTES_NOW: readonly string[] = [
   'battery.watch',
+  'flow.cards',
   'socHigh',
   'liveSchedule',
   'liveSaleWatch',

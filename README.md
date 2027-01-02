@@ -1,8 +1,8 @@
-# Home Battery Manager (HBM)
+# HBM for Sunpura
 
 **English** | [Nederlands](README.nl.md)
 
-A Homey app (`nl.syscheck.ems`) that works out, for every quarter of an hour, what a Sunpura home battery should do: charge
+HBM is short for Home Battery Manager: a Homey app (`nl.syscheck.ems`) that works out, for every quarter of an hour, what a Sunpura home battery should do: charge
 while electricity is cheap or the sun is out, hold, or supply the house when the price is high. It reads your dynamic prices
 from Homey Energy, learns how much power the household uses, makes its own solar forecast, and explains in plain words why it
 chose what it chose. It talks to the battery over your own network, without the cloud.
@@ -13,7 +13,7 @@ it only makes a plan. It steers your battery only once you switch Live on; see [
 [Disclaimer](#disclaimer).
 
 <p align="center">
-  <img src="assets/images/xlarge.png" alt="Home Battery Manager: price bars, a sun curve and a battery" width="640">
+  <img src="assets/images/xlarge.png" alt="A Sunpura home battery with three modules against a wooden wall, in the evening" width="640">
 </p>
 
 > **Fork notice.** This app started as a fork of [AECC Battery](https://github.com/StekkerDeal/aecc-battery-homey) by
@@ -34,7 +34,7 @@ it only makes a plan. It steers your battery only once you switch Live on; see [
   own risk; see [Disclaimer](#disclaimer).
 - **It starts in Shadow.** After installation the app only plans and compares. It steers only after you switch Live on.
 - **Independent.** This app is not made by Sunpura.
-- **Aimed at the Netherlands.** The price calculator, the energy tax and the rules after net metering ends in 2027 are
+- **Aimed at the Netherlands.** The price calculator, the energy tax and the rules for feeding in are
   Dutch. The app may work in other countries where Homey Energy gives dynamic prices, but that has not been tested.
 - Languages: English and Dutch.
 
@@ -70,8 +70,8 @@ app is tuned and tested for.
 
 - Makes a plan per quarter of an hour, for today and tomorrow, and recomputes it every 5 minutes.
 - Uses the dynamic electricity prices of Homey Energy, including your own cost formula. No flows and no other app are needed.
-- Is made for Dutch energy contracts: a price calculator for 16 Dutch dynamic suppliers, the Dutch energy tax, and the end
-  of net metering in 2027.
+- Is made for Dutch energy contracts: a price calculator for 16 Dutch dynamic suppliers, the Dutch energy tax, and the
+  feed-in price of each supplier.
 - Learns the use of the house over the day, the standby use and the runs of big consumers from the meters and smart plugs
   Homey already knows.
 - Makes its own solar forecast per roof plane, with weather from Open-Meteo, and corrects it with what was measured.
@@ -175,8 +175,8 @@ battery. If the battery's plug then stays stuck at an old value, you get a messa
 battery. **Not measured yet:** whether the battery really stores solar power from the roof in that mode. Help, System lists the last 20
 times, with what went into the battery and out of it. If the app cannot reach the battery while it stores the sun, the battery
 stays in that mode and also helps the house until the connection is back. With a slow battery whose settings cannot be read back,
-watch it for a day first. It only pays off when power you feed in earns less than power you buy costs: for most people in the
-Netherlands from 1 January 2027.
+watch it for a day first. It only pays off when power you feed in earns less than power you buy costs; for most people in the
+Netherlands that is so.
 
 **Charge an empty battery a little within a day** (Steering tab, on by default, only in Live): at 10 % there is little
 left in the battery, and it uses some power itself; after a day or two it can be completely empty. When the battery has been
@@ -227,7 +227,7 @@ up, and the app remembers that.
 | **Insight, Battery** | The state now, the measured efficiency from full to full, what went in and out per day, week, month and year                                                                                                                                        |
 | **Insight, Sun**     | Expected and measured sun, the weather, how well the forecast fits, solar advice                                                                                                                                                                    |
 | **Insight, Devices** | Big consumers with the cheapest moment to start, standby use, use per device, peaks that no plug sees                                                                                                                                               |
-| **Insight, Report**  | A week, month or year in plain sentences, charts and tables, to read, print or keep, and the ticks for an alert when it is ready                                                                                                                    |
+| **Insight, Report**  | A day, week, month or year in plain sentences, charts and tables, to read, print or keep, and the ticks for an alert when it is ready                                                                                                               |
 | **Set up**           | A list with how each part stands; a tap opens it                                                                                                                                                                                                    |
 | **Help**             | Search in all the explanation, whether the app works, what to do when something goes wrong, the explanation of the cards, the terms and the widgets, and why this app exists                                                                        |
 | **Help, System**     | With Extended: diagnostics of the batteries and the app, read only, and the CSV export. Writes nothing to a battery                                                                                                                                 |
@@ -236,12 +236,12 @@ up, and the app remembers that.
 | --------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Battery**           | The numbers the plan works with, such as the limits and powers of the battery                                    |
 | **Meters and sun**    | Which Homey device measures what, the roof planes for the solar forecast, the location for the weather           |
-| **Power contract**    | Your supplier, the calculator for the price formula, the feed-in after net metering                              |
+| **Power contract**    | Your supplier, the calculator for the price formula, the feed-in                                                 |
 | **Fuse box**          | The circuit of the battery (its own or shared, and with which plugs) and your main connection                    |
 | **Devices and lamps** | What each plug is, lamps without a meter, replacing a plug or meter                                              |
 | **Messages**          | Per kind of message: Homey timeline, a flow card, or both (plan in words, day and week report, problems, advice) |
 | **Recording**         | Which values the app records every minute in its own database (with Extended)                                    |
-| **Display**           | Simple or Extended, and on which day a week begins                                                               |
+| **Display**           | Simple or Extended, light or dark, and on which day a week begins                                                |
 | **Backup**            | Save everything of the app in one file, check such a file, and restore it                                        |
 
 **A question from the app.** When the app has a question for you, for example whether a new plug belongs to a device it knows,
@@ -297,7 +297,7 @@ the battery than without. Every night the app plans yesterday again to see which
 - **Price calculator.** Helps to set the cost formula in Homey Energy for 16 Dutch dynamic suppliers: ANWB Energie,
   Budget Energie, easyEnergy, Eneco, EnergyZero, Frank Energie, Greenchoice, Hegg Energy, NextEnergy, Oxxio, Pure Energie,
   Quatt Energy, Tibber, Vandebron, Vattenfall and Zonneplan. Another supplier can be filled in by hand.
-- **End of net metering (from 2027).** The plan and the comparisons can work with the Dutch rules from 2027.
+- **Feed-in per supplier.** The plan and the comparisons use what your supplier pays for feeding in, per quarter-hour.
 
 ### Backup
 
@@ -347,12 +347,12 @@ Nine dashboard widgets, each in a light and a dark theme.
 The app has four kinds of device. AECC Battery, the app this one started from, has the first two; the Smart Socket and the
 P1 meter were written for this app, so more of the Sunpura line can be read in Homey without another app.
 
-| Device                    | Driver    | Class        | In AECC Battery | How it connects                                                 | What it is                                                                                        |
-| ------------------------- | --------- | ------------ | --------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Home battery**          | `battery` | `battery`    | Yes             | Local network, TCP port 8080; found by search or by IP address  | The main device: state of charge, power, energy totals and all control                            |
-| **Home battery PV input** | `pv`      | `solarpanel` | Yes             | Through its battery; you pick the battery                       | The solar panels connected to a battery you already added, counted as production in Homey Energy  |
-| **Smart Socket**          | `plug`    | `socket`     | No              | Through its battery; you pick the battery and the socket        | The Sunpura Smart Socket coupled to the battery in the manufacturer's app: power and on or off    |
-| **P1 meter**              | `p1meter` | `sensor`     | No              | Local network, its own web page (port 80); search or IP address | The Sunpura P1 meter, or another P1 meter with the same kind of web page: grid power and counters |
+| Device                       | Driver    | Class        | In AECC Battery | How it connects                                                 | What it is                                                                                        |
+| ---------------------------- | --------- | ------------ | --------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Sunpura home battery**     | `battery` | `battery`    | Yes             | Local network, TCP port 8080; found by search or by IP address  | The main device: state of charge, power, energy totals and all control                            |
+| **Sunpura battery PV input** | `pv`      | `solarpanel` | Yes             | Through its battery; you pick the battery                       | The solar panels connected to a battery you already added, counted as production in Homey Energy  |
+| **Sunpura Smart Socket**     | `plug`    | `socket`     | No              | Through its battery; you pick the battery and the socket        | The Sunpura Smart Socket coupled to the battery in the manufacturer's app: power and on or off    |
+| **Sunpura P1 meter**         | `p1meter` | `sensor`     | No              | Local network, its own web page (port 80); search or IP address | The Sunpura P1 meter, or another P1 meter with the same kind of web page: grid power and counters |
 
 - The PV input and the Smart Socket do not open a connection of their own: they use the session of their battery, and they
   are unavailable while that battery is. Add the PV input only if panels are connected to that battery.
@@ -491,7 +491,7 @@ and the snapshots of Help, System; see “How to report a test” under
 
 ## More than one battery, and Master-Slave stacks
 
-**What this app does.** Every battery with its own IP address is added as its own Home battery device. Under Set up, Battery,
+**What this app does.** Every battery with its own IP address is added as its own Sunpura home battery device. Under Set up, Battery,
 under Fine tuning (with Extended), the line “More than one battery, or a Master with Slaves?” lists the paired batteries. There you choose
 which batteries the app uses, and whether a battery is a Master with 1 or 2 Slaves (a Sunpura parallel system, set up as
 one system in the manufacturer's app).
@@ -539,7 +539,7 @@ reach the Master only, so with a stack their use is at your own risk.
 What each device shows in Homey. “Read” means the app only shows the value; “read and write” means you, a flow or the app
 can also set it. Capabilities marked “when reported” are added only when the device gives that value.
 
-### Home battery (12, and up to 3 more when reported)
+### Sunpura home battery (12, and up to 3 more when reported)
 
 | Capability               | Name in Homey                        | Unit | Access         | What it shows                                                                                                 |
 | ------------------------ | ------------------------------------ | ---- | -------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -562,7 +562,7 @@ can also set it. Capabilities marked “when reported” are added only when the
 While the app is in Live it sets the mode and the target power itself. Do not change them by hand or with a flow at the same
 time.
 
-### Home battery PV input (4, and up to 2 more when reported)
+### Sunpura battery PV input (4, and up to 2 more when reported)
 
 | Capability            | Name in Homey    | Unit | Access | What it shows                                                                            |
 | --------------------- | ---------------- | ---- | ------ | ---------------------------------------------------------------------------------------- |
@@ -573,7 +573,7 @@ time.
 | `measure_power.pv1`   | PV string 1      | W    | Read   | When reported                                                                            |
 | `measure_power.pv2`   | PV string 2      | W    | Read   | When reported                                                                            |
 
-### Smart Socket (2, and up to 4 more when read directly)
+### Sunpura Smart Socket (2, and up to 4 more when read directly)
 
 | Capability        | Name in Homey         | Unit | Access          | What it shows                                          |
 | ----------------- | --------------------- | ---- | --------------- | ------------------------------------------------------ |
@@ -584,7 +584,7 @@ time.
 | `meter_power`     | Energy, total         | kWh  | Read            | Only directly; the counter of the plug itself          |
 | `onoff`           | Homey's standard name | -    | Read and switch | Only directly, and only with “Switching from Homey” on |
 
-### P1 meter (7, and up to 15 more when reported)
+### Sunpura P1 meter (7, and up to 15 more when reported)
 
 | Capability                           | Name in Homey                             | Unit | Access | What it shows                                                       |
 | ------------------------------------ | ----------------------------------------- | ---- | ------ | ------------------------------------------------------------------- |
@@ -613,6 +613,7 @@ time.
 - **Let one thing steer.** The manufacturer's app does not use that local connection, so it can stay installed. But the
   battery follows the last plan it received, and neither the manufacturer's app nor Homey has priority. Turn Sunpura AI off in
   the manufacturer's app if this app should steer, and do not let flows of your own steer the battery next to it.
+  There, on the home screen, tap the work mode under the house, choose standby mode and confirm.
 - **No dead-man switch in the battery.** In our test on the S2400 the battery kept carrying out its last command after the
   app had stopped. If Homey or the app stops while the battery is charging from the grid, the battery goes on until it is
   full or until something else gives it another command. The app's guards only work while the app runs. After three stops in
@@ -649,13 +650,13 @@ You change that later in Homey, in the settings of the app, under Permissions. H
 
 ## Flow cards
 
-The app defines 33 flow cards: 12 triggers, 5 conditions and 16 actions.
+The app defines 44 flow cards: 17 triggers, 8 conditions and 19 actions.
 
-| Where                                | Triggers | Conditions | Actions | Total |
-| ------------------------------------ | -------- | ---------- | ------- | ----- |
-| Cards of the app                     | 9        | 4          | 10      | 23    |
-| Cards of the **Home battery** device | 3        | 1          | 6       | 10    |
-| Total                                | 12       | 5          | 16      | 33    |
+| Where                                        | Triggers | Conditions | Actions | Total |
+| -------------------------------------------- | -------- | ---------- | ------- | ----- |
+| Cards of the app                             | 14       | 7          | 13      | 34    |
+| Cards of the **Sunpura home battery** device | 3        | 1          | 6       | 10    |
+| Total                                        | 17       | 8          | 19      | 44    |
 
 The cards of the app are found under the app in the flow editor. The cards of the battery device come from AECC Battery
 and are found under the battery device. The PV input, the Smart Socket and the P1 meter have no cards of their own from
@@ -664,24 +665,29 @@ A Smart Socket with “Switching from Homey” on also gets Homey's cards for tu
 
 The app never needs a flow to work. The cards are there for messages and for your own automations.
 
-### Cards of the app: triggers (9)
+### Cards of the app: triggers (14)
 
-| Card                                          | ID                 | Arguments                                                                                                                                                                                                                                                          | Tokens                                                                                                                                                                                                                                                             | Fires when                                                                                                                                                                                                                |
-| --------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A message from the app: `kind`                | `ems_message`      | `kind`: any kind, the plan in words, day report, week report, steering (Live), problem, start, big consumer advice, a run is done, circuit of the battery (fuse box), grid meter switched, not at home, plug gives no reading any more, new plug in Homey, weather | `text` (Message), `kind` (Kind)                                                                                                                                                                                                                                    | The app gives a message of this kind, if you switched “Flow card” on for that kind under Set up, Messages. For example to send it to your phone with Homey's push notification card                                       |
-| The app fell back to self-consumption         | `ems_fell_back`    | none                                                                                                                                                                                                                                                               | `reason` (Reason)                                                                                                                                                                                                                                                  | In Live the guard set the battery to self-consumption and the app to Shadow, or Live was refused                                                                                                                          |
-| The battery’s circuit is overloaded           | `group_overload`   | none                                                                                                                                                                                                                                                               | `amps` (Current of the circuit, A), `watts` (Power of the circuit, W), `battery_watts` (Battery charging, W), `devices` (Biggest devices), `text` (Message)                                                                                                        | Charging takes the battery's circuit in the fuse box over its limit. While the app steers, or when you allowed it, the app lowers the charging itself; otherwise the card fires after 2 minutes, at most every 30 minutes |
-| A good moment for `device` begins             | `appliance_good`   | `device`: a device that can wait (dishwasher, washing machine, dryer)                                                                                                                                                                                              | `device` (Device), `text` (Message), `cost` (Cost of a run, €), `saving` (Saving against now, €)                                                                                                                                                                   | The cheapest start of the coming hours begins for that device, at most once a day                                                                                                                                         |
-| A run of `device` is done                     | `appliance_done`   | `device`: a device that can wait                                                                                                                                                                                                                                   | `device` (Device), `text` (Message), `kwh` (Energy of the run, kWh), `minutes` (Duration, min)                                                                                                                                                                     | The device's smart plug stays below 10 W for 15 minutes after a run of at least 10 minutes                                                                                                                                |
-| Not at home was switched on                   | `away_started`     | none                                                                                                                                                                                                                                                               | `until` (Until), `text` (Message)                                                                                                                                                                                                                                  | Not at home goes on: by the page, a flow card or at the start of a planned period (within five minutes)                                                                                                                   |
-| Not at home was switched off                  | `away_ended`       | none                                                                                                                                                                                                                                                               | `hours` (Hours away), `text` (Message)                                                                                                                                                                                                                             | Not at home goes off: by the page, a flow card or at the agreed time (within five minutes)                                                                                                                                |
-| A report is ready: `kind`                     | `report_ready`     | `kind`: any report, week, month, year                                                                                                                                                                                                                              | `text` (Summary), `period` (Period), `kind` (Kind), `house_kwh` (Use of the house, kWh), `sun_kwh` (Solar power, kWh), `grid_in_kwh` (From the grid, kWh), `grid_out_kwh` (To the grid, kWh), `costs` (Electricity costs), `battery` (Battery benefit, calculated) | The week, month or year is over and its figures are complete, if you switched on the tick for it under Insight, Report. From the hour of the day report on, once per period                                               |
-| The house goes over the limit of Peak shaving | `shave_house_over` | none                                                                                                                                                                                                                                                               | `watts` (Power of the house, W), `limit` (Your limit, W)                                                                                                                                                                                                           | The house uses more than your limit, not counting what the battery charges or delivers; only while Peak shaving is on, at most once every 10 minutes                                                                      |
+| Card                                                         | ID                     | Arguments                                                                                                                                                                                                                                                          | Tokens                                                                                                                                                                                                                                                                                                 | Fires when                                                                                                                                                                                                                |
+| ------------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A message from the app: `kind`                               | `ems_message`          | `kind`: any kind, the plan in words, day report, week report, steering (Live), problem, start, big consumer advice, a run is done, circuit of the battery (fuse box), grid meter switched, not at home, plug gives no reading any more, new plug in Homey, weather | `text` (Message), `kind` (Kind)                                                                                                                                                                                                                                                                        | The app gives a message of this kind, if you switched “Flow card” on for that kind under Set up, Messages. For example to send it to your phone with Homey's push notification card                                       |
+| The app fell back to self-consumption                        | `ems_fell_back`        | none                                                                                                                                                                                                                                                               | `reason` (Reason)                                                                                                                                                                                                                                                                                      | In Live the guard set the battery to self-consumption and the app to Shadow, or Live was refused                                                                                                                          |
+| The battery’s circuit is overloaded                          | `group_overload`       | none                                                                                                                                                                                                                                                               | `amps` (Current of the circuit, A), `watts` (Power of the circuit, W), `battery_watts` (Battery charging, W), `devices` (Biggest devices), `text` (Message)                                                                                                                                            | Charging takes the battery's circuit in the fuse box over its limit. While the app steers, or when you allowed it, the app lowers the charging itself; otherwise the card fires after 2 minutes, at most every 30 minutes |
+| A good moment for `device` begins                            | `appliance_good`       | `device`: a device that can wait (dishwasher, washing machine, dryer)                                                                                                                                                                                              | `device` (Device), `text` (Message), `cost` (Cost of a run, €), `saving` (Saving on the dearest moment, €)                                                                                                                                                                                             | The cheapest start of the coming hours begins for that device, at most once a day                                                                                                                                         |
+| A run of `device` is done                                    | `appliance_done`       | `device`: a device that can wait                                                                                                                                                                                                                                   | `device` (Device), `text` (Message), `kwh` (Energy of the run, kWh), `minutes` (Duration, min)                                                                                                                                                                                                         | The device's smart plug stays below 10 W for 15 minutes after a run of at least 10 minutes                                                                                                                                |
+| Not at home was switched on                                  | `away_started`         | none                                                                                                                                                                                                                                                               | `until` (Until), `text` (Message)                                                                                                                                                                                                                                                                      | Not at home goes on: by the page, a flow card or at the start of a planned period (within five minutes)                                                                                                                   |
+| Not at home was switched off                                 | `away_ended`           | none                                                                                                                                                                                                                                                               | `hours` (Hours away), `text` (Message)                                                                                                                                                                                                                                                                 | Not at home goes off: by the page, a flow card or at the agreed time (within five minutes)                                                                                                                                |
+| A report is ready: `kind`                                    | `report_ready`         | `kind`: any report, week, month, year                                                                                                                                                                                                                              | `text` (Summary), `period` (Period), `kind` (Kind), `house_kwh` (Use of the house, kWh), `sun_kwh` (Solar power, kWh), `grid_in_kwh` (From the grid, kWh), `grid_out_kwh` (To the grid, kWh), `costs` (Electricity costs), `battery` (Battery benefit, calculated)                                     | The week, month or year is over and its figures are complete, if you switched on the tick for it under Insight, Report. From the hour of the day report on, once per period                                               |
+| The house goes over the limit of Peak shaving                | `shave_house_over`     | none                                                                                                                                                                                                                                                               | `watts` (Power of the house, W), `limit` (Your limit, W)                                                                                                                                                                                                                                               | The house uses more than your limit, not counting what the battery charges or delivers; only while Peak shaving is on, at most once every 10 minutes                                                                      |
+| The battery begins a new step: `step`                        | `plan_step`            | `step`: every step, charge from the grid, help the house, keep its charge, supply at a fixed power. Only in Live                                                                                                                                                   | `step` (Step), `code` (Step as a code), `watts` (Power, W), `until` (Until), `minutes` (Time left, min), `soc_end` (Charge at the end, %), `price` (Mean electricity price, € per kWh), `text` (Message)                                                                                               | The battery goes on to something else in Live. Not for another power alone, and not when you switch Live off yourself                                                                                                     |
+| `device` begins, and later is at least `cents` cents cheaper | `appliance_dear_start` | `device`: a device that can wait; `cents` (1 to 500)                                                                                                                                                                                                               | `device` (Device), `text` (Message), `saving` (Waiting saves, €), `cost_now` (Cost now, €), `cost_best` (Cost later, €), `best_time` (Best moment)                                                                                                                                                     | The device has run for a few minutes and waiting saves at least that much. Once per run; not in Off, and not without a learned run                                                                                        |
+| The app no longer steers the battery                         | `steering_stopped`     | none                                                                                                                                                                                                                                                               | `reason` (Reason), `since` (Since)                                                                                                                                                                                                                                                                     | The app cannot steer the battery in Live for a quarter of an hour, or at once when the app falls back. Not when you choose Shadow or Off                                                                                  |
+| The app steers the battery again                             | `steering_back`        | none                                                                                                                                                                                                                                                               | `minutes` (Took, min)                                                                                                                                                                                                                                                                                  | Live steers the battery again after that                                                                                                                                                                                  |
+| The figures of yesterday are ready                           | `day_result`           | none                                                                                                                                                                                                                                                               | `date` (Date), `cost` (Electricity cost, battery counted in, €), `saved` (Saved by the battery, €), `cost_kwh` (Cost per kWh, €), `price` (Mean electricity price, € per kWh), `house_kwh` (Used by the house, kWh), `battery_kwh` (From the battery, kWh), `measured` (Measured), `text` (Day report) | The figures are in, once a day from the hour of the day report. Not in Off, and not after a day that was not measured whole                                                                                               |
 
 #### A push notification when a report is ready
 
 1. At the bottom of **Insight, Report**, switch on the tick for week, month or year.
-2. Make a new flow in Homey. Under **When**, choose the app Home Battery Manager, the card “A report is ready” and in it
+2. Make a new flow in Homey. Under **When**, choose the app HBM for Sunpura, the card “A report is ready” and in it
    “any report”.
 3. Under **Then**, in **Mobile**, choose the normal card “Send a push notification” (on a PC: Send, your message, to,
    user). Choose yourself as the user.
@@ -690,33 +696,127 @@ The app never needs a flow to work. The cards are there for messages and for you
 E-mail is only possible with a separate Homey app that needs the password of your mail account; Homey and this app cannot
 send e-mail themselves.
 
-### Cards of the app: conditions (4)
+### Cards of the app: conditions (7)
 
-| Card                                       | ID                   | Arguments                        | Checks                                                                                                                                                                                          |
-| ------------------------------------------ | -------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The app's steering is / is not `mode`      | `ems_mode_is`        | `mode`: Off, Shadow or Live      | Which of the three positions the app is in                                                                                                                                                      |
-| Now is / is not a good moment for `device` | `appliance_good_now` | `device`: a device that can wait | Whether starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours, on the price per quarter-hour (and the expected solar surplus after the end of net metering) |
-| Not at home is on / is off                 | `away_is_on`         | none                             | Whether a Not at home period of the app runs now                                                                                                                                                |
-| Peak shaving is on / is off                | `shave_is_on`        | none                             | Whether you switched Peak shaving on                                                                                                                                                            |
+| Card                                                        | ID                   | Arguments                                                                                                                             | Checks                                                                                                                                                          |
+| ----------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The app's steering is / is not `mode`                       | `ems_mode_is`        | `mode`: Off, Shadow or Live                                                                                                           | Which of the three positions the app is in                                                                                                                      |
+| Now is / is not a good moment for `device`                  | `appliance_good_now` | `device`: a device that can wait                                                                                                      | Whether starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours, on the price per quarter-hour and the expected solar surplus |
+| Not at home is on / is off                                  | `away_is_on`         | none                                                                                                                                  | Whether a Not at home period of the app runs now                                                                                                                |
+| Peak shaving is on / is off                                 | `shave_is_on`        | none                                                                                                                                  | Whether you switched Peak shaving on                                                                                                                            |
+| The battery will / will not `step` `when`                   | `plan_within`        | `when`: now, or within 1, 2, 3, 6 or 12 hours; `step`: charge from the grid, help the house, keep its charge, supply at a fixed power | Now: what the battery does; within so many hours: what the plan says. When the app does not know, the card gives an error, so neither yes nor no                |
+| The battery can still supply at least / less than `kwh` kWh | `battery_has`        | `kwh` (0.5 to 100)                                                                                                                    | What can still come out for the house, down to the lower limit or the reserve, with the loss of discharging taken off                                           |
+| The app steers / does not steer the battery now             | `steers_now`         | none                                                                                                                                  | Whether the app is set to Live and really steers the battery                                                                                                    |
 
-### Cards of the app: actions (10)
+### Cards of the app: actions (13)
 
-| Card                                       | ID                 | Arguments                                                                                                                                                                | What it does                                                                                                                     |
-| ------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Set the app's steering to `mode`           | `ems_set_mode`     | `mode`: Off, Shadow or Live                                                                                                                                              | Off: no plan. Shadow: plans and compares, writes nothing. Live: steers the battery, only when the interlock allows it            |
-| Set the strategy to `strategy`             | `ems_set_strategy` | `strategy`: Lowest bill (recommended), Zero on the meter, Charge cheap otherwise zero on the meter, Trade with the grid, Hold, No charging from the grid, No discharging | Changes how the battery works outside the blocks of the weekly schedule. The blocks stay                                         |
-| Switch Not at home on                      | `away_on`          | none                                                                                                                                                                     | The app works with the use of an empty house until you switch it off. For a holiday or a weekend away, not for every working day |
-| Switch Not at home on for `amount` `unit`  | `away_on_for`      | `amount` (1 to 365), `unit` (hours or days)                                                                                                                              | As above, and Not at home goes off by itself after this time                                                                     |
-| Switch Not at home off                     | `away_off`         | none                                                                                                                                                                     | The app works with your usual use again. Periods planned for later stay                                                          |
-| Switch on Store the sun while holding      | `sun_hold_on`      | none                                                                                                                                                                     | While the plan holds the battery, it stores what the solar panels have left over                                                 |
-| Switch off Store the sun while holding     | `sun_hold_off`     | none                                                                                                                                                                     | The battery just waits again when the plan says so                                                                               |
-| Switch Peak shaving on                     | `shave_on`         | none                                                                                                                                                                     | The battery charges less from the grid when the house comes near your limit                                                      |
-| Switch Peak shaving off                    | `shave_off`        | none                                                                                                                                                                     | The battery charges as the plan wants again                                                                                      |
-| Set the limit of Peak shaving to `watts` W | `shave_limit`      | `watts` (1,500 to 17,000, in steps of 100)                                                                                                                               | Changes your limit; does not switch Peak shaving on                                                                              |
+| Card                                       | ID                 | Arguments                                                                                                                                                                | What it does                                                                                                                                                                                                                                       |
+| ------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Set the app's steering to `mode`           | `ems_set_mode`     | `mode`: Off, Shadow or Live                                                                                                                                              | Off: no plan. Shadow: plans and compares, writes nothing. Live: steers the battery, only when the interlock allows it                                                                                                                              |
+| Set the strategy to `strategy`             | `ems_set_strategy` | `strategy`: Lowest bill (recommended), Zero on the meter, Charge cheap otherwise zero on the meter, Trade with the grid, Hold, No charging from the grid, No discharging | Changes how the battery works outside the blocks of the weekly schedule. The blocks stay                                                                                                                                                           |
+| Switch Not at home on                      | `away_on`          | none                                                                                                                                                                     | The app works with the use of an empty house until you switch it off. For a holiday or a weekend away, not for every working day                                                                                                                   |
+| Switch Not at home on for `amount` `unit`  | `away_on_for`      | `amount` (1 to 365), `unit` (hours or days)                                                                                                                              | As above, and Not at home goes off by itself after this time                                                                                                                                                                                       |
+| Switch Not at home off                     | `away_off`         | none                                                                                                                                                                     | The app works with your usual use again. Periods planned for later stay                                                                                                                                                                            |
+| Switch on Store the sun while holding      | `sun_hold_on`      | none                                                                                                                                                                     | While the plan holds the battery, it stores what the solar panels have left over                                                                                                                                                                   |
+| Switch off Store the sun while holding     | `sun_hold_off`     | none                                                                                                                                                                     | The battery just waits again when the plan says so                                                                                                                                                                                                 |
+| Switch Peak shaving on                     | `shave_on`         | none                                                                                                                                                                     | The battery charges less from the grid when the house comes near your limit                                                                                                                                                                        |
+| Switch Peak shaving off                    | `shave_off`        | none                                                                                                                                                                     | The battery charges as the plan wants again                                                                                                                                                                                                        |
+| Set the limit of Peak shaving to `watts` W | `shave_limit`      | `watts` (1,500 to 17,000, in steps of 100)                                                                                                                               | Changes your limit; does not switch Peak shaving on                                                                                                                                                                                                |
+| Set the backup reserve to `pct` %          | `reserve_set`      | `pct` (0 to 100, in steps of 5)                                                                                                                                          | The same as the button on Today. Only counts in Live, and not in a block of your weekly schedule that keeps the meter at zero or discharges. Lowering works at most four times in ten minutes, so two flows cannot keep working against each other |
+| Put the backup reserve back                | `reserve_back`     | none                                                                                                                                                                     | Back to what the reserve was before a flow or the button changed it                                                                                                                                                                                |
+| Charge the battery full tonight            | `charge_tonight`   | none                                                                                                                                                                     | The same as the button Charge tonight: full once, in the cheapest hours between 22:00 and 07:00. Only in Live                                                                                                                                      |
 
 The app never switches a smart plug by itself: the cards for devices only tell you when a moment is good or a run is done.
 
-### Cards of the Home battery device: triggers (3)
+### Smart flows: examples
+
+These examples are in the app as well, under Help. Make a new flow in Homey and look for the cards by name. The cards of this app never switch another device by themselves: your flow does that.
+
+**Know when something is wrong**
+
+- **When** The app no longer steers the battery
+- **Then** Send a push notification, with the tag Reason
+
+Make this one first.
+
+**Wait a moment with the dryer**
+
+- **When** [Dryer] begins, and later is at least 10 cents cheaper
+- **Then** Send a push notification, with the tag Message
+
+It comes a few minutes after you switch the dryer on.
+
+**Boiler on when power is cheap**
+
+- **When** A good moment for [Boiler] begins
+- **Then** switch the plug of the boiler on
+
+Second flow:
+
+- **When** A run of [Boiler] is done
+- **Then** switch the plug of the boiler off
+
+First choose “Big consumer” for the boiler under Set up, Devices and lamps. Leave its plug on until the app has seen a few runs. Make sure it gets hot once every day, for instance with a third flow at a fixed time.
+
+**Electric car: do not empty the battery into the car**
+
+- **When** your charger starts
+- **Then** Set the strategy to No discharging
+
+Second flow:
+
+- **When** your charger stops
+- **Then** Set the strategy to what you have now, usually Lowest bill
+
+Do not forget the second one, or the battery supplies nothing after that either.
+
+**Car and battery not at full power together**
+
+- **When** The battery begins a new step: charge from the grid
+- **Then** turn your charger down
+
+Second flow:
+
+- **When** The battery begins a new step: every step
+- **And** The battery will not charge from the grid now
+- **Then** turn your charger up again
+
+This is a help, not a protection of your main fuse. When the app stops steering, or you set it to Shadow or Off, turn your charger up yourself.
+
+**The dishwasher on power from the battery**
+
+- **When** you press a button
+- **And** The battery can still supply at least 2 kWh
+- **Then** start the dishwasher
+
+**A storm is coming**
+
+- **When** your weather app warns of a storm
+- **Then** Set the backup reserve to 80 %
+
+Second flow:
+
+- **When** the warning is over
+- **Then** Put the backup reserve back
+
+The battery does not fill at once: that can take a day. It only works while the app is set to Live.
+
+**A busy day tomorrow**
+
+- **When** you press a button
+- **Then** Charge the battery full tonight
+
+Not for every evening: the plan charges by itself when that pays.
+
+**Only hear something after an expensive day**
+
+- **When** The figures of yesterday are ready
+- **And** the tag Electricity cost, battery counted in, is more than 4 (card of Logic)
+- **Then** Send a push notification, with the tag Day report
+
+Better not: a flow that switches Live on again after the app fell back. The app did that for a reason. And do not use the cards “Charge at” and “Discharge at” of the battery device while the app is set to Live: then two things steer at once.
+
+### Cards of the Sunpura home battery device: triggers (3)
 
 | Card                     | ID                        | Tokens                                             | Fires when                                                                                      |
 | ------------------------ | ------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -724,13 +824,13 @@ The app never switches a smart plug by itself: the cards for devices only tell y
 | Battery command restored | `control_drift_corrected` | `expected` (Expected power), `found` (Found power) | The command in the battery no longer matched what was last written, and the app restored it     |
 | Readings became stale    | `readings_became_stale`   | `seconds` (Seconds since last reading)             | Reading stops giving fresh data. Once, not again and again while the battery stays out of reach |
 
-### Cards of the Home battery device: conditions (1)
+### Cards of the Sunpura home battery device: conditions (1)
 
 | Card                                             | ID                   | Arguments                             | Checks                                                  |
 | ------------------------------------------------ | -------------------- | ------------------------------------- | ------------------------------------------------------- |
 | Data is / is not less than `seconds` seconds old | `readings_are_fresh` | `seconds` (5 to 3,600, in steps of 5) | Whether a good reading came in within that many seconds |
 
-### Cards of the Home battery device: actions (6)
+### Cards of the Sunpura home battery device: actions (6)
 
 | Card                                                           | ID                    | Arguments                                                              | What it does                                                                                                                                                 |
 | -------------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -769,10 +869,10 @@ homey app install
 
 After installation:
 
-1. Add a device, choose **Home Battery Manager** and then **Home battery**, and let the app find your battery. Enter the IP
+1. Add a device, choose **HBM for Sunpura** and then **Sunpura home battery**, and let the app find your battery. Enter the IP
    address only when it finds nothing. Pick the brand and, for a Sunpura, the model. If that battery was not tested, you
    first read what that means and tick a box.
-2. Open the settings of the app: in the Homey app at **More, Apps, Home Battery Manager**. The card “Start here” on the Today
+2. Open the settings of the app: in the Homey app at **More, Apps, HBM for Sunpura**. The card “Start here” on the Today
    tab takes you through six steps. That takes about a quarter of an hour. At step 3 the app asks whether anything is
    plugged into the backup outlet of your battery. If not, it keeps nothing for a power cut; if so, it proposes a reserve,
    with how long that lasts.
@@ -867,12 +967,15 @@ help with it.
 
 ## Reporting a problem
 
-Open an issue in this repository ([Issues](../../issues)), or mail to info@syscheck.nl, with:
+Questions and experiences are welcome in the [topic on the Homey forum](https://community.homey.app/t/164395). For a bug, open an issue in this
+repository ([Issues](../../issues)), or mail to info@syscheck.nl, with:
 
 - the Homey firmware version and the version of this app;
 - the brand and model of the battery, and what the app says about it: tested, not tested or not supported (Help, System, heading
   Batteries);
 - what you did, what you expected and what happened;
+- the code of a diagnostics report: in Homey at **More, Apps, HBM for Sunpura**, the gear, **Create Diagnostics Report**.
+  Do that as soon as you can after it went wrong. Homey shows that button only for an app from the Homey App Store (a test version as well);
 - a diagnostics export: switch on **Extended**, open Help, System, heading Batteries, and tap **Export** next to “Last diagnostics”. Tap **Write diagnostics to
   log** on the battery device first, while the problem is happening. In the export serial numbers, ids and the IP address
   are replaced by `**REDACTED**`, so it can be attached as it is;
@@ -888,7 +991,7 @@ First look under [Troubleshooting](#troubleshooting).
 - The local protocol was worked out for the Home Assistant integration
   [`aecc-battery-local`](https://github.com/StekkerDeal/aecc-battery-local).
 - Weather data by [Open-Meteo](https://open-meteo.com/).
-- Home Battery Manager is made and maintained by SYSCheck.
+- HBM for Sunpura is made and maintained by SYSCheck.
 - How it is made: the preparation, the design choices, gathering the information, working it out on paper, the visual
   and the technical design, the test environment and the ownership lie with the author (SYSCheck). Most of the code was
   written with Claude as a programming assistant, with measurements taken and tests run consistently, so that it can at
@@ -912,7 +1015,7 @@ This project is source-available, not open source. It has two licences; the full
 
 | Part                                                                                                                                          | Licence                                                                                  |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Everything written for Home Battery Manager by SYSCheck: planning, steering, settings page, widgets, the Smart Socket and P1 meter drivers    | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) |
+| Everything written for HBM for Sunpura by SYSCheck: planning, steering, settings page, widgets, the Smart Socket and P1 meter drivers         | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) |
 | The parts from AECC Battery 1.2.4 by StekkerDeal: the battery connection, the battery and PV input drivers, pairing, the battery's flow cards | MIT                                                                                      |
 
 The MIT licence covers those parts as they were in AECC Battery 1.2.4. Later changes by SYSCheck in those files fall under

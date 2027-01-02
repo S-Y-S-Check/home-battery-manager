@@ -802,11 +802,11 @@ describe('what Live says, in English', () => {
     expect(en.bat.writes).toEqual(nl.bat.writes);
     expect(nl.said).toEqual([
       // Charging begins at the start of a quarter; until then it holds.
-      `15:01 – De accu bewaart nu zijn lading, zoals gepland voor dit kwartier. Het huis neemt zolang stroom uit het net. Daarvoor hielp hij het huis (NOM).`,
+      `15:01 – De accu bewaart nu zijn lading. Het huis neemt zolang stroom uit het net. Daarvoor hielp hij het huis (NOM).`,
       `De app stuurt de accu niet meer. De accu helpt nu zelf het huis (NOM, zonder AI).`,
     ]);
     expect(en.said).toEqual([
-      `15:01 – The battery is now holding its charge, as planned for this quarter of an hour. Meanwhile the house takes power from the grid. Before that the battery was keeping the meter near zero.`,
+      `15:01 – The battery is now holding its charge. Meanwhile the house takes power from the grid. Before that the battery was keeping the meter near zero.`,
       `The app is no longer steering the battery. The battery now keeps the meter near zero by itself (without AI).`,
     ]);
   });

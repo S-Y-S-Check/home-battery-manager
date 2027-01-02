@@ -162,7 +162,6 @@ describe('what fed-in power is worth once net metering has ended', () => {
     });
 
   it('from that day on, as long as no supplier is chosen', () => {
-    // Until then "Moet ik iets doen?" says it by itself (setupEnds).
     expect(at('2026-12-31')).toEqual([]);
     expect(at('2027-01-01')).toEqual(['supplier']);
     expect(at('2027-03-14')).toEqual(['supplier']);

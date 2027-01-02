@@ -181,6 +181,7 @@
       /* 0.4.13: buttons as rounded pills; saving filled. */
       .buttons button,
       #exportBtn,
+      #exportSave,
       button.btn {
         border: 1.5px solid var(--accent) !important;
         border-radius: 1.2em !important;
@@ -997,6 +998,7 @@
       }
       /* Weergave, and the way to Systeem: as large as the rest of the tabs. */
       #lvPick button,
+      #themePick button,
       #weekDays button,
       #helpSystem {
         min-height: 44px;
@@ -1235,6 +1237,117 @@
       }
       #helpBody .title {
         color: var(--accent);
+      }
+      /* 0.7.7: an example of a flow: its cards under each other. */
+      .help-flow {
+        margin: 1.4em 0;
+      }
+      .help-flow p {
+        margin: 0.5em 0;
+      }
+      .flow-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .flow-head .help-h {
+        margin: 0 !important;
+      }
+      .help-flow .flow-row + p {
+        margin-top: 10px !important;
+      }
+      .flow-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .flow-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-sizing: border-box;
+        max-width: 420px;
+        padding: 8px 10px;
+        border: 1px solid var(--sh-line);
+        border-radius: 12px;
+        background: var(--sh-soft);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      /* The line from one card to the next, as in the editor of Homey. */
+      .flow-card + .flow-card::before {
+        content: '';
+        position: absolute;
+        left: 26px;
+        top: -15px;
+        height: 14px;
+        border-left: 2px solid var(--sh-dim);
+      }
+      .flow-card b {
+        display: block;
+        color: var(--sh-dim);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .flow-pic {
+        flex: none;
+        box-sizing: border-box;
+        width: 34px;
+        height: 34px;
+        padding: 5px;
+        border-radius: 9px;
+        background: var(--flow, #54617a);
+        fill: none;
+        stroke: #fff;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .flow-big {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+      .flow-hbm {
+        --flow: #1b3f7a;
+      }
+      .flow-bell,
+      .flow-alert {
+        --flow: #b85a00;
+      }
+      .flow-plug,
+      .flow-dish,
+      .flow-dryer,
+      .flow-boiler {
+        --flow: #24794a;
+      }
+      .flow-car,
+      .flow-twoload {
+        --flow: #2f6fdb;
+      }
+      .flow-tap,
+      .flow-day {
+        --flow: #7b5cc9;
+      }
+      @media (min-width: 900px) {
+        .flow-row {
+          flex-direction: row;
+          align-items: stretch;
+          gap: 22px;
+        }
+        .flow-card {
+          flex: 1 1 0;
+        }
+        .flow-card + .flow-card::before {
+          left: -23px;
+          top: 50%;
+          width: 22px;
+          height: 0;
+          border-left: 0;
+          border-top: 2px solid var(--sh-dim);
+        }
       }
       .help-ex {
         border: 1px dashed rgba(128, 128, 128, 0.5);
@@ -2967,6 +3080,14 @@
         margin: 0.5em 0;
         padding-bottom: 0.4em;
         border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+      }
+      /* 0.7.7: light chosen by hand, on a phone or computer that is dark
+         (themeApply): the background and the text of the page itself. */
+      html.th-light,
+      html.th-light body {
+        color-scheme: light;
+        background: #fff !important;
+        color: #181818 !important; /* the black of Homey itself */
       }
       /* 0.4.13: a dark theme when the phone asks for one (the
          Homey app passes prefers-color-scheme). Own background, text,
@@ -7561,6 +7682,8 @@
         <div class="td-wide">
           <div id="planMore"></div>
           <div id="quickBox"></div>
+          <!-- 0.7.7: last of all, the way to the report of yesterday. -->
+          <div id="dayReportGo"></div>
         </div>
       </div>
     </section>
@@ -7667,17 +7790,6 @@
           <span id="pxStoreSum" class="ux2-sec-sum"></span>
         </summary>
         <div id="store"></div>
-      </details>
-      <!-- 0.4.15: the end of net metering, from the own meters. -->
-      <details id="pxSalderingFold" class="ux2-sec">
-        <summary>
-          <span
-            class="ux2-sec-title"
-            data-i18n="settings.saldering.title"
-          ></span>
-          <span id="pxSalderingSum" class="ux2-sec-sum"></span>
-        </summary>
-        <div id="saldering" class="ov-card"></div>
       </details>
     </section>
 
@@ -8168,6 +8280,13 @@
           class="hy-nostyle"
           data-i18n="settings.db.export_button"
         ></button>
+        <!-- 0.7.7: the file at one click. -->
+        <button
+          id="exportSave"
+          class="hy-nostyle"
+          data-i18n="settings.db.export_save"
+          hidden
+        ></button>
       </div>
       <div id="exportResult" data-full="system"></div>
 
@@ -8402,8 +8521,9 @@
           data-i18n="settings.data.refresh"
         ></button>
       </div>
-      <!-- 0.6.10: plain or playful, for every text the app makes itself.
-           Saved at once (ntToneChoose), as everything here. -->
+      <!-- 0.6.10: plain or playful, for every text the app makes itself;
+           short, for the messages about steering. Saved at once (ntToneChoose), as
+           everything here. -->
       <h2 id="ntToneTitle" data-i18n="settings.notify.tone_title"></h2>
       <div id="ntToneCard" class="ov-card">
         <div
@@ -8464,8 +8584,8 @@
       <!-- Why it is empty, when the app does not answer. -->
       <div id="contractSays"></div>
       <!-- 0.5.6: the tariff and the calculator in one block. 0.4.24 (owner, 13-12: "het stukje
-           Tarief hoort eigenlijk bij Prijzen en kosten"): the tariff after
-           net metering, with its own Save. 0.4.18 (owner, 13-12: "elk jaar
+           Tarief hoort eigenlijk bij Prijzen en kosten"): the tariff,
+           with its own Save. 0.4.18 (owner, 13-12: "elk jaar
            vergeet ik hoe ik de juiste waardes vond"): what to fill in at
            Homey Energie. -->
       <details id="pxSetupFold" class="ux2-sec" data-open-default="1" open>
@@ -8567,6 +8687,9 @@
           <span class="ux4-ft" data-i18n="settings.appl.setup_title"></span>
           <span class="ux4-fv" data-i18n="settings.appl.setup_sub"></span>
         </summary>
+        <!-- 0.7.8: one place to start from, whatever room or task the old
+             device has. -->
+        <div id="applSwap"></div>
         <h3 data-i18n="settings.appl.devices_title"></h3>
         <p class="muted" data-i18n="settings.appl.devices_note"></p>
         <div id="applDevices"></div>
@@ -8605,6 +8728,19 @@
         <p class="muted" data-i18n="settings.shell.view_simple"></p>
         <p class="muted" data-i18n="settings.shell.view_full"></p>
       </div>
+      <!-- 0.7.7: light or dark, or as the phone or computer asks. Saved at
+           once (themeChoose). -->
+      <h2 id="themeLabel" data-i18n="settings.theme_pick.title"></h2>
+      <div id="themeCard" class="ov-card">
+        <div
+          id="themePick"
+          class="seg"
+          role="group"
+          aria-labelledby="themeLabel"
+        ></div>
+        <p id="themeMsg" role="status" hidden></p>
+        <p class="muted" data-i18n="settings.theme_pick.note"></p>
+      </div>
       <!-- 0.6.3: where a week begins, for the whole app. Saved at once
            (weekChoose); not one of the numbers of the plan above. -->
       <h2 data-i18n="settings.week_start.title"></h2>
@@ -8640,7 +8776,7 @@
     </section>
 
     <!-- Tab Report (0.6.2): a week, month or year in sentences, charts and
-         a table; settings/report.js draws it. -->
+         a table; settings/report.js draws it. 0.7.7 (M178): and one day. -->
     <section id="tab-report" class="sheet" hidden>
       <h2 data-i18n="settings.report.choose_title"></h2>
       <div class="ov-card">
@@ -9348,12 +9484,6 @@
               '',
               'cost.store_* cost.counted_out_* cost.none_yet calm.store',
             ],
-            [
-              'saldering.title',
-              'prices.part_compare',
-              '',
-              'saldering.* calm.saldering',
-            ],
             ['year.title', '', '?', 'year.*'],
           ],
           battery: [
@@ -9549,7 +9679,7 @@
               'plan_settings.group_fine',
               '',
               '',
-              'plan_settings.fine_intro calm.ps_fine plan_settings.* quick.moved tariff.moved -plan_settings.salderingEnd_* -plan_settings.exportEur_*',
+              'plan_settings.fine_intro calm.ps_fine plan_settings.* quick.moved tariff.moved -plan_settings.exportEur_*',
             ],
             [
               'tune.sum_title',
@@ -9748,7 +9878,7 @@
               'tariff.title',
               '',
               '',
-              '!plan_settings.exportEur_help tariff.* plan_settings.salderingEnd_* -tariff.moved calm.tar_how',
+              '!plan_settings.exportEur_help tariff.* -tariff.moved calm.tar_how',
             ],
           ],
           fuse: [
@@ -9816,6 +9946,7 @@
               '',
               'shell.view_* shell.level_* calm.view_*',
             ],
+            ['theme_pick.title', '', '', 'theme_pick.*'],
             [
               'week_start.title',
               '',
@@ -10433,7 +10564,8 @@
         // A piece of the text that was found, around the first word that fits:
         // [[text, is it such a word], ...].
         function snippet(hit) {
-          var raw = hit.text.raw.replace(/\{\w+\}/g, '…');
+          // A flow example stands in lines of its own.
+          var raw = hit.text.raw.replace(/\{\w+\}/g, '…').replace(/\s+/g, ' ');
           var ok = sought(hit.way);
           var bits = raw.split(' ');
           var at = 0;
@@ -10533,7 +10665,7 @@
         // one and fold up the others ("Hoe werkt dit?").
         function pieces(raw) {
           return String(raw)
-            .split(/\{\w+\}|[.:;!?](?=\s|$)/)
+            .split(/\{\w+\}|\n|[.:;!?](?=\s|$)/)
             .map(function (s) {
               return flat(s).slice(1, -1);
             })
@@ -11104,6 +11236,8 @@
       // report.js: start of the copy
       /* HbmReport 1 (0.6.2): draws the report of a week, month or year from the
          figures of GET /report/:kind/:key (lib/report/period.ts, ReportData).
+         0.7.7 (M178): and of one day: the same parts, with an hour where the others
+         have a day, and its quarters (day, lib/report/hours.ts).
          This file is the original; settings/index.html carries an exact copy
          inside its script (run "node scripts/copy-report.cjs" after a change;
          test/settings/report-copy.test.ts keeps both the same). Plain ES5 for old
@@ -11135,6 +11269,9 @@
         var SOFT = '#55606f';
         var LINE = '#e3e7ec';
         var BASE = '#aab2bd';
+        // What the battery did, in the prices of one day: charged, delivered; as
+        // everywhere in the app (owner, 02-01): blue and green.
+        var ACT = { 1: '#2f6fdb', '-1': BAT, 0: REST };
         // Little to much: one hue, light to dark.
         var HEAT = [
           '#cfe3fa',
@@ -11403,10 +11540,19 @@
           return ws === 0 ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
         }
 
-        /** "week 50 van 2026", "november 2026", "2026". */
+        /** "week 50 van 2026", "november 2026", "2026", "donderdag 10 …". */
         function periodName(kind, key, words) {
           var y = key.slice(0, 4);
           if (kind === 'year') return y;
+          if (kind === 'day') {
+            var q = dayParts(key);
+            return [
+              String(words('days')).split(',')[q.w],
+              q.d,
+              String(words('months')).split(',')[q.m - 1],
+              y,
+            ].join(' ');
+          }
           var no = Number(key.slice(-2));
           return kind === 'month'
             ? String(words('months')).split(',')[no - 1] + ' ' + y
@@ -11429,6 +11575,16 @@
           );
         }
 
+        // 0.7.7 (M178): the texts that say something else of one day: they have a
+        // second version with "_d" behind the name.
+        var OF_DAY = (
+          'tile_more tile_less tile_same tile_bat_sub short_use short_prev_more ' +
+          'short_prev_less short_prev_same nothing sun_expected cost_none ' +
+          'priced_part price_line price_neg bat_none bat_no_compare bat_gain ' +
+          'bat_loss bat_same bat_bars_sub bat_first h_special rec_none made calculated ' +
+          'layout how_missing miss_none miss_part miss_price'
+        ).split(' ');
+
         /** What the parts below need: the data, the words and the numbers. */
         function context(data, words, fmt, opts) {
           var en = fmt.lang === 'en';
@@ -11438,12 +11594,14 @@
             fmt: fmt,
             narrow: !!(opts && opts.narrow),
             year: data.kind === 'year',
+            day: data.kind === 'day',
             week: weekDays(data.ws),
           };
           // A number stays on one line with its unit.
           c.t = function (key, map) {
+            if (c.day && OF_DAY.indexOf(key) >= 0) key += '_d';
             return fill(words(key), map).replace(
-              /(\d) (kWh|watts?|W|%|\u20ac)(?![\w])/g,
+              /(\d) (kWh|watts?|W|%|\u20ac|dagen|days)(?![\w])/g,
               '$1' + NB + '$2'
             );
           };
@@ -11501,9 +11659,20 @@
             return periodName(kind, key, words);
           };
           c.name = c.period(data.kind, data.key);
-          // The name of a column: a day, or a month of the year.
+          // The name of a column: a day, a month of the year, or an hour of the
+          // day ("02:00", and "02:00+" when the clock gives that hour twice).
           c.col = function (k) {
+            if (c.day) {
+              var name = hourName(+k.slice(0, 2));
+              return /\+$/.test(k) ? name + ' ' + c.t('hour_again') : name;
+            }
             return k.length === 7 ? c.period('month', k) : c.long(k);
+          };
+          // "per uur, in kWh": what one column of a chart is.
+          c.per = function (unit) {
+            return c.t(
+              (c.day ? 'per_hour_' : c.year ? 'per_month_' : 'per_day_') + unit
+            );
           };
           return c;
         }
@@ -11591,6 +11760,31 @@
         function keys(list) {
           return ['div', { class: 'keys' }].concat(list);
         }
+        /** A name with a small drawing of its own before it, or with its line. */
+        function wideKey(kid, name) {
+          return [
+            'span',
+            { class: 'key' },
+            ['svg', { class: 'swl', viewBox: '0 0 20 10' }, kid],
+            name,
+          ];
+        }
+        function lineKey(color, name, dash) {
+          return wideKey(
+            rule(
+              1,
+              5,
+              19,
+              5,
+              color,
+              withMore(
+                { 'stroke-width': 2.5, 'stroke-linecap': 'round' },
+                dash ? { 'stroke-dasharray': dash } : null
+              )
+            ),
+            name
+          );
+        }
         function svg(w, h, name, kids) {
           return [
             'svg',
@@ -11667,9 +11861,10 @@
         /** The place of the plot: x in slots, y in values, the axis drawn. */
         function plot(c, W, o) {
           var a = axis(o.lo, o.hi, o.zero);
+          // o.side: two drawings under each other begin at the same place.
           var tickW = a.ticks.reduce(function (most, v) {
             return Math.max(most, textW(c.n(v, a.digits)));
-          }, 0);
+          }, o.side || 0);
           var g = {
             left: tickW + 8,
             right: W - o.room,
@@ -11735,9 +11930,12 @@
           ];
         }
 
-        // The words under the columns: the days of a week, the months, or the
-        // days of a month as far as they fit.
+        // The words under the columns: the days of a week, the months, every third
+        // hour of a day, or the days of a month as far as they fit.
         function xTick(c, k, n, slot) {
+          if (c.day) {
+            return +k.slice(0, 2) % 3 || k.length > 5 ? '' : k.slice(0, 2);
+          }
           if (k.length === 7) {
             var name = c.list('months_short')[Number(k.slice(5)) - 1];
             return slot < 24 ? name.charAt(0).toUpperCase() : name;
@@ -11750,8 +11948,8 @@
 
         /**
          * Columns on one base line. o.cols: [{k, parts: [[value, colour, title]]
-         * or null (not measured), sum}]; o.cap(v) = the text on a column; o.avg =
-         * [value, text] of the mean day.
+         * or null (not measured, or the text of why), sum}]; o.cap(v) = the text on
+         * a column; o.avg = [value, text] of the mean day.
          */
         function columns(c, W, o) {
           var most = -1;
@@ -11791,7 +11989,7 @@
                   g.top,
                   g.slot,
                   g.high,
-                  c.col(x.k) + ': ' + c.t('no_data')
+                  c.col(x.k) + ': ' + c.t(x.why || 'no_data')
                 )
               );
               return;
@@ -11860,7 +12058,8 @@
           return out;
         }
         /**
-         * Lines over equal places. o.lines: [{v: [], color, area}]; o.band:
+         * Lines over equal places. o.lines: [{v: [], color, area, dash}]; o.hi: the
+         * axis goes up to this at least; o.band:
          * [lowest[], highest[]]; o.ticks: [[place, text, at the edge]]; o.tips: a
          * text per place; o.marks: [[place, value, text, colour]].
          */
@@ -11878,10 +12077,11 @@
           var n = o.tips.length;
           var g = plot(c, W, {
             lo: r.lo,
-            hi: r.hi,
+            hi: isNum(o.hi) ? Math.max(o.hi, r.hi) : r.hi,
             zero: o.zero,
             n: n,
             room: 8,
+            side: o.side,
           });
           var out = g.out;
           var pt = function (i, v) {
@@ -11935,13 +12135,19 @@
                     { fill: l.color, 'fill-opacity': 0.14 }
                   );
                 }
-                path('M' + d, {
-                  fill: 'none',
-                  stroke: l.color,
-                  'stroke-width': 2,
-                  'stroke-linecap': 'round',
-                  'stroke-linejoin': 'round',
-                });
+                path(
+                  'M' + d,
+                  withMore(
+                    {
+                      fill: 'none',
+                      stroke: l.color,
+                      'stroke-width': 2,
+                      'stroke-linecap': 'round',
+                      'stroke-linejoin': 'round',
+                    },
+                    l.dash ? { 'stroke-dasharray': l.dash } : null
+                  )
+                );
               }
               if (run.length === 1 || n <= 12) {
                 run.forEach(function (i) {
@@ -12157,21 +12363,41 @@
         }
 
         // --- the sections -------------------------------------------------------
-        function head(c) {
+        /** One day: how much of it was measured, and a day of 23 or 25 hours. */
+        function headOfDay(c) {
+          var q = c.d.day;
+          var n = { q: q.q, of: q.of };
+          var whole = c.d.tot.fullDays === 1;
+          return [
+            p(
+              c.t(
+                q.q === q.of
+                  ? 'cover_day_whole'
+                  : whole
+                    ? 'cover_day_most'
+                    : 'cover_day_part',
+                n
+              ),
+              whole ? 'soft' : 'warn'
+            ),
+            q.of === 96
+              ? null
+              : p(
+                  c.t(q.of < 96 ? 'cover_day_short' : 'cover_day_long', {
+                    hours: c.n(q.of / 4, q.of % 4 ? 1 : 0),
+                  }),
+                  'soft'
+                ),
+          ];
+        }
+        /** More days: from when to when, and how many of them were measured. */
+        function headOfDays(c) {
           var d = c.d;
           var cover = d.cover;
           var all = cover.span > 1 && cover.full === cover.span;
           // From a tenth of the days: a total then says little about the period.
           var holes = cover.emptyN > 1 && cover.emptyN * 10 >= cover.span;
           return [
-            'div',
-            { class: 'top' },
-            [
-              'div',
-              { class: 'kick' },
-              c.fmt.app + ' \u00b7 ' + c.t('kind_' + d.kind),
-            ],
-            ['h1', {}, c.name.charAt(0).toUpperCase() + c.name.slice(1)],
             p(
               c.t('dates', {
                 from: c.long(d.from) + NB + d.from.slice(0, 4),
@@ -12202,6 +12428,18 @@
               : null,
             d.tot.fullDays < 3 ? p(c.t('few'), 'warn') : null,
           ];
+        }
+        function head(c) {
+          return [
+            'div',
+            { class: 'top' },
+            [
+              'div',
+              { class: 'kick' },
+              c.fmt.app + ' \u00b7 ' + c.t('kind_' + c.d.kind),
+            ],
+            ['h1', {}, c.name.charAt(0).toUpperCase() + c.name.slice(1)],
+          ].concat(c.day ? headOfDay(c) : headOfDays(c));
         }
 
         /** subs: [text, true for a comparison] or null. */
@@ -12249,17 +12487,22 @@
         function inShort(c) {
           var d = c.d;
           var t = d.tot;
-          var prev = c.period(
-            d.kind,
-            keyOf(d.kind, plusDays(d.from, -1), d.key.charAt(5))
-          );
+          // Of one day it is set beside the seven days before it, by their words.
+          var prev = c.day
+            ? ''
+            : c.period(
+                d.kind,
+                keyOf(d.kind, plusDays(d.from, -1), d.key.charAt(5))
+              );
           var year =
             d.kind === 'month'
               ? c.period('month', +d.key.slice(0, 4) - 1 + d.key.slice(4))
               : '';
           var subs = function (field, show) {
             return [
-              isNum(t[field]) ? [c.t('tile_avg', { n: show(t[field]) })] : null,
+              isNum(t[field]) && !c.day
+                ? [c.t('tile_avg', { n: show(t[field]) })]
+                : null,
               beside(c, field, d.prev, prev, show),
               beside(c, field, d.lastYear, year, show),
             ];
@@ -12302,7 +12545,7 @@
           var said = [
             c.t('short_use', { period: c.name, house: c.big(t.houseKwh) }),
           ];
-          if (isNum(t.housePerDay)) {
+          if (isNum(t.housePerDay) && !c.day) {
             said.push(c.t('short_avg', { avg: c.n(t.housePerDay) }));
           }
           if (d.prev && isNum(d.prev.housePerDay) && isNum(t.housePerDay)) {
@@ -12385,7 +12628,7 @@
               return col.parts && col.parts[i][0] > 0;
             });
           });
-          return figure(title, c.t(c.year ? 'per_month_kwh' : 'per_day_kwh'), [
+          return figure(title, c.per('kwh'), [
             keys(
               FLOWS.map(function (f, i) {
                 return seen[i] ? key(f[1], names[i]) : null;
@@ -12396,7 +12639,10 @@
                 name: title,
                 cols: cols,
                 cap: c.big,
-                avg: !c.year && isNum(avg) && avg > 0 ? [avg, c.n(avg)] : null,
+                avg:
+                  !c.year && !c.day && isNum(avg) && avg > 0
+                    ? [avg, c.n(avg)]
+                    : null,
               });
             }),
           ]);
@@ -12435,15 +12681,68 @@
             }
             out.push(p(said.join(' ')));
           }
-          out.push(
-            flowColumns(c, [0, 3, 5], 'from_', c.t('src_cols'), t.housePerDay)
-          );
+          if (c.d.cols.length) {
+            out.push(
+              flowColumns(c, [0, 3, 5], 'from_', c.t('src_cols'), t.housePerDay)
+            );
+          } else if (c.day) {
+            // No hours that add up to this day: said once, and what its row does
+            // know: the house and the sun on the clock.
+            out.push(p(c.t('src_hours_' + c.d.day.hours), 'warn'));
+            if (top(c.d.hours.house) >= 0)
+              out.push(hoursLine(c, 'src_hours_day'));
+          }
           return out;
+        }
+
+        /** The sun expected and measured, per hour of one day. */
+        function sunLines(c) {
+          var d = c.d;
+          var title = c.t('sun_exp_title');
+          var real = d.cols.map(function (x) {
+            return x.fl ? Math.max(0, x.fl[0] + x.fl[1] + x.fl[2]) : null;
+          });
+          var exp = d.day.exp;
+          return figure(title, c.per('kwh'), [
+            keys([
+              key(SUN, c.t('sun_real_word')),
+              lineKey(SOFT, c.t('sun_exp_word'), '4 3'),
+            ]),
+            drawing(c, function (W) {
+              return lines(c, W, {
+                name: title,
+                zero: true,
+                lines: [
+                  { v: real, color: SUN, area: true },
+                  { v: exp, color: SOFT, dash: '5 4' },
+                ],
+                ticks: d.cols.map(function (x, i) {
+                  return [i, xTick(c, x.k)];
+                }),
+                tips: d.cols.map(function (x, i) {
+                  return (
+                    c.col(x.k) +
+                    ': ' +
+                    [
+                      c.t('sun_real_word') +
+                        ' ' +
+                        (real[i] === null
+                          ? c.t('no_data')
+                          : c.n(real[i], 2) + NB + 'kWh'),
+                      c.t('sun_exp_word') + ' ' + c.n(exp[i], 2) + NB + 'kWh',
+                    ].join(', ')
+                  );
+                }),
+              });
+            }),
+          ]);
         }
 
         function sunWent(c) {
           var d = c.d;
           var t = d.tot;
+          // One day without any sun, though it was expected.
+          if (!hasSun(d)) return [p(c.t('sun_none')), sunExpected(c)];
           var mix = parts(c, d.mix.sun, 'to_');
           // As the circle rounds it, so both add up to 100.
           var used = t.sunUsedPct;
@@ -12458,37 +12757,44 @@
             pieOr(c, mix, t.sunKwh, c.t('kwh_sun'), c.t('sun_pie'), 'one_to'),
           ];
           if (isNum(used)) out.push(p(c.t('sun_used', { pct: used })));
-          out.push(
-            flowColumns(c, [0, 1, 2], 'to_', c.t('sun_cols'), t.sunPerDay)
-          );
-          if (d.sunExp) {
+          if (d.cols.length) {
             out.push(
-              p(
-                c.t('sun_expected', {
-                  exp: c.big(d.sunExp.exp),
-                  real: c.big(d.sunExp.real),
-                  days: c.days(d.sunExp.days),
-                })
-              )
+              flowColumns(c, [0, 1, 2], 'to_', c.t('sun_cols'), t.sunPerDay)
             );
           }
+          if (d.sunExp) out.push(sunExpected(c));
+          if (d.sunExp && c.day && d.day.exp) out.push(sunLines(c));
           return out;
+        }
+        function sunExpected(c) {
+          var x = c.d.sunExp;
+          return p(
+            c.t('sun_expected', {
+              exp: c.big(x.exp),
+              real: c.big(x.real),
+              days: c.days(x.days),
+            })
+          );
         }
 
         function costColumns(c) {
           var t = c.d.tot;
           var title = c.t('cost_cols');
           var cols = c.d.cols.map(function (col) {
+            // An hour can be worth a part of a cent: that is no bar.
+            var eur =
+              c.day && col.eur ? Math.round(col.eur * 100) / 100 : col.eur;
             return {
               k: col.k,
-              sum: col.eur || 0,
+              sum: eur || 0,
+              why: col.fl ? 'no_price' : 'no_data',
               parts:
-                col.eur === null
+                eur === null
                   ? null
-                  : [[col.eur, BLUE, c.col(col.k) + ': ' + c.eur(col.eur)]],
+                  : [[eur, BLUE, c.col(col.k) + ': ' + c.eur(eur)]],
             };
           });
-          return figure(title, c.t(c.year ? 'per_month_eur' : 'per_day_eur'), [
+          return figure(title, c.per('eur'), [
             drawing(c, function (W) {
               return columns(c, W, {
                 name: title,
@@ -12497,7 +12803,7 @@
                   return c.n(v, c.year ? 0 : 2);
                 },
                 avg:
-                  !c.year && isNum(t.netPerDay)
+                  !c.year && !c.day && isNum(t.netPerDay)
                     ? [t.netPerDay, c.n(t.netPerDay, 2)]
                     : null,
               });
@@ -12530,7 +12836,10 @@
                 td(eur, 'n'),
               ];
             };
-            out.push(costColumns(c), [
+            if (!c.day || d.day.eur) out.push(costColumns(c));
+            // Said only when the hours themselves are there.
+            else if (d.cols.length) out.push(p(c.t('cost_hours'), 'soft'));
+            out.push([
               'table',
               {},
               [
@@ -12561,23 +12870,28 @@
           var pr = d.price;
           if (pr) {
             var always =
-              !d.partial && pr.days === d.cover.span && !t.partPricedDays;
+              c.day ||
+              (!d.partial && pr.days === d.cover.span && !t.partPricedDays);
             said.push(
               c.t(always ? 'price_line' : 'price_line_days', {
                 days: c.days(pr.days),
                 mean: c.eur(pr.mean, 3),
                 low: c.eur(pr.low[0], 3),
-                low_at: c.short(pr.low[1]) + ' ' + pr.low[2],
+                low_at: (c.day ? '' : c.short(pr.low[1]) + ' ') + pr.low[2],
                 high: c.eur(pr.high[0], 3),
-                high_at: c.short(pr.high[1]) + ' ' + pr.high[2],
+                high_at: (c.day ? '' : c.short(pr.high[1]) + ' ') + pr.high[2],
               })
             );
             if (pr.negDays > 0) {
               said.push(c.t('price_neg', { days: c.days(pr.negDays) }));
             }
           }
-          out.push(p(said.join(' ')), pr ? prices(c) : null);
-          if (c.fmt.netTo) {
+          out.push(p(said.join(' ')));
+          if (pr && !c.day) out.push(prices(c));
+          // One day: with the battery when there is one (the next part).
+          if (pr && c.day && !d.day.act) out.push(priceQuarters(c));
+          // Only with days of before that date in it.
+          if (c.fmt.netTo && d.from <= c.fmt.netTo) {
             out.push(
               p(c.t('cost_net_metering', { date: c.date(c.fmt.netTo) }), 'soft')
             );
@@ -12604,22 +12918,10 @@
             return c.col(col.k) + ': ' + said;
           });
           var band = rect(0, 0, 20, 10, BLUE, null, { 'fill-opacity': 0.18 });
-          var line = rule(1, 5, 19, 5, BLUE, {
-            'stroke-width': 2.5,
-            'stroke-linecap': 'round',
-          });
-          var small = function (kid, name) {
-            return [
-              'span',
-              { class: 'key' },
-              ['svg', { class: 'swl', viewBox: '0 0 20 10' }, kid],
-              name,
-            ];
-          };
           return figure(title, c.t('per_kwh_eur'), [
             keys([
-              small(line, c.t('price_mean')),
-              small(band, c.t('price_band')),
+              lineKey(BLUE, c.t('price_mean')),
+              wideKey(band, c.t('price_band')),
             ]),
             drawing(c, function (W) {
               return lines(c, W, {
@@ -12631,6 +12933,169 @@
                   return [i, xTick(c, col.k, cols.length, slot)];
                 }),
                 tips: tips,
+              });
+            }),
+          ]);
+        }
+
+        /** "16:15–16:30" of a quarter of the day. */
+        function quarterName(c, k) {
+          var at = c.d.day.at;
+          // From its own begin: the clock may go an hour back or forward after it.
+          var m = Number(at[k].slice(0, 2)) * 60 + Number(at[k].slice(3)) + 15;
+          var two = function (n) {
+            return (n < 10 ? '0' : '') + n;
+          };
+          return (
+            at[k] +
+            '\u2013' +
+            two(Math.floor(m / 60) % 24) +
+            ':' +
+            two(m % 60) +
+            (at.indexOf(at[k]) < k ? ' ' + c.t('hour_again') : '')
+          );
+        }
+        // Every third hour (wide) or sixth one under 92, 96 or 100 quarters, at the
+        // place where that hour begins: [[place, text, at the edge]].
+        function quarterTicks(c, W) {
+          var at = c.d.day.at;
+          var every = W > 400 ? 3 : 6;
+          var out = [];
+          at.forEach(function (hm, k) {
+            if (hm.slice(3) !== '00' || +hm.slice(0, 2) % every) return;
+            if (at.indexOf(hm) === k) out.push([k, hm.slice(0, 2), true]);
+          });
+          return out.concat([[at.length, '24', true]]);
+        }
+        /**
+         * One day: the price of each quarter as a bar, in the colour of what the
+         * battery did then (blue when that is not known).
+         */
+        function priceQuarters(c) {
+          var q = c.d.day;
+          if (!q.price) return p(c.t('price_gone'), 'soft');
+          var title = c.t(q.act ? 'bat_price' : 'price_quarters');
+          var r = range(q.price);
+          var hi = q.price.indexOf(r.hi);
+          var lo = q.price.indexOf(r.lo);
+          var words = { 1: 'bat_in', '-1': 'bat_out', 0: 'bat_still' };
+          var did = function (k) {
+            return q.act && q.act[k] !== null ? q.act[k] : null;
+          };
+          var color = function (k) {
+            return did(k) === null ? (q.act ? '#ffffff' : BLUE) : ACT[did(k)];
+          };
+          var used = function (act) {
+            return q.act.some(function (v, k) {
+              return v === act && isNum(q.price[k]);
+            });
+          };
+          return figure(title, c.t('per_quarter_eur'), [
+            q.act
+              ? keys(
+                  [1, -1, 0]
+                    .filter(used)
+                    .map(function (act) {
+                      return key(ACT[act], c.t(words[act]));
+                    })
+                    .concat(
+                      used(null)
+                        ? [
+                            [
+                              'span',
+                              { class: 'key' },
+                              [
+                                'svg',
+                                { class: 'sw', viewBox: '0 0 10 10' },
+                                emptyCell(0, 0, 10, 10),
+                              ],
+                              c.t('no_data'),
+                            ],
+                          ]
+                        : []
+                    )
+                )
+              : null,
+            drawing(c, function (W) {
+              var g = plot(c, W, {
+                lo: r.lo,
+                hi: r.hi,
+                zero: true,
+                n: q.price.length,
+                room: 8,
+                side: 28,
+              });
+              var out = g.out;
+              var gap = g.slot > 5 ? 1 : 0.5;
+              q.price.forEach(function (v, k) {
+                var x = g.left + g.slot * k;
+                var name = quarterName(c, k) + ': ';
+                if (!isNum(v)) {
+                  out.push(
+                    spot(x, g.top, g.slot, g.high, name + c.t('no_price'))
+                  );
+                  return;
+                }
+                var act = did(k);
+                var said = q.act
+                  ? ', ' + c.t(act === null ? 'no_data' : words[act])
+                  : '';
+                if (act) said += ' (' + c.watt(Math.abs(q.bat[k])) + ')';
+                var y = Math.min(g.y(0), g.y(v));
+                var h = Math.max(0.6, Math.abs(g.y(v) - g.y(0)));
+                out.push(
+                  rect(
+                    x + gap / 2,
+                    y,
+                    g.slot - gap,
+                    h,
+                    color(k),
+                    name + c.eur(v, 3) + said,
+                    q.act && act === null
+                      ? { stroke: REST, 'stroke-width': 0.5 }
+                      : null
+                  )
+                );
+              });
+              quarterTicks(c, W).forEach(function (q) {
+                out.push(label(g.left + g.slot * q[0], g.foot + 15, q[1]));
+              });
+              // The highest and the lowest price, when they leave room for both.
+              // A word stands above every bar that it is wide enough to touch.
+              var say = function (k) {
+                var text = c.eur(q.price[k], 3);
+                var wide = Math.ceil(textW(text) / 2 / g.slot) + 1;
+                var near = range(
+                  q.price.slice(Math.max(0, k - wide), k + wide)
+                );
+                out.push(g.above(k, g.y(Math.max(0, near.hi)) - 5, text));
+              };
+              say(hi);
+              if (Math.abs(hi - lo) * g.slot > 50) say(lo);
+              return svg(W, g.foot + 20, title, out);
+            }),
+          ]);
+        }
+        /** One day: the charge of the battery at the end of each quarter. */
+        function chargeLine(c) {
+          var q = c.d.day;
+          var title = c.t('bat_soc');
+          return figure(title, c.t('per_quarter_pct'), [
+            drawing(c, function (W) {
+              return lines(c, W, {
+                name: title,
+                zero: true,
+                hi: 100,
+                side: 28,
+                lines: [{ v: q.soc, color: BAT, area: true }],
+                ticks: quarterTicks(c, W),
+                tips: q.soc.map(function (v, k) {
+                  return (
+                    quarterName(c, k) +
+                    ': ' +
+                    (isNum(v) ? c.n(v, 0) + NB + '%' : c.t('no_data'))
+                  );
+                }),
               });
             }),
           ]);
@@ -12724,7 +13189,15 @@
 
         function compared(c) {
           var cost = c.d.cost;
-          if (!cost) return [p(c.t('bat_no_compare'))];
+          if (!cost) {
+            var why = c.day && c.d.cover.noEval[0];
+            return [
+              p(
+                c.t('bat_no_compare') +
+                  (why ? ' ' + c.t('bat_why_' + why.why) : '')
+              ),
+            ];
+          }
           var days = c.days(cost.days);
           var saved = cost.none - cost.measured;
           var eur = c.eur(Math.abs(saved));
@@ -12740,7 +13213,8 @@
                   c.t('bat_tag_' + word),
                 ];
           var said = [c.t('bat_' + word, { eur: eur, days: days })];
-          if (cost.better + cost.worse > 0) {
+          if (c.day) said.push(c.t('bat_one_day'));
+          else if (cost.better + cost.worse > 0) {
             said.push(
               c.t('bat_days', {
                 better: c.days(cost.better),
@@ -12775,12 +13249,21 @@
         function battery(c) {
           var b = c.d.bat;
           if (!b && !c.d.cost) return [p(c.t('bat_none'))];
+          // 0.7.7 (M178): one day is short enough to see it happen.
+          var seen = [];
+          if (c.day && c.d.day.act && c.d.price) {
+            seen.push(
+              c.d.day.price ? p(c.t('bat_price_about')) : null,
+              priceQuarters(c)
+            );
+          }
+          if (c.day && c.d.day.soc) seen.push(chargeLine(c));
           // An evaluated day knew its prices, also when the rows have none.
           if (b && !c.d.cost && !hasPrice(c.d)) {
             var moved = { in: c.big(b.inKwh), out: c.big(b.outKwh) };
-            return [p(c.t('bat_no_price', moved))];
+            return [p(c.t('bat_no_price', moved))].concat(seen);
           }
-          var out = compared(c);
+          var out = seen.concat(compared(c));
           if (!b) return out;
           var facts = [
             [c.t('fact_in'), c.kwh(b.inKwh)],
@@ -12790,13 +13273,18 @@
           if (b.count > 1) said.push(c.t('bat_first', { n: b.count }));
           if (!b.meter) said.push(c.t('bat_no_meter'));
           if (b.pvKwh >= 0.05) facts.push([c.t('fact_pv'), c.kwh(b.pvKwh)]);
-          // Above what a battery can do: the readings do not match.
-          if (b.meter && b.effPct >= 100) said.push(c.t('bat_eff_odd'));
+          // Of one day the efficiency says too little: one step of the charge
+          // reading weighs too much in it. Above what a battery can do: the
+          // readings do not match.
+          if (c.day) {
+            if (b.meter) said.push(c.t('bat_eff_day'));
+          } else if (b.meter && b.effPct >= 100) said.push(c.t('bat_eff_odd'));
           else if (b.meter && isNum(b.effPct)) {
             facts.push([c.t('fact_eff'), b.effPct + NB + '%']);
             said.push(c.t('bat_eff', { pct: b.effPct }));
           }
-          if (b.meter && isNum(b.ownW)) {
+          // Of one day it can be a few quarters only, and then a hair below zero.
+          if (b.meter && isNum(b.ownW) && !(c.day && b.ownW <= 0)) {
             facts.push([c.t('fact_own'), c.watt(b.ownW)]);
           }
           if (isNum(b.cycles)) {
@@ -12871,6 +13359,7 @@
               ['div', { class: 'scroll' }, deviceTable(c)],
               withEuros(d) ? p(c.t('dev_eur'), 'soft') : null
             );
+            if (c.day && d.day.dev.length) out.push(deviceHours(c));
           }
           if (d.base) {
             out.push(
@@ -12883,6 +13372,98 @@
             );
           }
           return out;
+        }
+
+        /** One day: per big device a strip with its 24 hours. */
+        function deviceHours(c) {
+          var d = c.d;
+          var title = c.t('dev_hours');
+          var n = d.cols.length;
+          // The scale is that of the hours in which something was used.
+          var used = range(
+            d.day.dev.reduce(function (list, x) {
+              return list.concat(
+                x.kwh.filter(function (v) {
+                  return v === null || some(c.n(v, 2));
+                })
+              );
+            }, [])
+          );
+          if (!used.any) return null;
+          // The unit stands above the drawing.
+          var hundredths = function (v) {
+            return c.n(v, 2);
+          };
+          var show = function (v) {
+            return c.n(v, 2) + NB + 'kWh';
+          };
+          var off = '#eef1f5';
+          return figure(title, c.per('kwh'), [
+            heatKeys(c, used, hundredths, c.t('no_data')).concat([
+              key(off, c.t('dev_off')),
+            ]),
+            drawing(c, function (W) {
+              var high = 34;
+              var w = W / n;
+              var gap = W > 400 ? 2 : 1;
+              var out = [];
+              d.day.dev.forEach(function (x, y) {
+                var at = y * high;
+                var sum = x.kwh.reduce(function (t, v) {
+                  return t + (v || 0);
+                }, 0);
+                // A very long name stops before its total.
+                var most = Math.floor((W - 70) / 6.1);
+                var name =
+                  x.name.length > most
+                    ? x.name.slice(0, most - 1) + '\u2026'
+                    : x.name;
+                out.push(
+                  label(0, at + 11, name, 'start', INK),
+                  label(W - gap, at + 11, c.kwh(sum), 'end')
+                );
+                x.kwh.forEach(function (v, i) {
+                  var tip = x.name + ', ' + c.col(d.cols[i].k) + ': ';
+                  var left = i * w;
+                  if (v === null) {
+                    out.push(
+                      emptyCell(
+                        left,
+                        at + 16,
+                        w - gap,
+                        12,
+                        tip + c.t('no_data')
+                      )
+                    );
+                  } else if (!some(c.n(v, 2))) {
+                    out.push(
+                      rect(left, at + 16, w - gap, 12, off, tip + show(v), {
+                        rx: 1.5,
+                      })
+                    );
+                  } else {
+                    out.push(
+                      heatCell(
+                        left,
+                        at + 16,
+                        w - gap,
+                        12,
+                        v,
+                        used,
+                        tip + show(v)
+                      )
+                    );
+                  }
+                });
+              });
+              var foot = d.day.dev.length * high;
+              d.cols.forEach(function (x, i) {
+                var tick = xTick(c, x.k);
+                if (tick) out.push(label(i * w, foot + 9, tick, 'start'));
+              });
+              return svg(W, foot + 14, title, out);
+            }),
+          ]);
         }
 
         /** Whether any device has euros; else that column has only dashes. */
@@ -12992,7 +13573,7 @@
           return two(h) + ':00\u2013' + two((h + 1) % 24) + ':00';
         }
 
-        function hoursLine(c) {
+        function hoursLine(c, name) {
           var h = c.d.hours;
           var most = top(h.house);
           var noon = top(h.sun);
@@ -13004,7 +13585,7 @@
           }
           var both = [{ v: h.house, color: BLUE }];
           if (sun) both.unshift({ v: h.sun, color: SUN, area: true });
-          var title = c.t('hours_line');
+          var title = c.t(name || 'hours_line');
           return figure(title, c.t('unit_watt'), [
             keys([
               key(BLUE, c.t('line_house')),
@@ -13141,8 +13722,38 @@
             if (q) facts.push([c.t(word), show(q[1]), c.short(q[0])]);
           };
           var moment = function (word, value, date, time) {
-            facts.push([c.t(word), value, c.short(date) + ' ' + time]);
+            facts.push([
+              c.t(word),
+              value,
+              (c.day ? '' : c.short(date) + ' ') + time,
+            ]);
           };
+          // One day: its own hours.
+          var hour = function (word, value, show) {
+            var list = d.cols.map(value);
+            var k = top(list);
+            if (k < 0 || !(list[k] > 0)) return;
+            facts.push([c.t(word), show(list[k]), c.col(d.cols[k].k)]);
+          };
+          if (c.day) {
+            var flows = function (a, b, e) {
+              return function (x) {
+                return x.fl ? x.fl[a] + x.fl[b] + x.fl[e] : null;
+              };
+            };
+            var kwh = function (v) {
+              return c.n(v, 2) + NB + 'kWh';
+            };
+            hour('rec_hour_use', flows(0, 3, 5), kwh);
+            if (hasSun(d)) hour('rec_hour_sun', flows(0, 1, 2), kwh);
+            hour(
+              'rec_hour_dear',
+              function (x) {
+                return x.eur;
+              },
+              c.eur
+            );
+          }
           day('rec_use', d.rec.use, c.kwh);
           if (hasSun(d)) day('rec_sun', d.rec.sun, c.kwh);
           day('rec_cheap', d.rec.cheap, c.eur);
@@ -13153,6 +13764,9 @@
           if (pr) {
             moment('rec_low', c.eur(pr.low[0], 3), pr.low[1], pr.low[2]);
             moment('rec_high', c.eur(pr.high[0], 3), pr.high[1], pr.high[2]);
+          }
+          if (c.day && isNum(d.day.t)) {
+            facts.push([c.t('rec_temp'), c.n(d.day.t) + NB + '\u00b0C']);
           }
           var out = [facts.length ? factTiles(facts) : p(c.t('rec_none'))];
           if (d.cal) {
@@ -13187,10 +13801,14 @@
           };
           var stored = flows(1, 6);
           var used = flows(3, 4);
+          // An hour is small: with one decimal most of them would read 0,0.
+          var fine = c.day ? 2 : 1;
           // Name, unit, the figure of a row, the total, decimals.
           var list = [
-            ['col_house', 'kWh', flows(0, 3, 5), t.houseKwh, 1],
-            hasSun(d) ? ['col_sun', 'kWh', flows(0, 1, 2), t.sunKwh, 1] : null,
+            ['col_house', 'kWh', flows(0, 3, 5), t.houseKwh, fine],
+            hasSun(d)
+              ? ['col_sun', 'kWh', flows(0, 1, 2), t.sunKwh, fine]
+              : null,
             [
               'col_in',
               'kWh',
@@ -13198,7 +13816,7 @@
                 return x.fl ? x.gi : null;
               },
               t.gridInKwh,
-              1,
+              fine,
             ],
             [
               'col_out',
@@ -13207,12 +13825,12 @@
                 return x.fl ? x.go : null;
               },
               t.gridOutKwh,
-              1,
+              fine,
             ],
-            ['col_bat_in', 'kWh', stored, stored(t), 1],
-            ['col_bat_out', 'kWh', used, used(t), 1],
+            ['col_bat_in', 'kWh', stored, stored(t), fine],
+            ['col_bat_out', 'kWh', used, used(t), fine],
           ].filter(Boolean);
-          if (t.netEur !== null) {
+          if (t.netEur !== null && (!c.day || d.day.eur)) {
             list.push([
               'col_cost',
               'euro',
@@ -13223,7 +13841,7 @@
               2,
             ]);
           }
-          if (d.price) {
+          if (d.price && (!c.day || d.day.price)) {
             list.push([
               'col_price',
               c.t('unit_price'),
@@ -13242,8 +13860,9 @@
           var starred = false;
           var rows = d.cols.map(function (x) {
             starred = starred || !!x.part;
-            var name =
-              x.k.length === 7
+            var name = c.day
+              ? c.col(x.k)
+              : x.k.length === 7
                 ? c.list('months')[Number(x.k.slice(5)) - 1]
                 : c.short(x.k);
             return [
@@ -13279,7 +13898,11 @@
                 [
                   'thead',
                   {},
-                  ['tr', {}, th(c.t(c.year ? 'month' : 'day'))].concat(heads),
+                  [
+                    'tr',
+                    {},
+                    th(c.t(c.day ? 'hour' : c.year ? 'month' : 'day')),
+                  ].concat(heads),
                 ],
                 ['tbody', {}].concat(rows),
                 [
@@ -13293,7 +13916,12 @@
                 ],
               ],
             ],
-            starred ? p(c.t(c.year ? 'star_month' : 'star_day'), 'soft') : null,
+            starred
+              ? p(
+                  c.t(c.day ? 'star_hour' : c.year ? 'star_month' : 'star_day'),
+                  'soft'
+                )
+              : null,
           ];
         }
 
@@ -13336,22 +13964,32 @@
             var map = { days: c.days(n), list: dayList(c, dates, n) };
             gone.push(p(c.t(word, map)));
           };
-          add('miss_energy', cov.empty, cov.emptyN);
-          if (cov.part > 0) {
-            gone.push(p(c.t('miss_part', { days: c.days(cov.part) })));
+          var q = d.day;
+          if (q && q.q < q.of) {
+            gone.push(p(c.t('miss_part', { n: q.of - q.q, of: q.of })));
           }
-          add('miss_price', cov.noPrice, cov.noPriceN);
+          if (q && cov.noPriceN > 0) gone.push(p(c.t('miss_price')));
+          if (!q) {
+            add('miss_energy', cov.empty, cov.emptyN);
+            if (cov.part > 0) {
+              gone.push(p(c.t('miss_part', { days: c.days(cov.part) })));
+            }
+            add('miss_price', cov.noPrice, cov.noPriceN);
+          }
           if (d.tot.partPricedDays > 0) {
             var part = { days: c.days(d.tot.partPricedDays) };
             gone.push(p(c.t('priced_part', part)));
           }
-          add(
-            'miss_eval',
-            cov.noEval.map(function (x) {
-              return x.date;
-            }),
-            cov.noEvalN
-          );
+          if (q && cov.noEvalN > 0) gone.push(p(c.t('bat_no_compare')));
+          if (!q) {
+            add(
+              'miss_eval',
+              cov.noEval.map(function (x) {
+                return x.date;
+              }),
+              cov.noEvalN
+            );
+          }
           var made = {
             app: c.fmt.app,
             version: d.app,
@@ -13371,6 +14009,7 @@
             'weeks',
             'layout',
           ].forEach(function (k) {
+            if (c.day && k === 'weeks') return;
             list.push(['dt', {}, c.t('how_' + k)], ['dd', {}, c.t(k, made)]);
           });
           list.push(
@@ -13383,7 +14022,7 @@
         /** The whole report as a tree. */
         function tree(data, words, fmt, opts) {
           var c = context(data, words, fmt, opts);
-          var long = data.kind !== 'week';
+          var long = data.kind === 'month' || data.kind === 'year';
           var out = [
             'div',
             { class: 'hbm-r' + (c.narrow ? '' : ' hbm-wide') },
@@ -13403,13 +14042,16 @@
           };
           section('h_short', inShort(c));
           section('h_source', source(c));
-          if (hasSun(data)) section('h_sun', sunWent(c));
+          // Only with a meter on the panels: without one nobody knows what they gave.
+          var hoped =
+            c.day && c.d.day.sun && data.sunExp && data.sunExp.exp >= 0.05;
+          if (hasSun(data) || hoped) section('h_sun', sunWent(c));
           section('h_cost', costs(c));
           section('h_battery', battery(c), true);
           section('h_devices', devices(c));
           if (long) section('h_when', when(c));
           section('h_special', special(c));
-          section('h_all', all(c), true);
+          if (data.cols.length) section('h_all', all(c), true);
           section('h_how', how(c));
           // Once more at the end: not every browser prints page numbers.
           out.push([
@@ -14636,6 +15278,7 @@
             var H = facade(w.strings || {}, w.language);
             H.wideTab = w.tab;
             H.wideSaves = w.saves === true;
+            H.wideExport = w.exp || null; // 0.7.7: checked by the page
             set('connected');
             return H;
           }
@@ -15295,16 +15938,7 @@
             if (c.tax) return [t('st_contract_tax', { year: c.tax }), 'do'];
             // A new user: the step with the price formula is open.
             if (c.formula === false) return [t('st_contract_formula'), 'do'];
-            // Chosen: the app is ready for it; the formula in Homey Energie still
-            // has to change on that day.
-            if (c.supplier)
-              return c.ends
-                ? [
-                    t('st_contract_both', { name: c.supplier, day: c.ends }),
-                    'calm',
-                  ]
-                : [c.supplier, 'ok'];
-            if (c.ends) return [t('st_contract_ends', { day: c.ends }), 'do'];
+            if (c.supplier) return [c.supplier, 'ok'];
             return [t('st_contract_none'), 'calm'];
           });
           out.fuse = known(d.group, function (g) {
@@ -21894,6 +22528,7 @@
         'POST /messages/test': 'none',
         emsSteering: 'none',
         weekStart: 'none',
+        pageTheme: 'none',
         pageLevel: 'none',
         pageShut: 'none',
         pageLater: 'none',
@@ -23345,15 +23980,20 @@
         return el('span', ok ? 'ok' : '✗', ok ? 'ok' : 'bad');
       }
 
+      // 0.7.7: a date in the language of the page; in English as the browser
+      // has it (day or month first).
+      function dateLang() {
+        return NUM_EN ? undefined : 'nl-NL';
+      }
       function local(iso) {
         if (!iso) return '—';
         var d = HbmZone.date(iso);
-        return isNaN(d.getTime()) ? iso : d.toLocaleString();
+        return isNaN(d.getTime()) ? iso : d.toLocaleString(dateLang());
       }
 
       function localS(epochS) {
         if (epochS === null || epochS === undefined) return '—';
-        return HbmZone.date(epochS * 1000).toLocaleString();
+        return HbmZone.date(epochS * 1000).toLocaleString(dateLang());
       }
 
       // 0.4.29: "wo 16-12 05:11" on one line; the full date and time
@@ -25941,7 +26581,7 @@
       // also when no answer came.
       var readAt = {};
       function readNow(Homey, tab) {
-        readAt[tab] = HbmZone.date().toLocaleTimeString();
+        readAt[tab] = hhmmss(Date.now()); // 0.7.7: not "9:51 PM" in Dutch
         readShow(Homey);
       }
       function readShow(Homey) {
@@ -26046,7 +26686,6 @@
             // 0.4.4: what a kWh cost, and the euros per day (was on
             // tab Plan), on tab Prijzen en kosten.
             renderCosts(Homey, r);
-            renderSaldering(Homey, r.status);
             // 0.4.24: the tariff, only while its sheet is open.
             if (activeTab === 'contract') renderTariff(Homey, r.status);
             // 0.4.27: the suppliers, once per visit of the page.
@@ -26129,12 +26768,75 @@
         );
       }
 
-      function runExport(Homey) {
-        var box = document.getElementById('exportResult');
-        box.textContent = Homey.__('settings.db.export_busy');
-        var tableName = document.getElementById('exportTable').value;
+      // 0.7.7 (M186): the file at one click, as the back-up since 0.7.3. A
+      // browser saves nothing from the frame of Homey; so from there the wide
+      // window makes the export and saves it by itself. In that window this
+      // button does it on the spot. Not in the app on a phone, and not where no
+      // such window opens: there it is as it was.
+      var wideExport = null; // what that window has to save, while it opens
+      var wideWent = false; // it was really opened
+      function exportAsked() {
         var from = document.getElementById('exportFrom').value || today();
-        var to = document.getElementById('exportTo').value || from;
+        return {
+          table: document.getElementById('exportTable').value,
+          from: from,
+          to: document.getElementById('exportTo').value || from,
+        };
+      }
+      function exportDoor() {
+        document.getElementById('exportSave').hidden =
+          inPhoneApp() || (WIDE !== 'tab' && bkDoor() !== 'open');
+      }
+      function exportSave(Homey) {
+        if (WIDE === 'tab') {
+          runExport(Homey, true);
+          return;
+        }
+        var open = document.getElementById('wideOpen');
+        if (!open) return;
+        wideExport = exportAsked();
+        wideWent = false;
+        open.click();
+        wideExport = null;
+        document.getElementById('exportResult').textContent = wideWent
+          ? Homey.__('settings.db.export_there')
+          : document.getElementById('wideNote').textContent;
+      }
+      // The wide window, just opened: was it for a file? Only a table and days
+      // as the fields here can have them.
+      function exportWanted(Homey) {
+        var x = Homey.wideExport || null;
+        Homey.wideExport = null;
+        if (!x) return;
+        var day = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+        var table = document.getElementById('exportTable');
+        var known = Array.prototype.some.call(
+          table.querySelectorAll('option'),
+          function (o) {
+            return o.value === x.table;
+          }
+        );
+        if (!known || !day.test(x.from) || !day.test(x.to)) return;
+        table.value = x.table;
+        document.getElementById('exportFrom').value = x.from;
+        document.getElementById('exportTo').value = x.to;
+        runExport(Homey, true);
+        document
+          .getElementById('exportResult')
+          .scrollIntoView({ block: 'center' });
+      }
+
+      // saves: also saved at once, without a click on the link.
+      function runExport(Homey, saves) {
+        var box = document.getElementById('exportResult');
+        // A second press while it is being made would save it twice.
+        var press = document.getElementById('exportSave');
+        press.disabled = true;
+        box.textContent = Homey.__('settings.db.export_busy');
+        var asked = exportAsked();
+        var tableName = asked.table;
+        var from = asked.from;
+        var to = asked.to;
         var path =
           '/export/' +
           encodeURIComponent(tableName) +
@@ -26152,6 +26854,7 @@
         function part(k) {
           Homey.api('GET', path + '/' + k, null, function (err, p) {
             if (err) {
+              press.disabled = false;
               box.textContent = '';
               box.appendChild(
                 el('p', Homey.__('settings.data.error') + ': ' + err, 'bad')
@@ -26182,6 +26885,7 @@
         }
         part(0);
         function done(r) {
+          press.disabled = false;
           box.textContent = '';
           box.appendChild(
             el(
@@ -26223,6 +26927,17 @@
               // opening in a new tab did download the file.
               a.target = '_blank';
               a.rel = 'noopener';
+              if (saves) {
+                var now = el('a');
+                now.href = a.href;
+                now.download = r.fileName;
+                document.body.appendChild(now);
+                now.click();
+                document.body.removeChild(now);
+                box.appendChild(
+                  el('p', Homey.__('settings.db.export_saved'), 'ok')
+                );
+              }
               box.appendChild(a);
               box.appendChild(el('div', downloadHint(Homey), 'muted'));
             } catch (e) {
@@ -29137,12 +29852,6 @@
         card.appendChild(
           el('div', t(d.id) + (d.unit ? ' (' + d.unit + ')' : ''), 'head')
         );
-        // 0.4.2: a fixed value is information, not a
-        // field (the end of net metering is set by law).
-        if (d.fixed && !d.device) {
-          card.appendChild(el('div', t(d.id + '_info'), 'info'));
-          return card;
-        }
         // 0.3.7: the limits are the battery device's own in Homey.
         // 0.3.8: settable here as well; saving sends
         // them to the battery, as the device's slider does.
@@ -31498,14 +32207,12 @@
       }
 
       // 0.4.24 (owner, 13-12: "het stukje Tarief hoort eigenlijk bij
-      // Prijzen en kosten"): the tariff after net metering on tab Prijzen en
-      // kosten, after the card Einde saldering: the end date (law), what the
-      // app values feed-in with afterwards (Homey Energie's feed-in formula
-      // or the fixed price, as the price card says), and the fixed price
-      // with its own Save. Saving keeps every other number as stored.
+      // Prijzen en kosten"): the tariff on tab Prijzen en kosten: what the app
+      // values feed-in with (Homey Energie's feed-in formula or the fixed
+      // price, as the price card says), and the fixed price with its own Save. Saving keeps every other number as stored.
       var tarDef = null;
-      // What counts after net metering; 0.4.27: the supplier chosen in
-      // the calculator first.
+      // What counts for feed-in; 0.4.27: the supplier chosen in the
+      // calculator first.
       function tariffHow(Homey, st) {
         var t = function (k) {
           return Homey.__('settings.tariff.' + k);
@@ -31566,7 +32273,6 @@
               return d.id === 'exportEur';
             })[0] || null;
           psKnown(r);
-          box.appendChild(el('p', ps('salderingEnd_info')));
           var hw = formulaInto(el('p', null, 'muted'), how);
           hw.id = 'tarHow';
           box.appendChild(hw);
@@ -32557,7 +33263,7 @@
         var late = tabLate('notify');
         var still = [NOTIFY_KEY, 'appliances'].map(chgAsked);
         var tone = chgAsked(TONE_KEY);
-        if (ntTone === null) ntToneSet(Homey, null); // the two to choose from
+        if (ntTone === null) ntToneSet(Homey, null); // what there is to choose
         Homey.api('GET', '/messages', null, function (err, r) {
           // 0.7.0: tapped here since it was asked: that is newer.
           var keep =
@@ -32584,17 +33290,18 @@
       // --- 0.6.10: the tone of the messages ---
       // App setting emsTone (lib/ems/text-lang.ts), saved at once. What is
       // chosen now comes with GET /messages.
-      var TONE_KEY = 'emsTone'; // 'plain' (default) or 'fun'
+      var TONE_KEY = 'emsTone';
+      var NT_TONES = ['plain', 'fun', 'short']; // the first is the default
       var ntTone = null; // as saved; null = not read yet
 
       function ntToneSet(Homey, tone) {
         var t = function (k) {
           return Homey.__('settings.notify.' + k);
         };
-        ntTone = tone === 'fun' || tone === 'plain' ? tone : null;
+        ntTone = NT_TONES.indexOf(tone) >= 0 ? tone : null;
         var box = document.getElementById('ntTone');
         box.textContent = '';
-        ['plain', 'fun'].forEach(function (id) {
+        NT_TONES.forEach(function (id) {
           var on = id === ntTone;
           var b = el('button', t('tone_' + id), on ? 'active' : '');
           b.type = 'button';
@@ -32626,7 +33333,7 @@
       }
       CHG.emsTone = {
         look: function (v) {
-          return v === 'fun' ? 'fun' : 'plain';
+          return NT_TONES.indexOf(v) >= 0 ? v : NT_TONES[0];
         },
         get: function () {
           return ntTone;
@@ -32980,7 +33687,7 @@
       var HELP = [
         ['trouble', 1], // 0.7.0: with its cases (hpTrouble)
         ['what', 3],
-        ['modes', 3],
+        ['modes', 4],
         // 0.4.10: the weekly schedule next to the modes.
         ['schedule', 4],
         // 0.4.3: the colours and the chart, with an example.
@@ -33003,7 +33710,7 @@
         ['profile', 3],
         // 0.4.18: filling in the electricity price, each year.
         ['prices', 6],
-        ['flows', 2],
+        ['flows', 13],
         // 0.4.6: the messages, and a push message through a flow.
         ['notify', 2],
         ['compare', 2],
@@ -33341,8 +34048,87 @@
         plan: [4, 'system'],
         price: [2, 'help', 'help-prices', 'settings.firstuse.no_prices_go'],
         other: [4, 'system', 'lastCommand', 'settings.tell.go_command'],
+        report: [4, 'system'],
         restart: [4],
       };
+      // 0.7.7: a text of more lines is an example of a flow: its name, and the
+      // cards under each other as in Homey's own editor ("Als:", "En:", "Dan:"),
+      // each with a small picture of what it is about (owner, 02-01: "erg kaal").
+      // Per example: the picture of the whole, then one per card.
+      var FLOW_PICS = {
+        flows_4: 'alert hbm bell',
+        flows_5: 'dryer hbm bell',
+        flows_6: 'boiler hbm plug hbm plug',
+        flows_7: 'car car hbm car hbm',
+        flows_8: 'twoload hbm car hbm hbm car',
+        flows_9: 'dish tap hbm dish',
+        flows_10: 'storm storm hbm storm hbm',
+        flows_11: 'day tap hbm',
+        flows_12: 'euro hbm equal bell',
+      };
+      // Lines on 24 by 24; the colour comes from the class.
+      var FLOW_ART = {
+        hbm: 'M2.5 7h16v11h-16z M18.5 10.5h3v4h-3 M11.5 8.7 7.8 13h3.6l-1.3 3.4 4-4.5h-3.6z',
+        bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5h4',
+        plug: 'M8 3v5 M16 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4',
+        car: 'M4 16v-4l2-5h12l2 5v4z M4 12h16 M7.5 18.5v-2.5 M16.5 18.5v-2.5',
+        twoload:
+          'M3 15v-3l1.5-4h7L13 12v3z M3 12h10 M5.5 17v-2 M10.5 17v-2 M16 9h5v8h-5z M17.5 7.5h2V9',
+        boiler:
+          'M8 3h8v15H8z M10 18v3 M14 18v3 M12 7.5c2.4 2.8 1.8 5 0 5s-2.4-2.2 0-5z',
+        dryer:
+          'M5 3h14v18H5z M8 5.5h3 M12 9.5a4.5 4.5 0 1 0 .01 0z M9.5 14.5c1.5-1.6 3.5 1.2 5-.6',
+        dish: 'M5 3h14v18H5z M5 7.5h14 M8 5.2h2.5 M9 17v-4 M12 17v-6 M15 17v-4',
+        tap: 'M12 5.5a6.5 6.5 0 1 0 .01 0z M12 9a3 3 0 1 0 .01 0z',
+        storm:
+          'M7 13a4 4 0 0 1 .5-8 5 5 0 0 1 9.3 1.3A3.4 3.4 0 0 1 17 13z M12.5 12.5 10 16.5h3.5L11.5 21',
+        day: 'M4 6h16v14H4z M4 10h16 M8.5 3.5v4 M15.5 3.5v4 M9 15l2.2 2.2L15.5 13',
+        alert: 'M12 4 21 19.5H3z M12 10v4.5 M12 16.9v.2',
+        euro: 'M17 7a6.5 6.5 0 1 0 0 10 M5 10.5h8 M5 13.5h8',
+        equal: 'M6 7l5 3-5 3 M13.5 8h5 M13.5 12h5 M6 17h12.5',
+      };
+      function flowPic(name, big) {
+        var s = sv('svg', {
+          viewBox: '0 0 24 24',
+          class: 'flow-pic flow-' + name + (big ? ' flow-big' : ''),
+          'aria-hidden': 'true',
+        });
+        s.appendChild(sv('path', { d: FLOW_ART[name] }));
+        return s;
+      }
+      function helpText(text, key) {
+        var lines = keepUnits(text).split('\n');
+        if (lines.length === 1) return el('p', lines[0]);
+        var pics = (FLOW_PICS[key] || '').split(' ');
+        var box = el('div', null, 'help-flow');
+        var head = el('div', null, 'flow-head');
+        if (pics[0]) head.appendChild(flowPic(pics[0], true));
+        head.appendChild(el('h5', lines[0], 'help-h'));
+        box.appendChild(head);
+        var n = 1;
+        var row = null; // the cards that hang together
+        lines.slice(1).forEach(function (line) {
+          var card = /^([A-Z][a-z]{1,3}): (.+)$/.exec(line);
+          if (!card) {
+            row = null;
+            box.appendChild(el('p', line, 'muted'));
+            return;
+          }
+          if (!row) {
+            row = el('div', null, 'flow-row');
+            box.appendChild(row);
+          }
+          var one = el('div', null, 'flow-card');
+          if (pics[n]) one.appendChild(flowPic(pics[n]));
+          n++;
+          var words = el('div');
+          words.appendChild(el('b', card[1]));
+          words.appendChild(el('span', card[2]));
+          one.appendChild(words);
+          row.appendChild(one);
+        });
+        return box;
+      }
       function hpTrouble(Homey, card) {
         Object.keys(HP_TROUBLE).forEach(function (c) {
           var x = HP_TROUBLE[c];
@@ -33522,7 +34308,13 @@
       function renderHelp(Homey) {
         finder.draw(document.getElementById('helpFind'));
         var box = document.getElementById('helpBody');
-        if (box.childNodes.length) return;
+        if (box.childNodes.length) {
+          // 0.7.7: the pictures of the widgets, in the theme chosen since.
+          var wx = box.querySelector('.wx');
+          if (wx && wxDark !== null && wxDark !== themeDark())
+            wx.parentNode.replaceChild(widgetExamples(Homey), wx);
+          return;
+        }
         // 0.5.6: what to do first, before the contents.
         box.appendChild(ux4HelpFirst(Homey));
         box.appendChild(helpIndex(Homey));
@@ -33582,7 +34374,9 @@
               helpMaker(Homey, card, k); // 0.7.2
               continue;
             }
-            card.appendChild(el('p', keepUnits(Homey.__(helpKey(h[0], k)))));
+            card.appendChild(
+              helpText(Homey.__(helpKey(h[0], k)), h[0] + '_' + k)
+            );
             // 0.4.3: the colours as they appear, and an example chart.
             if (h[0] === 'colors' && k === 1) {
               var pills = el('p');
@@ -33677,6 +34471,7 @@
         'appliances',
         'base',
       ];
+      var wxDark = null; // the theme of those pictures
       function widgetExamples(Homey) {
         var box = el('div', null, 'wx');
         var say = el(
@@ -33685,9 +34480,8 @@
           'muted'
         );
         box.appendChild(say);
-        var dark =
-          window.matchMedia &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = themeDark();
+        wxDark = dark;
         var asked = false;
         var load = function () {
           if (asked) return;
@@ -35241,7 +36035,9 @@
           box.appendChild(
             el(
               'p',
-              t('last') + ': ' + HbmZone.date(s.forecastAt).toLocaleString(),
+              t('last') +
+                ': ' +
+                HbmZone.date(s.forecastAt).toLocaleString(dateLang()),
               'muted'
             )
           );
@@ -37769,7 +38565,7 @@
 
       // 0.4.28: "dischargeW=1100" from the run record in words, with
       // its unit (the end of the id says which). With a supplier chosen its
-      // rules count after net metering, not the fixed amount.
+      // rules count, not the fixed amount.
       function ownSettings(Homey, set, feedIn) {
         var out = String(set || '')
           .split(' · ')
@@ -37962,6 +38758,22 @@
         return kwh;
       }
 
+      // 0.7.7 (M183): what the sun gave today so far (kWh): in the evening
+      // the forecast alone told of sun that never came. Null when it is not
+      // measured, or when nothing came yet and it still can.
+      function dsSunCame(r, now) {
+        var d = r && r.status && r.status.today;
+        if (!d || !(d.quarters > 0) || !dsNum(d.sunKwh)) return null;
+        // Of a day before: no plan run got through since (tdSoFar).
+        if (
+          !dsNum(d.dayS) ||
+          dsIso(HbmZone.date(d.dayS * 1000)) !== dsIso(HbmZone.date(now))
+        )
+          return null;
+        if (d.sunKwh < 0.005 && HbmZone.date(now).getHours() < 18) return null;
+        return d.sunKwh;
+      }
+
       // The house use the plan expects at t (W): the hour of the usual
       // working day or weekend day (a public holiday counts as weekend);
       // the other line when one is missing, as the planner does.
@@ -38054,6 +38866,7 @@
       }
       // The lists of the last answer, till the app is asked again.
       function applLists(dev, hide) {
+        if (hide) swapGone(dev.id);
         if (!applView) return;
         var not = function (p) {
           return p.id !== dev.id;
@@ -39190,9 +40003,16 @@
                 'ds-word'
               )
             );
-            sl.appendChild(
-              el('span', keepUnits(nlNum(kwh, 2) + ' kWh'), 'muted')
+            var came = k === 0 ? dsSunCame(r, now) : null;
+            var sunSays = keepUnits(
+              came === null
+                ? nlNum(kwh, 2) + ' kWh'
+                : applFill(t('day_sun_of'), {
+                    came: nlNum(came, 2),
+                    kwh: nlNum(kwh, 2),
+                  })
             );
+            sl.appendChild(el('span', sunSays, 'muted'));
             c.appendChild(sl);
             says.push(
               dsPair(
@@ -40583,7 +41403,9 @@
           add(
             el(
               'p',
-              t('last') + ': ' + HbmZone.date(st.lastRunAt).toLocaleString(),
+              t('last') +
+                ': ' +
+                HbmZone.date(st.lastRunAt).toLocaleString(dateLang()),
               'muted'
             )
           );
@@ -43201,10 +44023,10 @@
           ovGo(
             Homey,
             'report',
-            'repOut',
+            'repChoose',
             Homey.__('settings.sums.go_week'),
             function () {
-              repWeek = true;
+              repWant = 'week';
             }
           )
         );
@@ -45486,7 +46308,7 @@
         // 0.6.0 (owner, 20-12): no "Gelezen via" and no formulas here.
         // Where the prices come from stands on tab Plan ("Gelezen via"),
         // both formulas of Homey Energie in the calculator (Rekenhulp).
-        // 0.4.21: what the app does with it after net metering.
+        // 0.4.21: what the app does with it.
         var er = st && st.exportRule ? st.exportRule : null;
         var who = fiInUse(Homey, st);
         box.appendChild(
@@ -46258,7 +47080,7 @@
 
       // The suppliers and their rules come from the app (GET /feedin,
       // lib/ems/feed-in.ts); the choice is the app setting "feedIn", used
-      // after net metering. fiValue and fiFormula say by day and at night
+      // from now on. fiValue and fiFormula say by day and at night
       // what the app itself counts (feed-in.test.ts keeps them equal).
       var FEED_IN_KEY = 'feedIn';
       var feedIn = null;
@@ -46829,10 +47651,6 @@
       }
       // `force`: rebuilt by the card itself; a refresh of the page leaves it
       // alone while someone is typing or choosing in it (0.4.27).
-      // Until 1 January 2027 a kWh fed in counts as one bought (Dutch law).
-      function feedOld() {
-        return dsIso(new Date(Date.now())) < '2027-01-01';
-      }
       function renderPriceHelp(Homey, p, force) {
         var t = function (k, v) {
           return applFill(Homey.__('settings.pricehelp.' + k), v || {});
@@ -46909,6 +47727,8 @@
         });
         var yearSel = el('select');
         Object.keys(EB_YEAR).forEach(function (y) {
+          // 0.7.7: a year that is over has no use in this calculator any more.
+          if (Number(y) < cy && Number(y) !== phState.year) return;
           var o = el('option', y);
           o.value = y;
           if (Number(y) === phState.year) o.selected = true;
@@ -47019,15 +47839,14 @@
             // 0.7.2: there are prices, only no formula: so they are on.
             out.appendChild(el('p', t(p ? 'now_bare' : 'now_none'), 'muted'));
           } else {
-            var mm =
-              /\(\s*([0-9.]+)\s*\+\s*\[\[price\]\]\s*\)\s*\*\s*([0-9.]+)/.exec(
-                cur
-              );
+            // 0.7.7: by what it does, not by how it is written (the app works
+            // it out: `formulaLine` in lib/ems/price-summary.ts).
+            var line = p.line || null;
             var isNow = function (fix) {
               return (
-                mm !== null &&
-                Math.abs(Number(mm[1]) - fix) < 0.00006 &&
-                Math.abs(Number(mm[2]) - f) < 0.00006
+                line !== null &&
+                Math.abs(line.fix - fix) < 0.00006 &&
+                Math.abs(line.times - f) < 0.00006
               );
             };
             var same = isNow(fixEx);
@@ -47096,8 +47915,6 @@
           return applFill(Homey.__('settings.feedin.' + k), v || {});
         };
         gen.appendChild(el('h4', fi('g_title')));
-        // What to leave as it is until the end of net metering: over by then.
-        if (feedOld()) gen.appendChild(el('p', keepUnits(fi('g_2026'))));
         gen.appendChild(el('p', fi('g_floor')));
         // 0.4.29: the double energy tax on power that was only stored.
         gen.appendChild(el('p', fi('g_stored')));
@@ -48009,7 +48826,7 @@
         return item;
       }
 
-      // --- 0.4.15: today in kWh; the end of net metering --------
+      // --- 0.4.15: today in kWh --------
       function kwhNl(v) {
         return nlNum(v, v >= 10 ? 1 : 2) + ' kWh';
       }
@@ -48471,159 +49288,6 @@
         }
         if (card !== whole) whole.appendChild(card);
         return whole;
-      }
-
-      function renderSaldering(Homey, st) {
-        var box = document.getElementById('saldering');
-        if (!box) return;
-        box.textContent = '';
-        var t = function (k, map) {
-          return applFill(Homey.__('settings.saldering.' + k), map || {});
-        };
-        var v = st ? st.saldering : null;
-        // 0.7.2: nor from a grid meter that never measured anything: then no
-        // day was worked out either.
-        var past = lastShadow && lastShadow.report;
-        var stop = ((past && past.evaluation) || []).length
-          ? null
-          : dayStop(lastShadow);
-        if (!v || v.days === 0 || stop) {
-          var none = stop ? evalNone(Homey) : t('none');
-          box.appendChild(el('p', none, 'muted'));
-          pxSum('pxSalderingSum', none, 'muted');
-          return;
-        }
-        // 0.5.6: the two amounts in the line of the closed block.
-        pxSum(
-          'pxSalderingSum',
-          v.extraEurMonth === null
-            ? t('head_none')
-            : t(v.batteryEurMonth === null ? 'head' : 'head_battery', {
-                extra: nlNum(v.extraEurMonth, 2),
-                bat:
-                  v.batteryEurMonth === null ? '' : nlNum(v.batteryEurMonth, 2),
-                n: v.days,
-              }),
-          v.extraEurMonth === null ? 'muted' : null
-        );
-        var d = function (x) {
-          return x ? x.slice(8, 10) + '-' + x.slice(5, 7) : '—';
-        };
-        // 0.4.28: "0,0 kWh" was 0,04.
-        var few = function (x) {
-          return nlNum(x, x < 1 ? 2 : 1);
-        };
-        box.appendChild(
-          el(
-            'p',
-            keepUnits(
-              t('period', {
-                n: v.days,
-                from: d(v.from),
-                to: d(v.to),
-                kwh: few(v.exportKwh),
-              })
-            )
-          )
-        );
-        var g = el('div', null, 'ov-grid');
-        var endText = v.endDate
-          ? d(v.endDate) + '-' + v.endDate.slice(0, 4)
-          : '—';
-        // 0.4.22: Homey Energie's feed-in formula on the market
-        // price per quarter when the app could use it, else the fixed price.
-        // 0.4.27: or the rules of the supplier chosen in the app (as
-        // in the plan run these numbers come from).
-        var sf = st.feedIn || null;
-        var who = !sf
-          ? null
-          : sf.supplier === 'other'
-            ? Homey.__('settings.feedin.who_other')
-            : sf.name;
-        // 0.4.28: the average of the days with that rule only, not
-        // mixed with the days that still count with the fixed price.
-        var avg =
-          typeof v.ruleAvg === 'number'
-            ? t('extra_avg', {
-                avg: nlNum(v.ruleAvg, 2),
-                n: v.formulaDays,
-                m: v.days,
-              })
-            : '';
-        g.appendChild(
-          tile(
-            t('extra'),
-            v.extraEurMonth === null ? '—' : '± ' + eurNum(v.extraEurMonth, 2),
-            keepUnits(
-              v.exportSupplier
-                ? t('extra_sub_supplier', {
-                    date: endText,
-                    name: who || v.exportSupplier,
-                    avg: avg,
-                  })
-                : v.exportFormula
-                  ? t('extra_sub_formula', {
-                      date: endText,
-                      formula: v.exportFormula,
-                      avg: avg,
-                    })
-                  : t(who ? 'extra_sub_wait' : 'extra_sub', {
-                      date: endText,
-                      eur: nlNum(v.exportEur, 2),
-                    })
-            ),
-            'bad'
-          )
-        );
-        g.appendChild(
-          tile(
-            t('battery'),
-            v.batteryEurMonth === null
-              ? '—'
-              : '± ' + eurNum(v.batteryEurMonth, 2),
-            keepUnits(
-              t('battery_sub', { n: v.days, kwh: few(v.sunStoredKwh) })
-            ),
-            'ok'
-          )
-        );
-        box.appendChild(g);
-        // Which feed-in value it counts with, and why (as tab Prijzen says).
-        var er = st.exportRule || null;
-        var how;
-        if (who) {
-          how = t(
-            !v.exportSupplier
-              ? 'how_supplier_wait'
-              : v.formulaDays < v.days
-                ? 'how_supplier_mixed'
-                : 'how_supplier',
-            {
-              name: who,
-              n: v.formulaDays,
-              m: v.days,
-              eur: nlNum(v.exportEur, 2),
-            }
-          );
-        } else if (v.exportFormula) {
-          how =
-            v.formulaDays < v.days
-              ? t('how_mixed', {
-                  n: v.formulaDays,
-                  m: v.days,
-                  eur: nlNum(v.exportEur, 2),
-                })
-              : t('how_formula');
-        } else if (er && er.note) {
-          how = t('how_why', { eur: nlNum(v.exportEur, 2), why: er.note });
-        } else if (er && er.usable) {
-          // The formula is fine, but no market prices are kept yet.
-          how = t('how_wait', { eur: nlNum(v.exportEur, 2) });
-        } else {
-          how = t('how_fixed', { eur: nlNum(v.exportEur, 2) });
-        }
-        box.appendChild(el('p', how, 'muted'));
-        box.appendChild(el('p', t('note'), 'muted'));
       }
 
       function tile(title, value, sub, color) {
@@ -49710,9 +50374,11 @@
               : null;
           var k = x.k;
           if (k === 'cheap' || k === 'full') k += hours ? '_for' : '';
+          if (k === 'little' && dsNum(x.back)) k = 'little_back'; // 0.7.6
           return t(k, {
             p: dsNum(x.p) ? eurNum(x.p, 2) : '',
             later: dsNum(x.later) ? eurNum(x.later, 2) : '',
+            back: dsNum(x.back) ? eurNum(x.back, 2) : '',
             hours: hours,
             pct: x.pct,
             g: x.g === 1 ? t('guess') : '',
@@ -50460,7 +51126,8 @@
         // the heading. With the plan on
         // self-consumption the own sun may be charging it, or it stands still:
         // then the sentence begins with that (dsSelfNow).
-        var kind = same ? nowPlan(st, Date.now()).kind : null;
+        var planNow = same ? nowPlan(st, Date.now()) : null;
+        var kind = planNow ? planNow.kind : null;
         var fits = {
           charge: 'takes',
           self: 'gives',
@@ -50537,7 +51204,20 @@
           // 0.7.2: a line of its own, for behind the charge it read as one
           // sentence with it: beside the battery when there is room for it,
           // else the first line under it.
-          var says = tdT(Homey, 'price_is', {
+          // 0.7.6 (M198): dear, and yet it holds: then why, in a few words.
+          // Alone it read as the opposite of the reason in the fold.
+          var held =
+            steering && kind === 'hold' && dear >= 4 ? planNow.because : null;
+          var key = !held
+            ? 'price_is'
+            : held.k === 'keep'
+              ? 'price_is_keep'
+              : held.k === 'little' && dsNum(held.back)
+                ? 'price_is_back'
+                : held.k === 'little' || held.k === 'same'
+                  ? 'price_is_hold'
+                  : 'price_is';
+          var says = tdT(Homey, key, {
             word: Homey.__('settings.symbols.price_' + dear),
           }).replace(/\.$/, stamp ? ' (' + stamp + ').' : '.');
           var price = el('div', says, 'bt-price');
@@ -51474,8 +52154,19 @@
           ? st.appliancesUnrecorded.length
           : 0;
         if (plugs > 0) {
+          // 0.7.8: it may be there instead of another one.
+          var swap = (st.plugHints || []).filter(function (h) {
+            return plugs === 1 && h.id === st.appliancesUnrecorded[0].id;
+          })[0];
           att.push([
-            plugs === 1 ? t('att_plug') : t('att_plugs', { n: plugs }),
+            swap
+              ? t('att_plug_swap', {
+                  name: st.appliancesUnrecorded[0].name,
+                  old: swap.oldName,
+                })
+              : plugs === 1
+                ? t('att_plug')
+                : t('att_plugs', { n: plugs }),
             // 0.7.2: right to them: they stand under the advice.
             ovGo(Homey, 'appliances', 'applNew'),
           ]);
@@ -54312,6 +55003,22 @@
         var last = document.getElementById('quickBox');
         last.textContent = '';
         add(last, qkCard(Homey));
+        // 0.7.7 (owner, 02-01): under it, the report of yesterday; only when
+        // yesterday is worked out.
+        var day = document.getElementById('dayReportGo');
+        day.textContent = '';
+        if (ev && ev.date === localIso(-1))
+          day.appendChild(
+            ovGo(
+              Homey,
+              'report',
+              'repChoose',
+              Homey.__('settings.sums.go_day'),
+              function () {
+                repWant = 'day';
+              }
+            )
+          );
         // 0.7.0: right under what there is to do.
         var jumps = tdJumps(Homey, r);
         var above =
@@ -56794,18 +57501,19 @@
       // Which rooms are open, by list and room ("p:Keuken", "l:Keuken").
       var roomOpen = {};
 
+      // 0.7.8: asked again each time the list is read: a device that was put in
+      // another room stayed under the old one until the page was opened anew.
       function loadRooms(Homey) {
-        if (applRooms !== null || applRoomsAsked) return;
-        if (recOptions) {
-          applRooms = roomMap(recOptions);
-          return;
-        }
+        if (applRoomsAsked) return;
+        if (applRooms === null && recOptions) applRooms = roomMap(recOptions);
         applRoomsAsked = true;
         Homey.api('GET', '/recorder/devices', null, function (err, list) {
           applRoomsAsked = false;
           if (err || !Array.isArray(list)) return;
+          var was = applRooms;
           applRooms = roomMap(list);
-          if (!applView) return;
+          if (!applView || (was && roomsSame(was, applRooms))) return;
+          swapOldsAgain(Homey);
           // Not while the user is typing or choosing in one of the lists:
           // the field would vanish into a closed room, and a number not yet
           // confirmed would be lost. The rooms come with the next drawing.
@@ -56821,6 +57529,16 @@
           renderPlugs(Homey);
           renderLamps(Homey);
         });
+      }
+
+      function roomsSame(a, b) {
+        var ids = Object.keys(b);
+        return (
+          ids.length === Object.keys(a).length &&
+          ids.every(function (id) {
+            return a[id] === b[id];
+          })
+        );
       }
 
       function roomMap(list) {
@@ -56902,6 +57620,8 @@
       function roomBox(key, line, body, todo) {
         var det = el('details', null, 'room');
         det.open = key in roomOpen ? roomOpen[key] : !!todo;
+        // 0.7.8: and again when the sheet is opened anew (foldSection).
+        if (todo) det.setAttribute('data-open-default', '1');
         det.addEventListener('toggle', function () {
           roomOpen[key] = det.open;
         });
@@ -58107,6 +58827,7 @@
             }),
             done: function () {
               unrecDone.push(plug);
+              swapGone(plug.id);
               if (then) then();
               else renderAppliances(Homey);
             },
@@ -58130,15 +58851,18 @@
       }
 
       // The button that opens the question; `to`: the new one, when known.
+      // 0.7.8: without `from` the old one is asked first.
       function swapButton(Homey, place, from, to) {
-        var b = el('button', swapT(Homey, to ? 'next' : 'button'), 'dv-link');
+        var key = from ? (to ? 'next' : 'button') : to ? 'any_new' : 'any_go';
+        var b = el('button', swapT(Homey, key), 'dv-link');
         b.type = 'button';
-        b.setAttribute('aria-label', b.textContent + ': ' + from.name);
+        var of = from || to;
+        if (of) b.setAttribute('aria-label', b.textContent + ': ' + of.name);
         b.addEventListener('click', function () {
           if (swapOpen && swapOpen.busy) return;
           swapOpen = {
             place: place,
-            from: { id: from.id, name: from.name },
+            from: from ? { id: from.id, name: from.name } : null,
             to: to ? { id: to.id, name: to.name } : null,
             box: el('div', null, 'swap-box'),
             button: b,
@@ -58178,6 +58902,14 @@
       // 0.7.0: gone with the sheet (askDrop), but not one the app is doing.
       function swapDrop(Homey) {
         if (swapOpen && !swapOpen.doing) swapClose(Homey);
+      }
+
+      // 0.7.8: a device that leaves the list takes its open question along:
+      // an open one that nobody sees kept the lists from being read again.
+      function swapGone(id) {
+        if (!swapOpen || swapOpen.doing) return;
+        if (swapOpen.place === 'n:' + id || swapOpen.place === 'p:' + id)
+          swapOpen = null;
       }
 
       // A box with only lines and buttons: [text, class] and [text, click].
@@ -58303,6 +59035,10 @@
       function swapAsk(Homey) {
         if (swapUnsaved(Homey)) return;
         var from = swapOpen.from;
+        if (from === null) {
+          swapPickOld(Homey);
+          return;
+        }
         swapSay(Homey, [[swapT(Homey, 'looking'), 'muted']], []);
         if (swapOpen.to === null) {
           swapPost(
@@ -58323,6 +59059,128 @@
             swapConfirm(Homey, r, null);
           }
         );
+      }
+
+      // 0.7.8: every device that another one can take the place of: the plugs,
+      // also a hidden one (a broken plug is hidden first), and the meters with
+      // a task. With its room: the list below is per room, and a plug that is
+      // put away stands in another one. What stopped measuring comes first.
+      function swapOlds(Homey, not) {
+        var seen = {};
+        return (swapMeters || [])
+          .filter(function (m) {
+            return !m.hidden;
+          })
+          .concat(
+            ((applView && applView.views) || []).filter(function (v) {
+              return !v.fresh;
+            })
+          )
+          .filter(function (d) {
+            if (seen[d.id] || d.id === not) return false;
+            seen[d.id] = true;
+            return true;
+          })
+          .map(function (d) {
+            var room = (applRooms && applRooms[d.id]) || '';
+            var stale = !!applStale(d.id);
+            return {
+              id: d.id,
+              name: d.name,
+              stale: stale,
+              text:
+                d.name +
+                (room ? ' (' + room + ')' : '') +
+                (d.tasks ? ' · ' + swapTasks(Homey, d) : '') +
+                (stale ? ' · ' + swapT(Homey, 'any_stale') : ''),
+            };
+          })
+          .sort(function (a, b) {
+            return b.stale - a.stale || a.name.localeCompare(b.name, 'nl');
+          });
+      }
+
+      // On top of the sheet: a place to start from, whatever was replaced.
+      function swapAnyShow(Homey) {
+        var box = document.getElementById('applSwap');
+        box.textContent = '';
+        if (!applView || !applView.ready || !swapOlds(Homey).length) return;
+        box.appendChild(el('h3', swapT(Homey, 'any_title')));
+        box.appendChild(el('p', swapT(Homey, 'any_note'), 'muted'));
+        var b = swapButton(Homey, 'any', null, null);
+        b.className = 'btn';
+        box.appendChild(b);
+        swapMount('any', box);
+      }
+
+      function swapOldsSaid(list) {
+        return JSON.stringify(
+          list.map(function (d) {
+            return [d.id, d.text];
+          })
+        );
+      }
+
+      // The meters and the rooms may come after the question was opened: then it
+      // is asked anew, with what was chosen.
+      function swapOldsAgain(Homey) {
+        if (!swapOpen || swapOpen.from !== null || !swapOpen.olds) return;
+        var chosen = swapOpen.olds.value;
+        var to = swapOpen.to;
+        var said = swapOldsSaid(swapOlds(Homey, to && to.id));
+        // The same: not drawn anew under the hands.
+        if (said === swapOpen.oldsSaid) return;
+        swapPickOld(Homey);
+        swapOpen.olds.value = chosen;
+      }
+
+      function swapPickOld(Homey) {
+        var to = swapOpen.to;
+        var list = swapOlds(Homey, to && to.id);
+        var box = swapOpen.box;
+        box.textContent = '';
+        var ask = el(
+          'label',
+          to
+            ? swapT(Homey, 'pick_old_new', { new: to.name })
+            : swapT(Homey, 'pick_old')
+        );
+        var sel = el('select');
+        sel.id = 'swapPickOld';
+        swapOpen.olds = sel;
+        swapOpen.oldsSaid = swapOldsSaid(list);
+        ask.setAttribute('for', 'swapPickOld');
+        var none = el('option', swapT(Homey, 'choose_old'));
+        none.value = '';
+        sel.appendChild(none);
+        list.forEach(function (d) {
+          var o = el('option', d.text);
+          o.value = d.id;
+          sel.appendChild(o);
+        });
+        box.appendChild(ask);
+        box.appendChild(sel);
+        var note = el('p', '', 'bad');
+        box.appendChild(note);
+        swapButtons(box, [
+          [
+            swapT(Homey, 'on'),
+            function () {
+              var d = list.filter(function (x) {
+                return x.id === sel.value;
+              })[0];
+              if (!d) {
+                note.textContent = swapT(Homey, 'choose_old_first');
+                return;
+              }
+              swapOpen.from = { id: d.id, name: d.name };
+              swapOpen.olds = null;
+              swapAsk(Homey);
+            },
+            'btn',
+          ],
+          swapCancel(Homey),
+        ]);
       }
 
       function swapPick(Homey, list) {
@@ -58447,6 +59305,12 @@
           w: nlInt(r.new.w),
           other: nlInt(r.otherW),
         };
+        // 0.7.8: pulled out a moment ago: from when it may be replaced.
+        var free = r.old.freeMs;
+        if (free) {
+          names.at = hhmm(r.old.lastMs);
+          names.free = hhmm(Math.ceil(free / 60000) * 60000);
+        }
         var title = [swapT(Homey, 'title', names), 'swap-title'];
         var battery = (r.moves || []).some(function (m) {
           return m.k === 'task' && m.task === 'battery';
@@ -58458,6 +59322,7 @@
               r.blocks.map(function (b) {
                 // On the plug of the battery the user cannot switch on a lamp.
                 if (b === 'new_quiet' && battery) b = 'new_quiet_battery';
+                if (b === 'old_alive' && free) b = 'old_just';
                 return [swapT(Homey, 'b_' + b, names), 'bad'];
               })
             ),
@@ -58482,6 +59347,7 @@
           });
           box.appendChild(ul);
         }
+        if (r.records) add('records', null);
         if (r.steers) {
           var bold = el('p');
           bold.appendChild(el('b', swapT(Homey, 'steers')));
@@ -58651,10 +59517,25 @@
       // in the list of plugs.
       function swapMetersLoad(Homey) {
         saveApi(Homey, 'POST', '/devices/replace/check', {}, function (err, r) {
+          var had = swapOlds(Homey).length > 0;
           swapMeters = !err && r && Array.isArray(r.meters) ? r.meters : [];
           swapLast = (!err && r && r.last) || null;
+          swapOldsAgain(Homey);
+          // 0.7.8: with only meters to replace, a new plug is asked about too.
+          if (applView && swapOlds(Homey).length > 0 !== had) {
+            renderAppliances(Homey);
+            return;
+          }
           swapMetersShow(Homey);
+          swapAnyShow(Homey);
         });
+      }
+      function swapTasks(Homey, m) {
+        return m.tasks
+          .map(function (k) {
+            return swapT(Homey, 'task_' + k);
+          })
+          .join(', ');
       }
       function swapMetersShow(Homey) {
         var box = document.getElementById('applMeters');
@@ -58667,17 +59548,7 @@
           var row = el('div', null, 'unrec-row');
           var name = el('span');
           name.appendChild(el('span', m.name));
-          name.appendChild(
-            el(
-              'div',
-              m.tasks
-                .map(function (k) {
-                  return swapT(Homey, 'task_' + k);
-                })
-                .join(', '),
-              'muted'
-            )
-          );
+          name.appendChild(el('div', swapTasks(Homey, m), 'muted'));
           var stale = applStaleLine(Homey, m.id);
           if (stale) name.appendChild(stale);
           row.appendChild(name);
@@ -58693,10 +59564,15 @@
       }
 
       // P20: the muted line under a plug that stopped reporting, or null.
+      function applStale(id) {
+        return (
+          ((applView && applView.stale) || []).filter(function (x) {
+            return x.id === id;
+          })[0] || null
+        );
+      }
       function applStaleLine(Homey, id) {
-        var d = ((applView && applView.stale) || []).filter(function (x) {
-          return x.id === id;
-        })[0];
+        var d = applStale(id);
         if (!d) return null;
         var line = el(
           'div',
@@ -58882,6 +59758,13 @@
         card.appendChild(
           el('div', t('unrecorded') + ' ' + dvText(Homey, 'unrec_hide'))
         );
+        // 0.7.8: a plug in the place of another one is not recorded as a new
+        // device: then the past of the old one stays behind.
+        var olds = function (p) {
+          return swapOlds(Homey, p.id).length > 0;
+        };
+        if (list.some(olds))
+          card.appendChild(el('div', swapT(Homey, 'any_unrec')));
         list.forEach(function (p) {
           var row = el('div', null, 'unrec-row');
           var nameBox = el('span');
@@ -58918,8 +59801,9 @@
           row.appendChild(btns);
           card.appendChild(row);
           // 0.6.4: it took the place of that one: everything moves along.
+          // 0.7.8: of another one, also than the app thinks: that is asked.
+          var place = 'n:' + p.id;
           if (hint) {
-            var place = 'n:' + p.id;
             nameBox.appendChild(
               swapButton(
                 Homey,
@@ -58928,8 +59812,9 @@
                 p
               )
             );
-            swapMount(place, card);
           }
+          if (olds(p)) nameBox.appendChild(swapButton(Homey, place, null, p));
+          if (hint || olds(p)) swapMount(place, card);
         });
         box.appendChild(card);
       }
@@ -59011,6 +59896,7 @@
         // 0.5.7: the hidden devices, under the list of plugs.
         dvRenderHidden(Homey);
         swapMetersShow(Homey);
+        swapAnyShow(Homey);
       }
       function renderAppliancesMain(Homey) {
         var t = function (k) {
@@ -59221,7 +60107,9 @@
                     })
                   : v.hours
                     ? t('fixed_short')
-                    : '—',
+                    : v.fresh
+                      ? t('fresh')
+                      : '—',
                 'muted'
               )
             );
@@ -59356,8 +60244,9 @@
               table(g.items),
               // 0.7.2: a plug that Homey does not have any more waits for
               // "Vervangen door…"; nobody looks for it under "Zonder kamer".
+              // 0.7.8: nor for one that stopped measuring.
               g.items.some(function (v) {
-                return !(v.id in applRooms);
+                return !(v.id in applRooms) || applStale(v.id);
               })
             )
           );
@@ -59698,7 +60587,9 @@
         // app answers with the new weeks at once (load() asks it too).
         if (name === 'view') {
           weekSay('');
+          themeSay('');
           loadLevel(Homey);
+          loadTheme(Homey);
         }
         if (['view', 'report', 'notify', 'setup'].indexOf(name) >= 0)
           loadWeekStart(Homey);
@@ -62682,7 +63573,7 @@
               },
             ]
           );
-          // Two of the lines at "Vergelijken", in fewer words.
+          // A line at "Vergelijken", in fewer words.
           part('compare', document.getElementById('tab-prices'), '', [
             {
               pick: '#pxStoreSum',
@@ -62708,17 +63599,6 @@
                   line.appendChild(word.cloneNode(true));
                 }
                 return line;
-              },
-            },
-            {
-              pick: '#pxSalderingSum',
-              only: true,
-              say: function (x) {
-                var m =
-                  /± (€ [\d.,]*\d) (?:per maand extra|more per month)/.exec(
-                    calmPlain(x)
-                  );
-                return m ? calmT(Homey, 'saldering', { eur: m[1] }) : null;
               },
             },
           ]);
@@ -63421,7 +64301,6 @@
             ),
             calmT(Homey, 'in.tariff'),
             [
-              { pick: ':scope > p:first-child', say: calmFirst },
               {
                 pick: '#tarHow',
                 say: function () {
@@ -64154,12 +65033,7 @@
         // used it: right after a start there is none.
         if (feedInErr !== null) d.contract = null;
         else if (feedIn && lastShadow)
-          d.contract = setupContract(
-            Homey,
-            lastShadow,
-            fiInUse(Homey, st),
-            feedIn.end
-          );
+          d.contract = setupContract(lastShadow, fiInUse(Homey, st));
         if (recUnread !== null) d.record = null;
         else if (recRead) {
           var ticks = countSelection().signals;
@@ -64190,13 +65064,12 @@
         return !!start && !!start.steps && !startSetUp(start);
       }
       // The line "Stroomcontract", from the last look of the app (r).
-      function setupContract(Homey, r, supplier, end) {
+      function setupContract(r, supplier) {
         var st = r.status;
         var start = r.start;
         return {
           tax: st && st.energyTax ? st.energyTax.year : null,
           supplier: supplier,
-          ends: setupEnds(Homey, end),
           // The step with the price formula is still open.
           formula: !(
             setupBegins(start) &&
@@ -64214,7 +65087,6 @@
       var SETUP_DO = {
         settings: 'do_settings',
         sources: 'do_sources',
-        contract: 'do_contract_ends',
         fuse: 'do_fuse',
       };
       function setupOpen(Homey, r) {
@@ -64224,7 +65096,7 @@
         var d = {
           plan: { chosen: x.capStored !== null },
           meters: { grid: x.grid },
-          contract: setupContract(Homey, r, x.supplier, x.end),
+          contract: setupContract(r, x.supplier),
           group: x.group,
         };
         var st = HbmShell.states(t, d);
@@ -64262,14 +65134,6 @@
         return (
           g.mains === false && g.chosen && !g.out && (!g.shared || g.plugs > 0)
         );
-      }
-      // The end of net metering, from two months ahead: "1 januari".
-      var SETUP_AHEAD_DAYS = 62;
-      function setupEnds(Homey, end) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(end || ''))) return null;
-        if (localIso(0) >= end) return null; // 0.7.2: from then on it asks (oq)
-        var days = (Date.parse(end + 'T12:00:00Z') - Date.now()) / 86400000;
-        return days < SETUP_AHEAD_DAYS ? weekDay(Homey, end) : null;
       }
       // 0.7.2: the group of the battery is full now: 'less' and 'stop' while
       // the app holds the charging back for it, 'failed' when that does not
@@ -64392,6 +65256,148 @@
           })
         );
       }
+
+      // --- 0.7.7: light or dark ------------------------
+      // Every dark colour stands under this one condition, in the styles of
+      // the page and in those its drawings add. Chosen by hand, the condition
+      // itself is changed in the browser, so no colour stands here twice. Print
+      // stays light, hence "screen" and not "all".
+      var THEME_KEY = 'pageTheme'; // 'auto' (default), 'light' or 'dark'
+      var THEME_MQ = '(prefers-color-scheme:dark)';
+      var pageTheme = 'auto';
+      var themeRules = []; // the conditions that were changed
+      var THEME_WAIT_MS = 400;
+      var themeKnown = false; // this browser knew it, or the app said it
+      var themeShow = null; // the page waits for it
+
+      function themeOf(v) {
+        return v === 'light' || v === 'dark' ? v : 'auto';
+      }
+      function themeDark() {
+        if (pageTheme !== 'auto') return pageTheme === 'dark';
+        return (
+          !!window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        );
+      }
+      function themeApply() {
+        var root = document.documentElement;
+        if (root && root.classList)
+          root.classList.toggle('th-light', pageTheme === 'light');
+        var sheets = document.styleSheets || [];
+        for (var i = 0; i < sheets.length; i++) {
+          var rules = null;
+          try {
+            rules = sheets[i].cssRules;
+          } catch (e) {
+            continue; // of another site: not ours to read
+          }
+          for (var j = 0; rules && j < rules.length; j++) {
+            var media = rules[j].media;
+            if (media && media.mediaText.replace(/ /g, '') === THEME_MQ)
+              themeRules.push(media);
+          }
+        }
+        var to =
+          pageTheme === 'dark'
+            ? 'screen'
+            : pageTheme === 'light'
+              ? 'not all'
+              : '(prefers-color-scheme: dark)';
+        themeRules.forEach(function (media) {
+          media.mediaText = to;
+        });
+        if (pageTheme === 'auto') themeRules = [];
+      }
+      // The choice of last time, kept in this browser as well: the app answers
+      // only after the page is there, and a white flash is no dark page.
+      function themeKept(v) {
+        try {
+          if (v === undefined) return window.localStorage.getItem('hbmTheme');
+          window.localStorage.setItem('hbmTheme', v);
+        } catch (e) {
+          // No storage here: then only after the app answered.
+        }
+        return null;
+      }
+      function themeStart() {
+        var kept = themeKept();
+        themeKnown = kept !== null && kept !== undefined;
+        pageTheme = themeOf(kept);
+        themeApply();
+        // A drawing adds its own styles the first time it is made.
+        if (typeof MutationObserver === 'function' && document.head)
+          new MutationObserver(function () {
+            if (pageTheme !== 'auto') themeApply();
+          }).observe(document.head, { childList: true });
+      }
+
+      function themeSay(text) {
+        var line = document.getElementById('themeMsg');
+        line.textContent = text;
+        line.hidden = !text;
+        line.className = 'ok';
+      }
+      function themeRender(Homey) {
+        var box = document.getElementById('themePick');
+        box.textContent = '';
+        ['auto', 'light', 'dark'].forEach(function (id) {
+          var on = id === pageTheme;
+          var b = el(
+            'button',
+            Homey.__('settings.theme_pick.' + id),
+            on ? 'active' : ''
+          );
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(on));
+          b.addEventListener('click', function () {
+            if (id !== pageTheme) themeChoose(Homey, id);
+          });
+          box.appendChild(b);
+        });
+      }
+      function themeSet(Homey, name) {
+        pageTheme = name;
+        themeKept(name);
+        themeApply();
+        themeRender(Homey);
+      }
+      function loadTheme(Homey) {
+        var still = chgAsk(THEME_KEY);
+        Homey.get(THEME_KEY, function (err, v) {
+          if (!err && still(v)) {
+            if (themeOf(v) !== pageTheme) themeSet(Homey, themeOf(v));
+            else themeKept(pageTheme);
+          }
+          themeKnown = true;
+          if (themeShow) themeShow();
+        });
+      }
+      function themeChoose(Homey, name) {
+        themeSay('');
+        themeSet(Homey, name);
+        chgSend(Homey, THEME_KEY, [{ path: [], value: name }], {
+          name: Homey.__('settings.theme_pick.title'),
+          words: function (v) {
+            return Homey.__('settings.theme_pick.' + themeOf(v));
+          },
+          note: Homey.__('settings.data.saved'),
+          done: function () {
+            themeSay(Homey.__('settings.shell.level_saved'));
+          },
+        });
+      }
+      CHG.pageTheme = {
+        look: themeOf,
+        get: function () {
+          return pageTheme;
+        },
+        set: function (Homey, name) {
+          themeSay('');
+          themeSet(Homey, name);
+        },
+      };
+      themeStart();
 
       // --- 0.6.3: where a week begins ------------------
       // One setting for the whole app (lib/week.ts), saved at once. The app
@@ -64565,7 +65571,7 @@
       // sentences and charts of them here, once as nodes on this tab and
       // once as a document of its own behind a link, to print or keep.
 
-      var REP_KINDS = ['week', 'month', 'year'];
+      var REP_KINDS = ['day', 'week', 'month', 'year'];
       var REP_LISTS = { week: 'weeks', month: 'months', year: 'years' };
       var REP_TICKS = ['week', 'month', 'year', 'timeline'];
       var REP_KEY = 'reportSettings';
@@ -64575,8 +65581,8 @@
       var repUrl = null; // the address of the document behind the link
       var repAsked = 0; // the number of the last request
       // 0.7.0: "Naar het weekrapport" (tab Vandaag) was pressed: the last
-      // whole week, made at once.
-      var repWeek = false;
+      // whole week, made at once. 0.7.7: or "Rapport van gisteren".
+      var repWant = null; // 'week' or 'day'
 
       function repWords(Homey) {
         return function (k) {
@@ -64590,12 +65596,26 @@
         line.className = bad ? 'bad' : 'muted';
       }
 
+      // 0.7.7 (M178): the periods to choose from. The days are not in the
+      // answer of the app: every one from the first to the last that it
+      // worked out is there, so their names are made here, newest first.
+      function repItems(list, kind) {
+        if (kind !== 'day') return list[REP_LISTS[kind]];
+        var out = [];
+        var d = list.last;
+        while (d && list.first && d >= list.first) {
+          out.push({ key: d, from: d, to: d, partial: false });
+          d = HbmReport.plusDays(d, -1);
+        }
+        return out;
+      }
+
       // The last finished period of a kind, when enough of its days were
       // measured whole (`whole`; the app counts them where it matters).
       // 0.6.3 (owner): it began with a month without one whole day.
       var REP_DAYS = 3;
       function repDone(list, kind) {
-        var p = list[REP_LISTS[kind]].filter(function (x) {
+        var p = repItems(list, kind).filter(function (x) {
           return !x.partial;
         })[0];
         return p && (!dsNum(p.whole) || p.whole >= REP_DAYS) ? p : null;
@@ -64611,7 +65631,7 @@
         };
         var same =
           repKind &&
-          list[REP_LISTS[repKind]].filter(function (x) {
+          repItems(list, repKind).filter(function (x) {
             return no(x.key) === no(repKey);
           })[0];
         if (same) {
@@ -64626,8 +65646,8 @@
       function loadReportTab(Homey) {
         loadReportTicks(Homey);
         Homey.api('GET', '/report/list/all', null, function (err, r) {
-          var week = repWeek;
-          repWeek = false;
+          var want = repWant;
+          repWant = null;
           var t = repWords(Homey);
           var ok = !err && r && r.ok;
           repList = ok ? r : null;
@@ -64642,18 +65662,28 @@
               : ''
           );
           if (!ok) {
+            if (want) document.getElementById('repOut').textContent = '';
             repRefused(Homey, err, r);
             return;
           }
           var none = r.off ? 'none_yet_off' : 'none_yet';
           repSay('repMsg', any ? '' : t(none));
           if (!any) return;
-          if (week) {
-            repKind = 'week';
-            repKey = (repDone(r, 'week') || r.weeks[0]).key;
+          // The newest day of the list is the last one that is worked out.
+          var at = want && (repDone(r, want) || repItems(r, want)[0]);
+          if (at) {
+            repKind = want;
+            repKey = at.key;
           } else repDefault(r);
           renderReportPick(Homey);
-          if (week) makeReport(Homey);
+          // 0.7.7: the report of yesterday may be made a little later than the
+          // figures on Vandaag: then no older one under that name.
+          if (at && want === 'day' && repKey !== localIso(-1)) {
+            repAsked++; // an answer still on its way is not for this
+            document.getElementById('repMake').disabled = false;
+            document.getElementById('repOut').textContent = '';
+            repSay('repMsg', t('day_later'));
+          } else if (at) makeReport(Homey);
         });
       }
       // An answer without a report, in a sentence; red only for a fault.
@@ -64661,10 +65691,12 @@
         var t = repWords(Homey);
         var code = err ? '' : r && r.code;
         var calm = ['bad', 'none', 'files'].indexOf(code) >= 0;
+        // 0.7.7 (M178): of one day: nothing was measured on it.
+        var day = code === 'none' && repKind === 'day' ? '_day' : '';
         repSay(
           'repMsg',
           calm || code === 'db'
-            ? t('err_' + code)
+            ? t('err_' + code + day)
             : applFill(t('err_ask'), { err: err || '—' }),
           !calm
         );
@@ -64684,8 +65716,7 @@
           b.setAttribute('aria-pressed', String(kind === repKind));
           b.addEventListener('click', function () {
             repKind = kind;
-            repKey = (repDone(repList, kind) || repList[REP_LISTS[kind]][0])
-              .key;
+            repKey = (repDone(repList, kind) || repItems(repList, kind)[0]).key;
             renderReportPick(Homey);
           });
           kinds.appendChild(b);
@@ -64696,17 +65727,27 @@
         var line = document.getElementById('repWeek');
         line.textContent = '';
         if (repKind === 'week') line.appendChild(weekLine(Homey));
-        repList[REP_LISTS[repKind]].forEach(function (x) {
+        // 0.7.7 (M178): the days stand under the name of their month.
+        var group = null;
+        repItems(repList, repKind).forEach(function (x) {
           var name = HbmReport.periodName(repKind, x.key, t);
           if (repKind === 'week')
             name += ' · ' + weekDates(Homey, x.from, x.to);
+          if (repKind === 'day') {
+            var month = HbmReport.periodName('month', x.key.slice(0, 7), t);
+            if (!group || group.label !== month) {
+              group = el('optgroup');
+              group.label = month;
+              pick.appendChild(group);
+            }
+          }
           var o = el(
             'option',
             x.partial ? applFill(t('running'), { period: name }) : name
           );
           o.value = x.key;
           o.selected = x.key === repKey;
-          pick.appendChild(o);
+          (group || pick).appendChild(o);
         });
       }
 
@@ -64715,6 +65756,8 @@
         var no = ++repAsked;
         var button = document.getElementById('repMake');
         button.disabled = true;
+        // The one of before is not the one that was asked for now.
+        document.getElementById('repOut').textContent = '';
         repSay('repMsg', t('busy'));
         var path = '/report/' + repKind + '/' + encodeURIComponent(repKey);
         Homey.api('GET', path, null, function (err, r) {
@@ -66107,6 +67150,12 @@
           .addEventListener('click', function () {
             runExport(Homey);
           });
+        document
+          .getElementById('exportSave')
+          .addEventListener('click', function () {
+            exportSave(Homey);
+          });
+        exportDoor();
 
         document
           .getElementById('recLoad')
@@ -66229,6 +67278,8 @@
           }
         );
 
+        themeRender(Homey);
+        loadTheme(Homey);
         weekRender(Homey);
         loadWeekStart(Homey);
         load(Homey);
@@ -66237,7 +67288,18 @@
         loadRecordSettings(Homey);
         holdStart(Homey, activeTab); // 0.7.0
         startPageTimer(Homey);
-        Homey.ready();
+        // 0.7.7: where the browser keeps nothing (the frame of my.homey.app) the
+        // choice of light or dark comes from the app: shown a moment later
+        // rather than in the wrong colours first. Never longer than this.
+        if (themeKnown) Homey.ready();
+        else {
+          themeShow = function () {
+            themeShow = null;
+            clearTimeout(late);
+            Homey.ready();
+          };
+          var late = setTimeout(themeShow, THEME_WAIT_MS);
+        }
       }
 
       // 0.4.8: every minute (was 30 s); "Nu" on Overzicht keeps its 10 s.
@@ -66466,6 +67528,7 @@
       var wideSaves = false;
       function wideButton(Homey) {
         var saves = false;
+        var exp = null; // 0.7.7: or an export
         var tabs = document.querySelector('.tabs');
         var door = el('div', null, 'wide-door');
         var open = el('button', wideT(Homey, 'open'), 'btn');
@@ -66505,17 +67568,27 @@
               strings: window.i18nStrings || {},
               tab: activeTab,
               saves: saves,
+              exp: exp,
             };
           },
           state: function (s, why) {
             // Once: not again after F5 there.
-            if (s === 'connected') saves = false;
+            if (s === 'connected') {
+              saves = false;
+              exp = null;
+            }
             clearTimeout(wideLate);
             say(s === 'opening' ? wideT(Homey, 'opening') : '');
             // Homey says "opened" also when the browser stopped it.
             if (s === 'opening')
               wideLate = setTimeout(function () {
                 say(wideT(Homey, 'no_tab'));
+                // 0.7.7: it was for a file: said there as well.
+                if (exp)
+                  document.getElementById('exportResult').textContent = wideT(
+                    Homey,
+                    'no_tab'
+                  );
               }, WIDE_LATE_MS);
             // The tab is gone without a word: closed, or F5. With F5 it is
             // back in a moment, so wait before this page takes over again.
@@ -66533,11 +67606,14 @@
             return;
           }
           saves = wideSaves;
+          exp = wideExport;
+          wideWent = true;
           wideLink.open();
         });
         stop.addEventListener('click', function () {
           wideLink.end();
         });
+        exportDoor();
       }
       function wideLend(Homey, on) {
         if (on === wideLent) return;
@@ -66560,6 +67636,7 @@
           );
         loadLevel(Homey); // 0.7.0: it may have been changed over there
         backup.forget(); // 0.7.2
+        loadTheme(Homey);
         loadWeekStart(Homey);
         loadRecordSettings(Homey);
         dvLoad(Homey);
@@ -66676,6 +67753,7 @@
         wideSay(Homey);
         if (HbmShell.sheet(Homey.wideTab) !== activeTab)
           showTab(Homey, Homey.wideTab);
+        exportWanted(Homey);
         document.addEventListener('click', wideStopped, true);
         // F5 or closing the tab: the browser asks first when something is not
         // saved. Not a second time when the browser had kept the page and

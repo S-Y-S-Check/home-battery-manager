@@ -39,7 +39,12 @@ import { GROUP_KEY, readGroupSettings } from './group-guard';
 import { LAMPS_KEY, readLampSettings, type LampSetting } from './lamps';
 import { PEAK_NAMES_KEY, readPeakRows } from './peak-names';
 import { PLANNED_KEY, readPlanned } from './planned-runs';
-import { newestUpdateMs, QUIET_MS, type ReplaceHint } from './stale-devices';
+import {
+  lastMeasuredMs,
+  newestUpdateMs,
+  QUIET_MS,
+  type ReplaceHint,
+} from './stale-devices';
 import { isNeverPlug, isPlugLike } from './unrecorded';
 
 /**
@@ -238,17 +243,33 @@ const freshOf = (
   return Number.isFinite(at) && nowMs - at > FRESH_MS ? null : v;
 };
 
+/**
+ * `awaySinceMs` (0.7.8): since when Homey cannot reach it, when the app saw
+ * that: whatever is still written to it then, it does not measure.
+ */
 export function oldState(
   device: DeviceSnapshot | null | undefined,
-  nowMs: number
+  nowMs: number,
+  awaySinceMs: number | null = null
 ): OldState {
   if (!device) return 'gone';
   if (!hasRecordableCapability(device)) return 'empty';
-  const newest = newestUpdateMs(device);
+  const newest = measuredMs(device, awaySinceMs);
   if (newest === null) return device.available ? 'alive' : 'silent';
   const quiet = nowMs - newest;
   if (quiet < SILENT_MS) return 'alive';
   return quiet >= QUIET_MS ? 'stopped' : 'silent';
+}
+
+/** When it last measured: not after Homey lost it. */
+function measuredMs(
+  device: DeviceSnapshot,
+  awaySinceMs: number | null
+): number | null {
+  const at = lastMeasuredMs(device);
+  return at === null || device.available || awaySinceMs === null
+    ? at
+    : Math.min(at, awaySinceMs);
 }
 
 /** The roles a device has, with what it fills them with. */
@@ -437,6 +458,8 @@ export interface ReplaceInput {
    * Homey did not answer.
    */
   oldSight?: 'gone' | 'hidden' | 'unsure';
+  /** 0.7.8: since when Homey cannot reach the old one, or null. */
+  oldAwayMs?: number | null;
 }
 
 export interface ReplaceCheck {
@@ -449,7 +472,19 @@ export interface ReplaceCheck {
   cutS: number;
   /** It feeds the steering of the battery. */
   steers: boolean;
-  old: { id: string; name: string; state: OldState };
+  /** 0.7.8: the old one is ticked, so the new one will be: no "Opnemen". */
+  records?: true;
+  /**
+   * 0.7.8: `lastMs`, `freeMs`: only when Homey cannot reach it and it measured
+   * shortly before: when that was, and from when it may be replaced.
+   */
+  old: {
+    id: string;
+    name: string;
+    state: OldState;
+    lastMs?: number;
+    freeMs?: number;
+  };
   new: { id: string; name: string; w: number | null };
   /** What it was compared with (W): the battery itself, or another meter. */
   otherW: number | null;
@@ -488,7 +523,12 @@ export function checkReplace(i: ReplaceInput): ReplaceCheck {
   const blocks: ReplaceBlock[] = [];
   const warns: ReplaceWarn[] = [];
   const sight = before === undefined ? i.oldSight : undefined;
-  const state = sight === 'hidden' ? 'hidden' : oldState(before, nowMs);
+  const away = i.oldAwayMs ?? null;
+  const state = sight === 'hidden' ? 'hidden' : oldState(before, nowMs, away);
+  const lastMs =
+    state === 'alive' && before?.available === false
+      ? measuredMs(before, away)
+      : null;
 
   if (from === to) blocks.push('same');
   if (i.busy !== null && (i.busy.from !== from || i.busy.to !== to)) {
@@ -627,7 +667,15 @@ export function checkReplace(i: ReplaceInput): ReplaceCheck {
     steers:
       (inGroup && group.shared) ||
       tasks.some(t => t.role === 'grid' || t.role.startsWith(BATTERY_METER)),
-    old: { id: from, name: oldName, state },
+    ...(readSelection(i.settings[SELECTION_KEY]).devices[from] === undefined
+      ? {}
+      : { records: true as const }),
+    old: {
+      id: from,
+      name: oldName,
+      state,
+      ...(lastMs === null ? {} : { lastMs, freeMs: lastMs + SILENT_MS }),
+    },
     new: { id: to, name: newName, w: w === null ? null : Math.round(w) },
     otherW,
   };

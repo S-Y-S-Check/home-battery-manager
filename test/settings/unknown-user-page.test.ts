@@ -145,7 +145,6 @@ describe('without a meter that measures the grid', () => {
     const page = read(s.byId('tab-prices').textContent);
     expect(page).toContain(T('eval.none_grid'));
     expect(page).not.toContain(T('eval.none'));
-    expect(read(s.byId('saldering').textContent)).toBe(T('eval.none_grid'));
   });
 });
 

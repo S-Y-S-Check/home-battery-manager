@@ -63,6 +63,7 @@ import {
   type AwayDetails,
 } from './lib/ems/away-run';
 import { awayLang } from './lib/ems/away-text';
+import { EmsFlows, type FlowHost } from './lib/homey/ems-flows';
 import { messageEvent } from './lib/ems/message-event';
 import { setTone, textLang, TONE_KEY } from './lib/ems/text-lang';
 import { httpClient } from './lib/http-client';
@@ -132,6 +133,7 @@ import {
 import {
   APPLIANCES_KEY,
   readApplianceSettings,
+  savingOnDearest,
   type ApplianceView,
 } from './lib/ems/appliances';
 import { LAMPS_KEY } from './lib/ems/lamps';
@@ -814,6 +816,9 @@ export default class AeccApp extends Homey.App {
         groupOverload: o => this.fireGroupOverload(o),
         // Peak shaving: "the house goes over the limit".
         houseOver: (watts, limit) => this.fireHouseOver(watts, limit),
+        // 0.7.7: the flow cards that look at the plan and at yesterday.
+        ran: () => this.flows.ran(),
+        dayReady: (day, text) => this.flows.dayReady(day, text),
         // 0.4.24: the plan reckons with a run in progress.
         running: id => this.runningNow(id),
         // 0.4.27: and with one waiting for its delayed start.
@@ -905,6 +910,7 @@ export default class AeccApp extends Homey.App {
         );
         const r = watchStep(from, w, now);
         this.runWatch.set(v.id, r.state);
+        this.flows.watch(v, r.state, this.watchingSince ?? now); // 0.7.7
         const prev = this.waitWatch.get(v.id);
         const endMs = r.done?.endMs ?? prev?.endMs ?? null;
         this.waitWatch.set(v.id, {
@@ -1308,6 +1314,7 @@ export default class AeccApp extends Homey.App {
         .catch((error: unknown) =>
           this.error('Fall-back trigger failed:', describeError(error))
         );
+      this.flows.fellBack(reason); // 0.7.7
     } catch (error) {
       this.error('Fall-back trigger failed:', describeError(error));
     }
@@ -1315,6 +1322,29 @@ export default class AeccApp extends Homey.App {
 
   /** Review: how often flow cards changed Not at home lately. */
   private readonly awayFlows = new AwayFlowLimit();
+
+  /** 0.7.7: the flow cards of the plan, the steering and the money. */
+  private flowCards: EmsFlows | null = null;
+  private get flows(): EmsFlows {
+    return (this.flowCards ??= new EmsFlows({
+      flow: () => (this.homey as unknown as { flow: FlowHost }).flow,
+      settings: {
+        get: key => this.homey.settings.get(key) as unknown,
+        set: (key, value) => this.homey.settings.set(key, value),
+        unset: key => this.homey.settings.unset(key),
+      },
+      plan: () => this.shadowService,
+      mode: () => readEmsMode(this.homey.settings.get(EMS_MODE_KEY)),
+      store: () => this.recorderService?.storageHandle() ?? null,
+      choices: query => this.applianceChoices(query),
+      plug: device => this.cardPlug(device),
+      zone: () => this.timeZone(),
+      lang: () => textLang(this.language()),
+      now: () => Date.now(),
+      log: (...args) => this.log(...args),
+      error: (what, error) => this.error(what, describeError(error)),
+    }));
+  }
 
   /** 0.5.6: the flow triggers "Not at home was switched on / off". */
   private fireAway(change: AwayChange): void {
@@ -1634,7 +1664,8 @@ export default class AeccApp extends Homey.App {
             device: view.name,
             text,
             cost: view.advice?.cost ?? 0,
-            saving: view.advice?.saving ?? 0,
+            // 0.7.7: was what waiting saves, and so always 0.
+            saving: view.advice ? savingOnDearest(view.advice) : 0,
           },
           { id: view.id }
         )
@@ -1839,6 +1870,7 @@ export default class AeccApp extends Homey.App {
         .registerRunListener(
           async () => this.homey.settings.get(SHAVE_KEY) === true
         );
+      this.flows.register(); // 0.7.7
     } catch (error) {
       this.error('EMS flow cards not registered:', describeError(error));
     }

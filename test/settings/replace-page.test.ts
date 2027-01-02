@@ -177,6 +177,155 @@ describe('the question', () => {
     expect(w.bodies.some(([k]) => k === 'do')).toBe(false);
   });
 
+  // 0.7.8: the owner looked for the old plug in the wrong room, and for the
+  // plug of the battery in the list of plugs.
+  it('one button on top: first which one was replaced, then by what', () => {
+    const w = open(
+      {
+        stale: [{ id: 'tv', name: 'TV', since: 0, why: 'quiet' }],
+        views: [
+          view('wm', 'Wasmachine'),
+          view('tv', 'TV'),
+          { ...(view('net', 'Net erbij') as object), fresh: true },
+        ],
+      },
+      NOW,
+      'plugs'
+    );
+    const top = w.s.byId('applSwap');
+    press(top, T('any_go'));
+    const sel = (): FakeEl => boxOf(w).querySelector('select')!;
+    expect(
+      sel()
+        .querySelectorAll('option')
+        .map(o => read(o.textContent))
+    ).toEqual([
+      T('choose_old'),
+      `TV · ${T('any_stale')}`,
+      `Accu stekker · ${T('task_battery')}, ${T('task_solar')}`,
+      `P1 meter · ${T('task_grid')}`,
+      'Wasmachine',
+    ]);
+    press(boxOf(w), T('on'));
+    expect(lines(boxOf(w))).toContain(T('choose_old_first'));
+    expect(w.bodies).toEqual([]);
+    sel().value = 'ac';
+    w.answer.list = [{ id: 'new', name: 'Stekker zolder', hint: true }];
+    press(boxOf(w), T('on'));
+    expect(w.bodies).toEqual([['check', { from: 'ac' }]]);
+    press(boxOf(w), T('next'));
+    expect(w.bodies.at(-1)).toEqual(['check', { from: 'ac', to: 'new' }]);
+    expect(top.querySelectorAll('.swap-box')).toHaveLength(1);
+  });
+
+  it('at a new plug: what it replaced, instead of "Opnemen"', () => {
+    const w = open();
+    const adv = w.s.byId('applAdvice');
+    expect(read(adv.textContent)).toContain(T('any_unrec'));
+    press(adv, T('any_new'));
+    expect(boxOf(w).querySelector('label')!.textContent).toContain(
+      T('pick_old_new', { new: 'Stekker zolder' })
+    );
+    boxOf(w).querySelector('select')!.value = 'wm';
+    w.answer.check = answerOf({ records: true });
+    press(boxOf(w), T('on'));
+    expect(w.bodies).toEqual([['check', { from: 'wm', to: 'new' }]]);
+    expect(lines(boxOf(w))).toContain(T('records', { new: 'Stekker zolder' }));
+  });
+
+  it('at a new plug with a likely old one: another one can be chosen too', () => {
+    const w = open({
+      plugHints: [{ id: 'new', oldId: 'wm', oldName: 'Wasmachine' }],
+    });
+    const adv = w.s.byId('applAdvice');
+    expect(read(adv.textContent)).toContain(T('next'));
+    press(adv, T('any_new'));
+    expect(adv.querySelectorAll('.swap-box')).toHaveLength(1);
+    boxOf(w).querySelector('select')!.value = 'tv';
+    press(boxOf(w), T('on'));
+    expect(w.bodies).toEqual([['check', { from: 'tv', to: 'new' }]]);
+  });
+
+  it('the meters that come later are in the open question, and the choice stays', () => {
+    const w = open({}, NOW, 'plugs');
+    const meters = w.s.api['POST /devices/replace/check']!;
+    w.s.api['POST /devices/replace/check'] = data =>
+      (data as Body).from ? meters(data) : { ok: true, meters: [] };
+    w.s.page.swapMetersLoad(w.s.homey);
+    press(w.s.byId('applSwap'), T('any_go'));
+    const names = (): string[] =>
+      boxOf(w)
+        .querySelectorAll('option')
+        .map(o => read(o.textContent).split(' · ')[0]!);
+    expect(names()).toEqual([T('choose_old'), 'TV', 'Wasmachine']);
+    boxOf(w).querySelector('select')!.value = 'wm';
+    w.s.api['POST /devices/replace/check'] = meters;
+    w.s.page.swapMetersLoad(w.s.homey);
+    expect(names()).toEqual([
+      T('choose_old'),
+      'Accu stekker',
+      'P1 meter',
+      'TV',
+      'Wasmachine',
+    ]);
+    const sel = boxOf(w).querySelector('select')!;
+    expect(sel.value).toBe('wm');
+    // The same list again: not drawn anew.
+    w.s.page.swapMetersLoad(w.s.homey);
+    expect(boxOf(w).querySelector('select')).toBe(sel);
+  });
+
+  it.each(['settings.appl.unrec_button', 'settings.devshow.hide'])(
+    'the question goes along with its row (%s)',
+    key => {
+      const w = open();
+      const adv = w.s.byId('applAdvice');
+      press(adv, T('any_new'));
+      expect(w.s.page.swapOpen).toBeTruthy();
+      const row = w.s.byId('applNew');
+      press(row, nl(key));
+      expect(w.s.page.swapOpen).toBeNull();
+    }
+  );
+
+  it('a plug that was recorded before is not its own predecessor', () => {
+    const w = open({ views: [view('new', 'Stekker zolder')] });
+    w.s.api['POST /devices/replace/check'] = () => ({ ok: true, meters: [] });
+    w.s.page.swapMetersLoad(w.s.homey);
+    w.s.page.renderAppliances(w.s.homey);
+    expect(w.s.byId('applAdvice').textContent).not.toContain(T('any_new'));
+  });
+
+  it('nothing that could be replaced: no button and no word of it', () => {
+    const w = open({ views: [] });
+    w.s.api['POST /devices/replace/check'] = () => ({ ok: true, meters: [] });
+    w.s.page.showTab(w.s.homey, 'overview');
+    w.s.page.showTab(w.s.homey, 'appliances');
+    expect(w.s.byId('applSwap').textContent).toBe('');
+    expect(w.s.byId('applAdvice').textContent).not.toContain(T('any_new'));
+  });
+
+  it('pulled out a moment ago: from when it may be replaced', () => {
+    const w = open({
+      plugHints: [{ id: 'new', oldId: 'wm', oldName: 'Wasmachine' }],
+    });
+    w.answer.check = answerOf({
+      ok: false,
+      blocks: ['old_alive'],
+      old: {
+        id: 'wm',
+        name: 'Wasmachine',
+        state: 'alive',
+        lastMs: NOW - 4 * 60_000,
+        freeMs: NOW + 6 * 60_000 - 20_000,
+      },
+    });
+    press(w.s.byId('applAdvice'), T('next'));
+    expect(lines(boxOf(w))).toContain(
+      T('b_old_just', { old: 'Wasmachine', at: '11:56', free: '12:06' })
+    );
+  });
+
   it('nothing chosen, or nothing to choose from: says so', () => {
     const w = open();
     w.answer.list = [{ id: 'x', name: 'Ander', hint: false }];

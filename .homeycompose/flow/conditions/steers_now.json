@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "The app !{{steers|does not steer}} the battery now",
+    "nl": "De app stuurt de accu nu !{{wel|niet}}"
+  },
+  "hint": {
+    "en": "Yes when the app is set to Live and really steers the battery. No in Off and in Shadow, in the first minutes after a start, and when the battery is away or there is no plan.",
+    "nl": "Ja als de app op Live staat en de accu ook echt stuurt. Nee in Uit en in Schaduw, in de eerste minuten na een start, en als de accu weg is of er geen plan is."
+  }
+}

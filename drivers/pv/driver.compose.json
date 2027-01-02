@@ -1,5 +1,5 @@
 {
-  "name": { "en": "Home battery PV input", "nl": "PV-ingang thuisaccu" },
+  "name": { "en": "Sunpura battery PV input", "nl": "PV-ingang Sunpura-accu" },
   "class": "solarpanel",
   "platforms": ["local"],
   "connectivity": ["lan"],

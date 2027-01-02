@@ -1,8 +1,8 @@
-# Home Battery Manager (HBM)
+# HBM for Sunpura
 
 [English](README.md) | **Nederlands**
 
-Een Homey-app (`nl.syscheck.ems`) die voor elk kwartier uitrekent wat een Sunpura-thuisaccu het best kan doen: laden als
+HBM staat voor Home Battery Manager: een Homey-app (`nl.syscheck.ems`) die voor elk kwartier uitrekent wat een Sunpura-thuisaccu het best kan doen: laden als
 stroom goedkoop is of de zon schijnt, bewaren, of aan het huis leveren als de prijs hoog is. De app leest je dynamische prijzen
 uit Homey Energie, leert hoeveel stroom het huishouden gebruikt, maakt een eigen zonverwachting en legt in gewone woorden uit
 waarom hij iets kiest. Hij praat met de accu via je eigen netwerk, zonder de cloud.
@@ -12,7 +12,7 @@ van het net in Homey, zoals een P1-meter; zie [Eisen en grenzen](#eisen-en-grenz
 alleen een plan. Pas als jij Live aanzet, stuurt hij je accu; zie [Status](#status) en [Disclaimer](#disclaimer).
 
 <p align="center">
-  <img src="assets/images/xlarge.png" alt="Home Battery Manager: prijsbalken, een zoncurve en een accu" width="640">
+  <img src="assets/images/xlarge.png" alt="Een thuisaccu van Sunpura met drie modules tegen een houten wand, in de avond" width="640">
 </p>
 
 > **Herkomst (fork).** Deze app is begonnen als afsplitsing van
@@ -34,8 +34,8 @@ alleen een plan. Pas als jij Live aanzet, stuurt hij je accu; zie [Status](#stat
   Gebruik is op eigen risico; zie [Disclaimer](#disclaimer).
 - **De app begint in Schaduw.** Na het installeren plant en vergelijkt hij alleen. Sturen begint pas als jij Live aanzet.
 - **Onafhankelijk.** Deze app is niet gemaakt door Sunpura.
-- **Gericht op Nederland.** De rekenhulp voor de prijs, de energiebelasting en de regels na het einde van de
-  salderingsregeling in 2027 zijn Nederlands. De app werkt mogelijk ook in andere landen waar Homey Energie dynamische
+- **Gericht op Nederland.** De rekenhulp voor de prijs, de energiebelasting en de regels voor
+  teruglevering zijn Nederlands. De app werkt mogelijk ook in andere landen waar Homey Energie dynamische
   prijzen geeft, maar dat is niet getest.
 - Talen: Nederlands en Engels. De schermafbeeldingen op deze pagina zijn van de Engelse versie.
 
@@ -75,7 +75,7 @@ app niet op afgesteld en niet mee getest.
 - Gebruikt de dynamische stroomprijzen van Homey Energie, met je eigen kostenformule. Er zijn geen flows en geen andere app
   voor nodig.
 - Is gemaakt voor Nederlandse energiecontracten: een rekenhulp voor 16 Nederlandse dynamische leveranciers, de Nederlandse
-  energiebelasting en het einde van de salderingsregeling in 2027.
+  energiebelasting en de teruglevering per leverancier.
 - Leert het verbruik van het huis over de dag, het sluipverbruik en de beurten van grootverbruikers, uit de meters en slimme
   stekkers die Homey al kent.
 - Maakt een eigen zonverwachting per dakvlak, met weer van Open-Meteo, en stelt die bij met wat er gemeten is.
@@ -179,7 +179,7 @@ accu daarna hangen op een oude waarde, dan krijg je bericht en let de app op de 
 gemeten:** of de accu in die stand echt zonnestroom van het dak opslaat. Bij Hulp, Systeem staan de laatste 20 keer, met wat er in en uit
 de accu ging. Kan de app de accu niet bereiken terwijl hij zon opslaat, dan blijft de accu in die stand en helpt hij ook het
 huis tot de verbinding terug is. Kijk bij een trage accu waarvan de instellingen niet terug te lezen zijn eerst een dag mee.
-Het loont pas als teruggeleverde stroom minder oplevert dan stroom kost: voor de meeste mensen vanaf 1 januari 2027.
+Het loont pas als teruggeleverde stroom minder oplevert dan stroom kost; voor de meeste mensen in Nederland is dat zo.
 
 **Lege accu binnen een dag een beetje bijladen** (tab Sturing, standaard aan, alleen in Live): op 10 % zit er nog maar weinig
 in de accu, en hij verbruikt zelf ook stroom; na een dag of twee kan hij helemaal leeg zijn. Is de accu 12 uur leeg en laadt
@@ -229,7 +229,7 @@ opent een heel blad, **Alles inklappen** vouwt het dicht, en de app onthoudt dat
 | **Inzicht, Accu**      | De stand nu, het gemeten rendement van vol tot vol, wat erin en eruit ging per dag, week, maand en jaar                                                                                                                           |
 | **Inzicht, Zon**       | Verwachte en gemeten zon, het weer, hoe goed de verwachting klopt, zonadvies                                                                                                                                                      |
 | **Inzicht, Apparaten** | Grootverbruikers met het goedkoopste moment om te starten, sluipverbruik, verbruik per apparaat, pieken die geen stekker ziet                                                                                                     |
-| **Inzicht, Rapport**   | Een week, maand of jaar in gewone zinnen, grafieken en tabellen, om te lezen, af te drukken of te bewaren, en de vinkjes voor een seintje als het klaar is                                                                        |
+| **Inzicht, Rapport**   | Een dag, week, maand of jaar in gewone zinnen, grafieken en tabellen, om te lezen, af te drukken of te bewaren, en de vinkjes voor een seintje als het klaar is                                                                   |
 | **Instellen**          | Een lijst met per onderdeel hoe het staat; een tik opent het                                                                                                                                                                      |
 | **Hulp**               | Zoeken in alle uitleg, of de app werkt, wat je doet als er iets misgaat, de uitleg van de kaarten, de begrippen en de widgets, en waarom deze app bestaat                                                                         |
 | **Hulp, Systeem**      | Met Uitgebreid: diagnose van de accu's en de app, alleen lezen, en de CSV-export. Schrijft niets naar een accu                                                                                                                    |
@@ -238,12 +238,12 @@ opent een heel blad, **Alles inklappen** vouwt het dicht, en de app onthoudt dat
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | **Accu**                | De getallen waar het plan mee rekent, zoals de grenzen en vermogens van de accu                                      |
 | **Meters en zon**       | Welk Homey-apparaat wat meet, de dakvlakken voor de zonverwachting, de locatie voor het weer                         |
-| **Stroomcontract**      | Je leverancier, de rekenhulp voor de prijsformule, de teruglevering na de saldering                                  |
+| **Stroomcontract**      | Je leverancier, de rekenhulp voor de prijsformule, de teruglevering                                                  |
 | **Meterkast**           | De groep van de accu (eigen of gedeeld, en met welke stekkers) en je hoofdaansluiting                                |
 | **Apparaten en lampen** | Wat elke stekker is, lampen zonder meter, een stekker of meter vervangen                                             |
 | **Meldingen**           | Per soort melding: Homey-tijdlijn, een flowkaart, of beide (plan in woorden, dag- en weekrapport, problemen, advies) |
 | **Opnemen**             | Welke waarden de app elke minuut vastlegt in zijn eigen database (met Uitgebreid)                                    |
-| **Weergave**            | Eenvoudig of Uitgebreid, en op welke dag een week begint                                                             |
+| **Weergave**            | Eenvoudig of Uitgebreid, licht of donker, en op welke dag een week begint                                            |
 | **Back-up**             | Alles van de app bewaren in één bestand, zo'n bestand nakijken en terugzetten                                        |
 
 **Een vraag van de app.** Heeft de app een vraag voor je, bijvoorbeeld of een nieuwe stekker bij een bekend apparaat hoort,
@@ -301,8 +301,8 @@ dan zonder. Elke nacht plant de app gisteren opnieuw, om te zien welke instellin
   leveranciers: ANWB Energie, Budget Energie, easyEnergy, Eneco, EnergyZero, Frank Energie, Greenchoice, Hegg Energy,
   NextEnergy, Oxxio, Pure Energie, Quatt Energy, Tibber, Vandebron, Vattenfall en Zonneplan. Een andere leverancier vul je
   met de hand in.
-- **Einde van de salderingsregeling (vanaf 2027).** Het plan en de vergelijkingen kunnen rekenen met de Nederlandse regels
-  vanaf 2027.
+- **Teruglevering per leverancier.** Het plan en de vergelijkingen rekenen per kwartier met wat je leverancier voor
+  teruglevering betaalt.
 
 ### Back-up
 
@@ -353,12 +353,12 @@ Negen dashboard-widgets, elk in een licht en een donker thema.
 De app heeft vier soorten apparaten. AECC Battery, de app waar deze uit is voortgekomen, heeft de eerste twee; de Smart
 Socket en de P1-meter zijn voor deze app geschreven, zodat meer van de Sunpura-lijn zonder andere app in Homey te lezen is.
 
-| Apparaat                | Driver    | Klasse       | In AECC Battery | Hoe het verbindt                                                    | Wat het is                                                                                              |
-| ----------------------- | --------- | ------------ | --------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Thuisaccu**           | `battery` | `battery`    | Ja              | Lokaal netwerk, TCP-poort 8080; gevonden door zoeken of op IP-adres | Het hoofdapparaat: laadstand, vermogen, energietotalen en alle bediening                                |
-| **PV-ingang thuisaccu** | `pv`      | `solarpanel` | Ja              | Via zijn accu; je kiest de accu                                     | De zonnepanelen op een accu die je al hebt toegevoegd, in Homey Energie geteld als opwek                |
-| **Smart Socket**        | `plug`    | `socket`     | Nee             | Via zijn accu; je kiest de accu en de stekker                       | De Sunpura Smart Socket die in de app van de fabrikant aan de accu gekoppeld is: vermogen en aan of uit |
-| **P1-meter**            | `p1meter` | `sensor`     | Nee             | Lokaal netwerk, zijn eigen webpagina (poort 80); zoeken of IP-adres | De Sunpura P1-meter, of een andere P1-meter met zo'n zelfde webpagina: netvermogen en tellers           |
+| Apparaat                   | Driver    | Klasse       | In AECC Battery | Hoe het verbindt                                                    | Wat het is                                                                                              |
+| -------------------------- | --------- | ------------ | --------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Sunpura-thuisaccu**      | `battery` | `battery`    | Ja              | Lokaal netwerk, TCP-poort 8080; gevonden door zoeken of op IP-adres | Het hoofdapparaat: laadstand, vermogen, energietotalen en alle bediening                                |
+| **PV-ingang Sunpura-accu** | `pv`      | `solarpanel` | Ja              | Via zijn accu; je kiest de accu                                     | De zonnepanelen op een accu die je al hebt toegevoegd, in Homey Energie geteld als opwek                |
+| **Sunpura Smart Socket**   | `plug`    | `socket`     | Nee             | Via zijn accu; je kiest de accu en de stekker                       | De Sunpura Smart Socket die in de app van de fabrikant aan de accu gekoppeld is: vermogen en aan of uit |
+| **Sunpura P1-meter**       | `p1meter` | `sensor`     | Nee             | Lokaal netwerk, zijn eigen webpagina (poort 80); zoeken of IP-adres | De Sunpura P1-meter, of een andere P1-meter met zo'n zelfde webpagina: netvermogen en tellers           |
 
 - De PV-ingang en de Smart Socket openen geen eigen verbinding: ze gebruiken de sessie van hun accu, en zijn niet
   beschikbaar zolang die accu dat niet is. Voeg de PV-ingang alleen toe als er panelen op die accu zijn aangesloten.
@@ -545,7 +545,7 @@ die alleen de Master, dus bij een systeem is het gebruik daarvan op eigen risico
 Wat elk apparaat in Homey toont. “Lezen” betekent dat de app de waarde alleen toont; “lezen en schrijven” dat jij, een flow
 of de app hem ook kan zetten. Capabilities met “als gemeld” komen er alleen bij als het apparaat die waarde geeft.
 
-### Thuisaccu (12, en tot 3 extra als gemeld)
+### Sunpura-thuisaccu (12, en tot 3 extra als gemeld)
 
 | Capability               | Naam in Homey                      | Eenheid | Toegang            | Wat hij toont                                                                                      |
 | ------------------------ | ---------------------------------- | ------- | ------------------ | -------------------------------------------------------------------------------------------------- |
@@ -567,7 +567,7 @@ of de app hem ook kan zetten. Capabilities met “als gemeld” komen er alleen 
 
 Staat de app in Live, dan zet hij de modus en de opdracht zelf. Wijzig ze dan niet tegelijk met de hand of met een flow.
 
-### PV-ingang thuisaccu (4, en tot 2 extra als gemeld)
+### PV-ingang Sunpura-accu (4, en tot 2 extra als gemeld)
 
 | Capability            | Naam in Homey     | Eenheid | Toegang | Wat hij toont                                                                                |
 | --------------------- | ----------------- | ------- | ------- | -------------------------------------------------------------------------------------------- |
@@ -578,7 +578,7 @@ Staat de app in Live, dan zet hij de modus en de opdracht zelf. Wijzig ze dan ni
 | `measure_power.pv1`   | PV-string 1       | W       | Lezen   | Als gemeld                                                                                   |
 | `measure_power.pv2`   | PV-string 2       | W       | Lezen   | Als gemeld                                                                                   |
 
-### Smart Socket (2, en tot 4 extra bij rechtstreeks lezen)
+### Sunpura Smart Socket (2, en tot 4 extra bij rechtstreeks lezen)
 
 | Capability        | Naam in Homey           | Eenheid | Toegang            | Wat hij toont                                                   |
 | ----------------- | ----------------------- | ------- | ------------------ | --------------------------------------------------------------- |
@@ -589,7 +589,7 @@ Staat de app in Live, dan zet hij de modus en de opdracht zelf. Wijzig ze dan ni
 | `meter_power`     | Energie, totaal         | kWh     | Lezen              | Alleen rechtstreeks; de teller van de stekker zelf              |
 | `onoff`           | Standaardnaam van Homey | -       | Lezen en schakelen | Alleen rechtstreeks, en alleen met “Schakelen vanuit Homey” aan |
 
-### P1-meter (7, en tot 15 extra als gemeld)
+### Sunpura P1-meter (7, en tot 15 extra als gemeld)
 
 | Capability                           | Naam in Homey                                | Eenheid | Toegang | Wat hij toont                                                         |
 | ------------------------------------ | -------------------------------------------- | ------- | ------- | --------------------------------------------------------------------- |
@@ -619,6 +619,7 @@ Staat de app in Live, dan zet hij de modus en de opdracht zelf. Wijzig ze dan ni
 - **Laat er één sturen.** De app van de fabrikant gebruikt die lokale verbinding niet en kan dus geïnstalleerd blijven.
   Maar de accu volgt het laatste plan dat hij kreeg, en de app van de fabrikant en Homey hebben geen voorrang op elkaar. Zet
   Sunpura AI uit in de app van de fabrikant als deze app moet sturen, en laat geen eigen flows de accu ernaast sturen.
+  Daar tik je op het beginscherm, onder het huis, op _Selecteer AUB Werkmodus_, _Stand-bymodus_ en _Bevestigen_.
 - **Geen dodemansknop in de accu.** In onze proef met de S2400 bleef de accu zijn laatste opdracht uitvoeren nadat de app was
   gestopt. Stopt Homey of de app terwijl de accu uit het net laadt, dan gaat de accu door tot hij vol is of tot iets anders
   hem een nieuwe opdracht geeft. De bewaking van de app werkt alleen zolang de app draait. Stopt de app drie keer in 24 uur
@@ -658,13 +659,13 @@ opnieuw.
 
 ## Flowkaarten
 
-De app heeft 33 flowkaarten: 12 triggers, 5 voorwaarden en 16 acties.
+De app heeft 44 flowkaarten: 17 triggers, 8 voorwaarden en 19 acties.
 
-| Waar                                   | Triggers | Voorwaarden | Acties | Totaal |
-| -------------------------------------- | -------- | ----------- | ------ | ------ |
-| Kaarten van de app                     | 9        | 4           | 10     | 23     |
-| Kaarten van het apparaat **Thuisaccu** | 3        | 1           | 6      | 10     |
-| Totaal                                 | 12       | 5           | 16     | 33     |
+| Waar                                           | Triggers | Voorwaarden | Acties | Totaal |
+| ---------------------------------------------- | -------- | ----------- | ------ | ------ |
+| Kaarten van de app                             | 14       | 7           | 13     | 34     |
+| Kaarten van het apparaat **Sunpura-thuisaccu** | 3        | 1           | 6      | 10     |
+| Totaal                                         | 17       | 8           | 19     | 44     |
 
 De kaarten van de app vind je in de flow-editor onder de app. De kaarten van het accu-apparaat komen uit AECC Battery en
 vind je onder het accu-apparaat. De PV-ingang, de Smart Socket en de P1-meter hebben van deze app geen eigen kaarten; net
@@ -673,24 +674,29 @@ Een Smart Socket met “Schakelen vanuit Homey” aan krijgt ook de kaarten van 
 
 De app heeft nooit een flow nodig om te werken. De kaarten zijn er voor meldingen en voor je eigen automatiseringen.
 
-### Kaarten van de app: triggers (9)
+### Kaarten van de app: triggers (14)
 
-| Kaart                                             | ID                 | Argumenten                                                                                                                                                                                                                                                            | Tags                                                                                                                                                                                                                                                         | Gaat af als                                                                                                                                                                                                        |
-| ------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Een melding van de app: `kind`                    | `ems_message`      | `kind` (Soort): elke soort, het plan in woorden, dagrapport, weekrapport, sturing (Live), probleem, start, advies grootverbruikers, beurt klaar, groep van de accu (meterkast), netmeter gewisseld, niet thuis, stekker meet niet meer, nieuwe stekker in Homey, weer | `text` (Melding), `kind` (Soort)                                                                                                                                                                                                                             | De app een melding van deze soort geeft, als je “Flowkaart” voor die soort hebt aangezet bij Instellen, Meldingen. Bijvoorbeeld om hem met de pushmelding-kaart van Homey naar je telefoon te sturen               |
-| De app viel terug op zelfconsumptie               | `ems_fell_back`    | geen                                                                                                                                                                                                                                                                  | `reason` (Reden)                                                                                                                                                                                                                                             | Tijdens Live de bewaking de accu op zelfconsumptie zette en de app op Schaduw, of Live werd geweigerd                                                                                                              |
-| De groep van de accu is overbelast                | `group_overload`   | geen                                                                                                                                                                                                                                                                  | `amps` (Stroom van de groep, A), `watts` (Vermogen van de groep, W), `battery_watts` (Accu laadt, W), `devices` (Grootste apparaten), `text` (Melding)                                                                                                       | Het laden de groep van de accu in de meterkast boven de grens brengt. Als de app stuurt, of als je dat hebt toegestaan, verlaagt hij het laden zelf; anders gaat de kaart af na 2 minuten, hooguit elke 30 minuten |
-| Een goed moment voor `device` begint              | `appliance_good`   | `device` (Apparaat): een apparaat dat kan wachten (vaatwasser, wasmachine, droger)                                                                                                                                                                                    | `device` (Apparaat), `text` (Melding), `cost` (Kosten van een beurt, €), `saving` (Besparing tegen nu, €)                                                                                                                                                    | Voor dat apparaat de goedkoopste start van de komende uren begint, hooguit één keer per dag                                                                                                                        |
-| Een beurt van `device` is klaar                   | `appliance_done`   | `device` (Apparaat): een apparaat dat kan wachten                                                                                                                                                                                                                     | `device` (Apparaat), `text` (Melding), `kwh` (Energie van de beurt, kWh), `minutes` (Duur, min)                                                                                                                                                              | De slimme stekker van het apparaat 15 minuten onder 10 W blijft na een beurt van minstens 10 minuten                                                                                                               |
-| Niet thuis ging aan                               | `away_started`     | geen                                                                                                                                                                                                                                                                  | `until` (Tot), `text` (Melding)                                                                                                                                                                                                                              | Niet thuis aan gaat: door de pagina, een flowkaart of aan het begin van een geplande periode (binnen vijf minuten)                                                                                                 |
-| Niet thuis ging uit                               | `away_ended`       | geen                                                                                                                                                                                                                                                                  | `hours` (Uren weg), `text` (Melding)                                                                                                                                                                                                                         | Niet thuis uit gaat: door de pagina, een flowkaart of op de afgesproken tijd (binnen vijf minuten)                                                                                                                 |
-| Een rapport is klaar: `kind`                      | `report_ready`     | `kind` (Soort): elk rapport, week, maand, jaar                                                                                                                                                                                                                        | `text` (Samenvatting), `period` (Periode), `kind` (Soort), `house_kwh` (Verbruik huis, kWh), `sun_kwh` (Zonnestroom, kWh), `grid_in_kwh` (Van het net, kWh), `grid_out_kwh` (Naar het net, kWh), `costs` (Stroomkosten), `battery` (Voordeel accu, berekend) | De week, de maand of het jaar voorbij is en de cijfers compleet zijn, als je er bij Inzicht, Rapport het vinkje voor hebt aangezet. Vanaf het uur van het dagrapport, één keer per periode                         |
-| Het huis komt boven de grens van Pieken afvlakken | `shave_house_over` | geen                                                                                                                                                                                                                                                                  | `watts` (Vermogen van het huis, W), `limit` (Jouw grens, W)                                                                                                                                                                                                  | Het huis meer gebruikt dan jouw grens, zonder wat de accu laadt of levert; alleen als Pieken afvlakken aanstaat, hooguit één keer per 10 minuten                                                                   |
+| Kaart                                                             | ID                     | Argumenten                                                                                                                                                                                                                                                            | Tags                                                                                                                                                                                                                                                                                      | Gaat af als                                                                                                                                                                                                        |
+| ----------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Een melding van de app: `kind`                                    | `ems_message`          | `kind` (Soort): elke soort, het plan in woorden, dagrapport, weekrapport, sturing (Live), probleem, start, advies grootverbruikers, beurt klaar, groep van de accu (meterkast), netmeter gewisseld, niet thuis, stekker meet niet meer, nieuwe stekker in Homey, weer | `text` (Melding), `kind` (Soort)                                                                                                                                                                                                                                                          | De app een melding van deze soort geeft, als je “Flowkaart” voor die soort hebt aangezet bij Instellen, Meldingen. Bijvoorbeeld om hem met de pushmelding-kaart van Homey naar je telefoon te sturen               |
+| De app viel terug op zelfconsumptie                               | `ems_fell_back`        | geen                                                                                                                                                                                                                                                                  | `reason` (Reden)                                                                                                                                                                                                                                                                          | Tijdens Live de bewaking de accu op zelfconsumptie zette en de app op Schaduw, of Live werd geweigerd                                                                                                              |
+| De groep van de accu is overbelast                                | `group_overload`       | geen                                                                                                                                                                                                                                                                  | `amps` (Stroom van de groep, A), `watts` (Vermogen van de groep, W), `battery_watts` (Accu laadt, W), `devices` (Grootste apparaten), `text` (Melding)                                                                                                                                    | Het laden de groep van de accu in de meterkast boven de grens brengt. Als de app stuurt, of als je dat hebt toegestaan, verlaagt hij het laden zelf; anders gaat de kaart af na 2 minuten, hooguit elke 30 minuten |
+| Een goed moment voor `device` begint                              | `appliance_good`       | `device` (Apparaat): een apparaat dat kan wachten (vaatwasser, wasmachine, droger)                                                                                                                                                                                    | `device` (Apparaat), `text` (Melding), `cost` (Kosten van een beurt, €), `saving` (Scheelt met het duurste moment, €)                                                                                                                                                                     | Voor dat apparaat de goedkoopste start van de komende uren begint, hooguit één keer per dag                                                                                                                        |
+| Een beurt van `device` is klaar                                   | `appliance_done`       | `device` (Apparaat): een apparaat dat kan wachten                                                                                                                                                                                                                     | `device` (Apparaat), `text` (Melding), `kwh` (Energie van de beurt, kWh), `minutes` (Duur, min)                                                                                                                                                                                           | De slimme stekker van het apparaat 15 minuten onder 10 W blijft na een beurt van minstens 10 minuten                                                                                                               |
+| Niet thuis ging aan                                               | `away_started`         | geen                                                                                                                                                                                                                                                                  | `until` (Tot), `text` (Melding)                                                                                                                                                                                                                                                           | Niet thuis aan gaat: door de pagina, een flowkaart of aan het begin van een geplande periode (binnen vijf minuten)                                                                                                 |
+| Niet thuis ging uit                                               | `away_ended`           | geen                                                                                                                                                                                                                                                                  | `hours` (Uren weg), `text` (Melding)                                                                                                                                                                                                                                                      | Niet thuis uit gaat: door de pagina, een flowkaart of op de afgesproken tijd (binnen vijf minuten)                                                                                                                 |
+| Een rapport is klaar: `kind`                                      | `report_ready`         | `kind` (Soort): elk rapport, week, maand, jaar                                                                                                                                                                                                                        | `text` (Samenvatting), `period` (Periode), `kind` (Soort), `house_kwh` (Verbruik huis, kWh), `sun_kwh` (Zonnestroom, kWh), `grid_in_kwh` (Van het net, kWh), `grid_out_kwh` (Naar het net, kWh), `costs` (Stroomkosten), `battery` (Voordeel accu, berekend)                              | De week, de maand of het jaar voorbij is en de cijfers compleet zijn, als je er bij Inzicht, Rapport het vinkje voor hebt aangezet. Vanaf het uur van het dagrapport, één keer per periode                         |
+| Het huis komt boven de grens van Pieken afvlakken                 | `shave_house_over`     | geen                                                                                                                                                                                                                                                                  | `watts` (Vermogen van het huis, W), `limit` (Jouw grens, W)                                                                                                                                                                                                                               | Het huis meer gebruikt dan jouw grens, zonder wat de accu laadt of levert; alleen als Pieken afvlakken aanstaat, hooguit één keer per 10 minuten                                                                   |
+| De accu begint aan een nieuwe stap: `step`                        | `plan_step`            | `step` (Stap): elke stap, laden uit het net, het huis helpen, zijn lading bewaren, leveren met een vast vermogen. Alleen in Live                                                                                                                                      | `step` (Stap), `code` (Stap als code), `watts` (Vermogen, W), `until` (Tot), `minutes` (Duurt nog, min), `soc_end` (Lading aan het eind, %), `price` (Gemiddelde stroomprijs, € per kWh), `text` (Melding)                                                                                | De accu in Live iets anders gaat doen. Niet bij alleen een ander vermogen, en niet als je Live zelf uitzet                                                                                                         |
+| `device` begint, en straks is het minstens `cents` cent goedkoper | `appliance_dear_start` | `device` (Apparaat): een apparaat dat kan wachten; `cents` (1 tot 500)                                                                                                                                                                                                | `device` (Apparaat), `text` (Melding), `saving` (Wachten scheelt, €), `cost_now` (Kosten nu, €), `cost_best` (Kosten straks, €), `best_time` (Beste moment)                                                                                                                               | Het apparaat een paar minuten draait en wachten minstens zoveel scheelt. Eén keer per beurt; niet in Uit en niet zonder geleerde beurt                                                                             |
+| De app stuurt de accu niet meer                                   | `steering_stopped`     | geen                                                                                                                                                                                                                                                                  | `reason` (Reden), `since` (Sinds)                                                                                                                                                                                                                                                         | De app de accu in Live een kwartier niet kan sturen, of meteen als de app zelf terugvalt. Niet als je zelf Schaduw of Uit kiest                                                                                    |
+| De app stuurt de accu weer                                        | `steering_back`        | geen                                                                                                                                                                                                                                                                  | `minutes` (Duurde, min)                                                                                                                                                                                                                                                                   | Live de accu daarna weer stuurt                                                                                                                                                                                    |
+| De cijfers van gisteren zijn klaar                                | `day_result`           | geen                                                                                                                                                                                                                                                                  | `date` (Datum), `cost` (Stroomkosten, accu meegerekend, €), `saved` (Voordeel van de accu, €), `cost_kwh` (Kosten per kWh, €), `price` (Gemiddelde stroomprijs, € per kWh), `house_kwh` (Verbruik huis, kWh), `battery_kwh` (Uit de accu, kWh), `measured` (Gemeten), `text` (Dagrapport) | De cijfers er zijn, één keer per dag vanaf het uur van het dagrapport. Niet in Uit en niet na een dag die niet volledig gemeten is                                                                                 |
 
 #### Een pushmelding als een rapport klaar is
 
 1. Zet onderaan **Inzicht, Rapport** een vinkje aan bij week, maand of jaar.
-2. Maak in Homey een nieuwe flow. Kies bij **Als** de app Home Battery Manager, de kaart “Een rapport is klaar” en daarin
+2. Maak in Homey een nieuwe flow. Kies bij **Als** de app HBM for Sunpura, de kaart “Een rapport is klaar” en daarin
    “elk rapport”.
 3. Kies bij **Dan** onder **Mobile** de gewone kaart “Stuur een pushmelding” (op een pc: Stuur, je bericht, naar,
    gebruiker). Kies jezelf als gebruiker.
@@ -699,34 +705,128 @@ De app heeft nooit een flow nodig om te werken. De kaarten zijn er voor meldinge
 E-mail kan alleen met een aparte Homey-app die het wachtwoord van je mailaccount nodig heeft; Homey en deze app kunnen
 zelf geen e-mail sturen.
 
-### Kaarten van de app: voorwaarden (4)
+### Kaarten van de app: voorwaarden (7)
 
-| Kaart                                              | ID                   | Argumenten                                        | Controleert                                                                                                                                                                        |
-| -------------------------------------------------- | -------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| De sturing van de app staat / staat niet op `mode` | `ems_mode_is`        | `mode` (Sturing): Uit, Schaduw of Live            | In welke van de drie standen de app staat                                                                                                                                          |
-| Nu is / is geen goed moment voor `device`          | `appliance_good_now` | `device` (Apparaat): een apparaat dat kan wachten | Of nu starten hooguit € 0,02 of 5 % meer kost dan de goedkoopste start van de komende uren, op de prijs per kwartier (en na het einde van de saldering het verwachte zonoverschot) |
-| Niet thuis staat aan / staat uit                   | `away_is_on`         | geen                                              | Of er nu een periode Niet thuis van de app loopt                                                                                                                                   |
-| Pieken afvlakken staat aan / staat uit             | `shave_is_on`        | geen                                              | Of je Pieken afvlakken hebt aangezet                                                                                                                                               |
+| Kaart                                                   | ID                   | Argumenten                                                                                                                                                  | Controleert                                                                                                                                        |
+| ------------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| De sturing van de app staat / staat niet op `mode`      | `ems_mode_is`        | `mode` (Sturing): Uit, Schaduw of Live                                                                                                                      | In welke van de drie standen de app staat                                                                                                          |
+| Nu is / is geen goed moment voor `device`               | `appliance_good_now` | `device` (Apparaat): een apparaat dat kan wachten                                                                                                           | Of nu starten hooguit € 0,02 of 5 % meer kost dan de goedkoopste start van de komende uren, op de prijs per kwartier en het verwachte zonoverschot |
+| Niet thuis staat aan / staat uit                        | `away_is_on`         | geen                                                                                                                                                        | Of er nu een periode Niet thuis van de app loopt                                                                                                   |
+| Pieken afvlakken staat aan / staat uit                  | `shave_is_on`        | geen                                                                                                                                                        | Of je Pieken afvlakken hebt aangezet                                                                                                               |
+| De accu gaat / gaat niet `when` `step`                  | `plan_within`        | `when` (Wanneer): nu, of binnen 1, 2, 3, 6 of 12 uur; `step` (Stap): laden uit het net, het huis helpen, zijn lading bewaren, leveren met een vast vermogen | Nu: wat de accu doet; binnen zoveel uur: wat het plan zegt. Weet de app het niet, dan geeft de kaart een fout, en dus geen ja of nee               |
+| De accu kan nog minstens / minder dan `kwh` kWh leveren | `battery_has`        | `kwh` (0,5 tot 100)                                                                                                                                         | Wat er nog uit kan voor het huis, tot de onderste grens of de reserve, met het verlies bij ontladen eraf                                           |
+| De app stuurt de accu nu wel / niet                     | `steers_now`         | geen                                                                                                                                                        | Of de app op Live staat en de accu ook echt stuurt                                                                                                 |
 
-### Kaarten van de app: acties (10)
+### Kaarten van de app: acties (13)
 
-| Kaart                                          | ID                 | Argumenten                                                                                                                                                                          | Wat hij doet                                                                                                                     |
-| ---------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Zet de sturing van de app op `mode`            | `ems_set_mode`     | `mode` (Sturing): Uit, Schaduw of Live                                                                                                                                              | Uit: geen plan. Schaduw: plant en vergelijkt, schrijft niets. Live: stuurt de accu, alleen als de vergrendeling het toelaat      |
-| Zet de strategie op `strategy`                 | `ems_set_strategy` | `strategy` (Strategie): Laagste rekening (aanbevolen), Nul op de meter, Goedkoop laden verder nul op de meter, Handelen met het net, Bewaren, Niet laden uit het net, Niet ontladen | Verandert hoe de accu werkt buiten de blokken van het weekschema. De blokken blijven staan                                       |
-| Zet Niet thuis aan                             | `away_on`          | geen                                                                                                                                                                                | De app rekent met het verbruik van een leeg huis tot je het uitzet. Voor een vakantie of een weekend weg, niet voor elke werkdag |
-| Zet Niet thuis aan voor `amount` `unit`        | `away_on_for`      | `amount` (Hoe lang, 1 tot 365), `unit` (uur of dagen)                                                                                                                               | Als hierboven, en Niet thuis gaat na deze tijd vanzelf uit                                                                       |
-| Zet Niet thuis uit                             | `away_off`         | geen                                                                                                                                                                                | De app rekent weer met je gewone verbruik. Periodes die voor later gepland zijn blijven staan                                    |
-| Zet Zon opslaan tijdens wachten aan            | `sun_hold_on`      | geen                                                                                                                                                                                | Laat het plan de accu wachten, dan slaat hij de zonnestroom op die je overhoudt                                                  |
-| Zet Zon opslaan tijdens wachten uit            | `sun_hold_off`     | geen                                                                                                                                                                                | De accu wacht weer gewoon als het plan dat zegt                                                                                  |
-| Zet Pieken afvlakken aan                       | `shave_on`         | geen                                                                                                                                                                                | De accu laadt minder uit het net als het huis bij jouw grens komt                                                                |
-| Zet Pieken afvlakken uit                       | `shave_off`        | geen                                                                                                                                                                                | De accu laadt weer zoals het plan wil                                                                                            |
-| Zet de grens van Pieken afvlakken op `watts` W | `shave_limit`      | `watts` (Grens, 1.500 tot 17.000, in stappen van 100)                                                                                                                               | Verandert jouw grens; zet Pieken afvlakken niet aan                                                                              |
+| Kaart                                          | ID                 | Argumenten                                                                                                                                                                          | Wat hij doet                                                                                                                                                                                                                          |
+| ---------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zet de sturing van de app op `mode`            | `ems_set_mode`     | `mode` (Sturing): Uit, Schaduw of Live                                                                                                                                              | Uit: geen plan. Schaduw: plant en vergelijkt, schrijft niets. Live: stuurt de accu, alleen als de vergrendeling het toelaat                                                                                                           |
+| Zet de strategie op `strategy`                 | `ems_set_strategy` | `strategy` (Strategie): Laagste rekening (aanbevolen), Nul op de meter, Goedkoop laden verder nul op de meter, Handelen met het net, Bewaren, Niet laden uit het net, Niet ontladen | Verandert hoe de accu werkt buiten de blokken van het weekschema. De blokken blijven staan                                                                                                                                            |
+| Zet Niet thuis aan                             | `away_on`          | geen                                                                                                                                                                                | De app rekent met het verbruik van een leeg huis tot je het uitzet. Voor een vakantie of een weekend weg, niet voor elke werkdag                                                                                                      |
+| Zet Niet thuis aan voor `amount` `unit`        | `away_on_for`      | `amount` (Hoe lang, 1 tot 365), `unit` (uur of dagen)                                                                                                                               | Als hierboven, en Niet thuis gaat na deze tijd vanzelf uit                                                                                                                                                                            |
+| Zet Niet thuis uit                             | `away_off`         | geen                                                                                                                                                                                | De app rekent weer met je gewone verbruik. Periodes die voor later gepland zijn blijven staan                                                                                                                                         |
+| Zet Zon opslaan tijdens wachten aan            | `sun_hold_on`      | geen                                                                                                                                                                                | Laat het plan de accu wachten, dan slaat hij de zonnestroom op die je overhoudt                                                                                                                                                       |
+| Zet Zon opslaan tijdens wachten uit            | `sun_hold_off`     | geen                                                                                                                                                                                | De accu wacht weer gewoon als het plan dat zegt                                                                                                                                                                                       |
+| Zet Pieken afvlakken aan                       | `shave_on`         | geen                                                                                                                                                                                | De accu laadt minder uit het net als het huis bij jouw grens komt                                                                                                                                                                     |
+| Zet Pieken afvlakken uit                       | `shave_off`        | geen                                                                                                                                                                                | De accu laadt weer zoals het plan wil                                                                                                                                                                                                 |
+| Zet de grens van Pieken afvlakken op `watts` W | `shave_limit`      | `watts` (Grens, 1.500 tot 17.000, in stappen van 100)                                                                                                                               | Verandert jouw grens; zet Pieken afvlakken niet aan                                                                                                                                                                                   |
+| Zet de reserve voor stroomuitval op `pct` %    | `reserve_set`      | `pct` (0 tot 100, in stappen van 5)                                                                                                                                                 | Hetzelfde als de knop op Vandaag. Telt alleen in Live, en niet in een blok van je weekschema dat nul op de meter houdt of ontlaadt. Verlagen kan hooguit vier keer per tien minuten, zodat twee flows elkaar niet blijven tegenwerken |
+| Zet de reserve voor stroomuitval terug         | `reserve_back`     | geen                                                                                                                                                                                | Terug naar wat de reserve was voordat een flow of de knop hem veranderde                                                                                                                                                              |
+| Laad de accu vannacht vol                      | `charge_tonight`   | geen                                                                                                                                                                                | Hetzelfde als de knop Laad vannacht: één keer vol, in de goedkoopste uren tussen 22:00 en 07:00. Alleen in Live                                                                                                                       |
 
 De app schakelt nooit uit zichzelf een slimme stekker: de kaarten voor apparaten vertellen alleen wanneer een moment goed is
 of een beurt klaar is.
 
-### Kaarten van het apparaat Thuisaccu: triggers (3)
+### Slimme flows: voorbeelden
+
+Deze voorbeelden staan ook in de app, bij Hulp. Maak in Homey een nieuwe flow en zoek de kaarten op naam. De kaarten van deze app schakelen nooit zelf een ander apparaat: dat doet jouw flow.
+
+**Weten als er iets mis is**
+
+- **Als** De app stuurt de accu niet meer
+- **Dan** Stuur een pushmelding, met de tag Reden
+
+Maak deze als eerste.
+
+**Wacht even met de droger**
+
+- **Als** [Droger] begint, en straks is het minstens 10 cent goedkoper
+- **Dan** Stuur een pushmelding, met de tag Melding
+
+Je krijgt hem een paar minuten nadat je de droger aanzet.
+
+**Boiler aan als stroom goedkoop is**
+
+- **Als** Een goed moment voor [Boiler] begint
+- **Dan** zet de stekker van de boiler aan
+
+Tweede flow:
+
+- **Als** Een beurt van [Boiler] is klaar
+- **Dan** zet de stekker van de boiler uit
+
+Kies eerst bij Instellen, Apparaten en lampen voor de boiler “Grootverbruiker”. Laat zijn stekker aan tot de app een paar beurten heeft gezien. Zorg dat hij elke dag een keer heet wordt, bijvoorbeeld met een derde flow op een vaste tijd.
+
+**Elektrische auto: de accu niet in de auto leeg laten lopen**
+
+- **Als** je laadpaal begint
+- **Dan** Zet de strategie op Niet ontladen
+
+Tweede flow:
+
+- **Als** je laadpaal stopt
+- **Dan** Zet de strategie op wat je nu hebt, meestal Laagste rekening
+
+Vergeet de tweede niet, anders levert de accu ook daarna niets.
+
+**Auto en accu niet samen voluit laden**
+
+- **Als** De accu begint aan een nieuwe stap: laden uit het net
+- **Dan** zet je laadpaal lager
+
+Tweede flow:
+
+- **Als** De accu begint aan een nieuwe stap: elke stap
+- **En** De accu gaat niet nu laden uit het net
+- **Dan** zet je laadpaal weer hoger
+
+Dit is een hulpmiddel, geen beveiliging van je hoofdzekering. Stopt de app met sturen, of zet je hem op Schaduw of Uit, zet je laadpaal dan zelf weer hoger.
+
+**De vaatwasser op stroom uit de accu**
+
+- **Als** je drukt op een knop
+- **En** De accu kan nog minstens 2 kWh leveren
+- **Dan** start de vaatwasser
+
+**Storm op komst**
+
+- **Als** je weer-app waarschuwt voor storm
+- **Dan** Zet de reserve voor stroomuitval op 80 %
+
+Tweede flow:
+
+- **Als** de waarschuwing is voorbij
+- **Dan** Zet de reserve voor stroomuitval terug
+
+De accu vult niet meteen bij: dat kan een dag duren. Het werkt alleen als de app op Live staat.
+
+**Morgen een drukke dag**
+
+- **Als** je drukt op een knop
+- **Dan** Laad de accu vannacht vol
+
+Niet voor elke avond: het plan laadt zelf al als dat loont.
+
+**Alleen iets horen na een dure dag**
+
+- **Als** De cijfers van gisteren zijn klaar
+- **En** de tag Stroomkosten, accu meegerekend, is groter dan 4 (kaart van Logica)
+- **Dan** Stuur een pushmelding, met de tag Dagrapport
+
+Liever niet: een flow die Live weer aanzet nadat de app terugviel. De app deed dat met een reden. En gebruik de kaarten “Laad met” en “Ontlaad met” van het accu-apparaat niet terwijl de app op Live staat: dan sturen er twee tegelijk.
+
+### Kaarten van het apparaat Sunpura-thuisaccu: triggers (3)
 
 | Kaart                     | ID                        | Tags                                                        | Gaat af als                                                                                                   |
 | ------------------------- | ------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -734,13 +834,13 @@ of een beurt klaar is.
 | Opdracht in accu hersteld | `control_drift_corrected` | `expected` (Verwacht vermogen), `found` (Gevonden vermogen) | De opdracht in de accu niet meer gelijk was aan wat het laatst geschreven is, en de app die heeft hersteld    |
 | Metingen verouderd        | `readings_became_stale`   | `seconds` (Seconden sinds laatste meting)                   | Het uitlezen geen verse gegevens meer geeft. Eén keer, niet steeds opnieuw zolang de accu onbereikbaar blijft |
 
-### Kaarten van het apparaat Thuisaccu: voorwaarden (1)
+### Kaarten van het apparaat Sunpura-thuisaccu: voorwaarden (1)
 
 | Kaart                                             | ID                   | Argumenten                                       | Controleert                                                    |
 | ------------------------------------------------- | -------------------- | ------------------------------------------------ | -------------------------------------------------------------- |
 | Meting is / is niet jonger dan `seconds` seconden | `readings_are_fresh` | `seconds` (Seconden, 5 tot 3.600, stappen van 5) | Of er binnen zoveel seconden een goede meting is binnengekomen |
 
-### Kaarten van het apparaat Thuisaccu: acties (6)
+### Kaarten van het apparaat Sunpura-thuisaccu: acties (6)
 
 | Kaart                                                         | ID                    | Argumenten                                                                                                | Wat hij doet                                                                                                                                                        |
 | ------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -779,10 +879,10 @@ gebruik alleen `homey app install`.
 
 Na het installeren:
 
-1. Voeg een apparaat toe, kies **Home Battery Manager** en dan **Thuisaccu**, en laat de app je accu zoeken. Alleen als hij
+1. Voeg een apparaat toe, kies **HBM for Sunpura** en dan **Sunpura-thuisaccu**, en laat de app je accu zoeken. Alleen als hij
    niets vindt, vul je het IP-adres in. Kies het merk en, bij een Sunpura, het model. Is die accu niet getest, dan lees je
    eerst wat dat betekent en zet je een vinkje.
-2. Open de instellingen van de app: in de Homey-app bij **Meer, Apps, Home Battery Manager**. De kaart “Begin hier” op tab
+2. Open de instellingen van de app: in de Homey-app bij **Meer, Apps, HBM for Sunpura**. De kaart “Begin hier” op tab
    Vandaag neemt je mee door zes stappen. Dat kost ongeveer een kwartier. Bij stap 3 vraagt de app of je iets op de
    noodstroomuitgang van je accu hebt aangesloten. Zo niet, dan bewaart hij niets voor stroomuitval; zo ja, dan stelt hij
    een reserve voor, met hoe lang je daarmee doet.
@@ -877,12 +977,15 @@ mensen die ermee helpen.
 
 ## Een probleem melden
 
-Maak een issue aan in deze repository ([Issues](../../issues)), of mail naar info@syscheck.nl, met:
+Vragen en ervaringen zijn welkom in het [onderwerp op het Homey-forum](https://community.homey.app/t/164395). Werkt er iets niet, maak dan een issue aan
+in deze repository ([Issues](../../issues)), of mail naar info@syscheck.nl, met:
 
 - de firmwareversie van Homey en de versie van deze app;
 - het merk en model van de accu, en wat de app erover zegt: getest, niet getest of niet ondersteund (Hulp, Systeem, kopje
   Accu's);
 - wat je deed, wat je verwachtte en wat er gebeurde;
+- de code van een diagnostisch rapport: in Homey bij **Meer, Apps, HBM for Sunpura**, tandwiel, **Diagnostisch rapport
+  maken**. Doe dat zo snel mogelijk nadat het misging. Homey toont die knop alleen bij een app uit de Homey App Store (ook bij een testversie);
 - een diagnose-export: zet **Uitgebreid** aan, open Hulp, Systeem, kopje Accu's, en tik op **Exporteren** bij “Laatste diagnose”. Tik eerst op het accu-apparaat op
   **Diagnose naar log schrijven**, terwijl het probleem zich voordoet. In de export zijn serienummers, id's en het
   IP-adres vervangen door `**REDACTED**`, dus je kunt hem zo bijvoegen;
@@ -898,7 +1001,7 @@ Kijk eerst onder [Problemen oplossen](#problemen-oplossen).
 - Het lokale protocol is uitgezocht voor de Home Assistant-integratie
   [`aecc-battery-local`](https://github.com/StekkerDeal/aecc-battery-local).
 - Weergegevens van [Open-Meteo](https://open-meteo.com/).
-- Home Battery Manager is gemaakt door en wordt onderhouden door SYSCheck.
+- HBM for Sunpura is gemaakt door en wordt onderhouden door SYSCheck.
 - Hoe de app gemaakt is: de voorbereiding, de ontwerpkeuzes, het vergaren van informatie, het uitwerken op papier, design,
   ontwerp, testomgeving en eigendom liggen bij de auteur (SYSCheck). De meeste code is geschreven met Claude als
   programmeerassistent, waarbij consistent metingen zijn verricht en tests zijn uitgevoerd om in ieder geval grotendeels te
@@ -923,7 +1026,7 @@ volledige teksten staan in [LICENSE](LICENSE).
 
 | Deel                                                                                                                                                          | Licentie                                                                                 |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Alles wat SYSCheck voor Home Battery Manager heeft geschreven: plannen, sturen, instelpagina, widgets, de drivers voor de Smart Socket en de P1-meter         | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) |
+| Alles wat SYSCheck voor HBM for Sunpura heeft geschreven: plannen, sturen, instelpagina, widgets, de drivers voor de Smart Socket en de P1-meter              | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) |
 | De delen uit AECC Battery 1.2.4 van StekkerDeal: de verbinding met de accu, de drivers voor de accu en de PV-ingang, het koppelen, de flowkaarten van de accu | MIT                                                                                      |
 
 De MIT-licentie geldt voor die delen zoals ze in AECC Battery 1.2.4 waren. Latere wijzigingen van SYSCheck in die bestanden

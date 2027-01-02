@@ -293,7 +293,7 @@ describe('the words people use', () => {
     ['muntjes', 'chapter symbols'],
     ['meterstanden', 'place overview today.more'],
     ['meterstand', 'place overview today.more'],
-    ['salderen', 'place prices saldering.title'],
+    ['salderen', 'place contract tariff.title'],
     ['vakantie', 'place schedule away.title'],
     ['ik ga op reis', 'place schedule away.title'],
     ['wasmachine', 'place appliances appl.title'],
@@ -322,7 +322,7 @@ describe('the words people use', () => {
     ['power cut', 'place schedule plan_settings.reservePct'],
     ['coin', 'chapter symbols'],
     ['meter readings', 'place overview today.more'],
-    ['net metering', 'place prices saldering.title'],
+    ['net metering', 'place contract tariff.title'],
     ['holiday', 'place schedule away.title'],
     ['fuse', 'place fuse group.title'],
   ])('in English: %s finds %s among the first', (q, id) => {

@@ -141,6 +141,14 @@ describe('one reason per block', () => {
           if (w.from < plan.rows[to - 1]!.t + Q) say('hours not after it');
           if (!(w.later! > (w.p ?? b.avgPrice))) say('not dearer');
         }
+        // 0.7.6: what it gives now goes in again in the next charge, dearer.
+        if (w.back !== undefined) {
+          add('little, charged again');
+          if (w.k !== 'little') say('only with little');
+          if (!(w.back > w.p!)) say('charging again is not dearer');
+          const next = plan.rows.slice(to).find(r => /^(SELF|G)/.test(r.a));
+          if (!next || next.a === 'SELF') say('no charge comes next');
+        }
         if (
           w.k === 'cheap' ||
           w.k === 'keep' ||
@@ -178,6 +186,7 @@ describe('one reason per block', () => {
     // It did look (300 days: 461 blocks tried, 5 charges without a reason).
     expect(tried).toBeGreaterThan(60);
     expect(count['G unknown'] ?? 0).toBeLessThan(5);
+    expect(count['little, charged again'] ?? 0).toBeGreaterThan(5);
     // The reserve is the reason: without it the plan does something else.
     expect(count['reserve only with']!).toBeGreaterThan(
       10 * (count['reserve also without'] ?? 0)
@@ -205,6 +214,23 @@ describe('one reason per block', () => {
   const first = (d: Day): Because | null => reasonsOf(d).why[0]!;
   const fixed = (a: BlockAction, n = 8): Array<BlockAction | null> =>
     prices.map((_, i) => (i < n ? a : null));
+
+  // 0.7.6 (M198): the evening of 01-01-2027, at 66 %: a little dearer than the
+  // night, and dear only the next evening. Given now, it has to go in again.
+  it('holds as charging again costs more than it brings in now', () => {
+    const evening = prices.map((_, i) =>
+      i < 20 ? 0.23 : i < 32 ? 0.205 : 0.33
+    );
+    const use = Array(96).fill(1800);
+    const profile = { werkdag: use, weekend: use };
+    const w = first(base({ prices: evening, profile }, 66))!;
+    expect(w.k).toBe('little');
+    // The mean of the block: it goes on into the night.
+    expect(w.p!).toBeGreaterThan(0.205);
+    expect(w.p!).toBeLessThan(0.231);
+    expect(w.back!).toBeGreaterThan(w.p! + 0.01);
+    expect(w.back!).toBeLessThan(0.28);
+  });
 
   it('cheap now and dear later: both prices and the dear hours', () => {
     const { plan, why } = reasonsOf(base());

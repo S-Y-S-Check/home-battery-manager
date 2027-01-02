@@ -262,8 +262,8 @@ describe('what the price readers refuse', () => {
       'the app cannot read the feed-in formula (the formula stops too early)',
     ]);
     expect(notes('[[importPrice]]')).toEqual([
-      'de terugleverformule rekent met de inkoopprijs (saldering); na het einde van de saldering rekent de app met de vaste terugleverprijs tot je de formule in Homey Energie aanpast',
-      'the feed-in formula uses the import price (net metering); after net metering ends the app uses the fixed feed-in price until you change the formula in Homey Energy',
+      'de terugleverformule in Homey Energie rekent nog met de inkoopprijs',
+      'the feed-in formula in Homey Energy still uses the import price',
     ]);
     expect(notes('[[fee]]')).toEqual([
       'de terugleverformule gebruikt onbekende waarden (fee)',

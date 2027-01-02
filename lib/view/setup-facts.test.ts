@@ -7,7 +7,6 @@ const NEW = {
   group: null,
   mains: null,
   feedIn: null,
-  end: '2027-01-01',
   out: false,
 };
 
@@ -17,7 +16,6 @@ describe('what is still to do on Instellen, for tab Vandaag', () => {
       capStored: null,
       grid: false,
       supplier: null,
-      end: '2027-01-01',
       group: {
         chosen: false,
         shared: false,
@@ -40,14 +38,12 @@ describe('what is still to do on Instellen, for tab Vandaag', () => {
         group: { shared: true, amps: 16, plugs: ['a', 'b'] },
         mains: '3x25',
         feedIn: { supplier: 'zonneplan', overrides: {} },
-        end: '2027-01-01',
         out: true,
       })
     ).toEqual({
       capStored: true,
       grid: true,
       supplier: 'zonneplan',
-      end: '2027-01-01',
       group: { chosen: true, shared: true, plugs: 2, out: true, mains: true },
     });
     // "Eigen groep" is a choice too.

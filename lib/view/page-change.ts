@@ -60,6 +60,7 @@ import {
 import { MAX_PLANES, parsePlanes, SOLAR_PLANES_KEY } from '../solar/planes';
 import { WEEK_START_KEY } from '../week';
 import { ASK_ID, ASKS_LATER_KEY, readAsksLater } from './open-asks';
+import { PAGE_THEME_KEY, PAGE_THEMES } from './page-level';
 
 /**
  * 0.7.0 (owner, 24-12-2026: the button Opslaan goes, one tap works at once,
@@ -769,6 +770,7 @@ const RULES: Readonly<Record<string, Rule>> = {
     500
   ),
   [WEEK_START_KEY]: single(oneOf(['mon', 'sun'])),
+  [PAGE_THEME_KEY]: single(oneOf(PAGE_THEMES)),
   // Vandaag: a question that was put away ("Later").
   [ASKS_LATER_KEY]: places(
     readAsksLater,

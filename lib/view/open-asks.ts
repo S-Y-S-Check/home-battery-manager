@@ -118,9 +118,7 @@ export function openAsks(i: AskFacts): OpenAsk[] {
     out.push({ id: about === null ? kind : idOf(kind, about), kind, ...more });
   };
   // Net metering has ended and the app counts with a fixed amount: no
-  // supplier, and no formula in Homey Energie it can use. Until that day "Moet
-  // ik iets doen?" says it by itself (setupEnds); then that line was gone,
-  // with the question still open.
+  // supplier, and no formula in Homey Energie it can use.
   const { date, end, supplier, rule } = i.feedIn;
   const over = /^\d{4}-\d{2}-\d{2}$/.test(end) && date >= end;
   if (over && supplier === null && rule !== null && !rule.usable) {

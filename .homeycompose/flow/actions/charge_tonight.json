@@ -1,0 +1,10 @@
+{
+  "title": {
+    "en": "Charge the battery full tonight",
+    "nl": "Laad de accu vannacht vol"
+  },
+  "hint": {
+    "en": "The same as the button Charge tonight: full once, in the cheapest hours between 22:00 and 07:00. Only in Live, and at most once a night. Do not use it every evening: the plan charges by itself when that pays, and otherwise it costs money.",
+    "nl": "Hetzelfde als de knop Laad vannacht: één keer vol, in de goedkoopste uren tussen 22:00 en 07:00. Alleen in Live, en hooguit één keer per nacht. Gebruik hem niet elke avond: het plan laadt zelf al als dat loont, en anders kost het geld."
+  }
+}

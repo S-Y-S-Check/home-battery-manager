@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { appClass } from '../../test/app-class';
+import * as emsFlows from '../homey/ems-flows';
 import { SUN_HOLD_KEY } from './sun-hold';
 import { sunFailText, sunOkText, sunPlugText } from './sun-hold-text';
 
@@ -39,6 +40,7 @@ describe('store the sun while holding: cards and messages', () => {
     });
     const App = appClass<{ registerEmsFlowCards(): void }>({
       './lib/ems/sun-hold': { SUN_HOLD_KEY },
+      './lib/homey/ems-flows': emsFlows,
     });
     const errors: unknown[] = [];
     const self = Object.assign(Object.create(App.prototype), {

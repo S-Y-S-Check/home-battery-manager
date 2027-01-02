@@ -1,30 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { EnergyDay } from '../webapi/homey-energy';
-import {
-  exportAfter,
-  exportKey,
-  exportRule,
-  exportValues,
-  spotsFrom,
-} from './export-price';
+import { exportAfter, exportKey, exportRule, spotsFrom } from './export-price';
 
-describe('one key and values per quarter (0.4.22)', () => {
+describe('one key (0.4.22)', () => {
   it('names the formula when it is used, else null (the fixed price)', () => {
     const zp = exportRule('{{ [[price]] * 1.1 + 0.02 }}');
     expect(exportKey(zp)).toBe('{{ [[price]] * 1.1 + 0.02 }}');
     expect(exportKey(exportRule('{{[[importPrice]] + 0}}'))).toBeNull();
     expect(exportKey(exportRule(null))).toBeNull();
-  });
-
-  it('values each quarter with the formula; an unknown spot gets the fixed price', () => {
-    const zp = exportRule('[[price]] * 1.1 + 0.02');
-    const v = exportValues(zp, [0.1, null, 0], 0.05)!;
-    expect(v[0]).toBeCloseTo(0.13, 6);
-    expect(v[1]).toBe(0.05);
-    expect(v[2]).toBeCloseTo(0.02, 6);
-    // Not used: no values (the caller keeps the fixed price).
-    expect(exportValues(exportRule('[[importPrice]]'), [0.1], 0.05)).toBeNull();
-    expect(exportValues(zp, null, 0.05)).toBeNull();
   });
 });
 
@@ -40,7 +23,7 @@ describe('feed-in after net metering (0.4.21)', () => {
   it('does not use the net-metering formula of 2026 after the end', () => {
     const r = exportRule('{{[[importPrice]] + 0}}');
     expect(r.usable).toBe(false);
-    expect(r.note).toMatch(/inkoopprijs \(saldering\)/);
+    expect(r.note).toMatch(/rekent nog met de inkoopprijs$/);
     expect(exportAfter(r, 0.1, 0.05)).toBe(0.05);
   });
 

@@ -603,8 +603,12 @@ describe('0.5.1: name, settings and extra capabilities', () => {
     return found;
   };
 
-  it('is called “P1 meter” in both languages', () => {
-    expect(compose.name).toEqual({ en: 'P1 meter', nl: 'P1-meter' });
+  it('is called “P1 meter” in both languages, in the list with the brand', () => {
+    // 0.7.8: the brand only where a device is added (and in the store).
+    expect(compose.name).toEqual({
+      en: 'Sunpura P1 meter',
+      nl: 'Sunpura P1-meter',
+    });
     expect(P1_TEXT.deviceName).toEqual({ en: 'P1 meter', nl: 'P1-meter' });
   });
 

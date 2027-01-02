@@ -300,6 +300,60 @@ describe('nothing reads as if the purchase of the battery is paid back', () => {
   });
 });
 
+// 0.7.7 (owner, 02-01-2027): at the very end of Vandaag.
+describe('the button to the report of yesterday', () => {
+  const r = answer() as { report: { evaluation: Array<{ date: string }> } };
+  const last = r.report.evaluation[0]!.date;
+  const at = (days: number, newest = last): SettingsPage => {
+    const s = openSettings({
+      nowMs: Date.parse(`${last}T12:00:00Z`) + days * 86_400_000,
+      nested: true,
+    });
+    s.api['GET /report/list/all'] = () => ({
+      ok: true,
+      first: '2026-10-05',
+      last: newest,
+      todo: 0,
+      ...listPeriods('2026-10-05', last),
+    });
+    s.page.lastShadow = answer();
+    s.page.renderOverview(s.homey, s.page.lastShadow);
+    return s;
+  };
+  const buttons = (s: SettingsPage): FakeEl[] =>
+    s.byId('dayReportGo').querySelectorAll('button');
+
+  it('makes that report at once, and only that time', () => {
+    const s = at(1);
+    expect(buttons(s).map(b => b.textContent)).toEqual([
+      'Rapport van gisteren',
+    ]);
+    buttons(s)[0]!.click();
+    const made = (): string[] => s.asked.filter(x => /\/report\/day/.test(x));
+    expect(s.page.activeTab).toBe('report');
+    expect(made()).toEqual([`GET /report/day/${last}`]);
+    expect(s.byId('repPick').value).toBe(last);
+    s.page.showTab(s.homey, 'overview');
+    s.page.showTab(s.homey, 'report');
+    expect(made()).toHaveLength(1);
+  });
+
+  it('not made yet: it says so, and opens no older one', () => {
+    const before = new Date(Date.parse(last) - 86_400_000);
+    const s = at(1, before.toISOString().slice(0, 10));
+    s.byId('repOut').appendChild((s.page.el as (t: string) => FakeEl)('p'));
+    buttons(s)[0]!.click();
+    expect(s.asked.filter(x => /\/report\/day/.test(x))).toEqual([]);
+    expect(s.byId('repMsg').textContent).toBe(nl('settings.report.day_later'));
+    expect(s.byId('repOut').children).toHaveLength(0);
+  });
+
+  it('is not there when yesterday is not worked out', () => {
+    expect(buttons(at(2))).toEqual([]);
+    expect(buttons(at(0))).toEqual([]);
+  });
+});
+
 describe('Stroomcontract: what is left to do stands with the choice', () => {
   function contract(stored?: object): SettingsPage {
     const s = openSettings({
@@ -353,9 +407,7 @@ describe('Stroomcontract: what is left to do stands with the choice', () => {
     expect(s.settings.feedIn).toEqual({ supplier: 'tibber', overrides: {} });
     expect(said(s)).toContain('Opgeslagen');
     expect(go(s)).toBeUndefined();
-    expect(read(head(s).textContent)).toBe(
-      'Teruglevering na de saldering volgens Tibber.'
-    );
+    expect(read(head(s).textContent)).toBe('Teruglevering volgens Tibber.');
     expect(head(s).className).not.toContain('todo');
     // Another one in the list, and back: the button only where it is needed.
     pick(s, 'eneco');

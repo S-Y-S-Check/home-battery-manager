@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { DeviceSnapshot } from '../webapi/devices';
 import type { ApplianceSettings } from './appliances';
-import { isNeverPlug, plugTicked, unrecordedPlugs } from './unrecorded';
+import {
+  freshView,
+  isNeverPlug,
+  plugTicked,
+  unrecordedPlugs,
+} from './unrecorded';
 
 function dev(
   id: string,
@@ -38,6 +43,45 @@ const ticks = (devices: Record<string, string[]>) => ({
   devices: Object.fromEntries(
     Object.entries(devices).map(([id, caps]) => [id, { name: id, caps }])
   ),
+});
+
+describe('a plug that was just ticked (0.7.8)', () => {
+  const washer = dev('wash', ['measure_power'], {
+    className: 'washingmachine',
+  });
+
+  it('knows a washing machine by its class', () => {
+    const list = unrecordedPlugs(
+      [washer, dev('tv', ['measure_power'])],
+      ticks({}),
+      new Set(),
+      NONE
+    );
+    expect(list).toEqual([
+      { id: 'tv', name: 'tv' },
+      { id: 'wash', name: 'wash', shift: true },
+    ]);
+    expect(list.map(p => freshView(p, NONE).role)).toEqual(['fixed', 'shift']);
+  });
+
+  it('with what the user chose for it, and nothing learned', () => {
+    expect(
+      freshView(
+        { id: 'wash', name: 'wash', shift: true },
+        { devices: { wash: { role: 'fixed', parent: 'tv' } } }
+      )
+    ).toEqual({
+      id: 'wash',
+      name: 'wash',
+      role: 'fixed',
+      parent: 'tv',
+      className: null,
+      learn: null,
+      advice: null,
+      hours: null,
+      fresh: true,
+    });
+  });
 });
 
 describe('unrecordedPlugs (0.4.27)', () => {

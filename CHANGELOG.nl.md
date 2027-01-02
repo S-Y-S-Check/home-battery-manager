@@ -13,6 +13,77 @@ Tot en met 0.5.6 heette de app "Thuisaccu Manager". Een nummer dat ontbreekt (zo
 
 Vijf tabbladen in plaats van veertien: eenvoudig voor wie begint, uitgebreid voor wie alles wil zien.
 
+### 0.7.8 — Een nieuwe naam, en de stekker van de accu
+
+_2 januari 2027_
+
+**Nieuw**
+
+- De app heet nu HBM for Sunpura, omdat hij voor dat merk gemaakt is. HBM staat nog steeds voor Home Battery Manager. Het is dezelfde app: je gegevens, instellingen en flows blijven.
+- Het merk staat ook voor de apparaten van de app, in de lijst waar je er een toevoegt: Sunpura-thuisaccu, PV-ingang Sunpura-accu, Sunpura Smart Socket en Sunpura P1-meter. Apparaten die je al hebt, houden hun eigen naam.
+- Een onderwerp op het Homey-forum voor vragen en ervaringen. De pagina van de app in de Homey App Store wijst ernaar, en Hulp en de README ook.
+
+**Beter**
+
+- De app zelf neemt ongeveer een kwart minder ruimte in op je Homey: bestanden die alleen bij het bouwen nodig waren, gaan niet meer mee. Je eigen metingen worden bewaard zoals eerst.
+- Een stekker of meter vervangen: bovenaan Instellen, Apparaten en lampen staat nu één knop, “Kies wat je vervangen hebt”. Je ziet daar ook de kamer en de taak van het oude apparaat.
+- Bij een nieuwe stekker vraagt de app of hij een andere vervangt, ook in het bericht. Opnemen hoeft dan niet.
+- Een stekker die je net opneemt, staat meteen bij Apparaten en lampen. Verhuis je een apparaat in Homey naar een andere kamer, dan volgt de lijst zodra je hem opent.
+
+**Hersteld**
+
+- Kon Homey de slimme stekker van de accu niet meer bereiken, dan rekende de app door met zijn laatste waarde. Live kon dan zonder reden stoppen, of de app zag niet dat de accu niets deed. Nu kijkt hij naar wat de accu zelf zegt, ook bij het bewaken van de groep in de meterkast.
+- Een stekker die uit het stopcontact is, kon je soms niet vervangen: de app zei dat hij nog mat. Dat kwam doordat de app van die stekker foutmeldingen bleef schrijven (gezien bij HomeWizard).
+- Vervang je een stekker die al uit Homey is verwijderd, dan blijven ook de meterstanden bewaard die hij nog gaf nadat je zijn vermogen had uitgevinkt, of terwijl zijn vermogen dagenlang gelijk bleef.
+
+### 0.7.7 — Een rapport van één dag, en licht of donker naar keuze
+
+_2 januari 2027_
+
+**Nieuw**
+
+- Een rapport van één dag, naast week, maand en jaar (Inzicht, Rapport). Per uur waar je stroom vandaan kwam en wat het kostte, per kwartier de prijs met wat de accu deed, en wanneer de grootste apparaten draaiden. Onderaan Vandaag staat een knop: Rapport van gisteren.
+- Licht, donker of automatisch: je kiest het bij Instellen, Weergave. Automatisch volgt je telefoon of computer, zoals het altijd ging.
+- Elf flowkaarten erbij. Bijvoorbeeld: de accu begint aan een nieuwe stap, een apparaat begint op een duur moment, de app stuurt de accu niet meer, en de reserve voor stroomuitval op een percentage zetten. In Hulp, bij flows, staan negen getekende voorbeelden om na te maken.
+- Hulp legt uit hoe je een fout meldt met een diagnostisch rapport van Homey.
+- "Bewaar als bestand" naast Exporteren (Hulp, Systeem). Eén klik, en je browser bewaart het bestand. Vanuit Homey gaat er een breed venster open dat dit zelf doet. Niet in de app op je telefoon: daar kopieer je de tekst, zoals eerst.
+
+**Beter**
+
+- Het bericht over gisteren noemde twee gemiddelden door elkaar. Nu staat er wat jouw stroom gemiddeld kostte, met de accu meegerekend, en apart wat de stroomprijs zelf die dag gemiddeld was. In het weekrapport ook.
+- In de toon Kort zegt een bericht over de sturing tot wanneer, bijvoorbeeld “De accu laadt tot 05:00: 2.400 W uit het net.”
+- De app vraagt je om Sunpura AI uit te zetten, en zegt nu ook waar: in de app van de fabrikant, met de namen van de knoppen.
+- Bij de zon van vandaag staat wat er kwam naast wat er verwacht werd, bijvoorbeeld "0,39 van 1,48 kWh".
+- Hulp en de pagina over hoe de app stopte zeggen nu wat je doet als de app of Homey lang wegvalt: zet de accu in de app van de fabrikant op zelfconsumptie.
+- De Rekenhulp bij Stroomcontract noemt de bedragen van 2026 niet meer.
+- De plaatjes van de app en de apparaten zijn nu foto's in plaats van tekeningen.
+- Waar je het ontlaadvermogen instelt, staat nu: boven 800 W alleen op een eigen groep, met bekabeling die het aankan. Nog zo'n vijftien teksten zijn duidelijker, zoals de eerste stappen: de app kijkt vijf dagen mee voordat je Live kiest.
+
+**Hersteld**
+
+- Een goede prijsformule in Homey Energie heette anders als de marktprijs vooraan stond, zoals in ([[price]] + 0.1045) * 1.21. De app vergelijkt nu wat eruit komt. Je plan en je kosten klopten altijd al.
+- Flowkaart "Een goed moment voor een apparaat begint": het label over besparen was altijd 0. Nu zegt het wat je bespaart ten opzichte van het duurste moment. Een flow die wacht op meer dan 0 gaat nu dus wel lopen.
+- In de Nederlandse app volgden sommige tijden en datums de taal van de browser, zoals "9:51 PM".
+- Hulp, Formules: de regel voor wanneer laden uit het net loont stond er fout. Het plan gebruikte altijd de goede.
+
+### 0.7.6 — Kortere berichten, en vooraf advies voor grootverbruikers
+
+_1 januari 2027_
+
+**Nieuw**
+
+- Advies voor grootverbruikers komt nu vooraf: ’s avonds voor de nacht, ’s ochtends voor overdag. Per apparaat lees je wanneer starten het goedkoopst is en wat dat scheelt. De melding op het goede moment zelf is weg; de flowkaart blijft.
+- Een derde toon voor de berichten: Kort. Bijvoorbeeld: “De accu laadt: 2.400 W uit het net.” Je kiest hem bij “Toon van de berichten”. Hij geldt voor de sturing, het plan en het advies voor grootverbruikers.
+
+**Beter**
+
+- Heeft het plan meer dan 8 blokken, dan vat het planbericht het samen. In Kort gebeurt dat altijd. Alle tijden staan bij Vandaag, De dag van je accu.
+- Berichten over de sturing zeggen niet meer dat iets volgens plan gaat. Een echte reden staat er nog wel bij.
+- De kaart en de uitleg over het einde van de saldering zijn weg. Dagen van vóór 2027 blijven gerekend zoals ze waren.
+- Rekent je terugleverformule in Homey Energie nog met de inkoopprijs, dan legt Stroomcontract uit wat je invult als je contract nog saldeert.
+- Heb je geen zonnepanelen ingesteld, dan staat er geen zonverwachting meer in het planbericht.
+- Is stroom duur en bewaart de accu toch zijn lading, dan zegt Vandaag nu waarom: stroom wordt straks nog duurder, of weer bijladen zou meer kosten. De uitleg eronder noemt de bedragen.
+
 ### 0.7.5 — Hoe je de maker bereikt
 
 _27 december 2026_

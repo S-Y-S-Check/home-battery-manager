@@ -320,7 +320,6 @@ describe('Energie nu: where the battery’s power went today', () => {
       flows,
       selfPct: 77,
       sunUsedPct: 100,
-      salderingEur: null,
       meter: { importKwh: 5.53, exportKwh: 0.33, houseKwh: 8.65 },
       flowsByMeter: true,
     };

@@ -1,0 +1,108 @@
+{
+  "title": {
+    "en": "A device begins at an expensive moment",
+    "nl": "Een apparaat begint op een duur moment"
+  },
+  "titleFormatted": {
+    "en": "[[device]] begins, and later is at least [[cents]] cents cheaper",
+    "nl": "[[device]] begint, en straks is het minstens [[cents]] cent goedkoper"
+  },
+  "hint": {
+    "en": "A few minutes after you switch on a device that can wait (washing machine, dryer, dishwasher), so you can still stop or delay it. The app has to have seen a few runs first. It counts with the electricity price, not with power from the battery.",
+    "nl": "Een paar minuten nadat je een apparaat aanzet dat kan wachten (wasmachine, droger, vaatwasser). Zo kun je het nog uitzetten of uitstellen. De app moet eerst een paar beurten hebben gezien. Hij rekent met de stroomprijs, niet met stroom uit de accu."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      },
+      "placeholder": {
+        "en": "Dryer",
+        "nl": "Droger"
+      }
+    },
+    {
+      "type": "number",
+      "name": "cents",
+      "title": {
+        "en": "Cents",
+        "nl": "Cent"
+      },
+      "min": 1,
+      "max": 500,
+      "step": 1,
+      "placeholder": {
+        "en": "10",
+        "nl": "10"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      },
+      "example": {
+        "en": "Dryer",
+        "nl": "Droger"
+      }
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding"
+      },
+      "example": {
+        "en": "Dryer: starting now costs € 0.52, this evening 22:15 € 0.31. Waiting saves € 0.21.",
+        "nl": "Droger: nu starten kost € 0,52, vanavond 22:15 € 0,31. Wachten scheelt € 0,21."
+      }
+    },
+    {
+      "name": "saving",
+      "type": "number",
+      "title": {
+        "en": "Waiting saves (€)",
+        "nl": "Wachten scheelt (€)"
+      },
+      "example": 0.21
+    },
+    {
+      "name": "cost_now",
+      "type": "number",
+      "title": {
+        "en": "Cost now (€)",
+        "nl": "Kosten nu (€)"
+      },
+      "example": 0.52
+    },
+    {
+      "name": "cost_best",
+      "type": "number",
+      "title": {
+        "en": "Cost later (€)",
+        "nl": "Kosten straks (€)"
+      },
+      "example": 0.31
+    },
+    {
+      "name": "best_time",
+      "type": "string",
+      "title": {
+        "en": "Best moment",
+        "nl": "Beste moment"
+      },
+      "example": {
+        "en": "this evening 22:15",
+        "nl": "vanavond 22:15"
+      }
+    }
+  ]
+}

@@ -79,6 +79,19 @@ export function reportFrom(
   };
 }
 
+/** The meters a day of the report is worked out with. */
+export const energyKeysOf = (
+  from: Pick<ReportFrom, 'learnKeys' | 'dcKeys' | 'batteryId'>
+): EnergyKeys => ({
+  grid: from.learnKeys.gridPower,
+  pvAc: from.learnKeys.pvAc,
+  pvDc: from.dcKeys,
+  batteryAc: from.learnKeys.batteryAc,
+  cells: `${from.batteryId}/measure_power`,
+  returned: from.learnKeys.returned,
+  consumed: from.learnKeys.consumed,
+});
+
 /** The prices of a day by moment, as `ShadowService.pricesFor` gives them. */
 export type RecentPrices = (
   date: string,
@@ -196,9 +209,10 @@ export function reportAgainFrom(
   );
 }
 
-async function dayPrices(
+/** The prices of a day per quarter, as the row of that day gets them. */
+export async function dayPrices(
   storage: Storage,
-  fill: ReportFill,
+  fill: Pick<ReportFill, 'nowS' | 'timeZone' | 'prices'>,
   date: string,
   startS: number,
   endS: number
@@ -257,15 +271,7 @@ export async function fillReportDay(
   if (startS === null) return 0;
   const endS = nextLocalDayStart(startS, timeZone);
 
-  const keys: EnergyKeys = {
-    grid: from.learnKeys.gridPower,
-    pvAc: from.learnKeys.pvAc,
-    pvDc: from.dcKeys,
-    batteryAc: from.learnKeys.batteryAc,
-    cells: `${from.batteryId}/measure_power`,
-    returned: from.learnKeys.returned,
-    consumed: from.learnKeys.consumed,
-  };
+  const keys = energyKeysOf(from);
   // 0.6.9: worked out before with a meter that is another one now: it stays.
   // 0.7.2: `mg`: it came in beside a back-up that was put back (`lib/backup`).
   const older = (): (ReportDay & { mg?: 1 }) | undefined =>

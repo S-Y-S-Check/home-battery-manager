@@ -305,7 +305,7 @@ describe('the words around the tick', () => {
     // vinkje".
     const { s } = await open(CASES['no model, nothing saved']!);
     expect(steer(s)).toMatch(
-      /^Kies eerst je model bij Instellen, Accu: met een geteste S2400 kan Live zonder vinkje, anders na één vinkje\./
+      /^Kies eerst je model bij Instellen, Accu\. Is jouw accu niet met deze app getest, dan vraagt de app één keer of je Live op eigen risico wilt gebruiken\./
     );
     expect(steer(s)).not.toContain(plain(nl('settings.steer.lock_ok_ask')));
   });

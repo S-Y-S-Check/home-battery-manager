@@ -950,7 +950,7 @@ describe('Kosten: the two charts more are not two answers more', () => {
 
   it('a line the page writes anew is not there twice, short and long', () => {
     const s = open('charges', 'prices');
-    for (const id of ['pxStoreSum', 'pxSalderingSum']) {
+    for (const id of ['pxStoreSum']) {
       const long = s.byId(id);
       const short = long.parent!.querySelector('.sh-short')!;
       expect(short, id).toBeTruthy();
@@ -1371,7 +1371,7 @@ describe('small words that a beginner tripped over', () => {
       'in de app van de fabrikant heet dit On Grid Output.'
     );
     expect(says('dischargeW')).toContain(
-      'alleen als je bekabeling dat aankan. Weet je dat niet, laat dan 800 W staan.'
+      'alleen op een eigen groep, met bekabeling die het aankan. Weet je dat niet, laat dan 800 W staan.'
     );
   });
 

@@ -6,8 +6,7 @@
     "allowJs": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "resolveJsonModule": true,
-    "sourceMap": true
+    "resolveJsonModule": true
   },
   "include": [
     "app.ts",

@@ -263,12 +263,6 @@
         '',
         'cost.store_* cost.counted_out_* cost.none_yet calm.store',
       ],
-      [
-        'saldering.title',
-        'prices.part_compare',
-        '',
-        'saldering.* calm.saldering',
-      ],
       ['year.title', '', '?', 'year.*'],
     ],
     battery: [
@@ -464,7 +458,7 @@
         'plan_settings.group_fine',
         '',
         '',
-        'plan_settings.fine_intro calm.ps_fine plan_settings.* quick.moved tariff.moved -plan_settings.salderingEnd_* -plan_settings.exportEur_*',
+        'plan_settings.fine_intro calm.ps_fine plan_settings.* quick.moved tariff.moved -plan_settings.exportEur_*',
       ],
       [
         'tune.sum_title',
@@ -663,7 +657,7 @@
         'tariff.title',
         '',
         '',
-        '!plan_settings.exportEur_help tariff.* plan_settings.salderingEnd_* -tariff.moved calm.tar_how',
+        '!plan_settings.exportEur_help tariff.* -tariff.moved calm.tar_how',
       ],
     ],
     fuse: [
@@ -731,6 +725,7 @@
         '',
         'shell.view_* shell.level_* calm.view_*',
       ],
+      ['theme_pick.title', '', '', 'theme_pick.*'],
       [
         'week_start.title',
         '',
@@ -1348,7 +1343,8 @@
   // A piece of the text that was found, around the first word that fits:
   // [[text, is it such a word], ...].
   function snippet(hit) {
-    var raw = hit.text.raw.replace(/\{\w+\}/g, '…');
+    // A flow example stands in lines of its own.
+    var raw = hit.text.raw.replace(/\{\w+\}/g, '…').replace(/\s+/g, ' ');
     var ok = sought(hit.way);
     var bits = raw.split(' ');
     var at = 0;
@@ -1448,7 +1444,7 @@
   // one and fold up the others ("Hoe werkt dit?").
   function pieces(raw) {
     return String(raw)
-      .split(/\{\w+\}|[.:;!?](?=\s|$)/)
+      .split(/\{\w+\}|\n|[.:;!?](?=\s|$)/)
       .map(function (s) {
         return flat(s).slice(1, -1);
       })

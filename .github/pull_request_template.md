@@ -14,7 +14,7 @@ Closes #<!-- issue number -->
 
 ## Checklist
 
-- [ ] Tests pass (`.\scripts\check.ps1`)
+- [ ] Tests pass (`bash scripts/check.sh`, on Windows `.\scripts\check.ps1`)
 - [ ] `app.json` regenerated and committed if `.homeycompose` changed
 - [ ] No version bump, we handle versions and releases
 - [ ] README updated if capabilities, flow cards or behaviour changed

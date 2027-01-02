@@ -7,6 +7,8 @@ import { WebApiError } from '../webapi/homey-web-api';
 import { FIRST_LOOK_MS } from './after-stop';
 import { GONE_META } from './gone-devices';
 import { NO_GRID_META } from './no-grid';
+import { houseNow, type ShadowSources } from './shadow';
+import { readSocketChecks, SOCKET_CHECK_META } from './socket-check';
 
 /**
  * 0.7.1: a plug or a meter that Homey no longer has for the app: removed, or
@@ -55,6 +57,8 @@ function start(o: Options = {}, set: Record<string, unknown> = {}) {
     bare: new Set<string>(),
     /** Homey cannot reach them: they keep their last value. */
     away: new Set<string>(),
+    /** Homey does not say whether it can reach them. */
+    vague: new Set<string>(),
     /** Homey itself gives no answer about these. */
     mute: new Set<string>(),
     /** Of what is gone: the user only does not share it with the app. */
@@ -75,6 +79,8 @@ function start(o: Options = {}, set: Record<string, unknown> = {}) {
     hang: new Map<string, { w: number; at: number }>(),
     /** Read back from the battery: it holds what was asked. */
     holds: null as boolean | null,
+    /** The battery does not report its power. */
+    mum: false,
   };
   const errors: string[] = [];
   const late: Array<{ fn: () => void; at: number }> = [];
@@ -110,7 +116,7 @@ function start(o: Options = {}, set: Record<string, unknown> = {}) {
         if (q.id === ID.pvdc) c.measure_power!.value = home.sun;
         if (q.id === ID.bat) {
           // Its own reading: into the cells, so with its own sun.
-          c.measure_power!.value = ac - 37 + home.sun;
+          c.measure_power!.value = home.mum ? null : ac - 37 + home.sun;
           if (home.ownGrid) {
             c['measure_power.grid'] = {
               ...c.measure_power!,
@@ -124,6 +130,9 @@ function start(o: Options = {}, set: Record<string, unknown> = {}) {
           q.available = false;
           c.measure_power!.value = 111;
         }
+        if (home.vague.has(q.id)) {
+          delete (q as Partial<DeviceSnapshot>).available;
+        }
         if (home.bare.has(q.id)) q.capabilities = {};
         const still = home.hang.get(q.id);
         if (still !== undefined) {
@@ -134,7 +143,7 @@ function start(o: Options = {}, set: Record<string, unknown> = {}) {
       if (home.empty) return [];
       const seen = list.filter(q => !home.gone.has(q.id));
       const reading = {
-        measurePowerW: ac - 37 + home.sun,
+        measurePowerW: home.mum ? null : ac - 37 + home.sun,
         pvTotalPowerW: home.sun,
       };
       return home.side ? withHouseSide(seen, () => reading) : seen;
@@ -452,6 +461,458 @@ describe('the plan run, without a device', () => {
     await a.minutes(40);
     expect(a.orders()).toEqual([]);
     expect(a.x.settings.get('emsMode')).toBe('live');
+  });
+});
+
+// 0.7.8: Homey has the plug, but cannot reach it (out of the socket, no wifi):
+// it then keeps its last value, and only says that the plug is not available.
+describe('0.7.8: the plug of the battery cannot be reached', () => {
+  /** From now on Homey has only this last value (W) of the plug. */
+  function lose(a: ReturnType<typeof start>, w: number): void {
+    a.home.away.add(ID.sock);
+    a.home.hang.set(ID.sock, { w, at: a.x.w.now });
+  }
+  const daily = (action: unknown) => ({
+    base: 'ems',
+    blocks: [{ ...CHARGE.blocks[0]!, action }],
+  });
+  const live = (a: ReturnType<typeof start>) => a.x.settings.get('emsMode');
+
+  describe('the plan run', () => {
+    it('it stopped at 38 W, and the battery charges as asked: Live goes on', async () => {
+      const a = start({}, NEEDS);
+      await a.minutes(3);
+      expect(a.orders()).toEqual(['2400']);
+      lose(a, 38);
+      await a.minutes(40);
+      expect(live(a)).toBe('live');
+      expect(a.orders()).toEqual([]);
+      expect(a.said('problem')).toEqual([]);
+      // For the page and the plan as well: what the battery itself says.
+      expect(a.x.service.status().meters?.socketW).toBe(2400);
+    });
+
+    it('it stopped at 2.438 W, and the battery does nothing: Live ends', async () => {
+      const a = start({}, NEEDS);
+      await a.minutes(3);
+      a.orders();
+      lose(a, 2438);
+      a.home.stuck = 0;
+      await a.minutes(25);
+      expect(live(a)).toBe('shadow');
+      expect(a.orders()).toEqual(['self']);
+      expect(a.said('problem').join()).toMatch(/Live is gestopt/);
+    });
+
+    it('… and a battery that charges by itself in a hold is seen', async () => {
+      const a = start({}, { ...NEEDS, emsSchedule: { base: 'hold' } });
+      await a.minutes(3);
+      expect(a.orders()).toEqual(['0']);
+      lose(a, 37);
+      a.home.stuck = 1500;
+      await a.minutes(25);
+      expect(live(a)).toBe('shadow');
+      expect(a.said('problem').join()).toMatch(
+        /Live is gestopt.*hij laadt met 1\.5\d\d W/
+      );
+    });
+
+    it('… less the sun on its own panels; not known: then nobody says', async () => {
+      const a = start({}, { ...NEEDS, emsSchedule: { base: 'hold' } });
+      await a.minutes(3);
+      a.orders();
+      a.home.sun = 900;
+      // From before the hold: with that value Live would end.
+      lose(a, 2438);
+      await a.minutes(40);
+      expect(live(a)).toBe('live');
+      a.home.gone.add(ID.pvdc);
+      await a.minutes(40);
+      expect(live(a)).toBe('live');
+      expect(a.orders()).toEqual([]);
+    });
+
+    it('its charging is not taken for the house: the plan asks the same', async () => {
+      const asked = async (lost: boolean) => {
+        const a = start(
+          {},
+          {
+            ...NEEDS,
+            emsSchedule: { base: 'ems', blocks: [] },
+            emsShave: true,
+            emsShaveW: 3500,
+          }
+        );
+        await a.minutes(4);
+        if (lost) lose(a, 37);
+        await a.minutes(8);
+        return { orders: a.orders(), inp: a.x.service.status().plan?.inp };
+      };
+      const all = await asked(false);
+      expect(all.orders).toEqual(['1800']);
+      expect(all.inp?.houseNow).toBeGreaterThan(390);
+      const lost = await asked(true);
+      // It was ['1800', '1050']: a house that seems to take 1.454 W.
+      expect(lost.orders).toEqual(['1800']);
+      expect(lost.inp?.houseNow).toBeNull();
+    });
+
+    it('one missed answer of the plug: the battery itself says it, and the order stays', async () => {
+      const seen = async (lost: boolean, batteryToo = false) => {
+        const a = start(
+          {},
+          {
+            ...NEEDS,
+            emsSchedule: { base: 'ems', blocks: [] },
+            emsShave: true,
+            emsShaveW: 3500,
+          }
+        );
+        a.home.side = true;
+        await a.minutes(4);
+        if (lost) lose(a, 37);
+        if (batteryToo) a.home.away.add(ID.bat);
+        await a.minutes(8);
+        return {
+          orders: a.orders(),
+          house: a.x.service.status().plan?.inp.houseNow ?? null,
+        };
+      };
+      const all = await seen(false);
+      const lost = await seen(true);
+      expect(all.house).toBeGreaterThan(390);
+      // The battery does not count its own use (38 W) in it.
+      expect(Math.abs(lost.house! - all.house!)).toBeLessThan(60);
+      expect(lost.orders).toEqual(all.orders);
+      // Both away: nobody knows what the battery takes.
+      expect((await seen(true, true)).house).toBeNull();
+    });
+
+    it('… and only for its own plug: another device says nothing about it', async () => {
+      const seen = async (...ids: string[]) => {
+        const a = start({}, NEEDS);
+        await a.minutes(4);
+        for (const id of ids) a.home.away.add(id);
+        await a.minutes(8);
+        return a.x.service.status().plan?.inp.houseNow;
+      };
+      expect(await seen()).toBeGreaterThan(390);
+      for (const id of [WASH, ID.pv, ID.pvdc, ID.bat]) {
+        expect(await seen(id), id).toBeGreaterThan(390);
+      }
+      expect(await seen(ID.sock, WASH)).toBeNull();
+    });
+
+    it('… of a set each of its plugs, as with one that is gone', async () => {
+      const a = start({}, NEEDS);
+      const { devices } = (a.x.service as unknown as { deps: Deps }).deps;
+      const list = await devices();
+      const keys = {
+        grid: power(ID.p1),
+        pvAc: [],
+        batteryAc: [power(ID.sock), power(DISH)],
+      };
+      const house = (l: DeviceSnapshot[]) =>
+        houseNow({ houseKeys: keys } as unknown as ShadowSources, l);
+      expect(house(list)).toBeGreaterThan(390);
+      for (const id of [ID.sock, DISH]) {
+        expect(house(list.filter(q => q.id !== id))).toBeNull();
+        expect(
+          house(list.map(q => (q.id === id ? { ...q, available: false } : q)))
+        ).toBeNull();
+      }
+    });
+
+    it('a battery that does not report its power is not at 0 W: Live goes on', async () => {
+      for (const side of [false, true]) {
+        for (const how of ['away', 'gone'] as const) {
+          const a = start({}, NEEDS);
+          a.home.side = side;
+          a.home.mum = true;
+          await a.minutes(3);
+          expect(a.orders()).toEqual(['2400']);
+          if (how === 'away') lose(a, 2438);
+          else a.home.gone.add(ID.sock);
+          await a.minutes(40);
+          expect(live(a)).toBe('live');
+          expect(a.orders()).toEqual([]);
+          expect(a.x.service.status().meters?.socketW).toBeNull();
+        }
+      }
+    });
+  });
+
+  describe('the overload check of every minute', () => {
+    it('an overload does not hide behind its last value', async () => {
+      const a = start(
+        {},
+        { ...NEEDS, emsSchedule: daily({ kind: 'charge', w: 1000 }) }
+      );
+      await a.minutes(3);
+      expect(a.orders()).toEqual(['1000']);
+      lose(a, 2438);
+      // 7.437 W from the grid; with 2.438 W at the plug it would be 6.036.
+      a.home.house = 6400;
+      await a.minutes(1);
+      expect(a.orders()).toEqual(['self']);
+      expect(a.said('problem').join()).toContain('Te veel stroom uit het net');
+      expect(a.errors).toEqual([]);
+    });
+
+    it('nor is there one that is not: it stopped at rest', async () => {
+      const a = start({}, NEEDS);
+      await a.minutes(3);
+      a.orders();
+      lose(a, 37);
+      // 5.437 W from the grid; with 37 W at the plug it would be 7.837.
+      a.home.house = 3000;
+      await a.minutes(1);
+      expect(a.orders()).toEqual([]);
+      expect(a.said('problem')).toEqual([]);
+    });
+
+    it('the battery cannot be reached either: an overload is still seen', async () => {
+      const a = start({}, NEEDS);
+      await a.minutes(3);
+      a.orders();
+      lose(a, 2438);
+      a.home.away.add(ID.bat);
+      a.home.hang.set(ID.bat, { w: 2400, at: a.x.w.now });
+      a.home.house = 6000;
+      await a.minutes(1);
+      expect(a.orders()).toEqual(['self']);
+    });
+
+    it('its own panels cannot be reached either: as without the plug', async () => {
+      const asked = async (how: 'away' | 'gone') => {
+        const a = start({}, NEEDS);
+        a.home.sun = 900;
+        await a.minutes(3);
+        a.orders();
+        if (how === 'away') lose(a, 2438);
+        else a.home.gone.add(ID.sock);
+        // Their last value still counts: what it takes is then 900 W less.
+        a.home.away.add(ID.pvdc);
+        a.home.hang.set(ID.pvdc, { w: 900, at: a.x.w.now });
+        a.home.sun = 0;
+        a.home.house = 3900;
+        await a.minutes(1);
+        return a.orders();
+      };
+      expect(await asked('gone')).toEqual(['self']);
+      expect(await asked('away')).toEqual(['self']);
+    });
+
+    it('a battery that does not report its power: at most what was asked', async () => {
+      for (const how of ['away', 'gone'] as const) {
+        const a = start({}, NEEDS);
+        a.home.side = true;
+        a.home.mum = true;
+        await a.minutes(3);
+        a.orders();
+        if (how === 'away') lose(a, 2438);
+        else a.home.gone.add(ID.sock);
+        // 5.437 W from the grid; with 0 W at the plug it would be 7.837.
+        a.home.house = 3000;
+        await a.minutes(1);
+        expect(a.orders()).toEqual([]);
+        a.home.house = 6000;
+        await a.minutes(1);
+        expect(a.orders()).toEqual(['self']);
+      }
+    });
+  });
+
+  describe('the circuit in the fuse box', () => {
+    const withPlugs = (plugs: string[]) => ({
+      ...NEEDS,
+      emsGroup: { shared: true, amps: 16, plugs, intervene: false },
+    });
+    const key = `${ID.sock}/measure_power`;
+    /** The plug was replaced, and has not proved itself. */
+    const renew = (a: ReturnType<typeof start>): void =>
+      a.x.s.setMeta(
+        SOCKET_CHECK_META,
+        JSON.stringify({ [key]: { battery: ID.bat } })
+      );
+
+    it('the charging still counts beside the washing machine', async () => {
+      const a = start({}, withPlugs([WASH]));
+      await a.minutes(3);
+      a.orders();
+      lose(a, 2437);
+      a.home.wash = 2300;
+      await a.minutes(2);
+      expect(a.orders()).toEqual(['1150']);
+      expect(a.x.service.groupStatus()?.reading).toMatchObject({
+        batteryW: 1150,
+        othersW: 2300,
+      });
+      expect(a.said('group').join()).not.toMatch(/uitgevallen/);
+    });
+
+    it('a battery that does not charge proves no power: a circuit that is out is still seen', async () => {
+      const a = start({}, withPlugs([WASH, DISH]));
+      a.home.house = 100;
+      await a.minutes(3);
+      // The battery goes on answering: it runs on its own cells.
+      a.home.stuck = 0;
+      a.home.away.add(WASH).add(DISH);
+      lose(a, 2437);
+      await a.minutes(3);
+      expect(a.x.service.groupStatus()?.reading?.batteryW).toBe(0);
+      expect(a.said('group').join()).toMatch(/uitgevallen/);
+    });
+
+    it('… but once it charges there is power: the guard goes on', async () => {
+      // Also with a new plug that has not proved itself.
+      for (const fresh of [false, true]) {
+        const a = start(
+          {},
+          { ...withPlugs([WASH, DISH]), emsSchedule: { base: 'hold' } }
+        );
+        if (fresh) renew(a);
+        await a.minutes(3);
+        a.home.wash = 2300;
+        await a.minutes(10);
+        a.orders();
+        // That corner loses its wifi; the circuit itself stays on.
+        a.home.away.add(WASH).add(DISH);
+        lose(a, 37);
+        await a.minutes(3);
+        expect(a.said('group').join()).toMatch(/uitgevallen/);
+        a.x.settings.set('emsSchedule', CHARGE);
+        await a.minutes(8); // a charge begins with a quarter
+        // The washing machine counts with its last power.
+        expect(a.orders()).toEqual(['2400', '1150']);
+        const n = a.said('group').length;
+        expect(a.said('group').join()).toMatch(/is weer aan/);
+        // The charge ends within 20 minutes: no second outage.
+        a.x.settings.set('emsSchedule', { base: 'hold' });
+        await a.minutes(7);
+        expect(a.orders()).toEqual(['0']);
+        expect(a.said('group')).toHaveLength(n);
+      }
+    });
+
+    it('a charge that ends is no plug that falls silent', async () => {
+      const a = start({}, withPlugs([WASH]));
+      await a.minutes(3);
+      lose(a, 2437);
+      await a.minutes(60);
+      a.x.settings.set('emsSchedule', { base: 'hold' });
+      await a.minutes(10);
+      // Ten minutes later somebody pulls out the plug of the machine.
+      a.home.away.add(WASH);
+      await a.minutes(5);
+      expect(a.said('group')).toEqual([]);
+      expect(a.x.service.groupStatus()?.out).toBeNull();
+    });
+
+    it('not in Live: a ceiling goes once the battery is full', async () => {
+      for (const [mode, fresh] of [
+        ['shadow', false],
+        ['off', false],
+        ['shadow', true],
+      ] as const) {
+        const a = start(
+          { mode },
+          {
+            ...NEEDS,
+            emsGroup: {
+              shared: true,
+              amps: 16,
+              plugs: [WASH],
+              intervene: true,
+            },
+          }
+        );
+        if (fresh) renew(a);
+        // On self-consumption it charges by itself.
+        a.home.stuck = 2400;
+        await a.minutes(3);
+        lose(a, 2437);
+        a.home.wash = 2000;
+        await a.minutes(1);
+        expect(a.orders()).toEqual(['1450']);
+        a.home.stuck = null;
+        await a.minutes(3);
+        a.home.stuck = 0;
+        await a.minutes(20);
+        expect(a.orders()).toEqual(['self']);
+        expect(a.x.w.a.mode).toBe('self');
+      }
+    });
+
+    it('a battery that does not report its power: no reading', async () => {
+      const a = start({}, withPlugs([WASH]));
+      a.home.side = true;
+      a.home.mum = true;
+      await a.minutes(3);
+      lose(a, 2437);
+      await a.minutes(3);
+      expect(a.x.service.groupStatus()?.reading?.batteryW).toBeNull();
+    });
+
+    it('a new plug does not prove itself while it cannot be reached', async () => {
+      const a = start({}, withPlugs([WASH]));
+      renew(a);
+      const proves = () =>
+        key in readSocketChecks(a.x.s.getMeta(SOCKET_CHECK_META));
+      lose(a, 37);
+      await a.minutes(12);
+      expect(a.orders()).toEqual(['2400']);
+      expect(proves()).toBe(true);
+      // The charging counted all that time, as it did before.
+      expect(a.x.service.groupStatus()?.reading?.batteryW).toBe(2400);
+      a.home.away.clear();
+      a.home.hang.clear();
+      await a.minutes(6);
+      expect(proves()).toBe(false);
+    });
+  });
+
+  it('it is back: its own value counts at once, whatever that is', async () => {
+    const a = start({}, { ...NEEDS, ...GROUP });
+    await a.minutes(3);
+    a.orders();
+    lose(a, 37);
+    a.home.house = 3000;
+    await a.minutes(1);
+    expect(a.orders()).toEqual([]);
+    expect(a.x.service.groupStatus()?.reading?.batteryW).toBe(2400);
+    // Homey reaches it again, and it says 37 W: as with any plug.
+    a.home.away.clear();
+    await a.minutes(1);
+    expect(a.orders()).toEqual(['self']);
+    a.home.hang.clear();
+    await a.minutes(1);
+    expect(a.x.service.groupStatus()?.reading?.batteryW).not.toBe(2400);
+  });
+
+  it('a plug that can be reached counts itself, also when it stands still', async () => {
+    // Homey says that it can, or says nothing about it.
+    for (const vague of [false, true]) {
+      const a = start({}, { ...NEEDS, ...GROUP });
+      if (vague) a.home.vague.add(ID.sock);
+      await a.minutes(4);
+      expect(a.orders()).toEqual(['2400']);
+      // With its own use: the battery itself would say 2.400.
+      expect(a.x.service.groupStatus()?.reading?.batteryW).toBe(2437);
+      a.home.hang.set(ID.sock, { w: 37, at: a.x.w.now });
+      await a.minutes(25);
+      expect(live(a)).toBe('shadow');
+      expect(a.x.service.status().meters?.socketW).toBe(37);
+
+      const b = start({}, NEEDS);
+      if (vague) b.home.vague.add(ID.sock);
+      await b.minutes(3);
+      b.orders();
+      b.home.hang.set(ID.sock, { w: 37, at: b.x.w.now });
+      b.home.house = 3000;
+      await b.minutes(1);
+      expect(b.orders()).toEqual(['self']);
+    }
   });
 });
 

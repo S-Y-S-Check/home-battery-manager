@@ -45,10 +45,10 @@
       "name": "saving",
       "type": "number",
       "title": {
-        "en": "Saving by waiting (€)",
-        "nl": "Wachten scheelt (€)"
+        "en": "Saving on the dearest moment (€)",
+        "nl": "Scheelt met het duurste moment (€)"
       },
-      "example": 0
+      "example": 0.19
     }
   ]
 }

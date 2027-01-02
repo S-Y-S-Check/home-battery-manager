@@ -1,5 +1,5 @@
 {
-  "name": { "en": "Home battery", "nl": "Thuisaccu" },
+  "name": { "en": "Sunpura home battery", "nl": "Sunpura-thuisaccu" },
   "class": "battery",
   "platforms": ["local"],
   "connectivity": ["lan"],

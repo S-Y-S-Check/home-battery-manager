@@ -118,6 +118,24 @@ describe('store description', () => {
   });
 });
 
+// 0.7.8 (owner, 02-01-2027): the list of Homey where a device is added, and the
+// page in the store, say which brand each of them is for.
+describe('the devices of the app', () => {
+  it.each([
+    ['battery', 'Sunpura home battery', 'Sunpura-thuisaccu'],
+    ['pv', 'Sunpura battery PV input', 'PV-ingang Sunpura-accu'],
+    ['plug', 'Sunpura Smart Socket', 'Sunpura Smart Socket'],
+    ['p1meter', 'Sunpura P1 meter', 'Sunpura P1-meter'],
+  ])('%s: the brand is in its name, as in both READMEs', (id, en, nl) => {
+    const { name } = JSON.parse(read(`drivers/${id}/driver.compose.json`)) as {
+      name: unknown;
+    };
+    expect(name).toEqual({ en, nl });
+    expect(read('README.md')).toContain(`| **${en}**`);
+    expect(read('README.nl.md')).toContain(`| **${nl}**`);
+  });
+});
+
 describe('brand colour', () => {
   it('is six hex digits and not the colour of the AECC app', () => {
     expect(manifest.brandColor).toMatch(/^#[0-9a-fA-F]{6}$/);
@@ -300,16 +318,6 @@ describe('the name is written in one place', () => {
         // 0.6.0: one line on top saying which parts describe upstream.
         'docs/protocol.md',
         'package.json',
-        // A code comment at the head of the shared symbols (seven copies
-        // that a test keeps equal).
-        'settings/index.html',
-        'settings/symbols.js',
-        'widgets/battery/public/index.html',
-        'widgets/cost/public/index.html',
-        'widgets/energy/public/index.html',
-        'widgets/plan/public/index.html',
-        'widgets/prices/public/index.html',
-        'widgets/sun/public/index.html',
       ].sort()
     );
   });

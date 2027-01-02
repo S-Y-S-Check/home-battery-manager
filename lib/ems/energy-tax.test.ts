@@ -364,7 +364,9 @@ describe('the reminder of 1 January, in the plan run (0.6.9)', () => {
       await x.at('2027-01-01T07:05:10+01:00');
       await x.at('2027-01-03T07:05:10+01:00');
       expect(x.sent, supplier).toHaveLength(1);
-      expect(x.sent[0]).toContain('De saldering is gestopt op 01-01-2027');
+      expect(x.sent[0]).toContain(
+        'Sinds 01-01-2027 krijg je voor teruglevering wat je leverancier betaalt'
+      );
       expect(x.sent[0]).toContain(energyTaxText(look(OLD)!, 'nl', true));
       expect(x.sent[0]).not.toContain('  ');
     }

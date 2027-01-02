@@ -8,8 +8,8 @@
     "nl": "Nu !{{is een|is geen}} goed moment voor [[device]]"
   },
   "hint": {
-    "en": "Good: starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours. Based on prices per quarter-hour (after net metering also the expected solar surplus).",
-    "nl": "Goed: nu starten kost hooguit € 0,02 of 5 % meer dan de goedkoopste start van de komende uren. Gerekend met de prijs per kwartier (na de saldering ook het verwachte zonoverschot)."
+    "en": "Good: starting now costs at most € 0.02 or 5 % more than the cheapest start of the coming hours. Based on prices per quarter-hour and the expected solar surplus.",
+    "nl": "Goed: nu starten kost hooguit € 0,02 of 5 % meer dan de goedkoopste start van de komende uren. Gerekend met de prijs per kwartier en het verwachte zonoverschot."
   },
   "args": [
     {

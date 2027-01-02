@@ -97,6 +97,7 @@ export const overloadSocketW = (
 /**
  * 0.7.1: what the battery takes at its plug (W) while the app has no reading
  * of that plug at all: Homey no longer has it for the app, or it has no value.
+ * 0.7.8: or Homey cannot reach it, and only has its last value.
  * What the battery itself says (`batteryOwnW`), while it is asked to charge the
  * least it can be: an overload must not hide behind it. When it says nothing,
  * or what its own panels give is not known (that is in its reading then), at

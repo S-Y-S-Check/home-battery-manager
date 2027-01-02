@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "The app steers the battery again",
+    "nl": "De app stuurt de accu weer"
+  },
+  "hint": {
+    "en": "After “The app no longer steers the battery”, as soon as Live steers the battery again.",
+    "nl": "Na “De app stuurt de accu niet meer”, zodra Live de accu weer stuurt."
+  },
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Took (min)",
+        "nl": "Duurde (min)"
+      },
+      "example": 270
+    }
+  ]
+}

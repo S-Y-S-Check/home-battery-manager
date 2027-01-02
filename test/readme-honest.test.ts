@@ -53,10 +53,15 @@ describe('what the app promises', () => {
       for (const key of [
         'settings.steer.confirm_live',
         'settings.tell.live_alone',
-        'settings.help.modes_2',
+        'settings.help.modes_4', // 0.7.7: with what to do then
       ]) {
         expect(text(lang, key), `${lang} ${key}`).toContain(words);
       }
+    }
+    // 0.7.7: and what to do when it takes long (owner, 01-01-2027).
+    for (const key of ['settings.help.modes_4', 'settings.restarts.intro']) {
+      expect(text('nl', key)).toContain('in de app van de fabrikant op zelf');
+      expect(text('en', key)).toContain('self-consumption in the app of its');
     }
   });
 

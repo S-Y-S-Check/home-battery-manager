@@ -316,6 +316,16 @@ describe('what is missing', () => {
     expect(said(section(tree(runs), nl.h_cost!))).not.toContain('hele periode');
   });
 
+  it('net metering is told of only with days of before its end in it', () => {
+    const cost = (key: string, from: string, n: number): string =>
+      said(section(tree(report(key, days(from, n))), nl.h_cost!));
+    const line = 'Tot en met 31 december 2026 telt teruggeleverde stroom';
+    expect(cost('2026-12', '2026-12-01', 31)).toContain(line);
+    // The week over New Year has days of both.
+    expect(cost('2026-W53', '2026-12-28', 7)).toContain(line);
+    expect(cost('2027-01', '2027-01-01', 31)).not.toContain('salderen');
+  });
+
   it('an evaluated day without prices in the rows: the comparison stays', () => {
     const bare = { eur: null, p: null, eq: 0, ek: 0 };
     const evals = days('2026-11-01', 3).map(d => evalDay(d.date, 2, 3));

@@ -243,6 +243,7 @@ describe('the steps the page gets', () => {
   ): PriceSummary => ({
     intervalMin,
     formula: null,
+    line: null,
     exportFormula: null,
     now: null,
     days: days.map(d => ({

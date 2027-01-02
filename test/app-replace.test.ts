@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { RecorderService } from '../lib/recorder/service';
+import * as emsFlows from '../lib/homey/ems-flows';
 import { appClass } from './app-class';
 
 /**
@@ -17,12 +18,18 @@ type Listener = (
   state?: Record<string, unknown>
 ) => Promise<unknown>;
 
+/** The lists of the cards that the app fills. */
+const lists = new Set<string>();
 function cards(alias: Record<string, string>) {
-  const { prototype } = appClass<AppParts>();
+  const { prototype } = appClass<AppParts>({
+    './lib/homey/ems-flows': emsFlows,
+  });
   const listeners = new Map<string, Listener>();
+  lists.clear();
   const card = (id: string) => ({
     registerRunListener: (fn: Listener) => void listeners.set(id, fn),
-    registerArgumentAutocompleteListener: () => undefined,
+    registerArgumentAutocompleteListener: (arg: string) =>
+      void lists.add(`${id}.${arg}`),
   });
   const self = Object.assign(Object.create(prototype) as AppParts, {
     log: vi.fn(),
@@ -152,5 +159,27 @@ describe('the routes', () => {
     expect(source).toContain('replaceHost: () => this.shadowService,');
     // What the user corrects by hand stays so after a restart.
     expect(source).toContain('this.recorderService?.settingChanged(key);');
+  });
+});
+
+// Review of 02-01-2027: without it the list in a card stays empty.
+describe('every list in a flow card of the app', () => {
+  it('is filled by the app', () => {
+    cards({});
+    const { flow } = JSON.parse(readFileSync('app.json', 'utf8')) as {
+      flow: Record<
+        string,
+        Array<{ id: string; args?: Array<{ type: string; name: string }> }>
+      >;
+    };
+    const wanted = Object.values(flow)
+      .flat()
+      .flatMap(c =>
+        (c.args ?? [])
+          .filter(a => a.type === 'autocomplete')
+          .map(a => `${c.id}.${a.name}`)
+      );
+    expect(wanted).toHaveLength(4);
+    expect([...lists].sort()).toEqual(wanted.sort());
   });
 });

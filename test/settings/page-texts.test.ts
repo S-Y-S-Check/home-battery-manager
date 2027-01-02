@@ -56,13 +56,6 @@ describe('a number stays with its sign and its unit', () => {
     expect(read(s.page.keepUnits('at 1 590 W'))).toBe('at 1,590 W');
   });
 
-  it('0.7.2: what holds until net metering ends is not said after it', () => {
-    const old = (day: string): unknown =>
-      openSettings({ nowMs: Date.parse(day) }).page.feedOld();
-    expect(old('2026-12-31T12:00:00+01:00')).toBe(true);
-    expect(old('2027-01-01T12:00:00+01:00')).toBe(false);
-  });
-
   it('0.7.2: a connection stays on one line, "1 x 35 A"', () => {
     const { keepUnits } = openSettings().page;
     expect(keepUnits('met 1 x 35 A.')).toBe('met 1\u00a0x\u00a035\u00a0A.');
@@ -342,7 +335,6 @@ describe('0.5.8: "S2400" only where that model is meant', () => {
     'pair.brand.intro',
     'settings.help.support_1',
     'settings.help.support_2',
-    'settings.steer.lock_ok_model',
     'settings.plan_settings.cap_unset',
     'settings.plan_settings.cap_unset_other',
     'settings.plan_settings.capKwh_help',
@@ -425,9 +417,7 @@ describe('tab Plan: the own settings', () => {
       'Ontlaadvermogen 1.100 W · Stand-by van de accu (eigen verbruik) 36 W · ' +
         'Reserve voor stroomuitval 0 %'
     );
-    expect(own('exportEur=0.02')).toBe(
-      'Terugleververgoeding na de saldering € 0,02 per kWh'
-    );
+    expect(own('exportEur=0.02')).toBe('Vaste terugleverprijs € 0,02 per kWh');
     expect(own('switchEur=0.01')).toBe('Drempel om te wisselen € 0,01');
     expect(own(null)).toBe('');
   });
@@ -438,7 +428,7 @@ describe('tab Plan: the own settings', () => {
       own('ownW=36 · exportEur=0.02', { supplier: 'zonneplan', name })
     ).toBe(
       'Stand-by van de accu (eigen verbruik) 36 W · ' +
-        'Teruglevering na de saldering volgens de regels van Zonneplan'
+        'Teruglevering volgens de regels van Zonneplan'
     );
   });
 

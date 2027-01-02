@@ -1050,6 +1050,7 @@
       var H = facade(w.strings || {}, w.language);
       H.wideTab = w.tab;
       H.wideSaves = w.saves === true;
+      H.wideExport = w.exp || null; // 0.7.7: checked by the page
       set('connected');
       return H;
     }

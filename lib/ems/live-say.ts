@@ -2,14 +2,22 @@ import { messageHead } from '../app-name';
 import { FAST_W, type ExecWhy } from './exec';
 import { decimalText } from './amount';
 import { wText } from './group-guard';
-import { isNoPlan, isSlowCharge, liveWhy, plainGuardIn } from './live-text';
+import { chargePowerShort, switchedShort } from './live-short';
+import {
+  isNoPlan,
+  isSilent,
+  isSlowCharge,
+  liveWhy,
+  plainGuardIn,
+} from './live-text';
 import { NOT_CONNECTED, standOf, standText, type SelfMode } from './steer';
 import { pick, textTone, type TextLang } from './text-lang';
 import { usualWords, type Tell } from './wording';
 
 /**
  * 0.6.10: the messages of Live (`live.ts`), each a sentence for people, in
- * two languages and two tones. The parts that also stand on the page by
+ * two languages and two tones; the short tone has its own words for a switch
+ * and another power (`live-short.ts`). The parts that also stand on the page by
  * themselves (why the app switched, what the guard saw) are in
  * `live-text.ts`. Words only: nothing here steers, and nothing reads them.
  *
@@ -36,8 +44,6 @@ const sentence = (s: string): string =>
 const text = (...parts: string[]): string =>
   parts.filter(p => p !== '').join(' ');
 
-/** Reasons that go on after a comma; every other one is its own sentence. */
-const AFTER_COMMA: ReadonlySet<ExecWhy> = new Set<ExecWhy>(['Q', 'V']);
 /** Reasons that say themselves that the battery runs itself now. */
 const RUNS_ITSELF: ReadonlySet<ExecWhy> = new Set<ExecWhy>([
   'S',
@@ -46,16 +52,18 @@ const RUNS_ITSELF: ReadonlySet<ExecWhy> = new Set<ExecWhy>([
   'X',
 ]);
 
-/** The reason behind the first sentence (`comma`) or as the next one. */
+/**
+ * The reason: a changed plan behind the first sentence (`comma`), every other
+ * one as the next sentence.
+ */
 function reasonOf(
   why: ExecWhy,
   lang: TextLang,
   tell: Tell
 ): { comma: string; own: string } {
-  // "Nothing changes" next to a change would contradict it.
-  if (why === 'H') return { comma: '', own: '' };
+  if (isSilent(why)) return { comma: '', own: '' };
   const words = tell(`why.${why}`, lang, liveWhy(why, lang));
-  return AFTER_COMMA.has(why)
+  return why === 'V'
     ? { comma: `, ${words}`, own: '' }
     : { comma: '', own: sentence(words) };
 }
@@ -67,20 +75,18 @@ export function switchedText(
   before: Stand,
   why: ExecWhy,
   lang: TextLang,
-  tell: Tell = usualWords
+  tell: Tell = usualWords,
+  /** M194: until when, in the short tone only. */
+  until: string | null = null
 ): string {
-  const to = standOf(now.mode, now.sp);
-  const from = standOf(before.mode, before.sp);
-  // 0.6.11: "the charging power follows the plan" also came after a block
-  // that supplied until the lower limit: without charging it says nothing.
-  const charges = to === 'L' || from === 'L';
+  if (textTone() === 'short') return switchedShort(hm, now, why, lang, until);
   const said: Switched = {
-    to,
-    from,
+    to: standOf(now.mode, now.sp),
+    from: standOf(before.mode, before.sp),
     w: watts(now.sp, lang),
     old: watts(before.sp, lang),
     why,
-    r: reasonOf(why === 'U' && !charges ? 'H' : why, lang, tell),
+    r: reasonOf(why, lang, tell),
     lang,
     tell,
   };
@@ -589,8 +595,12 @@ export function chargePowerText(
   wasW: number,
   why: ExecWhy,
   lang: TextLang,
-  tell: Tell = usualWords
+  tell: Tell = usualWords,
+  /** M194: until when, in the short tone only. */
+  until: string | null = null
 ): string {
+  if (textTone() === 'short')
+    return chargePowerShort(hm, w, wasW, why, lang, until);
   const up = w > wasW;
   const held = up ? heldBack(why, lang, tell) : null;
   const r =

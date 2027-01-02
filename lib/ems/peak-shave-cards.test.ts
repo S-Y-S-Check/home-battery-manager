@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { appClass } from '../../test/app-class';
+import * as emsFlows from '../homey/ems-flows';
 import {
   SHAVE_HELP_KEY,
   SHAVE_KEY,
@@ -36,6 +37,7 @@ function app() {
     trigger: async (tokens: unknown) => void fired.push([id, tokens]),
   });
   const App = appClass<object>({
+    './lib/homey/ems-flows': emsFlows,
     './lib/ems/peak-shave': {
       SHAVE_HELP_KEY,
       SHAVE_KEY,

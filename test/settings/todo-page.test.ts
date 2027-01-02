@@ -477,7 +477,6 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
     capStored: true,
     grid: true,
     supplier: 'zonneplan',
-    end: '2027-01-01',
     group: { chosen: true, shared: true, plugs: 2, out: false, mains: true },
   };
   const T = (k: string): string => read(nl(`settings.today_more.${k}`));
@@ -507,7 +506,7 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
       unclear: [],
       choice: x.supplier ? { supplier: x.supplier, overrides: {} } : null,
       rule: feedInUse({ supplier: x.supplier })?.rule ?? null,
-      end: x.end,
+      end: '2027-01-01',
     });
     s.api['GET /messages'] = () => ({
       settings: { kinds: {} },
@@ -522,12 +521,7 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
 
   it.each<[string, Partial<SetupFacts>, Case, Array<[string, string]>]>([
     ['everything is set', {}, {}, []],
-    [
-      'no supplier while net metering ends',
-      { supplier: null },
-      {},
-      [['contract', 'Stroomcontract: verandert 1 januari.']],
-    ],
+    ['no supplier: the app asks for it itself', { supplier: null }, {}, []],
     [
       'the energy tax of the new year',
       {},
@@ -545,10 +539,7 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
       'a shared group without its plugs, and no supplier',
       { supplier: null, group: { ...READY.group, plugs: 0 } },
       {},
-      [
-        ['contract', 'Stroomcontract: verandert 1 januari.'],
-        ['fuse', 'Meterkast: kies de stekkers.'],
-      ],
+      [['fuse', 'Meterkast: kies de stekkers.']],
     ],
     [
       'the group is out',
@@ -629,7 +620,7 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
       'Alles is ingesteld',
     ],
   ])('a question of the app: %s', (_name, asks, want, verdict) => {
-    const facts = { ...READY, end: '' };
+    const facts = READY;
     const s = draw({ setup: facts, asks });
     expect(read(s.byId('ovStartCard').textContent)).not.toContain(
       read(nl('settings.day.calm'))
@@ -648,9 +639,6 @@ describe('what is still open on Instellen stands on Vandaag as well', () => {
   });
 
   it('says what you do there, in words, and why', () => {
-    const s = draw({ setup: { ...READY, supplier: null } });
-    const text = read(lines(s)[0]!.textContent);
-    expect(text).toContain(T('do_contract_ends'));
     // The new tax: the formula to copy stands at Inzicht, Kosten.
     const tax = draw({
       setup: READY,

@@ -62,6 +62,14 @@ describe('the settings of the signal', () => {
 });
 
 describe('which reports are ready', () => {
+  // M178 (0.7.7): a report of one day is made when asked for, never told.
+  it('a day has no signal', () => {
+    expect(REPORT_KINDS).toEqual(['week', 'month', 'year']);
+    expect(readReportSettings({ day: true })).toEqual(
+      readReportSettings(undefined)
+    );
+  });
+
   it('first install or update: marked, no signal', () => {
     const r = dueReports(NONE, ON, ask('2027-01-01'));
     expect(r.fire).toEqual([]);

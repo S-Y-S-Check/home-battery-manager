@@ -280,7 +280,6 @@ describe('“Vandaag tot nu” by the counters (0.5.5, 18-12)', () => {
     houseKwh: 9.03,
     batteryInKwh: 3.5,
     batteryOutKwh: 6.59,
-    salderingEur: null,
     meter: { importKwh: 5.53, exportKwh: 0.33, houseKwh: 8.65 },
     flowsByMeter: true,
     ...split,

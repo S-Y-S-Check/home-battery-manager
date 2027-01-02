@@ -50,7 +50,8 @@ battery, so you can watch what it would do.
 | `npm run compose`      | Builds the app and `app.json`; commit `app.json` if it changed |
 | `npm run validate`     | The check of the Homey App Store                               |
 
-On Windows `.\scripts\check.ps1` runs format, lint, typecheck, tests and validation in one go; `-Fast` skips the last one.
+`bash scripts/check.sh` (on Windows `.\scripts\check.ps1`) runs format, lint, typecheck, tests and validation in one go; `--fast` (`-Fast`)
+skips the last one.
 
 Homey runs Node 22 and may be set to English, your computer may not. CI therefore also runs the tests on Node 22, and you can run
 them as an English computer does: `TEST_LOCALE=en-US npx vitest run`.

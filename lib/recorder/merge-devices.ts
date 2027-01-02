@@ -223,6 +223,8 @@ function backwards(
     n: number;
     min: number | null;
     max: number | null;
+    first: number | null;
+    last: number | null;
   }) => boolean
 ): void {
   for (let end = toS; end > fromS; end -= READ_DAYS * DAY_S) {
@@ -250,7 +252,10 @@ function mainSignal(signals: readonly SignalRow[]): SignalRow | null {
  * says so. In Homey: its last change (a frozen plug keeps its value, and the
  * recorder wrote that every quarter). Gone from Homey, or without values: the
  * last known value, or the start of a last stretch of two days or more with
- * exactly the same power above 0 W.
+ * exactly the same power above 0 W. 0.7.8: never before the last moment at
+ * which what was recorded still moved (`lastMovedS`), and out of reach: not
+ * after the last value that was recorded (the recorder writes none then,
+ * whatever the app of the plug still writes in Homey).
  */
 export function lastRealS(
   storage: Storage,
@@ -260,7 +265,13 @@ export function lastRealS(
 ): number | null {
   if (device !== null && hasRecordableCapability(device)) {
     const ms = newestUpdateMs(device);
-    if (ms !== null) return Math.min(nowS, Math.floor(ms / 1000));
+    if (ms !== null) {
+      const at = Math.min(nowS, Math.floor(ms / 1000));
+      const moved = lastMovedS(storage, signals, at, nowS, !device.available);
+      const changed = Math.max(at, moved ?? 0);
+      if (device.available) return changed;
+      return Math.min(changed, lastValueS(storage, signals, nowS) ?? Infinity);
+    }
   }
   const main = mainSignal(signals);
   if (main === null) return null;
@@ -288,7 +299,82 @@ export function lastRealS(
     }
   }
   if (last === null) return null;
-  return same !== null && last - since >= FROZEN_S ? since : last;
+  const real = same !== null && last - since >= FROZEN_S ? since : last;
+  return Math.max(real, lastMovedS(storage, signals, real, nowS, false) ?? 0);
+}
+
+/**
+ * 0.7.8: the end of the last recorded quarter, from `fromS` on, in which a
+ * reading of the device still moved, or null. Homey keeps only the time of the
+ * last change of a value: a plug that stood at 0 W for days, a counter with
+ * coarse steps or a power that was emptied since would lose what was really
+ * measured after it. `zero`: 0 W counts as measured; only for a device that is
+ * out of reach now, as the recorder wrote nothing once it was.
+ */
+function lastMovedS(
+  storage: Storage,
+  signals: readonly SignalRow[],
+  fromS: number,
+  nowS: number,
+  zero: boolean
+): number | null {
+  let best: number | null = null;
+  for (const s of signals) {
+    if (!/^(measure|meter)_/.test(s.capability)) continue;
+    const from = Math.max(s.firstSeen, best ?? 0, fromS) - QUARTER_S;
+    // The quarter after the one that is looked at, when there is one.
+    const next = { ts: -1, first: null as number | null };
+    backwards(storage, s.id, from, nowS + 1, row => {
+      if (row.n === 0) return true;
+      const idle = zero && s.capability === 'measure_power' && row.max === 0;
+      const end =
+        row.min !== row.max || idle
+          ? row.ts + QUARTER_S - 1
+          : next.ts === row.ts + QUARTER_S && next.first !== row.last
+            ? next.ts
+            : null;
+      if (end === null) {
+        next.ts = row.ts;
+        next.first = row.first;
+        return true;
+      }
+      if (best === null || end > best) best = end;
+      return false;
+    });
+  }
+  return best;
+}
+
+/**
+ * 0.7.8: the last moment (epoch s) at which any value of a device was recorded,
+ * or null. Any: its power may have been unticked while its counter went on. And
+ * as it was, also when it stood still: that is for Homey's own moment to tell.
+ */
+function lastValueS(
+  storage: Storage,
+  signals: readonly SignalRow[],
+  nowS: number
+): number | null {
+  let last: number | null = null;
+  const seen = (ts: number): void => {
+    if (last === null || ts > last) last = ts;
+  };
+  for (const s of signals) {
+    const fromS = Math.max(s.firstSeen - QUARTER_S, last ?? 0);
+    backwards(storage, s.id, fromS, nowS + 1, row => {
+      if (row.n === 0) return true;
+      seen(row.ts + QUARTER_S - 1);
+      return false;
+    });
+  }
+  const open = Number(storage.getMeta(META.quarterNext) ?? NaN);
+  if (Number.isFinite(open) && nowS - open < DAY_S) {
+    const ids = new Set(signals.map(s => s.id));
+    for (const r of storage.readRaw(open, nowS + 1)) {
+      if (ids.has(r.signalId) && r.value !== null) seen(r.ts);
+    }
+  }
+  return last;
 }
 
 /** Since when the new device measures without a break (epoch s), or null. */

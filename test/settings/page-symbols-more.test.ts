@@ -157,6 +157,31 @@ describe('Inzicht, Zon', () => {
     );
   });
 
+  // 0.7.7 (M183): in the evening it still said "1,48 kWh", and 0,39 came.
+  it('today: how much came of what was expected', () => {
+    const line = (today: object | null, nowMs = NOW): string => {
+      const s = openSettings({ nowMs });
+      s.page.renderSun(s.homey, { solar, symbols, status: { today } });
+      return read((s.byId('solar').children[0] as FakeEl).textContent);
+    };
+    const dayS = Math.floor(NOW / 86_400_000) * 86_400 - 3600;
+    const d = { quarters: 40, sunKwh: 0.39, dayS };
+    const plain = line(null);
+    const kwh = /(\d+,\d\d) kWh/.exec(plain)![1]!;
+    expect(line(d)).toContain(`0,39 van ${kwh} kWh`);
+    // Only today; tomorrow has a forecast and nothing else.
+    expect(line(d).match(/ van [\d,]+ kWh/g)).toHaveLength(1);
+    // Not measured, no quarter yet, or still of yesterday: as it was.
+    expect(line({ ...d, sunKwh: null })).toBe(plain);
+    expect(line({ ...d, quarters: 0 })).toBe(plain);
+    expect(line({ ...d, dayS: dayS - 86_400 })).toBe(plain);
+    expect(line({ ...d, dayS: undefined })).toBe(plain);
+    // Nothing came: in the morning it still can, in the evening it says so.
+    const at = (h: number): number => (dayS + h * 3600) * 1000;
+    expect(line({ ...d, sunKwh: 0 }, at(9))).not.toMatch(/ van [\d,]+ kWh/);
+    expect(line({ ...d, sunKwh: 0 }, at(20))).toContain(`0,00 van ${kwh} kWh`);
+  });
+
   it('the weather of each day and hour with the drawing the app chose', () => {
     const s = open();
     s.page.renderSun(s.homey, { solar, symbols, status: {} });

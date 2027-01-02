@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MIN, NOW, world, type Options } from '../../test/set-world';
 import { reportDays, type ReportDay } from '../report/day';
+import { reportAnswer } from '../report/read';
 import { REPORT_SENT_META, REPORT_SETTINGS_KEY } from '../report/ready';
 import type { ReportTokens } from '../report/text';
 import { WEEK_START_KEY } from '../week';
@@ -77,6 +78,45 @@ describe('a day for the report after a plan run', () => {
       bm: 1,
     });
     expect(x.errors).toEqual([]);
+    x.svc.stop();
+  });
+
+  // 0.7.7 (M178): the report of that day is read with the same meters, prices
+  // and worth, so its hours add up to the row of the keeper.
+  it('then the hours of that day, from the same meters', async () => {
+    const x = started();
+    expect(x.svc.reportDaySource()).toBeNull();
+    x.svc.start();
+    for (let i = 0; i < BUSY + 5; i++) await x.next();
+    const [row] = x.kept();
+    const source = x.svc.reportDaySource();
+    expect(source).not.toBeNull();
+    const writes = vi.spyOn(x.s, 'writeContext');
+    const answer = reportAnswer(x.s, 'day', row!.date, {
+      nowMs: Date.now(),
+      timeZone: 'Europe/Amsterdam',
+      app: '0.7.7',
+      weekStart: 1,
+      capKwh: 7.2,
+      gridKey: null,
+      daySource: () => source,
+    });
+    await vi.advanceTimersByTimeAsync(1000); // it gives other work its turn
+    const a = await answer;
+    if (!a.ok || !('data' in a)) throw new Error(JSON.stringify(a));
+    expect(a.data.day).toMatchObject({ q: 96, of: 96, hours: 'ok' });
+    expect(a.data.cols).toHaveLength(24);
+    expect(a.data.cols[5]).toMatchObject({
+      fl: [0, 0, 0, 0, 0, 0.263, 0.037],
+      gi: 0.3,
+    });
+    // It only reads: nothing of the plan or the battery changed.
+    expect(writes).not.toHaveBeenCalled();
+    expect(x.errors).toEqual([]);
+    // Off afterwards: what the last run knew is still good.
+    x.settings.set('emsMode', 'off');
+    await x.next();
+    expect(x.svc.reportDaySource()).not.toBeNull();
     x.svc.stop();
   });
 

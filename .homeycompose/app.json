@@ -1,14 +1,14 @@
 {
   "id": "nl.syscheck.ems",
-  "version": "0.7.5",
+  "version": "0.7.8",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "Home Battery Manager",
-    "nl": "Home Battery Manager"
+    "en": "HBM for Sunpura",
+    "nl": "HBM for Sunpura"
   },
   "description": {
     "en": "Charges when power is cheap, supplies your home when it is expensive, and explains why",
@@ -123,6 +123,7 @@
       }
     ]
   },
+  "homeyCommunityTopicId": 164395,
   "support": "mailto:info@syscheck.nl",
   "homepage": "https://syscheck.nl",
   "source": "https://github.com/S-Y-S-Check/home-battery-manager",

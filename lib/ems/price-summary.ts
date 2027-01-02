@@ -39,6 +39,13 @@ export interface PriceSummary {
   /** 0.6.9: 1: Homey gives today per hour; `intervalMin` says how it is here. */
   hourly?: 1;
   formula: string | null;
+  /**
+   * 0.7.7: what that formula does, however it is written: (market price +
+   * `fix`) × `times`. Null when it is not of that kind. The page compared the
+   * text, and told an owner with "([[price]]+ 0.1045) * 1.21" to change what
+   * was right (01-01-2027).
+   */
+  line: { fix: number; times: number } | null;
   /** Homey Energie's feed-in formula as text, when it has one. */
   exportFormula: string | null;
   /** The current quarter: its price and rank (1 = cheapest of the day). */
@@ -47,6 +54,7 @@ export interface PriceSummary {
 }
 
 const r4 = (x: number): number => Math.round(x * 1e4) / 1e4;
+const r6 = (x: number): number => Math.round(x * 1e6) / 1e6;
 
 /**
  * 0.6.9: Homey gave one day per hour and the app kept the other per quarter
@@ -96,6 +104,23 @@ export function slotPrices(
   return out;
 }
 
+/** A formula as (market price + `fix`) × `times`; null when it is no such line. */
+export function formulaLine(
+  formula: Formula | null
+): { fix: number; times: number } | null {
+  if (formula === null) return null;
+  const at = (spot: number): number => importPrice(spot, formula);
+  const times = at(1) - at(0);
+  const fix = at(0) / times;
+  // Straight, below zero and above it: no allowance that stops somewhere.
+  const straight = [-0.5, 0.1, 0.37, 2].every(
+    x => Math.abs(at(x) - (x + fix) * times) < 1e-9
+  );
+  return straight && Number.isFinite(fix) && times > 0
+    ? { fix: r6(fix), times: r6(times) }
+    : null;
+}
+
 export function priceSummary(
   given: readonly EnergyDay[],
   formula: Formula | null,
@@ -143,6 +168,7 @@ export function priceSummary(
       ? { hourly: 1 as const }
       : {}),
     formula: formula?.text ?? null,
+    line: formulaLine(formula),
     exportFormula,
     now,
     days: out,

@@ -1,7 +1,7 @@
 # AECC local TCP protocol
 
-> **Home Battery Manager (`nl.syscheck.ems`):** this file began as the protocol description of AECC Battery, the app this
-> project was forked from. What this app does, and what it measured on a Sunpura S2400, was added later. Home Battery Manager uses the same battery connection (`lib/protocol`,
+> **HBM for Sunpura (`nl.syscheck.ems`):** this file began as the protocol description of AECC Battery, the app this
+> project was forked from. What this app does, and what it measured on a Sunpura S2400, was added later. HBM for Sunpura uses the same battery connection (`lib/protocol`,
 > `lib/transport`, `lib/session.ts`).
 
 This is a developer-facing description of the protocol the AECC platform speaks

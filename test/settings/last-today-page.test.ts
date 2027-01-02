@@ -44,6 +44,7 @@ interface Case {
   status?: object;
   now?: object | null;
   faults?: object[];
+  symbols?: object;
 }
 const GIVES = {
   at: NOW,
@@ -102,6 +103,7 @@ function draw(c: Case): SettingsPage {
     today: [],
     sun: [],
     faults: c.faults ?? [],
+    ...(c.symbols ? { symbols: c.symbols } : {}),
   });
   s.api['GET /ems/now'] = () => now;
   s.page.load(s.homey);
@@ -264,6 +266,43 @@ describe('Waarom doet hij dit? begins with the reason', () => {
     expect(why({ mode: 'off' }).first).toBe(say('because.off'));
   });
 
+  // 0.7.6 (M198): on 01-01-2027 it said "Stroom is nu duur." with a battery
+  // that stood still, and right under it that supplying pays too little.
+  it('dear and yet it holds: the line of the price says why', () => {
+    const dear = (step: number, c: Partial<Case>): string => {
+      const s = draw({
+        a: 'HOLD 60%',
+        now: IDLE,
+        symbols: { price: { step } },
+        ...c,
+      });
+      return text(s.byId('ovNowCard').querySelector('.bt-price')!);
+    };
+    const back: Because = { k: 'little', p: 0.23, back: 0.25 };
+    expect(dear(4, { because: back })).toBe(
+      'Stroom is nu duur, maar weer bijladen kost meer.'
+    );
+    expect(dear(5, { because: { k: 'keep', p: 0.29, ...HOURS } })).toBe(
+      'Stroom is nu heel duur, maar straks nog duurder.'
+    );
+    for (const k of ['little', 'same'] as const)
+      expect(dear(4, { because: { k, p: 0.23 } }), k).toBe(
+        'Stroom is nu duur, maar leveren loont nu niet.'
+      );
+    // Not dear, another reason, it supplies, or the app does not steer: as it was.
+    expect(dear(3, { because: back })).toBe('Stroom is nu gemiddeld.');
+    expect(dear(4, { because: { k: 'reserve', pct: 60 } })).toBe(
+      'Stroom is nu duur.'
+    );
+    expect(dear(4, { a: 'SELF 10%', now: GIVES })).toBe('Stroom is nu duur.');
+    expect(dear(4, { because: back, mode: 'shadow' })).toBe(
+      'Stroom is nu duur.'
+    );
+    expect(why({ a: 'HOLD 60%', because: back, now: IDLE }).first).toBe(
+      'Omdat leveren nu niets oplevert: stroom kost in deze uren € 0,23 per kWh. Wat hij nu levert, moet hij straks weer bijladen, en dat kost met het verlies erbij € 0,25 per kWh.'
+    );
+  });
+
   it('every reason the app can give has its words, in both languages', () => {
     const s = openSettings();
     for (const k of [
@@ -280,6 +319,7 @@ describe('Waarom doet hij dit? begins with the reason', () => {
       'keep',
       'same',
       'little',
+      'little_back',
       'reserve',
       'sell',
       'empty',
@@ -574,7 +614,7 @@ describe('Waarom anders? knows the last command', () => {
 });
 
 describe('Hulp: Er gaat iets mis', () => {
-  it('five cases with short steps; the search finds them', () => {
+  it('six cases with short steps; the search finds them', () => {
     const s = openSettings({ nowMs: NOW });
     // As Homey has the texts in the window, for the search.
     s.page.i18nStrings = JSON.parse(readFileSync('locales/nl.json', 'utf8'));
@@ -585,6 +625,7 @@ describe('Hulp: Er gaat iets mis', () => {
       ['plan', 4],
       ['price', 2],
       ['other', 4],
+      ['report', 4],
       ['restart', 4],
     ] as const) {
       const part = s.byId(`help-trouble-${c}`);
@@ -600,6 +641,8 @@ describe('Hulp: Er gaat iets mis', () => {
       ['app opnieuw opstarten', 'restart_t'],
       ['geen contact', 'link_t'],
       ['geen plan', 'plan_t'],
+      ['diagnostisch rapport', 'report_t'],
+      ['fout melden', 'report_t'],
       ['er gaat iets mis', 'title'],
     ] as const) {
       typeIn(s.byId('fiText'), q);

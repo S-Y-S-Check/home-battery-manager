@@ -142,6 +142,66 @@ describe('may this plug take the place of that one', () => {
     ).toBe('silent');
   });
 
+  // The owner, 02-01-2027: a HomeWizard plug that was pulled out: its app goes
+  // on writing why it cannot reach it, now a time-out and then another error.
+  it('0.7.8: pulled out, while its app goes on writing errors', () => {
+    const text = (id: string, value: unknown, agoMs: number) => ({
+      [id]: {
+        id,
+        type: 'string' as const,
+        title: id,
+        units: null,
+        value,
+        getable: true,
+        lastUpdated: new Date(NOW - agoMs).toISOString(),
+      },
+    });
+    const out = (agoMs: number, o: Partial<DeviceSnapshot> = {}) => {
+      const d = dev(OLD, 'S2400 oud', { measure_power: 34 }, { agoMs });
+      return {
+        ...d,
+        available: false,
+        capabilities: {
+          ...d.capabilities,
+          ...text('connection_error', 'TIMEOUT', 1_000),
+          ...text('alarm_connectivity', true, 1_000),
+        },
+        ...o,
+      };
+    };
+    const check = (d: DeviceSnapshot, more: Partial<ReplaceInput> = {}) =>
+      checkReplace(input({ devices: [d, fresh], ...more }));
+    expect(check(out(25 * MIN))).toMatchObject({ ok: true, blocks: [] });
+    // A moment ago: from when, not "still measuring".
+    const soon = check(out(4 * MIN));
+    expect(soon.blocks).toEqual(['old_alive']);
+    expect(soon.old).toMatchObject({
+      lastMs: NOW - 4 * MIN,
+      freeMs: NOW + 6 * MIN,
+    });
+    // An app that goes on writing the power too: by when Homey lost it.
+    const keeps = out(5_000);
+    expect(check(keeps).blocks).toEqual(['old_alive']);
+    expect(check(keeps, { oldAwayMs: NOW - 10 * MIN }).ok).toBe(true);
+    // Reachable: that moment says nothing (any more).
+    const back = check(
+      { ...keeps, available: true },
+      { oldAwayMs: NOW - 10 * MIN }
+    );
+    expect(back.blocks).toEqual(['old_alive']);
+    expect(back.old.freeMs).toBeUndefined();
+  });
+
+  it('0.7.8: says whether the new one is recorded by itself', () => {
+    expect(checkReplace(input()).records).toBeUndefined();
+    const recSelection = {
+      devices: { [OLD]: { name: 'x', caps: ['measure_power'] } },
+    };
+    expect(checkReplace(input({ settings: { recSelection } })).records).toBe(
+      true
+    );
+  });
+
   it('a plug that stopped, by a fresh one: yes', () => {
     const c = checkReplace(input());
     expect(c).toMatchObject({

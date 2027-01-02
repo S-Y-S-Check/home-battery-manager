@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { local, quickWorld, type QuickOptions } from '../../test/quick-world';
+import { ID } from '../../test/set-world';
+import type { DeviceSnapshot } from '../webapi/devices';
 import { readEmptyBlock } from './empty-charge';
 
 /**
@@ -433,6 +435,38 @@ describe('an empty battery on the plan service', () => {
     a.x.s.setMeta(META, JSON.stringify({ ...s, tried: s.tried - 18 * HOUR }));
     await a.minutes(5);
     expect(block(a)).not.toBeNull();
+  }, 120_000);
+
+  it('0.7.8: … also when its plug cannot be reached, whatever that said last', async () => {
+    for (const available of [true, false]) {
+      const a = await start(14);
+      const from = a.x.service.status().steer!.emptyCharge!.fromMs;
+      a.dead(true);
+      type Read<A extends unknown[], T> = (...x: A) => Promise<T>;
+      const d = (
+        a.x.service as unknown as {
+          deps: {
+            devices: Read<[], DeviceSnapshot[]>;
+            device: Read<[string], DeviceSnapshot | null>;
+          };
+        }
+      ).deps;
+      const { devices, device } = d;
+      const stuck = <T extends DeviceSnapshot | null>(q: T): T => {
+        if (q?.id === ID.sock) {
+          q.available = available;
+          q.capabilities.measure_power!.value = 1238;
+        }
+        return q;
+      };
+      d.devices = async () => (await devices()).map(stuck);
+      d.device = async id => stuck(await device(id));
+      await a.minutes(Math.ceil((from - a.x.w.now) / MIN) + 90);
+      const lines = said(a).filter(t => /nam \(bijna\) niets op/.test(t));
+      // A plug that can be reached is believed, as before.
+      expect(lines).toHaveLength(available ? 0 : 1);
+      expect(a.x.settings.get('emsMode')).toBe('live');
+    }
   }, 120_000);
 
   it('a restart in between changes nothing', async () => {

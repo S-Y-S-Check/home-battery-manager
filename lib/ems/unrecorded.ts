@@ -1,7 +1,11 @@
 import { MIRROR_APP, OWN_APP, PLUG } from '../roles/roles';
 import type { Selection } from '../recorder/selection';
 import type { DeviceSnapshot } from '../webapi/devices';
-import type { ApplianceSettings } from './appliances';
+import {
+  defaultRole,
+  type ApplianceSettings,
+  type ApplianceView,
+} from './appliances';
 
 /**
  * 0.4.27: the smart plugs the app could learn from but
@@ -20,6 +24,31 @@ export const PLUG_POWER = 'measure_power';
 export interface UnrecordedPlug {
   id: string;
   name: string;
+  /** 0.7.8: a washing machine and the like, by its class in Homey. */
+  shift?: true;
+}
+
+/**
+ * 0.7.8: a plug that was ticked since the last plan run, for the list of
+ * Apparaten en lampen: there at once, with nothing learned yet. It stood there
+ * only after the next run, and then only once the page was opened again.
+ */
+export function freshView(
+  p: UnrecordedPlug,
+  settings: ApplianceSettings
+): ApplianceView & { fresh: true } {
+  const set = settings.devices[p.id];
+  return {
+    id: p.id,
+    name: p.name,
+    role: set?.role ?? (p.shift ? 'shift' : 'fixed'),
+    parent: set?.parent ?? null,
+    className: null,
+    learn: null,
+    advice: null,
+    hours: null,
+    fresh: true,
+  };
 }
 
 export function plugTicked(selection: Selection, deviceId: string): boolean {
@@ -77,7 +106,11 @@ export function unrecordedPlugs(
         // 0.5.7: not the ones the user hid (tab Apparaten).
         settings.devices[d.id]?.hidden !== true
     )
-    .map(d => ({ id: d.id, name: d.name }))
+    .map(d => ({
+      id: d.id,
+      name: d.name,
+      ...(defaultRole(d.className) === 'shift' ? { shift: true as const } : {}),
+    }))
     .sort((a, b) => a.name.localeCompare(b.name, 'nl'));
 }
 

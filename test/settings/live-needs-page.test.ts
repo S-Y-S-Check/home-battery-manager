@@ -63,7 +63,6 @@ function open(
       group: set.emsGroup,
       mains: set.emsMains,
       feedIn: { supplier: 'zonneplan' },
-      end: '2027-01-01',
       out: false,
     }),
     status: { steer: { mode: set.emsMode, selfMode: 'self' } },

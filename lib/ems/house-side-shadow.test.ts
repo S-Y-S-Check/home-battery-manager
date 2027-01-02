@@ -91,7 +91,15 @@ function start(
    * `out`: what leaves the socket while it has to hold (W); with `full` that is
    * its own sun, else it comes out of the cells.
    */
-  const home = { house: 400, sun: 0, wash: 0, out: 0, full: false };
+  const home = {
+    house: 400,
+    sun: 0,
+    wash: 0,
+    out: 0,
+    full: false,
+    /** Homey cannot reach the battery: it keeps its last values. */
+    away: false,
+  };
   const errors: string[] = [];
   let side = 0;
   let k = 0;
@@ -106,6 +114,7 @@ function start(
     for (const q of list) {
       const w = q.capabilities.measure_power;
       if (!w) continue;
+      if (q.id === ID.bat && home.away) q.available = false;
       if (q.id === ID.sock) w.value = side;
       if (q.id === ID.p1) w.value = grid;
       if (q.id === WASH) w.value = home.wash;
@@ -267,6 +276,26 @@ describe('a home whose meter at the battery is gone from Homey (0.7.1)', () => {
       a.home.house = 4937;
       await a.minutes(1);
       expect(a.orders()).toEqual(['2400', 'self']);
+    }
+  });
+});
+
+// 0.7.8: a meter at the battery that cannot be reached counts as gone.
+describe('a battery without a meter that cannot be reached', () => {
+  it('is no such meter: what it said last counts, as before', async () => {
+    for (const side of [undefined, false] as const) {
+      const a = start({
+        schedule: CHARGE,
+        ...(side === undefined ? {} : { side }),
+      });
+      a.home.sun = 900;
+      await a.minutes(3);
+      a.home.away = true;
+      a.home.house = 4937;
+      await a.minutes(1);
+      // Without the new value the sun is in it, and it was seen later.
+      const want = side === false ? ['2400'] : ['2400', 'self'];
+      expect(a.orders()).toEqual(want);
     }
   });
 });

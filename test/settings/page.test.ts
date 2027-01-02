@@ -317,8 +317,11 @@ const plain = (text: string): string =>
   text.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-');
 
 describe('0.4.28: the button of the calculator', () => {
-  const open = (choice: object | null): SettingsPage => {
-    const s = openSettings();
+  const open = (
+    choice: object | null,
+    now = '2026-12-15T12:00Z'
+  ): SettingsPage => {
+    const s = openSettings({ nowMs: Date.parse(now) });
     s.settings.feedIn = choice;
     s.api['GET /feedin'] = () => ({
       presets: FEED_IN_PRESETS,
@@ -364,6 +367,9 @@ describe('0.4.28: the button of the calculator', () => {
     expect(plain(s.byId('fiCard').textContent)).toContain(
       'Dit jaar gemeten: 1,5 kWh (sinds 30-11)'
     );
+    // The year after that it counts from 1 January.
+    const next = open({ supplier: 'zonneplan' }, '2027-01-01T12:00Z');
+    expect(plain(next.byId('fiCard').textContent)).toContain('(sinds 1-1)');
   });
 });
 
@@ -476,57 +482,7 @@ describe('0.4.28: Inzicht, Kosten says what it counts', () => {
     );
   });
 
-  const saldering = (view: object, feedIn: object | null): string => {
-    const s = openSettings();
-    s.page.renderSaldering(s.homey, {
-      feedIn,
-      exportRule: null,
-      saldering: {
-        days: 14,
-        from: '2026-12-01',
-        to: '2026-12-14',
-        exportKwh: 1.44,
-        extraEurMonth: 1.02,
-        sunStoredKwh: 0.04,
-        batteryEurMonth: 0.02,
-        exportEur: 0.02,
-        endDate: '2027-01-01',
-        exportFormula: null,
-        formulaDays: 0,
-        exportAvg: 0.04,
-        ruleAvg: null,
-        ...view,
-      },
-    });
-    return plain(s.byId('saldering').textContent);
-  };
   const ZP = { supplier: 'zonneplan', name: 'Zonneplan' };
-
-  it('what the supplier pays, only from the days with its rule', () => {
-    const text = saldering(
-      { exportSupplier: 'Zonneplan', formulaDays: 1, ruleAvg: 0.128 },
-      ZP
-    );
-    expect(text).toContain(
-      'wat Zonneplan betaalt, gemiddeld € 0,13 per kWh (over 1 van de 14 dagen), i.p.v.'
-    );
-    expect(text).not.toContain('0,04 per kWh');
-    // Nothing fed back on those days: no average.
-    expect(
-      saldering({ exportSupplier: 'Zonneplan', formulaDays: 1 }, ZP)
-    ).toContain('wat Zonneplan betaalt, i.p.v.');
-    // No day with the rule yet: no amount in the supplier's name.
-    const wait = saldering({}, ZP);
-    expect(wait).toContain('voorlopig gerekend met de vaste € 0,02 per kWh');
-    expect(wait).not.toContain('krijg je');
-    expect(saldering({}, null)).toContain('krijg je € 0,02 per kWh');
-  });
-
-  it('little roof sun is not "0,0 kWh"', () => {
-    const text = saldering({}, null);
-    expect(text).toContain('in 14 dagen 0,04 kWh zon opgeslagen');
-    expect(text).toContain('1,4 kWh teruggeleverd aan het net');
-  });
 
   it('with a supplier chosen only Homey Energie still needs the formula', () => {
     const s = openSettings();

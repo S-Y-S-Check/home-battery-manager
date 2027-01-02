@@ -11,6 +11,7 @@ import {
   standText,
   type LiveCommand,
 } from './steer';
+import { setTone } from './text-lang';
 
 const Q = 900_000;
 const q0 = Date.parse('2026-12-12T14:00:00Z'); // Sat 15:00 local
@@ -204,6 +205,42 @@ describe('LiveSteer (with a simulated battery)', () => {
     );
   });
 
+  it('M194: in the short tone it says until when, with the same order', async () => {
+    const times = (n: number, a: string): string[] => Array<string>(n).fill(a);
+    const said = async (
+      acts: string[],
+      tone: 'short' | 'plain' = 'short',
+      soc = 40
+    ) => {
+      setTone(tone);
+      const w = world();
+      w.bat.m = 'device';
+      await w.live.run(w.input(q0 + 90_000, plan(q0, acts, soc)));
+      setTone('plain');
+      return [w.said[0], w.bat.writes] as const;
+    };
+    const acts = [...times(4, 'G2400'), ...times(4, 'SELF')];
+    const order = [{ kind: 'power', watts: 2400 }];
+    expect(await said(acts)).toEqual([
+      '15:01 – De accu laadt tot 16:00: 2.400 W uit het net.',
+      order,
+    ]);
+    const plain = await said(acts, 'plain');
+    expect(plain[0]).not.toContain('16:00');
+    expect(plain[1]).toEqual(order);
+    // Full before the plan stops: until then, not until the plan says else.
+    expect((await said([...times(12, 'G2400'), 'SELF'], 'short', 85))[0]).toBe(
+      '15:01 – De accu laadt tot 15:30: 2.400 W uit het net.'
+    );
+    // Tomorrow, at a time today has as well; and later than that: no time.
+    const hold = async (n: number) =>
+      (await said([...times(n, 'HOLD'), 'SELF']))[0];
+    expect(await hold(96 + 4)).toBe(
+      '15:01 – De accu bewaart zijn lading tot morgen 16:00.'
+    );
+    expect(await hold(96 * 2)).toBe('15:01 – De accu bewaart zijn lading.');
+  });
+
   it('charges, keeps the setpoint within the quarter, then self-consumption', async () => {
     const w = world();
     w.bat.m = 'device';
@@ -213,7 +250,7 @@ describe('LiveSteer (with a simulated battery)', () => {
     expect(w.bat.writes).toEqual([{ kind: 'power', watts: 2400 }]);
     expect(w.said[0]).toMatch(
       new RegExp(
-        String.raw`^15:01 – De accu laadt nu met 2.400 W uit het net, zoals gepland voor dit kwartier\. Daarvoor hielp hij het huis \(NOM\)\.$`
+        String.raw`^15:01 – De accu laadt nu met 2.400 W uit het net\. Daarvoor hielp hij het huis \(NOM\)\.$`
       )
     );
     // 5 min later, same plan: nothing to write.
@@ -226,7 +263,7 @@ describe('LiveSteer (with a simulated battery)', () => {
     }
     expect(w.bat.writes.at(-1)).toEqual({ kind: 'self', mode: 'device' });
     expect(w.said.at(-1)).toMatch(
-      /– De accu helpt nu het huis \(NOM\), .* Het laden uit het net \(.*\) is gestopt\.$/
+      /– De accu helpt nu het huis \(NOM\)\. Het laden uit het net \(.*\) is gestopt\.$/
     );
   });
 

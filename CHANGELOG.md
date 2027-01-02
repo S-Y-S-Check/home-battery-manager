@@ -13,6 +13,77 @@ Until 0.5.6 the app was called "Thuisaccu Manager". A number that is missing (su
 
 Five tabs instead of fourteen: simple for who begins, extended for who wants to see everything.
 
+### 0.7.8 — A new name, and the smart plug of the battery
+
+_2 January 2027_
+
+**New**
+
+- The app is now called HBM for Sunpura, because it is made for that brand. HBM still stands for Home Battery Manager. It is the same app: your data, settings and flows stay.
+- The brand is also in front of the devices of the app, in the list where you add one: Sunpura home battery, Sunpura battery PV input, Sunpura Smart Socket and Sunpura P1 meter. Devices you already have keep their own name.
+- A topic on the Homey forum for questions and experiences. The page of the app in the Homey App Store leads to it, and so do Help and the README.
+
+**Improved**
+
+- The app itself takes about a quarter less space on your Homey: files that only helped while building no longer come along. Your own readings are stored as before.
+- Replacing a plug or meter: on top of Set up, Devices and lamps there is now one button, “Choose what you replaced”. It also shows the room and the task of the old device.
+- For a new plug the app asks whether it replaces another one, also in the message. Then there is no need to tap Record.
+- A plug you have just recorded is under Devices and lamps at once. Move a device to another room in Homey and the list follows when you open it.
+
+**Fixed**
+
+- When Homey could no longer reach the smart plug of the battery, the app went on with its last reading. Live could then stop for no reason, or the app did not see that the battery did nothing. It now goes by what the battery itself says, also when it guards the circuit in the fuse box.
+- A plug that was pulled out could sometimes not be replaced: the app said it was still measuring. The cause was that the app of that plug kept writing error messages (seen with HomeWizard).
+- When you replace a plug that was already removed from Homey, the meter readings are kept too that it still gave after you had unticked its power, or while its power stayed the same for days.
+
+### 0.7.7 — A report of one day, and light or dark as you like
+
+_2 January 2027_
+
+**New**
+
+- A report of one day, next to week, month and year (Insight, Report). Per hour where your power came from and what it cost, per quarter of an hour the price with what the battery did, and when the biggest devices ran. At the bottom of Today is a button: Report of yesterday.
+- Light, dark or automatic: you choose it under Set up, Display. Automatic follows your phone or computer, as it always did.
+- Eleven more flow cards. For instance: the battery begins a new step, a device begins at an expensive moment, the app no longer steers the battery, and setting the backup reserve to a percentage. Help, at flows, has nine drawn examples to copy.
+- Help explains how to report a fault with a diagnostics report of Homey.
+- "Save as a file" next to Export (Help, System). One click, and your browser saves the file. From Homey a wide window opens that does it by itself. Not in the app on a phone: there you copy the text, as before.
+
+**Improved**
+
+- The message about yesterday mixed two averages. It now says what your power cost on average, with the battery counted in, and apart from that what the electricity price itself averaged that day. The week report does too.
+- In the tone Short a message about the steering says until when, for instance “The battery is charging until 05:00: 2,400 W from the grid.”
+- The app asks you to switch Sunpura AI off, and now says where: in the manufacturer’s app, in its work mode.
+- At today's sun you see what came next to what was expected, for instance "0.39 of 1.48 kWh".
+- Help, and the page on how the app stopped, now say what to do when the app or Homey is down for long: set the battery to self-consumption in the app of its maker.
+- The calculator at Power contract no longer names the amounts of 2026.
+- The pictures of the app and the devices are photos now, no drawings.
+- Where you set the discharge power, the app now says: above 800 W only on a circuit of its own, with wiring that can take it. Some fifteen other texts are clearer, such as the first steps: the app watches for five days before you choose Live.
+
+**Fixed**
+
+- A correct price formula in Homey Energy was called different when the market price came first, as in ([[price]] + 0.1045) * 1.21. The app now compares what it works out to. Your plan and costs were right all along.
+- Flow card "A good moment for a device begins": the tag about saving was always 0. It now says what you save on the dearest moment. A flow that waits for more than 0 will now run.
+- In the Dutch app some times and dates followed the language of the browser, such as "9:51 PM".
+- Help, Formulas: the rule for when charging from the grid pays was written down wrong. The plan always used the right one.
+
+### 0.7.6 — Shorter messages, and advice for big consumers ahead of time
+
+_1 January 2027_
+
+**New**
+
+- Advice for big consumers now comes ahead of time: in the evening for the night, in the morning for the day. For each device you read when starting is cheapest and what it saves. The message at the good moment itself is gone; the flow card stays.
+- A third tone for the messages: Short. For example: "The battery is charging: 2,400 W from the grid." You choose it at "Tone of the messages". It is used for steering, the plan and the advice for big consumers.
+
+**Improved**
+
+- When the plan has more than 8 blocks, the plan message sums it up. In Short it always does. All times are under Today, Your battery’s day.
+- Messages about steering no longer say that something goes as planned. A real reason is still given.
+- The card and the explanation about the end of net metering are gone. Days from before 2027 stay calculated as they were.
+- When your feed-in formula in Homey Energy still uses the import price, Power contract explains what to fill in if your contract still has net metering.
+- When you have no solar panels set up, the plan message no longer gives a sun forecast.
+- When power is expensive and the battery still holds its charge, Today now says why: power gets more expensive later, or charging again would cost more. The explanation below it gives the amounts.
+
 ### 0.7.5 — How to reach the maker
 
 _27 December 2026_

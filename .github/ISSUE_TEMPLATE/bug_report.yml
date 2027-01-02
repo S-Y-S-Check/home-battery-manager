@@ -21,7 +21,7 @@ body:
     id: app_version
     attributes:
       label: App version
-      description: Settings > Apps > Home Battery Manager.
+      description: Settings > Apps > HBM for Sunpura.
       placeholder: '0.7.2'
     validations:
       required: true

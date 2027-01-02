@@ -121,9 +121,12 @@ export interface DayLike {
   none: { cost: number };
 }
 
+/** So many quarters with every measurement make a whole day (of 92 to 100). */
+export const WHOLE_DAY_QUARTERS = 88;
+
 /** A day that counts: (almost) every quarter measured and planned. */
 export function completeDay(d: DayLike): boolean {
-  return d.quarters >= 88 && d.planned >= d.quarters * 0.9;
+  return d.quarters >= WHOLE_DAY_QUARTERS && d.planned >= d.quarters * 0.9;
 }
 
 /** The real steering of a day (model): 'actual', or 'scripts' before 0.4.19. */

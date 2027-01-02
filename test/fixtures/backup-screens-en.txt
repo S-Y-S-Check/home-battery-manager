@@ -119,7 +119,7 @@
    rij: Checked: good
 
 ## goed_accu_mist · na: restore
-   First add your battery in Homey: Devices, then +, then Home Battery Manager. It then gets its old days back by itself.
+   First add your battery in Homey: Devices, then +, then HBM for Sunpura. It then gets its old days back by itself.
    Is it there already? Give it exactly this name in Homey: Thuisaccu. Then tap “Look again”.
    [Look again] [Cancel]
    rij: Checked: good
@@ -203,7 +203,7 @@
    rij: Checked: good
 
 ## fout_geen_back_up
-   This is not a backup of Home Battery Manager. Look for the file that starts with HBM-back-up.
+   This is not a backup of HBM for Sunpura. Look for the file that starts with HBM-back-up.
    [OK]
    rij: Not made or checked yet
    | Save everything: All your readings and settings in one file. No backup yet, or it has not been checked yet.  [Make a backup]

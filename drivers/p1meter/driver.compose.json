@@ -1,7 +1,7 @@
 {
   "name": {
-    "en": "P1 meter",
-    "nl": "P1-meter"
+    "en": "Sunpura P1 meter",
+    "nl": "Sunpura P1-meter"
   },
   "class": "sensor",
   "platforms": ["local"],

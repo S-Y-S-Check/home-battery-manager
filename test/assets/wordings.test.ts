@@ -111,7 +111,7 @@ describe('every switch in every wording', () => {
           for (const [from, before] of Object.entries(STANDS)) {
             if (to === from) continue;
             for (const why of WHY) {
-              for (let n = 0; n < 6; n++) {
+              for (let n = 0; n < 9; n++) {
                 const t = switchedText(
                   '14:35',
                   now,
@@ -137,7 +137,7 @@ describe('every switch in every wording', () => {
           }
         }
         for (const why of WHY) {
-          for (let n = 0; n < 6; n++) {
+          for (let n = 0; n < 9; n++) {
             for (const [w, was] of [
               [2400, 800],
               [800, 2400],

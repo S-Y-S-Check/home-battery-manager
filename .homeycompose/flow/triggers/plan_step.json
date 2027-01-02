@@ -1,0 +1,141 @@
+{
+  "title": {
+    "en": "The battery begins a new step",
+    "nl": "De accu begint aan een nieuwe stap"
+  },
+  "titleFormatted": {
+    "en": "The battery begins a new step: [[step]]",
+    "nl": "De accu begint aan een nieuwe stap: [[step]]"
+  },
+  "hint": {
+    "en": "When the battery goes on to something else in Live: charge from the grid, help the house, keep its charge or supply. Another power is no new step. When Live goes off, the card does not start. For example to turn the car charger down while the battery charges.",
+    "nl": "Als de accu in Live iets anders gaat doen: laden uit het net, het huis helpen, zijn lading bewaren of leveren. Een ander vermogen is geen nieuwe stap. Gaat Live uit, dan gaat de kaart niet af. Bijvoorbeeld om de laadpaal lager te zetten zolang de accu laadt."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "step",
+      "title": {
+        "en": "Step",
+        "nl": "Stap"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "every step",
+            "nl": "elke stap"
+          }
+        },
+        {
+          "id": "charge",
+          "title": {
+            "en": "charge from the grid",
+            "nl": "laden uit het net"
+          }
+        },
+        {
+          "id": "help",
+          "title": {
+            "en": "help the house",
+            "nl": "het huis helpen"
+          }
+        },
+        {
+          "id": "hold",
+          "title": {
+            "en": "keep its charge",
+            "nl": "zijn lading bewaren"
+          }
+        },
+        {
+          "id": "supply",
+          "title": {
+            "en": "supply at a fixed power",
+            "nl": "leveren met een vast vermogen"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "step",
+      "type": "string",
+      "title": {
+        "en": "Step",
+        "nl": "Stap"
+      },
+      "example": {
+        "en": "charging from the grid",
+        "nl": "laden uit het net"
+      }
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "title": {
+        "en": "Step as a code",
+        "nl": "Stap als code"
+      },
+      "example": "charge"
+    },
+    {
+      "name": "watts",
+      "type": "number",
+      "title": {
+        "en": "Power (W)",
+        "nl": "Vermogen (W)"
+      },
+      "example": 2400
+    },
+    {
+      "name": "until",
+      "type": "string",
+      "title": {
+        "en": "Until",
+        "nl": "Tot"
+      },
+      "example": "05:00"
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Time left (min)",
+        "nl": "Duurt nog (min)"
+      },
+      "example": 120
+    },
+    {
+      "name": "soc_end",
+      "type": "number",
+      "title": {
+        "en": "Charge at the end (%)",
+        "nl": "Lading aan het eind (%)"
+      },
+      "example": 100
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "title": {
+        "en": "Mean electricity price (€ per kWh)",
+        "nl": "Gemiddelde stroomprijs (€ per kWh)"
+      },
+      "example": 0.205
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Melding"
+      },
+      "example": {
+        "en": "The battery now charges from the grid (2,400 W) until 05:00.",
+        "nl": "De accu laadt nu uit het net (2.400 W) tot 05:00."
+      }
+    }
+  ]
+}

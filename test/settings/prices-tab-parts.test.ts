@@ -145,8 +145,6 @@ describe('Inzicht, Kosten: the parts in the page', () => {
       'id="strategies"',
       'id="pxStoreFold"',
       'id="store"',
-      'id="pxSalderingFold"',
-      'id="saldering"',
     ].map(x => tab.indexOf(x));
     expect(order.every(i => i >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));
@@ -162,7 +160,7 @@ describe('Inzicht, Kosten: the parts in the page', () => {
   it('every block after "Wat kostte een kWh?" is closed by default', () => {
     const folds = [...tab.matchAll(/<details[^>]*>/g)].map(m => m[0]);
     // 0.5.6: with "Hoe dicht bij perfect?".
-    expect(folds).toHaveLength(5);
+    expect(folds).toHaveLength(4);
     for (const f of folds) {
       expect(f).toContain('class="ux2-sec"');
       expect(f).not.toMatch(/\sopen\b/);
@@ -604,38 +602,6 @@ describe('Inzicht, Kosten: the other closed blocks', () => {
     expect(cells.some(c => c.includes('+€'))).toBe(false);
     expect(read(fold.textContent)).toContain('Verschil met het net');
     expect(read(fold.textContent)).not.toContain('Opbrengst');
-  });
-
-  it('end of net metering: both amounts in the line', () => {
-    const s = openSettings();
-    s.page.renderSaldering(s.homey, {
-      feedIn: null,
-      exportRule: null,
-      saldering: {
-        days: 14,
-        from: '2026-12-01',
-        to: '2026-12-14',
-        exportKwh: 1.44,
-        extraEurMonth: 0.89,
-        sunStoredKwh: 0.04,
-        batteryEurMonth: 0.02,
-        exportEur: 0.02,
-        endDate: '2027-01-01',
-        exportFormula: null,
-        formulaDays: 0,
-        exportAvg: 0.04,
-        ruleAvg: null,
-      },
-    });
-    expect(read(s.byId('pxSalderingSum').textContent)).toBe(
-      'Zonder saldering ± € 0,89 per maand extra; opgeslagen zon levert ' +
-        'dan ± € 0,02 per maand op (uit 14 dagen).'
-    );
-    const none = openSettings();
-    none.page.renderSaldering(none.homey, {});
-    expect(read(none.byId('pxSalderingSum').textContent)).toBe(
-      nl('settings.saldering.none')
-    );
   });
 
   it('"Prijzen instellen": the supplier in its line', () => {

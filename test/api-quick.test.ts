@@ -120,7 +120,6 @@ describe('the card “Direct regelen” in the app', () => {
       capStored: null,
       grid: true,
       supplier: null,
-      end: '2027-01-01',
       group: {
         chosen: false,
         shared: false,
@@ -140,7 +139,6 @@ describe('the card “Direct regelen” in the app', () => {
       capStored: true,
       grid: true,
       supplier: 'zonneplan',
-      end: '2027-01-01',
       group: { chosen: true, shared: true, plugs: 1, out: false, mains: false },
     });
     // That one is not in Homey (any more), so nothing of the group is counted.

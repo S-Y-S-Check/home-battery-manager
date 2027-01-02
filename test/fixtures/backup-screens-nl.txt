@@ -130,7 +130,7 @@
    rij: Nagekeken: goed
 
 ## goed_accu_mist · na: restore
-   Voeg eerst je accu toe in Homey: Apparaten, dan +, dan Home Battery Manager. Hij krijgt zijn oude dagen dan vanzelf terug.
+   Voeg eerst je accu toe in Homey: Apparaten, dan +, dan HBM for Sunpura. Hij krijgt zijn oude dagen dan vanzelf terug.
    Staat hij er al? Geef hem in Homey precies deze naam: Thuisaccu. Tik dan op “Kijk opnieuw”.
    [Kijk opnieuw] [Annuleren]
    rij: Nagekeken: goed
@@ -214,7 +214,7 @@
    rij: Nagekeken: goed
 
 ## fout_geen_back_up
-   Dit is geen back-up van Home Battery Manager. Zoek het bestand dat begint met HBM-back-up.
+   Dit is geen back-up van HBM for Sunpura. Zoek het bestand dat begint met HBM-back-up.
    [Goed]
    rij: Nog niet gemaakt of nagekeken
 

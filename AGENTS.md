@@ -4,7 +4,7 @@ A short guide for AI assistants, and for people, who help with this repository o
 
 ## What the app is
 
-Home Battery Manager (app id `nl.syscheck.ems`) is a Homey app, written in TypeScript on Apps SDK 3, that plans per quarter
+HBM for Sunpura (app id `nl.syscheck.ems`) is a Homey app, written in TypeScript on Apps SDK 3, that plans per quarter
 of an hour what a Sunpura home battery should do on dynamic electricity prices, and in its Live mode steers the battery over
 the local network. It started as a fork of [AECC Battery](https://github.com/StekkerDeal/aecc-battery-homey): the battery
 connection, the battery and PV input drivers, pairing and the battery's flow cards come from there. It is developed and

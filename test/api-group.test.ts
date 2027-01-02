@@ -149,3 +149,62 @@ describe('GET /group: the plugs that can not be ticked yet', () => {
     expect(await ids({}, null)).toEqual([]);
   });
 });
+
+// 0.7.8: the owner recorded a plug and did not find it under Apparaten en
+// lampen until the page was opened again.
+describe('GET /appliances: a plug that was just ticked (0.7.8)', () => {
+  type View = { id: string; role: string; fresh?: true };
+  const views = async (
+    recSelection: unknown,
+    status: Record<string, unknown>
+  ): Promise<{ ready: boolean; views: View[] }> => {
+    const file = 'api';
+    const api = (await import(`../${file}.ts`)) as unknown as {
+      default?: Record<string, unknown>;
+    } & Record<string, unknown>;
+    const get = (api.default ?? api).getAppliances as (a: {
+      homey: unknown;
+    }) => Promise<{ ready: boolean; views: View[] }>;
+    const settings: Record<string, unknown> = { recSelection };
+    return get({
+      homey: {
+        settings: { get: (k: string) => settings[k] ?? null },
+        clock: { getTimezone: () => 'Europe/Amsterdam' },
+        i18n: { getLanguage: () => 'nl' },
+        app: { shadowService: { status: () => status } },
+      },
+    });
+  };
+  const known = {
+    id: 'wm',
+    name: 'Washer',
+    role: 'shift',
+    parent: null,
+    className: null,
+    learn: null,
+    advice: null,
+    hours: null,
+  };
+  const appliancesUnrecorded = [
+    { id: 'boiler', name: 'Boiler' },
+    { id: 'dry', name: 'Zdryer', shift: true },
+    { id: 'tv', name: 'TV' },
+  ];
+
+  it('stands in the list at once, by name; what is not ticked does not', async () => {
+    const r = await views(ticked('wm', 'boiler', 'dry'), {
+      appliances: [known],
+      appliancesUnrecorded,
+    });
+    expect(r.views.map(v => [v.id, v.role, v.fresh])).toEqual([
+      ['boiler', 'fixed', true],
+      ['wm', 'shift', undefined],
+      ['dry', 'shift', true],
+    ]);
+  });
+
+  it('not before the first plan run', async () => {
+    const r = await views(ticked('boiler'), { appliancesUnrecorded });
+    expect(r).toMatchObject({ ready: false, views: [] });
+  });
+});

@@ -64,7 +64,6 @@ const ready = (api: Api, r: Any): void => {
     capStored: true,
     grid: true,
     supplier: 'Zonneplan',
-    end: '2027-01-01',
     group: { ...GROUP, mains: true },
   };
   api['GET /group'] = {
@@ -457,8 +456,7 @@ describe('"1 vraag voor je" counts what the app asks elsewhere too', () => {
     const list = flat(sheetOf(s, 'setup').textContent);
     expect(list).toContain('Kies je hoofdaansluiting');
     expect(list).toContain('1 vraag voor je');
-    // The end of net metering is the third.
-    expect(list).toContain('Nog 3 dingen om te doen');
+    expect(list).toContain('Nog 2 dingen om te doen');
     expect(list).not.toContain('Alles is ingesteld');
   });
 });

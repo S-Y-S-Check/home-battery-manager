@@ -268,9 +268,10 @@ describe('the English sentences', () => {
 
   it('the day report', () => {
     expect(dayReportText(day('2026-12-10'), 'en')).toBe(
-      'Yesterday (Thursday 10-12) your power cost € 0.380 per kWh (measured), over 10.0 kWh used. ' +
+      'Yesterday (Thursday 10-12) your power cost € 0.380 per kWh on average, over 10.0 kWh used (measured, with the battery counted in). ' +
         'Without a battery that would have been € 0.340, with self-consumption only € 0.370. ' +
-        'The app had calculated € 0.360; the average electricity price turned out to be € 0.350. ' +
+        'The app’s plan came to € 0.360 (calculated). ' +
+        'The electricity price itself averaged € 0.350 over the whole day, no matter when you used anything. ' +
         'The battery supplied 2.4 kWh for € 0.290 per kWh, including charging, losses and standby. ' +
         'From the grid that power would have cost € 0.410 per kWh at the time.'
     );
@@ -285,7 +286,7 @@ describe('the English sentences', () => {
     ).toBe(
       'Yesterday (Thursday 10-12) a kWh cost € 0.360 with the app, over 10.0 kWh used (calculated, not measured). ' +
         'Without a battery that would have been € 0.340, with self-consumption only € 0.370. ' +
-        'The average electricity price turned out to be € 0.350.'
+        'The electricity price itself averaged € 0.350 over the whole day, no matter when you used anything.'
     );
     expect(dayReportText(day('2026-12-10', { houseKwh: 0 }), 'en')).toBe(
       'Yesterday (Thursday 10-12) your power cost € 3.80 net.'
@@ -297,7 +298,7 @@ describe('the English sentences', () => {
       'Week 07-12 to 13-12 (7 days): with the app you paid € 1.40 more than without a battery, but € 0.70 less than with self-consumption only. ' +
         'A kWh cost € 0.380 (measured; the app had calculated € 0.360). ' +
         'Without a battery that would have been € 0.340, with self-consumption only € 0.370. ' +
-        'The average electricity price turned out to be € 0.350, over 70.0 kWh used.'
+        'The electricity price itself averaged € 0.350. You used 70.0 kWh.'
     );
     expect(
       weekReportText(
@@ -314,7 +315,7 @@ describe('the English sentences', () => {
     expect(
       exportReminderText('2027-01-01', '[[importPrice]] + 0', 0.05, 'en')
     ).toBe(
-      'Net metering ended on 01-01-2027. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.05 per kWh (card Tariff). Homey Energy still values feed-in at the import price ([[importPrice]] + 0); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).'
+      'Since 01-01-2027 you get what your supplier pays for feed-in. Choose your supplier in the calculator under Set up, Power contract, and the app values feed-in correctly right away. Until then the app uses a fixed € 0.05 per kWh (card Tariff). Homey Energy still values feed-in at the import price ([[importPrice]] + 0); in the Homey app under Energy → electricity price, set feed-in to the market price including your supplier’s fee (example Zonneplan 2027 daytime: {{ ([[price]] + 0.0165) * 1.1 }}).'
     );
     expect(
       exportReminderText('2027-01-01', '[[spot]] * 2', 0.07, 'en')
@@ -329,7 +330,7 @@ describe('the English sentences', () => {
         'en'
       )
     ).toBe(
-      'Net metering ended on 01-01-2027. The app already values feed-in correctly, using your supplier’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ [[price]] * 1.1 }}; now it still says [[importPrice]]. Then the amounts in Homey are right too.'
+      'Since 01-01-2027 you get what your supplier pays for feed-in. The app already values feed-in correctly, using your supplier’s rules. Want Homey Energy to be right too? In the Homey app under Energy → electricity price, set feed-in to {{ [[price]] * 1.1 }}; now it still says [[importPrice]]. Then the amounts in Homey are right too.'
     );
     expect(
       exportReminderSupplierText(

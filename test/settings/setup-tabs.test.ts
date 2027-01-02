@@ -906,7 +906,9 @@ describe('tab Sturing', () => {
     });
     expect(lines[0]).toBe(
       // 0.6.0 (owner, 20-12): "de app van de fabrikant", not its name.
-      'Live kan. Let op: Sunpura AI blijft ook sturen tot je hem in de app van de fabrikant uitzet.'
+      'Live kan. Let op: Sunpura AI blijft ook sturen tot je hem in de app van de fabrikant uitzet. ' +
+        // 0.7.7: and where that is (owner, 02-01).
+        'Daar tik je op het beginscherm, onder het huis, op “Selecteer AUB Werkmodus”, “Stand-bymodus” en “Bevestigen”.'
     );
     const asked = tap(false);
     expect(asked).toHaveLength(1);

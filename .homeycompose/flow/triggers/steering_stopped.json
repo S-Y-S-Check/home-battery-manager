@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "The app no longer steers the battery",
+    "nl": "De app stuurt de accu niet meer"
+  },
+  "hint": {
+    "en": "In Live, when the app cannot steer the battery for a quarter of an hour: the battery is away, there is no plan, or the safety lock holds it back. Also at once when the app falls back to self-consumption. Not when you choose Shadow or Off. When the app does not run at all, this card cannot start either.",
+    "nl": "In Live, als de app de accu een kwartier niet kan sturen: de accu is weg, er is geen plan, of de beveiliging houdt het tegen. Ook meteen als de app zelf terugvalt op zelfconsumptie. Niet als je zelf Schaduw of Uit kiest. Draait de app helemaal niet, dan kan deze kaart ook niet afgaan."
+  },
+  "tokens": [
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden"
+      },
+      "example": {
+        "en": "The battery cannot be reached.",
+        "nl": "De accu is niet bereikbaar."
+      }
+    },
+    {
+      "name": "since",
+      "type": "string",
+      "title": {
+        "en": "Since",
+        "nl": "Sinds"
+      },
+      "example": "02:10"
+    }
+  ]
+}

@@ -12,6 +12,13 @@ export type PageLevel = 'simple' | 'full';
 
 export const PAGE_LEVEL_KEY = 'pageLevel';
 
+/**
+ * 0.7.7: light or dark, chosen by hand (app setting `pageTheme`). Without a
+ * value the page follows the phone or the computer, as `auto` does.
+ */
+export const PAGE_THEME_KEY = 'pageTheme';
+export const PAGE_THEMES: readonly string[] = ['auto', 'light', 'dark'];
+
 /** What to write at the start of the app, or null for nothing. */
 export function firstPageLevel(
   saved: unknown,

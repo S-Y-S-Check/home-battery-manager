@@ -142,6 +142,7 @@ describe('no button, label or field gets the style of Homey', () => {
       '.sh-line 58px',
       '#setSteps button 44px', // to "Begin hier", for a new user
       '#lvPick button 44px',
+      '#themePick button 44px',
       '#weekDays button 44px',
       '#helpSystem 44px',
       '.sh-more .btn 44px',

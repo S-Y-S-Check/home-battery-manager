@@ -17,8 +17,6 @@ export interface SetupFacts {
   grid: boolean;
   /** The supplier whose rule for feeding in the app uses, or null. */
   supplier: string | null;
-  /** The day net metering ends (YYYY-MM-DD). */
-  end: string;
   /** The group of the battery in the fuse box. */
   group: {
     /** Chosen at least once, own or shared. */
@@ -53,7 +51,6 @@ export function setupFacts(i: {
   group: unknown;
   mains: unknown;
   feedIn: unknown;
-  end: string;
   /** The guard sees that the group is out (GroupView.out). */
   out: boolean;
   /** 0.7.2: what the plan counts with, and the most Homey allows (null: ?). */
@@ -77,7 +74,6 @@ export function setupFacts(i: {
     capStored: i.capStored,
     grid: Array.isArray(grid) && grid.length > 0,
     supplier: readFeedIn(i.feedIn)?.supplier ?? null,
-    end: i.end,
     group: {
       chosen: i.group !== null && i.group !== undefined,
       shared: group.shared,

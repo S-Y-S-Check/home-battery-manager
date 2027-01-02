@@ -1,7 +1,5 @@
 import type { Aggregate, Storage } from '../db/types';
 import { energyFlows, type Flow } from '../widgets/view';
-import { exportValues, type ExportRule } from './export-price';
-import type { ExportWorth } from './feed-in';
 import { meterGrid, type MeterGrid } from './meter-grid';
 import { hangingQuarters, meterKeyOf, pvGuard } from './pv-guard';
 import {
@@ -22,11 +20,6 @@ import {
  * the battery; eigen zon gebruikt = the share of the sun (roof and the
  * battery's own panels) that did not go to the grid. AC solar in the dark
  * or hanging counts as 0 (`pv-guard.ts`). Reads only.
- *
- * For the end of net metering: what the energy sent to the grid
- * earned under saldering (the import price of its quarter) against the
- * export price after it, and the sun the battery caught that would
- * otherwise have gone to the grid.
  */
 
 export interface EnergyKeys {
@@ -72,12 +65,6 @@ export interface EnergyTotals {
   selfPct: number | null;
   sunUsedPct: number | null;
   /**
-   * Under saldering a kWh sent to the grid is worth its quarter's import
-   * price; after it the export price: the difference over the period, €.
-   * Null without prices.
-   */
-  salderingEur: number | null;
-  /**
    * 0.4.29: today by the counters of the grid meter, with the house
    * that goes with it (`meter-grid.ts`); null/absent = the means above.
    */
@@ -102,21 +89,10 @@ export interface EnergyTotals {
 const r2 = (x: number): number => Math.round(x * 100) / 100;
 const KWH = 0.25 / 1000;
 
-/**
- * The totals of a run of quarters. `prices` (€ per kWh, per quarter) and
- * `exportEur` give `salderingEur`; 0.4.22: `exportEur` is one
- * price or one per quarter (the feed-in formula on the market price).
- */
+/** The totals of a run of quarters. */
 export function energyTotals(
-  quarters: ReadonlyArray<EnergyQuarter | null>,
-  prices: ReadonlyArray<number | null> | null = null,
-  exportEur: number | ReadonlyArray<number | null> | null = null
+  quarters: ReadonlyArray<EnergyQuarter | null>
 ): EnergyTotals {
-  const exportAt = (k: number): number | null => {
-    if (exportEur === null || typeof exportEur === 'number') return exportEur;
-    const x = exportEur[k];
-    return x === null || x === undefined || !Number.isFinite(x) ? null : x;
-  };
   const sum = new Map<string, Flow>();
   let n = 0;
   let sunAc = 0;
@@ -126,22 +102,13 @@ export function energyTotals(
   let house = 0;
   let batIn = 0;
   let batOut = 0;
-  let saldering: number | null =
-    prices !== null && exportEur !== null ? 0 : null;
-  quarters.forEach((q, k) => {
+  quarters.forEach(q => {
     if (q === null) return;
     n++;
     sunAc += Math.max(0, q.pvAcW) * KWH;
     sunDc += Math.max(0, q.pvDcW) * KWH;
     imp += Math.max(0, q.p1W) * KWH;
-    const e = Math.max(0, -q.p1W) * KWH;
-    exp += e;
-    if (saldering !== null) {
-      const p = prices?.[k];
-      const x = exportAt(k);
-      if (p === null || p === undefined || x === null) saldering = null;
-      else saldering += e * (p - x);
-    }
+    exp += Math.max(0, -q.p1W) * KWH;
     const b = q.batteryW ?? 0;
     batIn += Math.max(0, b) * KWH;
     batOut += Math.max(0, -b) * KWH;
@@ -192,7 +159,6 @@ export function energyTotals(
       sun > 0.01
         ? Math.round(Math.max(0, Math.min(1, 1 - sunToGrid / 1000 / sun)) * 100)
         : null,
-    salderingEur: saldering === null ? null : r2(saldering),
   };
 }
 
@@ -292,6 +258,35 @@ export function meterSplit(
   taken: ReadonlyArray<number | null>,
   returned: ReadonlyArray<number | null>
 ): Pick<EnergyTotals, 'flows' | 'selfPct' | 'sunUsedPct' | 'sunToBatteryKwh'> {
+  const { sum, sun } = splitQuarters(quarters, taken, returned);
+  const flows = sum
+    .map(f => ({ ...f, w: Math.round(f.w) }))
+    .filter(f => f.w > 0);
+  const wh = (from: string, to: string): number =>
+    flows.find(f => f.from === from && f.to === to)?.w ?? 0;
+  const houseWh = flows
+    .filter(f => f.to === 'house' || f.to.startsWith('house:'))
+    .reduce((s, f) => s + f.w, 0);
+  const fromGrid = wh('grid', 'house');
+  const sunToGrid = wh('sun', 'grid');
+  return {
+    flows,
+    selfPct:
+      houseWh > 0 ? Math.round(((houseWh - fromGrid) / houseWh) * 100) : null,
+    sunUsedPct:
+      sun > 0.01
+        ? Math.round(Math.max(0, Math.min(1, 1 - sunToGrid / 1000 / sun)) * 100)
+        : null,
+    sunToBatteryKwh: r2(wh('sun', 'battery') / 1000),
+  };
+}
+
+/** The split of `meterSplit`, Wh not rounded yet, and the sun in kWh. */
+function splitQuarters(
+  quarters: ReadonlyArray<EnergyQuarter | null>,
+  taken: ReadonlyArray<number | null>,
+  returned: ReadonlyArray<number | null>
+): { sum: Flow[]; sun: number } {
   const UP = 1000;
   const sum = new Map<string, Flow>();
   const add = (from: Flow['from'], to: string, wh: number): void => {
@@ -337,26 +332,7 @@ export function meterSplit(
     }
     for (const f of flows) add(f.from, f.to, f.w);
   });
-  const flows = [...sum.values()]
-    .map(f => ({ ...f, w: Math.round(f.w) }))
-    .filter(f => f.w > 0);
-  const wh = (from: string, to: string): number =>
-    flows.find(f => f.from === from && f.to === to)?.w ?? 0;
-  const houseWh = flows
-    .filter(f => f.to === 'house' || f.to.startsWith('house:'))
-    .reduce((s, f) => s + f.w, 0);
-  const fromGrid = wh('grid', 'house');
-  const sunToGrid = wh('sun', 'grid');
-  return {
-    flows,
-    selfPct:
-      houseWh > 0 ? Math.round(((houseWh - fromGrid) / houseWh) * 100) : null,
-    sunUsedPct:
-      sun > 0.01
-        ? Math.round(Math.max(0, Math.min(1, 1 - sunToGrid / 1000 / sun)) * 100)
-        : null,
-    sunToBatteryKwh: r2(wh('sun', 'battery') / 1000),
-  };
+  return { sum: [...sum.values()], sun };
 }
 
 /** 0.6.2: a finished day for the report, with its quarters in time order. */
@@ -368,6 +344,15 @@ export interface FinishedEnergy {
   sunW: Array<number | null>;
   inKwh: Array<number | null>;
   outKwh: Array<number | null>;
+  /** 0.7.7 (M178): the AC side of every battery together, + = in. */
+  batW: Array<number | null>;
+  /** 0.7.7: what the panels on the battery itself gave. */
+  dcW: Array<number | null>;
+  /**
+   * 0.7.7 (M178): with `cuts`, the flows of each stretch, Wh not rounded; they
+   * add up to `flows`.
+   */
+  parts?: Flow[][];
 }
 
 /**
@@ -379,13 +364,18 @@ export interface FinishedEnergy {
  * roof source (as `quarterHouseW`): 0 W would make the house too low. The
  * flows and the quarters come from the same choice, so the parts of a day
  * add up.
+ *
+ * 0.7.7 (M178): `cuts`: the first quarter of each stretch (an hour on the
+ * clock) of which the flows are wanted apart as well, for the report of one
+ * day. Whether the counters are used is still one choice for the whole day.
  */
 export function energyFinished(
   storage: Storage,
   keys: EnergyKeys,
   fromS: number,
   toS: number,
-  dark?: (startS: number, endS: number) => boolean
+  dark?: (startS: number, endS: number) => boolean,
+  cuts?: readonly number[]
 ): FinishedEnergy {
   const r = readQuarters(storage, keys, fromS, toS, dark);
   const quarters = onlyMeasured(r.quarters, keys).map((q, k) =>
@@ -403,6 +393,20 @@ export function energyFinished(
     sunW: [],
     inKwh: [],
     outKwh: [],
+    batW: [],
+    dcW: [],
+    ...(cuts === undefined
+      ? {}
+      : {
+          parts: cuts.map((from, i) => {
+            const to = cuts[i + 1] ?? quarters.length;
+            return splitQuarters(
+              quarters.slice(from, to),
+              taken.slice(from, to),
+              back.slice(from, to)
+            ).sum;
+          }),
+        }),
   };
   quarters.forEach((q, k) => {
     if (q === null) {
@@ -410,6 +414,8 @@ export function energyFinished(
       out.sunW.push(null);
       out.inKwh.push(null);
       out.outKwh.push(null);
+      out.batW.push(null);
+      out.dcW.push(null);
       return;
     }
     const t = taken[k] ?? null;
@@ -421,6 +427,8 @@ export function energyFinished(
     out.sunW.push(roofW + Math.max(0, q.pvDcW));
     out.inKwh.push(counted ? t : Math.max(0, q.p1W) * KWH);
     out.outKwh.push(counted ? b : Math.max(0, -q.p1W) * KWH);
+    out.batW.push(q.batteryW);
+    out.dcW.push(Math.max(0, q.pvDcW));
   });
   return out;
 }
@@ -563,179 +571,6 @@ function readQuarters(
         fromS
       ),
     },
-  };
-}
-
-export interface SalderingView {
-  /** Completed days counted (with ≥ 88 quarters). */
-  days: number;
-  from: string | null;
-  to: string | null;
-  exportKwh: number;
-  /** What saldering was worth over those days against the export price. */
-  extraEur: number | null;
-  extraEurMonth: number | null;
-  /** Roof sun the battery stored instead of sending it to the grid. */
-  sunStoredKwh: number;
-  /** After saldering: that sun used later (× round trip) instead of sold. */
-  batteryEurMonth: number | null;
-  exportEur: number;
-  priceAvg: number | null;
-  endDate: string;
-  /**
-   * 0.4.22: Homey Energie's feed-in formula when the app used
-   * it (on the kept market prices) for at least one of the days, else null
-   * (the fixed price `exportEur` throughout).
-   */
-  exportFormula?: string | null;
-  /**
-   * 0.4.27: the supplier chosen in the app, when its rule was used
-   * for at least one of the days (then `exportFormula` is null).
-   */
-  exportSupplier?: string;
-  /** Days valued with that formula (the others with the fixed price). */
-  formulaDays?: number;
-  /**
-   * What a kWh fed back was worth after net metering, on average (€), over
-   * all days: also those with the fixed price.
-   */
-  exportAvg?: number | null;
-  /**
-   * 0.4.28: the same over the `formulaDays` only: what the formula
-   * or the supplier really gives. Null when nothing was fed back on them.
-   */
-  ruleAvg?: number | null;
-}
-
-const MONTH_DAYS = 30.4;
-
-/**
- * 0.4.15: the end of net metering from the own measurements of the
- * last completed days: what was sent to the grid and what it will cost
- * once it earns only the export price, and what the battery's stored roof
- * sun is worth then. One read per day. Per month = the mean day × 30.4; in
- * winter little goes to the grid, in summer much more: not × 12.
- *
- * 0.4.28: what went to the grid per quarter comes from the meter's
- * own counter when it is recorded (`returned.ts`), else from the mean power
- * as before; the sun and the battery stay split by the means.
- */
-export function salderingView(
-  storage: Storage,
-  keys: EnergyKeys,
-  days: ReadonlyArray<{ date: string; fromS: number; toS: number }>,
-  prices: ReadonlyMap<string, ReadonlyArray<number | null>>,
-  opts: {
-    exportEur: number;
-    rte: number;
-    endDate: string;
-    dark?: (startS: number, endS: number) => boolean;
-    /**
-     * 0.4.22: Homey Energie's feed-in rule and the market
-     * prices the app kept per date: a day with both is valued per quarter
-     * with the formula, a day without with the fixed price.
-     */
-    exportRule?: ExportRule;
-    /** 0.4.27: the chosen supplier's rule; goes before exportRule. */
-    worth?: ExportWorth;
-    spots?: ReadonlyMap<string, ReadonlyArray<number | null>>;
-  }
-): SalderingView {
-  let counted = 0;
-  let extra = 0;
-  let priced = 0;
-  let stored = 0;
-  let formulaDays = 0;
-  // What the kWh fed back were worth after net metering, for the average.
-  let expKwh = 0;
-  let expEur = 0;
-  let ruleKwh = 0;
-  let ruleEur = 0;
-  const all: number[] = [];
-  let from: string | null = null;
-  let to: string | null = null;
-  for (const d of days) {
-    const p = prices.get(d.date) ?? null;
-    const { quarters: qs, back } = readQuarters(
-      storage,
-      keys,
-      d.fromS,
-      d.toS,
-      opts.dark
-    );
-    const spots = opts.spots?.get(d.date) ?? null;
-    const x = opts.worth
-      ? (spots?.map((sp, k) =>
-          opts.worth!.at(sp, (d.fromS + k * 900) * 1000)
-        ) ?? null)
-      : opts.exportRule
-        ? exportValues(opts.exportRule, spots, opts.exportEur)
-        : null;
-    const t = energyTotals(qs);
-    if (t.quarters < 88) continue;
-    counted++;
-    if (x !== null) formulaDays++;
-    from = from ?? d.date;
-    to = d.date;
-    stored += t.sunToBatteryKwh;
-    let kwh = 0;
-    let after = 0; // what it is worth after net metering, €
-    let before: number | null = p === null ? null : 0; // and until then
-    qs.forEach((q, k) => {
-      const e = back[k] ?? (q === null ? 0 : Math.max(0, -q.p1W) * KWH);
-      if (q === null && e === 0) return;
-      kwh += e;
-      after += e * (x?.[k] ?? opts.exportEur);
-      const price = p?.[k] ?? null;
-      before = before === null || price === null ? null : before + e * price;
-    });
-    expKwh += kwh;
-    expEur += after;
-    if (x !== null) {
-      ruleKwh += kwh;
-      ruleEur += after;
-    }
-    if (before !== null) {
-      extra += before - after;
-      priced++;
-    }
-    for (const v of p ?? []) if (v !== null && Number.isFinite(v)) all.push(v);
-  }
-  const priceAvg = all.length
-    ? all.reduce((s, v) => s + v, 0) / all.length
-    : null;
-  // Weighted by the kWh fed back; with nothing fed back, the fixed price.
-  const exportAvg = expKwh > 0.001 ? expEur / expKwh : opts.exportEur;
-  return {
-    days: counted,
-    from,
-    to,
-    exportKwh: r2(expKwh),
-    extraEur: priced > 0 ? r2(extra) : null,
-    extraEurMonth: priced > 0 ? r2((extra / priced) * MONTH_DAYS) : null,
-    sunStoredKwh: r2(stored),
-    // The stored sun would otherwise have been fed back: worth exportAvg.
-    batteryEurMonth:
-      counted > 0 && priceAvg !== null
-        ? r2(
-            ((stored * (priceAvg * opts.rte - exportAvg)) / counted) *
-              MONTH_DAYS
-          )
-        : null,
-    exportEur: opts.exportEur,
-    priceAvg: priceAvg === null ? null : Math.round(priceAvg * 1000) / 1000,
-    endDate: opts.endDate,
-    exportFormula:
-      formulaDays > 0 && opts.exportRule && !opts.worth
-        ? opts.exportRule.text
-        : null,
-    ...(formulaDays > 0 && opts.worth?.supplier
-      ? { exportSupplier: opts.worth.supplier }
-      : {}),
-    formulaDays,
-    exportAvg: counted > 0 ? Math.round(exportAvg * 1000) / 1000 : null,
-    ruleAvg:
-      ruleKwh > 0.001 ? Math.round((ruleEur / ruleKwh) * 1000) / 1000 : null,
   };
 }
 

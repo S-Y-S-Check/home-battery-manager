@@ -211,8 +211,9 @@ describe('Hulp, Systeem: requests that took the backup route', () => {
   it('a row with how often, and what it means', () => {
     const box = render(status({ http }));
     const row = rows(box).find(r => r[0] === 'Opgehaald via omweg');
-    // The time as this computer writes it: "20:15" or "8:15:00 PM".
-    const when = new Date(NOW_S * 1000).toLocaleString();
+    // 0.7.7: in the language of the page, whatever this computer writes.
+    const when = new Date(NOW_S * 1000).toLocaleString('nl-NL');
+    expect(when).not.toMatch(/[AP]M/);
     expect(row?.[1]).toBe(
       `3 keer sinds de start, 2 keer gelukt · laatste: ${when} (HPE_INVALID_CONSTANT)`
     );

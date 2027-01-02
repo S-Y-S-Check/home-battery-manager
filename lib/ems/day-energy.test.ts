@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { Aggregate, Storage } from '../db/types';
 import type { Flow } from '../widgets/view';
-import { exportRule } from './export-price';
 import {
   energyQuarters,
   energyTotals,
-  salderingView,
   type EnergyQuarter,
   plugEnergyWh,
   splitHouseByPlugs,
@@ -48,7 +46,7 @@ describe('day energy (0.4.15)', () => {
   });
 
   it('noon: the sun to the house, the battery and the grid', () => {
-    const t = energyTotals([NOON], [0.3], 0.05);
+    const t = energyTotals([NOON]);
     expect(t.flows).toEqual([
       { from: 'sun', to: 'house', w: 100 },
       { from: 'sun', to: 'battery', w: 50 },
@@ -58,30 +56,16 @@ describe('day energy (0.4.15)', () => {
     expect(t.sunUsedPct).toBe(60);
     expect(t.exportKwh).toBe(0.1);
     expect(t.sunToBatteryKwh).toBe(0.05);
-    // 0,1 kWh × (€ 0,30 − € 0,05) = € 0,025 more under saldering.
-    expect(t.salderingEur).toBe(0.03);
   });
 
-  it('a day of three quarters, and no euros without a price', () => {
-    const t = energyTotals(
-      [NIGHT, null, NOON, EVENING],
-      [0.3, null, 0.3, 0.4],
-      0.05
-    );
+  it('a day of three quarters', () => {
+    const t = energyTotals([NIGHT, null, NOON, EVENING]);
     expect(t.quarters).toBe(3);
     // house: 66 + 100 + 150 Wh; from the grid 66 + 25 Wh.
     expect(t.selfPct).toBe(71);
     expect(t.importKwh).toBe(0.1);
     expect(t.batteryOutKwh).toBe(0.13);
-    expect(t.salderingEur).toBe(0.03);
-    expect(energyTotals([NOON], [null], 0.05).salderingEur).toBeNull();
     expect(energyTotals([]).quarters).toBe(0);
-  });
-
-  it('0.4.22: a feed-in price per quarter', () => {
-    // 0,1 kWh fed back at noon: € 0,30 under saldering, € 0,13 after.
-    expect(energyTotals([NOON], [0.3], [0.13]).salderingEur).toBe(0.02);
-    expect(energyTotals([NOON], [0.3], [null]).salderingEur).toBeNull();
   });
 
   it('reads the quarters; AC sun in the dark counts as 0', () => {
@@ -141,283 +125,6 @@ function agg(signalId: number, ts: number, mean: number): Aggregate {
     rise: null,
   };
 }
-
-describe('end of net metering (0.4.15)', () => {
-  it('per month from the mean day, and the battery’s stored sun', () => {
-    const from = 1797030000;
-    const ids: Record<string, number> = {
-      'p1/measure_power': 1,
-      'roof/measure_power': 2,
-      'sock/measure_power': 4,
-    };
-    // Every quarter of the day: 1 kW roof, 400 W to the grid, 200 W stored.
-    const rows: Aggregate[] = [];
-    for (let k = 0; k < 96; k++) {
-      rows.push(
-        agg(1, from + k * 900, -400),
-        agg(2, from + k * 900, 1000),
-        agg(4, from + k * 900, 200)
-      );
-    }
-    const s = {
-      listSignals: () => Object.entries(ids).map(([key, id]) => ({ key, id })),
-      readAggregatesFor: (
-        _l: string,
-        want: readonly number[],
-        a: number,
-        b: number
-      ) => rows.filter(r => want.includes(r.signalId) && r.ts >= a && r.ts < b),
-    } as unknown as Storage;
-    const v = salderingView(
-      s,
-      {
-        grid: 'p1/measure_power',
-        pvAc: ['roof/measure_power'],
-        pvDc: [],
-        batteryAc: ['sock/measure_power'],
-        cells: null,
-      },
-      [
-        { date: '2026-12-11', fromS: from, toS: from + 86400 },
-        { date: '2026-12-10', fromS: from - 86400, toS: from },
-      ],
-      new Map([['2026-12-11', Array<number>(96).fill(0.3)]]),
-      { exportEur: 0.05, rte: 0.83, endDate: '2027-01-01' }
-    );
-    // One day counted (the other has no quarters): 9,6 kWh sent, 4,8 stored.
-    expect(v).toMatchObject({
-      days: 1,
-      from: '2026-12-11',
-      exportKwh: 9.6,
-      extraEur: 2.4,
-      extraEurMonth: 72.96,
-      sunStoredKwh: 4.8,
-      priceAvg: 0.3,
-      endDate: '2027-01-01',
-    });
-    // 4,8 × (0,30 × 0,83 − 0,05) × 30,4
-    expect(v.batteryEurMonth).toBe(29.04);
-    // 0.4.22: without a feed-in rule, the fixed price throughout.
-    expect(v).toMatchObject({
-      exportFormula: null,
-      formulaDays: 0,
-      exportAvg: 0.05,
-    });
-  });
-
-  it('0.4.22: with Homey Energie’s feed-in formula on the kept market prices', () => {
-    const from = 1797030000;
-    const ids: Record<string, number> = {
-      'p1/measure_power': 1,
-      'roof/measure_power': 2,
-      'sock/measure_power': 4,
-    };
-    const rows: Aggregate[] = [];
-    for (const day of [from - 86400, from]) {
-      for (let k = 0; k < 96; k++) {
-        rows.push(
-          agg(1, day + k * 900, -400),
-          agg(2, day + k * 900, 1000),
-          agg(4, day + k * 900, 200)
-        );
-      }
-    }
-    const s = {
-      listSignals: () => Object.entries(ids).map(([key, id]) => ({ key, id })),
-      readAggregatesFor: (
-        _l: string,
-        want: readonly number[],
-        a: number,
-        b: number
-      ) => rows.filter(r => want.includes(r.signalId) && r.ts >= a && r.ts < b),
-    } as unknown as Storage;
-    const keys = {
-      grid: 'p1/measure_power',
-      pvAc: ['roof/measure_power'],
-      pvDc: [],
-      batteryAc: ['sock/measure_power'],
-      cells: null,
-    };
-    const days = [
-      { date: '2026-12-11', fromS: from, toS: from + 86400 },
-      { date: '2026-12-10', fromS: from - 86400, toS: from },
-    ];
-    const prices = new Map([
-      ['2026-12-11', Array<number>(96).fill(0.3)],
-      ['2026-12-10', Array<number>(96).fill(0.3)],
-    ]);
-    // Zonneplan 2027: market price × 1,1 + € 0,02; spot € 0,10 → € 0,13.
-    // Only 11-12 has kept market prices: 10-12 keeps the fixed price.
-    const v = salderingView(s, keys, days, prices, {
-      exportEur: 0.05,
-      rte: 0.83,
-      endDate: '2027-01-01',
-      exportRule: exportRule('[[price]] * 1.1 + 0.02'),
-      spots: new Map([['2026-12-11', Array<number>(96).fill(0.1)]]),
-    });
-    expect(v).toMatchObject({
-      days: 2,
-      exportKwh: 19.2,
-      exportFormula: '[[price]] * 1.1 + 0.02',
-      formulaDays: 1,
-      // 9,6 kWh at € 0,13 and 9,6 kWh at € 0,05.
-      exportAvg: 0.09,
-    });
-    // 9,6 × (0,30 − 0,13) + 9,6 × (0,30 − 0,05) = 1,632 + 2,4.
-    expect(v.extraEur).toBe(4.03);
-    // 9,6 kWh stored (4,8 a day) × (0,30 × 0,83 − 0,09) ÷ 2 days × 30,4.
-    expect(v.batteryEurMonth).toBe(23.2);
-    // A formula on the import price is not used: the fixed price.
-    const fixed = salderingView(s, keys, days, prices, {
-      exportEur: 0.05,
-      rte: 0.83,
-      endDate: '2027-01-01',
-      exportRule: exportRule('[[importPrice]] + 0'),
-      spots: new Map([['2026-12-11', Array<number>(96).fill(0.1)]]),
-    });
-    expect(fixed).toMatchObject({
-      exportFormula: null,
-      formulaDays: 0,
-      exportAvg: 0.05,
-      extraEur: 4.8,
-    });
-  });
-});
-
-describe('end of net metering from the meter’s counter (0.4.28)', () => {
-  // The owner, 04, 05, 06, 09 and 11 December: what the counter rose, against
-  // what the quarter means of the grid power gave (kWh per day).
-  const DAYS = [
-    ['2026-12-04', 0.119, 0.026],
-    ['2026-12-05', 0.131, 0.02],
-    ['2026-12-06', 0.06, 0.013],
-    ['2026-12-09', 0.066, 0.029],
-    ['2026-12-11', 0.182, 0.054],
-  ] as const;
-  const IDS: Record<string, number> = {
-    'p1/measure_power': 1,
-    'sock/measure_power': 4,
-    'p1/meter_power.returned': 6,
-  };
-  const KEYS = {
-    grid: 'p1/measure_power',
-    pvAc: [],
-    pvDc: [],
-    batteryAc: ['sock/measure_power'],
-    cells: null,
-    returned: 'p1/meter_power.returned',
-  };
-  const start = (i: number): number => 1797030000 + i * 86400;
-  const days = DAYS.map(([date], i) => ({
-    date,
-    fromS: start(i),
-    toS: start(i + 1),
-  }));
-  const prices = new Map(
-    DAYS.map(([date]) => [date, Array<number>(96).fill(0.36)])
-  );
-
-  /** Short feed-in in quarters 48–51 of every day, the house takes 300 W. */
-  function world(skip: (day: number, k: number) => boolean = () => false) {
-    const rows: Aggregate[] = [];
-    let meter = 4498.558;
-    let prev: { k: number; last: number } | null = null;
-    DAYS.forEach(([, counter, means], i) => {
-      for (let k = 0; k < 96; k++) {
-        const sun = k >= 48 && k < 52;
-        const before = meter;
-        if (sun) meter += counter / 4;
-        if (skip(i, k)) continue;
-        const ts = start(i) + k * 900;
-        const n = i * 96 + k;
-        // As the summaries: after a hole the counter starts again.
-        const first = prev !== null && prev.k === n - 1 ? prev.last : before;
-        rows.push(
-          agg(1, ts, sun ? (-means / 4 / 0.25) * 1000 : 300),
-          agg(4, ts, 36),
-          { ...agg(6, ts, meter), first, last: meter, delta: meter - first }
-        );
-        prev = { k: n, last: meter };
-      }
-    });
-    const reads: string[] = [];
-    const s = {
-      listSignals: () => Object.entries(IDS).map(([key, id]) => ({ key, id })),
-      readAggregatesFor: (
-        _l: string,
-        want: readonly number[],
-        a: number,
-        b: number
-      ) => {
-        reads.push(new Date(a * 1000).toISOString());
-        return rows.filter(
-          r => want.includes(r.signalId) && r.ts >= a && r.ts < b
-        );
-      },
-    } as unknown as Storage;
-    return { s, reads };
-  }
-  const opts = { exportEur: 0.02, rte: 0.83, endDate: '2027-01-01' };
-
-  it('0,56 kWh on the meter instead of the 0,14 of the quarter means', () => {
-    const { s, reads } = world();
-    const v = salderingView(s, KEYS, days, prices, opts);
-    expect(v).toMatchObject({ days: 5, exportKwh: 0.56, extraEur: 0.19 });
-    // 0,558 × (0,36 − 0,02) ÷ 5 days × 30,4
-    expect(v.extraEurMonth).toBe(1.15);
-    expect(reads).toHaveLength(5); // still one read per day
-    // Without the counter: the quarter means, as before.
-    const old = salderingView(
-      s,
-      { ...KEYS, returned: null },
-      days,
-      prices,
-      opts
-    );
-    expect(old).toMatchObject({ days: 5, exportKwh: 0.14, extraEur: 0.05 });
-    // The split of the sun and the battery stays as it was.
-    expect(v.sunStoredKwh).toBe(old.sunStoredKwh);
-  });
-
-  it('a hole in a day: what went back meanwhile is counted, once', () => {
-    // 11-12 from 12:00 to 13:15 nothing recorded: all feed-in of that day.
-    const { s } = world((i, k) => i === 4 && k >= 48 && k < 53);
-    const v = salderingView(s, KEYS, days, prices, opts);
-    expect(v).toMatchObject({ days: 5, exportKwh: 0.56, extraEur: 0.19 });
-    // The means lose that day altogether.
-    expect(
-      salderingView(s, { ...KEYS, returned: null }, days, prices, opts)
-        .exportKwh
-    ).toBe(0.09);
-  });
-
-  it('0.4.28: what the supplier pays, over the days with its rule only', () => {
-    const { s } = world();
-    const last = days[4]!;
-    const worth = {
-      key: 'leverancier x',
-      supplier: 'Zonneplan',
-      at: (spot: number | null) =>
-        spot === null ? 0.02 : (spot + 0.0165) * 1.1,
-    };
-    const v = salderingView(s, KEYS, days, prices, {
-      ...opts,
-      worth,
-      spots: new Map([[last.date, Array<number>(96).fill(0.1)]]),
-    });
-    // (0,10 + 0,0165) × 1,1 = 0,128; with the four fixed days 0,055.
-    expect(v).toMatchObject({
-      exportSupplier: 'Zonneplan',
-      formulaDays: 1,
-      ruleAvg: 0.128,
-      exportAvg: 0.055,
-    });
-    // No day with market prices: nothing about the supplier.
-    const none = salderingView(s, KEYS, days, prices, { ...opts, worth });
-    expect(none).toMatchObject({ formulaDays: 0, ruleAvg: null });
-    expect(none.exportSupplier).toBeUndefined();
-  });
-});
 
 describe('today with the plugs (0.4.17)', () => {
   const flows: Flow[] = [

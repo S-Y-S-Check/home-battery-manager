@@ -517,6 +517,15 @@ const LIVE_WHY_FUN_EN: Record<ExecWhy, string> = {
   T: 'the sale has stopped: the charge reading is stuck on one number, and the app does not gamble with your power',
 };
 
+/**
+ * Reasons a message leaves out (owner, 31-12-2026): "as planned" and "the
+ * charging power follows the plan" say nothing the message does not say, and
+ * "nothing changes" next to a change would contradict it.
+ */
+export type SilentWhy = 'Q' | 'U' | 'H';
+export const isSilent = (why: ExecWhy): why is SilentWhy =>
+  why === 'Q' || why === 'U' || why === 'H';
+
 /** 0.6.0: why the app switched, in the language of the message. */
 export const liveWhy = (why: ExecWhy, lang: TextLang = 'nl'): string =>
   lang === 'en'

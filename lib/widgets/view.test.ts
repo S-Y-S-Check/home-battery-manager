@@ -750,7 +750,6 @@ describe('0.4.15: today in the energy widgets', () => {
       flows: [{ from: 'grid', to: 'house', w: 6500 }],
       selfPct: 31,
       sunUsedPct: 100,
-      salderingEur: null,
     };
     const w = energyWidget(input({ status: st }));
     expect(w.today).toEqual({

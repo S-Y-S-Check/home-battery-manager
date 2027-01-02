@@ -1,7 +1,7 @@
 {
   "name": {
-    "en": "Smart Socket",
-    "nl": "Smart Socket"
+    "en": "Sunpura Smart Socket",
+    "nl": "Sunpura Smart Socket"
   },
   "class": "socket",
   "platforms": ["local"],

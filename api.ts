@@ -86,7 +86,7 @@ import {
 import { LAMP_CAP, LAMPS_KEY, readLampSettings } from './lib/ems/lamps';
 import { MAINS_KEY, mainsAnswer } from './lib/ems/mains';
 import { PEAK_NAMES_KEY, readPeakRows } from './lib/ems/peak-names';
-import { plugTicked, tickedSince } from './lib/ems/unrecorded';
+import { freshView, plugTicked, tickedSince } from './lib/ems/unrecorded';
 import { isHidden } from './lib/ems/appliance-show';
 import { readSelection, SELECTION_KEY } from './lib/recorder/selection';
 import { dayMeasured } from './lib/ems/day-view';
@@ -769,7 +769,6 @@ const handlers = {
         group: live.get(GROUP_KEY),
         mains: live.get(MAINS_KEY),
         feedIn: live.get(FEED_IN_KEY),
-        end: String(planValues.salderingEnd),
         out: !!groupView?.out,
         asks: {
           chargeW: Number(planValues.chargeW),
@@ -850,7 +849,7 @@ const handlers = {
           );
     return {
       settings: notify,
-      // 0.6.10: plain or playful (saved by itself, not with the kinds).
+      // 0.6.10: the tone (saved by itself, not with the kinds).
       tone: readTone(settings.get(TONE_KEY)),
       defaults: DEFAULT_NOTIFY,
       recent,
@@ -920,10 +919,26 @@ const handlers = {
     const applSet = readApplianceSettings(settings.get(APPLIANCES_KEY));
     // 0.6.0: the advice and the group tip in the language of Homey.
     const lang = langOf(homey);
+    // 0.7.8: and the ones ticked since that plan run, as for the group.
+    const st = app.shadowService?.status();
+    const fresh =
+      views === null
+        ? []
+        : tickedSince(
+            [
+              ...(st?.appliancesUnrecorded ?? []),
+              ...(st?.appliancesWaiting ?? []),
+            ],
+            ticks,
+            new Set(views.map(v => v.id))
+          ).map(p => freshView(p, applSet));
+    const all = [...(views ?? []), ...fresh];
+    if (fresh.length > 0)
+      all.sort((a, b) => a.name.localeCompare(b.name, 'nl'));
     return {
       ready: views !== null,
       planned,
-      views: (views ?? []).map(v => ({
+      views: all.map(v => ({
         ...v,
         text: adviceText(v, zone, Date.now(), lang),
         nowW: recorder?.currentValue(`${v.id}/measure_power`) ?? null,
@@ -1375,6 +1390,7 @@ const handlers = {
 
   // 0.6.2: the report (tab Rapport): /report/list/all, /report/week/2026-W50,
   // /report/month/2026-12, /report/year/2026. Reads only the rows per day.
+  // 0.7.7 (M178): /report/day/2026-12-10: also the quarters of that one day.
   async getReport({ homey, params }: ApiArgs): Promise<ReportAnswer> {
     const kind = text(params?.kind);
     const key = text(params?.key);
@@ -1401,6 +1417,10 @@ const handlers = {
           capKwh: plannerConfig(values).battery.capKwh,
           gridKey: grid === null ? null : `${grid.deviceId}/${grid.capability}`,
           off: readEmsMode(h.settings.get(EMS_MODE_KEY)) === 'off',
+          daySource: () =>
+            (
+              homey.app as { shadowService?: ShadowService | null }
+            ).shadowService?.reportDaySource?.() ?? null,
         },
         error => h.app.error?.('Report failed:', error)
       );

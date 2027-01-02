@@ -47,8 +47,8 @@ describe('tab Sturing: trading with the grid', () => {
     expect(text).toContain('stopt met verkopen net boven de noodstroomreserve');
     expect(text).toContain('komt de accu iets onder de reserve uit');
     expect(text).not.toContain('nooit onder');
-    expect(text).toContain('vanaf 1 januari 2027 is er geen saldering meer');
-    expect(text).toContain('± € 0,07 per dag');
+    expect(text).toContain('je betaalt energiebelasting over alle stroom');
+    expect(text).not.toContain('saldering');
     expect(text).toContain('± € 0,01 per dag');
     expect(text).not.toMatch(/\{\w+\}/);
     // Folded until opened.

@@ -79,6 +79,28 @@ describe('the words of a message', () => {
     });
   }
 
+  // Owner, 31-12-2026: his plan went to holding eight times on a day.
+  for (const tone of ['plain', 'fun'] as const) {
+    it(`eight times charging and holding on a day: no sentence twice (${tone})`, () => {
+      setTone(tone);
+      const w = new Wordings(memory);
+      const L = { mode: 'homey', sp: 2400 };
+      const all = Array.from({ length: 8 }, () =>
+        [
+          [L, HOLD],
+          [HOLD, L],
+        ].flatMap(([now, was]) =>
+          sentences(
+            w.message(tell =>
+              switchedText('05:01', now!, was!, 'Q', 'nl', tell)
+            )
+          )
+        )
+      ).flat();
+      expect(new Set(all).size).toBe(all.length);
+    });
+  }
+
   it('goes on after a restart of the app', () => {
     const store = memory();
     const first = say(new Wordings(() => store));
@@ -97,7 +119,6 @@ describe('the words of a message', () => {
       'live.house',
       'live.was_self',
       'today',
-      'why.Q',
     ]);
   });
 
@@ -147,7 +168,7 @@ describe('the words of a message', () => {
       expect(say(w), raw).not.toBe(first);
       // What is not a part is not taken along either.
       expect(Object.keys(JSON.parse(store.map.get(WORDS_META)!))).toHaveLength(
-        5
+        4
       );
     }
     const bad: MetaStore = {

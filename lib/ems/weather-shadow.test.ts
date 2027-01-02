@@ -94,8 +94,52 @@ describe('the sentence in the plan message', () => {
     ]);
   });
 
+  it('the short tone has the sun in numbers, also when that sentence has it', async () => {
+    setTone('short');
+    const text = await run({ ...WEATHER, tomorrowKwh: 2.3 });
+    expect(text).toContain(' Zon: vandaag 0,0 kWh, morgen 2,3 kWh. ');
+    expect(text).not.toContain('viel vandaag tegen');
+    expect(text).toContain('(Schaduw)');
+  });
+
   it('without the weather the message is as it was', async () => {
     expect(await run(null)).toContain('De zon gaf vandaag 0,0 kWh: 0 %');
+  });
+
+  // Owner, 01-01-2027: who has no panels is told nothing about the sun.
+  it('no panels in the app: not a word about the sun, in any tone', async () => {
+    const none = async (planesSet: number): Promise<string> => {
+      const w = setup('2026-12-05T17:05:30', { ...WEATHER, planesSet });
+      const roles = structuredClone(w.x.settings.get('roles')) as {
+        current: Record<string, unknown>;
+      };
+      delete roles.current.pv_ac;
+      delete roles.current.pv_dc;
+      w.x.settings.set('roles', roles);
+      w.x.s.writeContext([
+        {
+          ts: ms('2026-12-05T00:20:00') / 1000,
+          source: SHADOW_SOURCE,
+          key: 'forecast',
+          value: JSON.stringify({
+            date: '2026-12-05',
+            from: ms('2026-12-05T00:15:00'),
+            roof: Array(40).fill(0),
+            dc: Array(40).fill(0),
+          }),
+        },
+      ]);
+      await w.x.service.runOnce();
+      expect(w.x.service.status().lastError).toBeNull();
+      return w.kind('plan')[0]!;
+    };
+    for (const tone of ['plain', 'fun', 'short']) {
+      setTone(tone);
+      expect(await none(0)).not.toMatch(/[Zz]on(?:nestroom)?\b/);
+    }
+    // A roof plane without a meter: the forecast is told.
+    setTone('short');
+    expect(await none(1)).toContain(' Zon: vandaag 0,0 kWh verwacht. ');
   });
 });
 

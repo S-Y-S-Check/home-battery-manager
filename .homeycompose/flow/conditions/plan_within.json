@@ -1,0 +1,106 @@
+{
+  "title": {
+    "en": "The battery !{{will|will not}} charge, help, keep or supply",
+    "nl": "De accu !{{gaat|gaat niet}} laden, helpen, bewaren of leveren"
+  },
+  "titleFormatted": {
+    "en": "The battery !{{will|will not}} [[step]] [[when]]",
+    "nl": "De accu !{{gaat|gaat niet}} [[when]] [[step]]"
+  },
+  "hint": {
+    "en": "Now: what the battery does. Within so many hours: what the plan says, and that can change every five minutes. In Shadow it is what the app would do. When the app does not know, such as when it cannot steer the battery or around noon when the prices of tomorrow are not there yet, the card gives an error, so neither yes nor no.",
+    "nl": "Nu: wat de accu doet. Binnen zoveel uur: wat het plan zegt, en dat kan elke vijf minuten veranderen. In Schaduw is het wat de app zou doen. Weet de app het niet, zoals als hij de accu niet kan sturen of rond de middag als de prijzen van morgen er nog niet zijn, dan geeft de kaart een fout en dus geen ja of nee."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "when",
+      "title": {
+        "en": "When",
+        "nl": "Wanneer"
+      },
+      "values": [
+        {
+          "id": "now",
+          "title": {
+            "en": "now",
+            "nl": "nu"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "within 1 hour",
+            "nl": "binnen 1 uur"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "within 2 hours",
+            "nl": "binnen 2 uur"
+          }
+        },
+        {
+          "id": "3",
+          "title": {
+            "en": "within 3 hours",
+            "nl": "binnen 3 uur"
+          }
+        },
+        {
+          "id": "6",
+          "title": {
+            "en": "within 6 hours",
+            "nl": "binnen 6 uur"
+          }
+        },
+        {
+          "id": "12",
+          "title": {
+            "en": "within 12 hours",
+            "nl": "binnen 12 uur"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "step",
+      "title": {
+        "en": "Step",
+        "nl": "Stap"
+      },
+      "values": [
+        {
+          "id": "charge",
+          "title": {
+            "en": "charge from the grid",
+            "nl": "laden uit het net"
+          }
+        },
+        {
+          "id": "help",
+          "title": {
+            "en": "help the house",
+            "nl": "het huis helpen"
+          }
+        },
+        {
+          "id": "hold",
+          "title": {
+            "en": "keep its charge",
+            "nl": "zijn lading bewaren"
+          }
+        },
+        {
+          "id": "supply",
+          "title": {
+            "en": "supply at a fixed power",
+            "nl": "leveren met een vast vermogen"
+          }
+        }
+      ]
+    }
+  ]
+}

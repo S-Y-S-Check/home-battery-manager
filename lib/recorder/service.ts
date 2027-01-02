@@ -16,6 +16,7 @@ import {
   localDate,
   localDateStart,
   localDayStart,
+  quarterStart,
   toEpochS,
 } from '../db/time';
 import {
@@ -30,7 +31,7 @@ import {
   sumPeriods,
   type BalancePeriod,
 } from '../roles/battery-periods';
-import type { EventRow, Storage, StorageStats } from '../db/types';
+import type { EventRow, SignalRow, Storage, StorageStats } from '../db/types';
 import { describeError } from '../logger';
 import { readWeekStart, WEEK_START_KEY } from '../week';
 import type { Scheduler } from '../session';
@@ -106,6 +107,7 @@ import {
   REPLACE_SETTINGS,
   rolesOf,
   SEEN_META,
+  SILENT_MS,
   targetOf,
   tookOver,
   type Candidate as ReplaceCandidate,
@@ -259,6 +261,8 @@ export interface ReplaceHost {
   deviceReplaced(r: Replaced): void;
   applianceNow(id: string): { role: ApplianceRole; runs: number } | null;
   replaceHints(): readonly ReplaceHint[];
+  /** 0.7.8: since when Homey cannot reach this device (epoch ms), or null. */
+  awaySince(id: string): number | null;
 }
 
 /** The answer of the two routes of "Vervangen door…". */
@@ -1041,7 +1045,38 @@ export class RecorderService {
       bothQuarters: both,
       appliance: this.replaceHost()?.applianceNow(from) ?? null,
       oldSight,
+      oldAwayMs: this.oldAwayMs(storage, signals, from, nowS),
     });
+  }
+
+  /**
+   * 0.7.8: since when Homey cannot reach the old device. The plan service looks
+   * once every few minutes; a plug that came back in between is not away since
+   * then, and the recorder, which looks every minute, knows that.
+   */
+  private oldAwayMs(
+    storage: Storage,
+    signals: readonly SignalRow[],
+    from: string,
+    nowS: number
+  ): number | null {
+    const since = this.replaceHost()?.awaySince(from) ?? null;
+    if (since === null) return null;
+    // Per value: a minute is written when it changes and at every quarter, and
+    // "nothing" once it is away. So without that it was there all along.
+    const last = new Map<number, number | null>();
+    for (const s of signals) if (s.deviceId === from) last.set(s.id, null);
+    const fromS = quarterStart(nowS - SILENT_MS / 1000);
+    for (const r of storage.readRaw(fromS, nowS + 1)) {
+      if (!last.has(r.signalId)) continue;
+      const until = last.get(r.signalId)!;
+      if (r.value !== null) last.set(r.signalId, Infinity);
+      else if (until === Infinity) last.set(r.signalId, r.ts);
+    }
+    return Math.max(
+      since,
+      ...[...last.values()].map(at => Math.min(at ?? 0, nowS) * 1000)
+    );
   }
 
   /**

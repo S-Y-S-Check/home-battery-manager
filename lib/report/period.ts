@@ -5,9 +5,10 @@ import { addDays, weekday } from '../roles/battery-periods';
 import { mixShares, type MixPart } from '../view/mix';
 import { startOfKey, weekOfKey, type WeekStart } from '../week';
 import type { ReportDay } from './day';
+import type { ReportDetail } from './hours';
 
 /**
- * 0.6.2: a week (lib/week.ts), month or year of the report, added up
+ * 0.6.2: a week (lib/week.ts), month, year or day of the report, added up
  * from the rows per day (`day.ts`) and the evaluated days (`ems:eval`). One
  * day at a time goes in, so a year never stands in memory; every figure of
  * the report is made here, the page only draws.
@@ -15,11 +16,14 @@ import type { ReportDay } from './day';
  * Pure: no Homey, no clock, no storage.
  */
 
+/** The kinds with a signal when they are ready (`ready.ts`). */
 export type ReportKind = 'week' | 'month' | 'year';
+/** 0.7.7 (M178): and one day, made only when somebody asks for it. */
+export type AnyReportKind = ReportKind | 'day';
 
-export interface ReportPeriod {
-  kind: ReportKind;
-  /** "2026-W50" ("2026-S50" from Sunday), "2026-12", "2026". */
+export interface ReportPeriod<K extends AnyReportKind = AnyReportKind> {
+  kind: K;
+  /** "2026-W50" ("2026-S50" from Sunday), "2026-12", "2026", "2026-12-10". */
   key: string;
   /** First and last date. */
   from: string;
@@ -59,7 +63,7 @@ export interface ReportTotals {
 
 export interface ReportData {
   v: 1;
-  kind: ReportKind;
+  kind: AnyReportKind;
   key: string;
   from: string;
   to: string;
@@ -89,7 +93,10 @@ export interface ReportData {
     noEvalN: number;
   };
   tot: ReportTotals;
-  /** Null when it cannot be compared fairly (`comparable`). */
+  /**
+   * Null when it cannot be compared fairly (`comparable`). Of a day the seven
+   * days before it: the day before says little.
+   */
   prev: ReportTotals | null;
   /** The same month a year before; months only. */
   lastYear: ReportTotals | null;
@@ -100,7 +107,8 @@ export interface ReportData {
    */
   mix: { house: MixPart[]; sun: MixPart[]; devices: MixPart[] };
   /**
-   * Per day (week, month: date) or month (year: "2026-12"), up to `last`.
+   * Per day (week, month: date) or month (year: "2026-12"), up to `last`; of
+   * one day per hour ("16:00", `hoursOf`), or empty (`day.hours`).
    * `fl` null = nothing measured; `part` = not measured whole.
    */
   cols: Array<{
@@ -158,13 +166,13 @@ export interface ReportData {
   /** The devices together are above the house. */
   over: boolean;
   base: { w: number; nights: number } | null;
-  /** Month and year: mean W per local hour of an average day. */
+  /** Month and year: mean W per local hour of an average day; a day: its own. */
   hours: { house: Array<number | null>; sun: Array<number | null> } | null;
   /** Month and year: mean W of the house, Monday first, 7 x 24. */
   grid: Array<Array<number | null>> | null;
   /** Over the whole days with a forecast. */
   sunExp: { days: number; exp: number; real: number } | null;
-  /** Only whole days: date (and time) and value. */
+  /** Only whole days: date (and time) and value; of one day only `peak`. */
   rec: {
     use: [string, number] | null;
     sun: [string, number] | null;
@@ -174,6 +182,8 @@ export interface ReportData {
   };
   /** Year: kWh of the house per day, 1 January to 31 December. */
   cal: Array<number | null> | null;
+  /** 0.7.7 (M178): one day only: its quarters. */
+  day?: ReportDetail;
 }
 
 /** What the accumulator reads of an evaluated day (any version). */
@@ -217,15 +227,19 @@ const num = (v: unknown): v is number =>
 // --- periods ----------------------------------------------------------------
 
 /** The period of a kind that holds a date. */
-export const periodAt = (
-  kind: ReportKind,
+export const periodAt = <K extends AnyReportKind>(
+  kind: K,
   date: string,
   start: WeekStart = 1
-): ReportPeriod => ({ kind, ...periodOfDay(date, kind, start) });
+): ReportPeriod<K> =>
+  kind === 'day'
+    ? { kind, key: date, from: date, to: date }
+    : { kind, ...periodOfDay(date, kind as ReportKind, start) };
 
 /**
- * "week" + "2026-W50" or "2026-S50", "month" + "2026-12", "year" + "2026";
- * else null. A key gives the same days whatever the setting is now.
+ * "week" + "2026-W50" or "2026-S50", "month" + "2026-12", "year" + "2026",
+ * "day" + "2026-12-10"; else null. A key gives the same days whatever the
+ * setting is now.
  */
 export function periodOf(kind: unknown, key: unknown): ReportPeriod | null {
   if (typeof key !== 'string') return null;
@@ -240,6 +254,12 @@ export function periodOf(kind: unknown, key: unknown): ReportPeriod | null {
   } else if (kind === 'year') {
     if (!/^20\d\d$/.test(key)) return null;
     date = `${key}-01-01`;
+  } else if (kind === 'day') {
+    // 31 February is no day.
+    if (!/^20\d\d-\d\d-\d\d$/.test(key)) return null;
+    const at = Date.parse(`${key}T12:00:00Z`);
+    if (Number.isNaN(at) || addDays(key, 0) !== key) return null;
+    date = key;
   } else {
     return null;
   }
@@ -247,10 +267,18 @@ export function periodOf(kind: unknown, key: unknown): ReportPeriod | null {
 }
 
 /** The one before; of a week the same kind of week. */
-export const prevPeriod = (p: ReportPeriod): ReportPeriod =>
-  periodAt(p.kind, addDays(p.from, -1), startOfKey(p.key));
+export const prevPeriod = <K extends AnyReportKind>(
+  p: ReportPeriod<K>
+): ReportPeriod<K> => periodAt(p.kind, addDays(p.from, -1), startOfKey(p.key));
 
-/** The same month a year before; null for a week or a year. */
+/** 0.7.7 (M178): the seven days before a day, to set that day beside. */
+export const daysBeforeDay = (p: ReportPeriod): ReportPeriod => ({
+  ...p,
+  from: addDays(p.from, -7),
+  to: addDays(p.from, -1),
+});
+
+/** The same month a year before; null for any other kind. */
 export function sameLastYear(p: ReportPeriod): ReportPeriod | null {
   if (p.kind !== 'month') return null;
   return periodAt(
@@ -721,6 +749,8 @@ export class Accumulator {
 
   private columns(): ReportData['cols'] {
     const out: ReportData['cols'] = [];
+    // 0.7.7 (M178): the hours of one day are not in its row (`hours.ts`).
+    if (this.period.kind === 'day') return out;
     const year = this.period.kind === 'year';
     const spans = year
       ? monthSlices(this.period.from, this.last)
@@ -810,6 +840,7 @@ export class Accumulator {
     const rest = Math.max(0, house - named - other);
     const inDonut = top.slice(0, DONUT_DEVICES);
 
+    const day = kind === 'day';
     const more = kind !== 'week';
     const rounded = (list: readonly Mean[]): Array<number | null> =>
       list.map(m => m.get(Math.round));
@@ -886,7 +917,7 @@ export class Accumulator {
           ? null
           : { w: this.base.get(Math.round)!, nights: this.base.n },
       hours: more ? hours : null,
-      grid: more ? this.week.map(rounded) : null,
+      grid: more && !day ? this.week.map(rounded) : null,
       sunExp:
         this.exp.days === 0
           ? null
@@ -896,10 +927,11 @@ export class Accumulator {
               real: r3(this.exp.real),
             },
       rec: {
-        use: rec2(this.rec.use, r3),
-        sun: rec2(this.rec.sun, r3),
-        cheap: rec2(this.rec.cheap, r4),
-        dear: rec2(this.rec.dear, r4),
+        // One day is always its own best and its own worst.
+        use: day ? null : rec2(this.rec.use, r3),
+        sun: day ? null : rec2(this.rec.sun, r3),
+        cheap: day ? null : rec2(this.rec.cheap, r4),
+        dear: day ? null : rec2(this.rec.dear, r4),
         peak: this.rec.peak,
       },
       cal:

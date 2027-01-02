@@ -410,6 +410,33 @@ describe('Vandaag: “Begin hier” and “Moet ik iets doen?”', () => {
     expect(start(box).className).not.toContain('ux1-calm');
   });
 
+  it('0.7.8: a new plug that may replace one that stopped: that is asked', () => {
+    const lines = (more: Record<string, unknown>): string[] =>
+      start(
+        overview({
+          status: {
+            ...status(),
+            appliancesUnrecorded: [{ id: 'a', name: 'Stekker 2' }],
+            ...more,
+          },
+          start: startSteps({ ...ALL }),
+        }).box
+      )
+        .querySelectorAll('.ux1-att')
+        .map(x => read(x.textContent));
+    const hint = (id: string) => ({
+      plugHints: [{ id, oldId: 'o', oldName: 'Droger' }],
+    });
+    expect(lines(hint('a'))).toEqual([
+      'Nieuwe stekker in Homey: Stekker 2. Vervangt hij Droger?Naar Inzicht, Apparaten',
+    ]);
+    const plain = [
+      '1 stekker meet vermogen, maar de app neemt hem nog niet op.Naar Inzicht, Apparaten',
+    ];
+    expect(lines({})).toEqual(plain);
+    expect(lines(hint('other'))).toEqual(plain);
+  });
+
   it('an app that sends no steps: no card, the rest as before', () => {
     const { box } = overview({ status: status() });
     expect(box.querySelector('#ovStartCard')).toBeNull();

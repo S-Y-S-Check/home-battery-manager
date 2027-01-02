@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { APP_NAME } from '../../lib/app-name';
 import { describe, expect, it } from 'vitest';
 import { nl, openSettings, type FakeEl } from './page-runner';
 
@@ -46,6 +47,8 @@ describe('the manufacturer, not the brand', () => {
     'settings.batteries.intro_one': 'Sunpura',
     // 0.6.7: which brand and model was tested, and which was not.
     'pair.brand.intro': 'Sunpura S2400',
+    // 0.7.8: the name of a device in the list of Homey.
+    'settings.sources.pv_dc_hint': 'Sunpura',
     'pair.brand.other_hint': 'Sunpura',
     'settings.help.support_1': 'Sunpura S2400',
     'settings.help.support_2': 'Sunpura',
@@ -61,7 +64,11 @@ describe('the manufacturer, not the brand', () => {
     '"Sunpura" only as Sunpura AI or a product name (%s)',
     (_l, t) => {
       const left = Object.keys(t).filter(k =>
-        t[k]!.replace(/Sunpura AI/g, '').includes('Sunpura')
+        // 0.7.8: the name of the app itself holds the brand.
+        t[k]!.split(APP_NAME.en)
+          .join('')
+          .replace(/Sunpura AI/g, '')
+          .includes('Sunpura')
       );
       expect(left.sort()).toEqual(Object.keys(KEPT).sort());
       for (const k of left) expect(t[k]).toContain(KEPT[k]);
@@ -233,8 +240,8 @@ describe('Inzicht, Kosten: no route and no formulas under the days', () => {
     expect(text).not.toContain(EXPORT);
     expect(text).not.toMatch(/Jouw formule in Homey Energie/);
     expect(text).not.toMatch(/Terugleverformule in Homey Energie:/);
-    // What the app does after net metering still stands there.
-    expect(text).toContain('Na de saldering');
+    // What the app does with feed-in still stands there.
+    expect(text).toContain('De app berekent de teruglevering');
     // The texts of the three lines are gone with them.
     for (const k of ['formula', 'no_formula', 'export']) {
       expect(NL['settings.prices.' + k], k).toBeUndefined();

@@ -284,6 +284,8 @@ const day = (
 ): EvalDay =>
   ({
     date: '2026-12-20',
+    quarters: 96,
+    planned: 96,
     measured: c.measured === null ? null : { net: c.measured * (kwh || 1) },
     app: { net: c.app * (kwh || 1) },
     self: { net: (c.self ?? 0.231) * kwh },

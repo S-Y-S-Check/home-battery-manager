@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { EnergyDay } from '../webapi/homey-energy';
-import { pricesAt, priceSummary, type PriceSummary } from './price-summary';
+import { compileFormula, type EnergyDay } from '../webapi/homey-energy';
+import {
+  formulaLine,
+  pricesAt,
+  priceSummary,
+  type PriceSummary,
+} from './price-summary';
 import { quarterPrices } from './quick';
 
 /**
@@ -128,5 +133,36 @@ describe('pricesAt', () => {
     expect(pricesAt(null, 0)).toBeNull();
     expect(pricesAt(undefined, 0)).toBeNull();
     expect(JSON.stringify(p)).toBe(copy);
+  });
+});
+
+// 0.7.7: the owner wrote the price first and was told that it was wrong.
+describe('what the formula of Homey Energie does, however it is written', () => {
+  const line = (text: string) => formulaLine(compileFormula(text));
+  const RIGHT = { fix: 0.1045, times: 1.21 };
+
+  it.each([
+    '{{ ([[price]]+ 0.1045) * 1.21 }}', // as the owner has it
+    '{{ (0.1045 + [[price]]) * 1.21 }}', // as the app writes it
+    '{{ 1.21 * ([[price]] + 0.1045) }}',
+    '{{ [[price]] * 1.21 + 0.126445 }}',
+    '{{ ([[price]] + 0.08802 + 0.01648) * 1.21 }}',
+  ])('%s', text => {
+    expect(line(text)).toEqual(RIGHT);
+  });
+
+  it('another amount or another VAT is something else', () => {
+    expect(line('([[price]] + 0.1081) * 1.21')).toEqual({
+      fix: 0.1081,
+      times: 1.21,
+    });
+    expect(line('([[price]] + 0.1045) * 1.09')!.times).toBe(1.09);
+  });
+
+  it('what is no straight line of the market price says nothing', () => {
+    expect(formulaLine(null)).toBeNull();
+    expect(line('0.25')).toBeNull();
+    expect(line('[[price]] * [[price]]')).toBeNull();
+    expect(line('0.1 - [[price]]')).toBeNull();
   });
 });

@@ -1,5 +1,7 @@
 /* HbmReport 1 (0.6.2): draws the report of a week, month or year from the
    figures of GET /report/:kind/:key (lib/report/period.ts, ReportData).
+   0.7.7 (M178): and of one day: the same parts, with an hour where the others
+   have a day, and its quarters (day, lib/report/hours.ts).
    This file is the original; settings/index.html carries an exact copy
    inside its script (run "node scripts/copy-report.cjs" after a change;
    test/settings/report-copy.test.ts keeps both the same). Plain ES5 for old
@@ -31,6 +33,9 @@
   var SOFT = '#55606f';
   var LINE = '#e3e7ec';
   var BASE = '#aab2bd';
+  // What the battery did, in the prices of one day: charged, delivered; as
+  // everywhere in the app (owner, 02-01): blue and green.
+  var ACT = { 1: '#2f6fdb', '-1': BAT, 0: REST };
   // Little to much: one hue, light to dark.
   var HEAT = [
     '#cfe3fa',
@@ -299,10 +304,19 @@
     return ws === 0 ? [6, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
   }
 
-  /** "week 50 van 2026", "november 2026", "2026". */
+  /** "week 50 van 2026", "november 2026", "2026", "donderdag 10 …". */
   function periodName(kind, key, words) {
     var y = key.slice(0, 4);
     if (kind === 'year') return y;
+    if (kind === 'day') {
+      var q = dayParts(key);
+      return [
+        String(words('days')).split(',')[q.w],
+        q.d,
+        String(words('months')).split(',')[q.m - 1],
+        y,
+      ].join(' ');
+    }
     var no = Number(key.slice(-2));
     return kind === 'month'
       ? String(words('months')).split(',')[no - 1] + ' ' + y
@@ -325,6 +339,16 @@
     );
   }
 
+  // 0.7.7 (M178): the texts that say something else of one day: they have a
+  // second version with "_d" behind the name.
+  var OF_DAY = (
+    'tile_more tile_less tile_same tile_bat_sub short_use short_prev_more ' +
+    'short_prev_less short_prev_same nothing sun_expected cost_none ' +
+    'priced_part price_line price_neg bat_none bat_no_compare bat_gain ' +
+    'bat_loss bat_same bat_bars_sub bat_first h_special rec_none made calculated ' +
+    'layout how_missing miss_none miss_part miss_price'
+  ).split(' ');
+
   /** What the parts below need: the data, the words and the numbers. */
   function context(data, words, fmt, opts) {
     var en = fmt.lang === 'en';
@@ -334,12 +358,14 @@
       fmt: fmt,
       narrow: !!(opts && opts.narrow),
       year: data.kind === 'year',
+      day: data.kind === 'day',
       week: weekDays(data.ws),
     };
     // A number stays on one line with its unit.
     c.t = function (key, map) {
+      if (c.day && OF_DAY.indexOf(key) >= 0) key += '_d';
       return fill(words(key), map).replace(
-        /(\d) (kWh|watts?|W|%|\u20ac)(?![\w])/g,
+        /(\d) (kWh|watts?|W|%|\u20ac|dagen|days)(?![\w])/g,
         '$1' + NB + '$2'
       );
     };
@@ -397,9 +423,20 @@
       return periodName(kind, key, words);
     };
     c.name = c.period(data.kind, data.key);
-    // The name of a column: a day, or a month of the year.
+    // The name of a column: a day, a month of the year, or an hour of the
+    // day ("02:00", and "02:00+" when the clock gives that hour twice).
     c.col = function (k) {
+      if (c.day) {
+        var name = hourName(+k.slice(0, 2));
+        return /\+$/.test(k) ? name + ' ' + c.t('hour_again') : name;
+      }
       return k.length === 7 ? c.period('month', k) : c.long(k);
+    };
+    // "per uur, in kWh": what one column of a chart is.
+    c.per = function (unit) {
+      return c.t(
+        (c.day ? 'per_hour_' : c.year ? 'per_month_' : 'per_day_') + unit
+      );
     };
     return c;
   }
@@ -487,6 +524,31 @@
   function keys(list) {
     return ['div', { class: 'keys' }].concat(list);
   }
+  /** A name with a small drawing of its own before it, or with its line. */
+  function wideKey(kid, name) {
+    return [
+      'span',
+      { class: 'key' },
+      ['svg', { class: 'swl', viewBox: '0 0 20 10' }, kid],
+      name,
+    ];
+  }
+  function lineKey(color, name, dash) {
+    return wideKey(
+      rule(
+        1,
+        5,
+        19,
+        5,
+        color,
+        withMore(
+          { 'stroke-width': 2.5, 'stroke-linecap': 'round' },
+          dash ? { 'stroke-dasharray': dash } : null
+        )
+      ),
+      name
+    );
+  }
   function svg(w, h, name, kids) {
     return [
       'svg',
@@ -563,9 +625,10 @@
   /** The place of the plot: x in slots, y in values, the axis drawn. */
   function plot(c, W, o) {
     var a = axis(o.lo, o.hi, o.zero);
+    // o.side: two drawings under each other begin at the same place.
     var tickW = a.ticks.reduce(function (most, v) {
       return Math.max(most, textW(c.n(v, a.digits)));
-    }, 0);
+    }, o.side || 0);
     var g = {
       left: tickW + 8,
       right: W - o.room,
@@ -631,9 +694,12 @@
     ];
   }
 
-  // The words under the columns: the days of a week, the months, or the
-  // days of a month as far as they fit.
+  // The words under the columns: the days of a week, the months, every third
+  // hour of a day, or the days of a month as far as they fit.
   function xTick(c, k, n, slot) {
+    if (c.day) {
+      return +k.slice(0, 2) % 3 || k.length > 5 ? '' : k.slice(0, 2);
+    }
     if (k.length === 7) {
       var name = c.list('months_short')[Number(k.slice(5)) - 1];
       return slot < 24 ? name.charAt(0).toUpperCase() : name;
@@ -646,8 +712,8 @@
 
   /**
    * Columns on one base line. o.cols: [{k, parts: [[value, colour, title]]
-   * or null (not measured), sum}]; o.cap(v) = the text on a column; o.avg =
-   * [value, text] of the mean day.
+   * or null (not measured, or the text of why), sum}]; o.cap(v) = the text on
+   * a column; o.avg = [value, text] of the mean day.
    */
   function columns(c, W, o) {
     var most = -1;
@@ -687,7 +753,7 @@
             g.top,
             g.slot,
             g.high,
-            c.col(x.k) + ': ' + c.t('no_data')
+            c.col(x.k) + ': ' + c.t(x.why || 'no_data')
           )
         );
         return;
@@ -756,7 +822,8 @@
     return out;
   }
   /**
-   * Lines over equal places. o.lines: [{v: [], color, area}]; o.band:
+   * Lines over equal places. o.lines: [{v: [], color, area, dash}]; o.hi: the
+   * axis goes up to this at least; o.band:
    * [lowest[], highest[]]; o.ticks: [[place, text, at the edge]]; o.tips: a
    * text per place; o.marks: [[place, value, text, colour]].
    */
@@ -774,10 +841,11 @@
     var n = o.tips.length;
     var g = plot(c, W, {
       lo: r.lo,
-      hi: r.hi,
+      hi: isNum(o.hi) ? Math.max(o.hi, r.hi) : r.hi,
       zero: o.zero,
       n: n,
       room: 8,
+      side: o.side,
     });
     var out = g.out;
     var pt = function (i, v) {
@@ -831,13 +899,19 @@
               { fill: l.color, 'fill-opacity': 0.14 }
             );
           }
-          path('M' + d, {
-            fill: 'none',
-            stroke: l.color,
-            'stroke-width': 2,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round',
-          });
+          path(
+            'M' + d,
+            withMore(
+              {
+                fill: 'none',
+                stroke: l.color,
+                'stroke-width': 2,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+              },
+              l.dash ? { 'stroke-dasharray': l.dash } : null
+            )
+          );
         }
         if (run.length === 1 || n <= 12) {
           run.forEach(function (i) {
@@ -1053,21 +1127,41 @@
   }
 
   // --- the sections -------------------------------------------------------
-  function head(c) {
+  /** One day: how much of it was measured, and a day of 23 or 25 hours. */
+  function headOfDay(c) {
+    var q = c.d.day;
+    var n = { q: q.q, of: q.of };
+    var whole = c.d.tot.fullDays === 1;
+    return [
+      p(
+        c.t(
+          q.q === q.of
+            ? 'cover_day_whole'
+            : whole
+              ? 'cover_day_most'
+              : 'cover_day_part',
+          n
+        ),
+        whole ? 'soft' : 'warn'
+      ),
+      q.of === 96
+        ? null
+        : p(
+            c.t(q.of < 96 ? 'cover_day_short' : 'cover_day_long', {
+              hours: c.n(q.of / 4, q.of % 4 ? 1 : 0),
+            }),
+            'soft'
+          ),
+    ];
+  }
+  /** More days: from when to when, and how many of them were measured. */
+  function headOfDays(c) {
     var d = c.d;
     var cover = d.cover;
     var all = cover.span > 1 && cover.full === cover.span;
     // From a tenth of the days: a total then says little about the period.
     var holes = cover.emptyN > 1 && cover.emptyN * 10 >= cover.span;
     return [
-      'div',
-      { class: 'top' },
-      [
-        'div',
-        { class: 'kick' },
-        c.fmt.app + ' \u00b7 ' + c.t('kind_' + d.kind),
-      ],
-      ['h1', {}, c.name.charAt(0).toUpperCase() + c.name.slice(1)],
       p(
         c.t('dates', {
           from: c.long(d.from) + NB + d.from.slice(0, 4),
@@ -1098,6 +1192,18 @@
         : null,
       d.tot.fullDays < 3 ? p(c.t('few'), 'warn') : null,
     ];
+  }
+  function head(c) {
+    return [
+      'div',
+      { class: 'top' },
+      [
+        'div',
+        { class: 'kick' },
+        c.fmt.app + ' \u00b7 ' + c.t('kind_' + c.d.kind),
+      ],
+      ['h1', {}, c.name.charAt(0).toUpperCase() + c.name.slice(1)],
+    ].concat(c.day ? headOfDay(c) : headOfDays(c));
   }
 
   /** subs: [text, true for a comparison] or null. */
@@ -1145,17 +1251,22 @@
   function inShort(c) {
     var d = c.d;
     var t = d.tot;
-    var prev = c.period(
-      d.kind,
-      keyOf(d.kind, plusDays(d.from, -1), d.key.charAt(5))
-    );
+    // Of one day it is set beside the seven days before it, by their words.
+    var prev = c.day
+      ? ''
+      : c.period(
+          d.kind,
+          keyOf(d.kind, plusDays(d.from, -1), d.key.charAt(5))
+        );
     var year =
       d.kind === 'month'
         ? c.period('month', +d.key.slice(0, 4) - 1 + d.key.slice(4))
         : '';
     var subs = function (field, show) {
       return [
-        isNum(t[field]) ? [c.t('tile_avg', { n: show(t[field]) })] : null,
+        isNum(t[field]) && !c.day
+          ? [c.t('tile_avg', { n: show(t[field]) })]
+          : null,
         beside(c, field, d.prev, prev, show),
         beside(c, field, d.lastYear, year, show),
       ];
@@ -1198,7 +1309,7 @@
     var said = [
       c.t('short_use', { period: c.name, house: c.big(t.houseKwh) }),
     ];
-    if (isNum(t.housePerDay)) {
+    if (isNum(t.housePerDay) && !c.day) {
       said.push(c.t('short_avg', { avg: c.n(t.housePerDay) }));
     }
     if (d.prev && isNum(d.prev.housePerDay) && isNum(t.housePerDay)) {
@@ -1281,7 +1392,7 @@
         return col.parts && col.parts[i][0] > 0;
       });
     });
-    return figure(title, c.t(c.year ? 'per_month_kwh' : 'per_day_kwh'), [
+    return figure(title, c.per('kwh'), [
       keys(
         FLOWS.map(function (f, i) {
           return seen[i] ? key(f[1], names[i]) : null;
@@ -1292,7 +1403,10 @@
           name: title,
           cols: cols,
           cap: c.big,
-          avg: !c.year && isNum(avg) && avg > 0 ? [avg, c.n(avg)] : null,
+          avg:
+            !c.year && !c.day && isNum(avg) && avg > 0
+              ? [avg, c.n(avg)]
+              : null,
         });
       }),
     ]);
@@ -1331,15 +1445,68 @@
       }
       out.push(p(said.join(' ')));
     }
-    out.push(
-      flowColumns(c, [0, 3, 5], 'from_', c.t('src_cols'), t.housePerDay)
-    );
+    if (c.d.cols.length) {
+      out.push(
+        flowColumns(c, [0, 3, 5], 'from_', c.t('src_cols'), t.housePerDay)
+      );
+    } else if (c.day) {
+      // No hours that add up to this day: said once, and what its row does
+      // know: the house and the sun on the clock.
+      out.push(p(c.t('src_hours_' + c.d.day.hours), 'warn'));
+      if (top(c.d.hours.house) >= 0)
+        out.push(hoursLine(c, 'src_hours_day'));
+    }
     return out;
+  }
+
+  /** The sun expected and measured, per hour of one day. */
+  function sunLines(c) {
+    var d = c.d;
+    var title = c.t('sun_exp_title');
+    var real = d.cols.map(function (x) {
+      return x.fl ? Math.max(0, x.fl[0] + x.fl[1] + x.fl[2]) : null;
+    });
+    var exp = d.day.exp;
+    return figure(title, c.per('kwh'), [
+      keys([
+        key(SUN, c.t('sun_real_word')),
+        lineKey(SOFT, c.t('sun_exp_word'), '4 3'),
+      ]),
+      drawing(c, function (W) {
+        return lines(c, W, {
+          name: title,
+          zero: true,
+          lines: [
+            { v: real, color: SUN, area: true },
+            { v: exp, color: SOFT, dash: '5 4' },
+          ],
+          ticks: d.cols.map(function (x, i) {
+            return [i, xTick(c, x.k)];
+          }),
+          tips: d.cols.map(function (x, i) {
+            return (
+              c.col(x.k) +
+              ': ' +
+              [
+                c.t('sun_real_word') +
+                  ' ' +
+                  (real[i] === null
+                    ? c.t('no_data')
+                    : c.n(real[i], 2) + NB + 'kWh'),
+                c.t('sun_exp_word') + ' ' + c.n(exp[i], 2) + NB + 'kWh',
+              ].join(', ')
+            );
+          }),
+        });
+      }),
+    ]);
   }
 
   function sunWent(c) {
     var d = c.d;
     var t = d.tot;
+    // One day without any sun, though it was expected.
+    if (!hasSun(d)) return [p(c.t('sun_none')), sunExpected(c)];
     var mix = parts(c, d.mix.sun, 'to_');
     // As the circle rounds it, so both add up to 100.
     var used = t.sunUsedPct;
@@ -1354,37 +1521,44 @@
       pieOr(c, mix, t.sunKwh, c.t('kwh_sun'), c.t('sun_pie'), 'one_to'),
     ];
     if (isNum(used)) out.push(p(c.t('sun_used', { pct: used })));
-    out.push(
-      flowColumns(c, [0, 1, 2], 'to_', c.t('sun_cols'), t.sunPerDay)
-    );
-    if (d.sunExp) {
+    if (d.cols.length) {
       out.push(
-        p(
-          c.t('sun_expected', {
-            exp: c.big(d.sunExp.exp),
-            real: c.big(d.sunExp.real),
-            days: c.days(d.sunExp.days),
-          })
-        )
+        flowColumns(c, [0, 1, 2], 'to_', c.t('sun_cols'), t.sunPerDay)
       );
     }
+    if (d.sunExp) out.push(sunExpected(c));
+    if (d.sunExp && c.day && d.day.exp) out.push(sunLines(c));
     return out;
+  }
+  function sunExpected(c) {
+    var x = c.d.sunExp;
+    return p(
+      c.t('sun_expected', {
+        exp: c.big(x.exp),
+        real: c.big(x.real),
+        days: c.days(x.days),
+      })
+    );
   }
 
   function costColumns(c) {
     var t = c.d.tot;
     var title = c.t('cost_cols');
     var cols = c.d.cols.map(function (col) {
+      // An hour can be worth a part of a cent: that is no bar.
+      var eur =
+        c.day && col.eur ? Math.round(col.eur * 100) / 100 : col.eur;
       return {
         k: col.k,
-        sum: col.eur || 0,
+        sum: eur || 0,
+        why: col.fl ? 'no_price' : 'no_data',
         parts:
-          col.eur === null
+          eur === null
             ? null
-            : [[col.eur, BLUE, c.col(col.k) + ': ' + c.eur(col.eur)]],
+            : [[eur, BLUE, c.col(col.k) + ': ' + c.eur(eur)]],
       };
     });
-    return figure(title, c.t(c.year ? 'per_month_eur' : 'per_day_eur'), [
+    return figure(title, c.per('eur'), [
       drawing(c, function (W) {
         return columns(c, W, {
           name: title,
@@ -1393,7 +1567,7 @@
             return c.n(v, c.year ? 0 : 2);
           },
           avg:
-            !c.year && isNum(t.netPerDay)
+            !c.year && !c.day && isNum(t.netPerDay)
               ? [t.netPerDay, c.n(t.netPerDay, 2)]
               : null,
         });
@@ -1426,7 +1600,10 @@
           td(eur, 'n'),
         ];
       };
-      out.push(costColumns(c), [
+      if (!c.day || d.day.eur) out.push(costColumns(c));
+      // Said only when the hours themselves are there.
+      else if (d.cols.length) out.push(p(c.t('cost_hours'), 'soft'));
+      out.push([
         'table',
         {},
         [
@@ -1457,23 +1634,28 @@
     var pr = d.price;
     if (pr) {
       var always =
-        !d.partial && pr.days === d.cover.span && !t.partPricedDays;
+        c.day ||
+        (!d.partial && pr.days === d.cover.span && !t.partPricedDays);
       said.push(
         c.t(always ? 'price_line' : 'price_line_days', {
           days: c.days(pr.days),
           mean: c.eur(pr.mean, 3),
           low: c.eur(pr.low[0], 3),
-          low_at: c.short(pr.low[1]) + ' ' + pr.low[2],
+          low_at: (c.day ? '' : c.short(pr.low[1]) + ' ') + pr.low[2],
           high: c.eur(pr.high[0], 3),
-          high_at: c.short(pr.high[1]) + ' ' + pr.high[2],
+          high_at: (c.day ? '' : c.short(pr.high[1]) + ' ') + pr.high[2],
         })
       );
       if (pr.negDays > 0) {
         said.push(c.t('price_neg', { days: c.days(pr.negDays) }));
       }
     }
-    out.push(p(said.join(' ')), pr ? prices(c) : null);
-    if (c.fmt.netTo) {
+    out.push(p(said.join(' ')));
+    if (pr && !c.day) out.push(prices(c));
+    // One day: with the battery when there is one (the next part).
+    if (pr && c.day && !d.day.act) out.push(priceQuarters(c));
+    // Only with days of before that date in it.
+    if (c.fmt.netTo && d.from <= c.fmt.netTo) {
       out.push(
         p(c.t('cost_net_metering', { date: c.date(c.fmt.netTo) }), 'soft')
       );
@@ -1500,22 +1682,10 @@
       return c.col(col.k) + ': ' + said;
     });
     var band = rect(0, 0, 20, 10, BLUE, null, { 'fill-opacity': 0.18 });
-    var line = rule(1, 5, 19, 5, BLUE, {
-      'stroke-width': 2.5,
-      'stroke-linecap': 'round',
-    });
-    var small = function (kid, name) {
-      return [
-        'span',
-        { class: 'key' },
-        ['svg', { class: 'swl', viewBox: '0 0 20 10' }, kid],
-        name,
-      ];
-    };
     return figure(title, c.t('per_kwh_eur'), [
       keys([
-        small(line, c.t('price_mean')),
-        small(band, c.t('price_band')),
+        lineKey(BLUE, c.t('price_mean')),
+        wideKey(band, c.t('price_band')),
       ]),
       drawing(c, function (W) {
         return lines(c, W, {
@@ -1527,6 +1697,169 @@
             return [i, xTick(c, col.k, cols.length, slot)];
           }),
           tips: tips,
+        });
+      }),
+    ]);
+  }
+
+  /** "16:15–16:30" of a quarter of the day. */
+  function quarterName(c, k) {
+    var at = c.d.day.at;
+    // From its own begin: the clock may go an hour back or forward after it.
+    var m = Number(at[k].slice(0, 2)) * 60 + Number(at[k].slice(3)) + 15;
+    var two = function (n) {
+      return (n < 10 ? '0' : '') + n;
+    };
+    return (
+      at[k] +
+      '\u2013' +
+      two(Math.floor(m / 60) % 24) +
+      ':' +
+      two(m % 60) +
+      (at.indexOf(at[k]) < k ? ' ' + c.t('hour_again') : '')
+    );
+  }
+  // Every third hour (wide) or sixth one under 92, 96 or 100 quarters, at the
+  // place where that hour begins: [[place, text, at the edge]].
+  function quarterTicks(c, W) {
+    var at = c.d.day.at;
+    var every = W > 400 ? 3 : 6;
+    var out = [];
+    at.forEach(function (hm, k) {
+      if (hm.slice(3) !== '00' || +hm.slice(0, 2) % every) return;
+      if (at.indexOf(hm) === k) out.push([k, hm.slice(0, 2), true]);
+    });
+    return out.concat([[at.length, '24', true]]);
+  }
+  /**
+   * One day: the price of each quarter as a bar, in the colour of what the
+   * battery did then (blue when that is not known).
+   */
+  function priceQuarters(c) {
+    var q = c.d.day;
+    if (!q.price) return p(c.t('price_gone'), 'soft');
+    var title = c.t(q.act ? 'bat_price' : 'price_quarters');
+    var r = range(q.price);
+    var hi = q.price.indexOf(r.hi);
+    var lo = q.price.indexOf(r.lo);
+    var words = { 1: 'bat_in', '-1': 'bat_out', 0: 'bat_still' };
+    var did = function (k) {
+      return q.act && q.act[k] !== null ? q.act[k] : null;
+    };
+    var color = function (k) {
+      return did(k) === null ? (q.act ? '#ffffff' : BLUE) : ACT[did(k)];
+    };
+    var used = function (act) {
+      return q.act.some(function (v, k) {
+        return v === act && isNum(q.price[k]);
+      });
+    };
+    return figure(title, c.t('per_quarter_eur'), [
+      q.act
+        ? keys(
+            [1, -1, 0]
+              .filter(used)
+              .map(function (act) {
+                return key(ACT[act], c.t(words[act]));
+              })
+              .concat(
+                used(null)
+                  ? [
+                      [
+                        'span',
+                        { class: 'key' },
+                        [
+                          'svg',
+                          { class: 'sw', viewBox: '0 0 10 10' },
+                          emptyCell(0, 0, 10, 10),
+                        ],
+                        c.t('no_data'),
+                      ],
+                    ]
+                  : []
+              )
+          )
+        : null,
+      drawing(c, function (W) {
+        var g = plot(c, W, {
+          lo: r.lo,
+          hi: r.hi,
+          zero: true,
+          n: q.price.length,
+          room: 8,
+          side: 28,
+        });
+        var out = g.out;
+        var gap = g.slot > 5 ? 1 : 0.5;
+        q.price.forEach(function (v, k) {
+          var x = g.left + g.slot * k;
+          var name = quarterName(c, k) + ': ';
+          if (!isNum(v)) {
+            out.push(
+              spot(x, g.top, g.slot, g.high, name + c.t('no_price'))
+            );
+            return;
+          }
+          var act = did(k);
+          var said = q.act
+            ? ', ' + c.t(act === null ? 'no_data' : words[act])
+            : '';
+          if (act) said += ' (' + c.watt(Math.abs(q.bat[k])) + ')';
+          var y = Math.min(g.y(0), g.y(v));
+          var h = Math.max(0.6, Math.abs(g.y(v) - g.y(0)));
+          out.push(
+            rect(
+              x + gap / 2,
+              y,
+              g.slot - gap,
+              h,
+              color(k),
+              name + c.eur(v, 3) + said,
+              q.act && act === null
+                ? { stroke: REST, 'stroke-width': 0.5 }
+                : null
+            )
+          );
+        });
+        quarterTicks(c, W).forEach(function (q) {
+          out.push(label(g.left + g.slot * q[0], g.foot + 15, q[1]));
+        });
+        // The highest and the lowest price, when they leave room for both.
+        // A word stands above every bar that it is wide enough to touch.
+        var say = function (k) {
+          var text = c.eur(q.price[k], 3);
+          var wide = Math.ceil(textW(text) / 2 / g.slot) + 1;
+          var near = range(
+            q.price.slice(Math.max(0, k - wide), k + wide)
+          );
+          out.push(g.above(k, g.y(Math.max(0, near.hi)) - 5, text));
+        };
+        say(hi);
+        if (Math.abs(hi - lo) * g.slot > 50) say(lo);
+        return svg(W, g.foot + 20, title, out);
+      }),
+    ]);
+  }
+  /** One day: the charge of the battery at the end of each quarter. */
+  function chargeLine(c) {
+    var q = c.d.day;
+    var title = c.t('bat_soc');
+    return figure(title, c.t('per_quarter_pct'), [
+      drawing(c, function (W) {
+        return lines(c, W, {
+          name: title,
+          zero: true,
+          hi: 100,
+          side: 28,
+          lines: [{ v: q.soc, color: BAT, area: true }],
+          ticks: quarterTicks(c, W),
+          tips: q.soc.map(function (v, k) {
+            return (
+              quarterName(c, k) +
+              ': ' +
+              (isNum(v) ? c.n(v, 0) + NB + '%' : c.t('no_data'))
+            );
+          }),
         });
       }),
     ]);
@@ -1620,7 +1953,15 @@
 
   function compared(c) {
     var cost = c.d.cost;
-    if (!cost) return [p(c.t('bat_no_compare'))];
+    if (!cost) {
+      var why = c.day && c.d.cover.noEval[0];
+      return [
+        p(
+          c.t('bat_no_compare') +
+            (why ? ' ' + c.t('bat_why_' + why.why) : '')
+        ),
+      ];
+    }
     var days = c.days(cost.days);
     var saved = cost.none - cost.measured;
     var eur = c.eur(Math.abs(saved));
@@ -1636,7 +1977,8 @@
             c.t('bat_tag_' + word),
           ];
     var said = [c.t('bat_' + word, { eur: eur, days: days })];
-    if (cost.better + cost.worse > 0) {
+    if (c.day) said.push(c.t('bat_one_day'));
+    else if (cost.better + cost.worse > 0) {
       said.push(
         c.t('bat_days', {
           better: c.days(cost.better),
@@ -1671,12 +2013,21 @@
   function battery(c) {
     var b = c.d.bat;
     if (!b && !c.d.cost) return [p(c.t('bat_none'))];
+    // 0.7.7 (M178): one day is short enough to see it happen.
+    var seen = [];
+    if (c.day && c.d.day.act && c.d.price) {
+      seen.push(
+        c.d.day.price ? p(c.t('bat_price_about')) : null,
+        priceQuarters(c)
+      );
+    }
+    if (c.day && c.d.day.soc) seen.push(chargeLine(c));
     // An evaluated day knew its prices, also when the rows have none.
     if (b && !c.d.cost && !hasPrice(c.d)) {
       var moved = { in: c.big(b.inKwh), out: c.big(b.outKwh) };
-      return [p(c.t('bat_no_price', moved))];
+      return [p(c.t('bat_no_price', moved))].concat(seen);
     }
-    var out = compared(c);
+    var out = seen.concat(compared(c));
     if (!b) return out;
     var facts = [
       [c.t('fact_in'), c.kwh(b.inKwh)],
@@ -1686,13 +2037,18 @@
     if (b.count > 1) said.push(c.t('bat_first', { n: b.count }));
     if (!b.meter) said.push(c.t('bat_no_meter'));
     if (b.pvKwh >= 0.05) facts.push([c.t('fact_pv'), c.kwh(b.pvKwh)]);
-    // Above what a battery can do: the readings do not match.
-    if (b.meter && b.effPct >= 100) said.push(c.t('bat_eff_odd'));
+    // Of one day the efficiency says too little: one step of the charge
+    // reading weighs too much in it. Above what a battery can do: the
+    // readings do not match.
+    if (c.day) {
+      if (b.meter) said.push(c.t('bat_eff_day'));
+    } else if (b.meter && b.effPct >= 100) said.push(c.t('bat_eff_odd'));
     else if (b.meter && isNum(b.effPct)) {
       facts.push([c.t('fact_eff'), b.effPct + NB + '%']);
       said.push(c.t('bat_eff', { pct: b.effPct }));
     }
-    if (b.meter && isNum(b.ownW)) {
+    // Of one day it can be a few quarters only, and then a hair below zero.
+    if (b.meter && isNum(b.ownW) && !(c.day && b.ownW <= 0)) {
       facts.push([c.t('fact_own'), c.watt(b.ownW)]);
     }
     if (isNum(b.cycles)) {
@@ -1767,6 +2123,7 @@
         ['div', { class: 'scroll' }, deviceTable(c)],
         withEuros(d) ? p(c.t('dev_eur'), 'soft') : null
       );
+      if (c.day && d.day.dev.length) out.push(deviceHours(c));
     }
     if (d.base) {
       out.push(
@@ -1779,6 +2136,98 @@
       );
     }
     return out;
+  }
+
+  /** One day: per big device a strip with its 24 hours. */
+  function deviceHours(c) {
+    var d = c.d;
+    var title = c.t('dev_hours');
+    var n = d.cols.length;
+    // The scale is that of the hours in which something was used.
+    var used = range(
+      d.day.dev.reduce(function (list, x) {
+        return list.concat(
+          x.kwh.filter(function (v) {
+            return v === null || some(c.n(v, 2));
+          })
+        );
+      }, [])
+    );
+    if (!used.any) return null;
+    // The unit stands above the drawing.
+    var hundredths = function (v) {
+      return c.n(v, 2);
+    };
+    var show = function (v) {
+      return c.n(v, 2) + NB + 'kWh';
+    };
+    var off = '#eef1f5';
+    return figure(title, c.per('kwh'), [
+      heatKeys(c, used, hundredths, c.t('no_data')).concat([
+        key(off, c.t('dev_off')),
+      ]),
+      drawing(c, function (W) {
+        var high = 34;
+        var w = W / n;
+        var gap = W > 400 ? 2 : 1;
+        var out = [];
+        d.day.dev.forEach(function (x, y) {
+          var at = y * high;
+          var sum = x.kwh.reduce(function (t, v) {
+            return t + (v || 0);
+          }, 0);
+          // A very long name stops before its total.
+          var most = Math.floor((W - 70) / 6.1);
+          var name =
+            x.name.length > most
+              ? x.name.slice(0, most - 1) + '\u2026'
+              : x.name;
+          out.push(
+            label(0, at + 11, name, 'start', INK),
+            label(W - gap, at + 11, c.kwh(sum), 'end')
+          );
+          x.kwh.forEach(function (v, i) {
+            var tip = x.name + ', ' + c.col(d.cols[i].k) + ': ';
+            var left = i * w;
+            if (v === null) {
+              out.push(
+                emptyCell(
+                  left,
+                  at + 16,
+                  w - gap,
+                  12,
+                  tip + c.t('no_data')
+                )
+              );
+            } else if (!some(c.n(v, 2))) {
+              out.push(
+                rect(left, at + 16, w - gap, 12, off, tip + show(v), {
+                  rx: 1.5,
+                })
+              );
+            } else {
+              out.push(
+                heatCell(
+                  left,
+                  at + 16,
+                  w - gap,
+                  12,
+                  v,
+                  used,
+                  tip + show(v)
+                )
+              );
+            }
+          });
+        });
+        var foot = d.day.dev.length * high;
+        d.cols.forEach(function (x, i) {
+          var tick = xTick(c, x.k);
+          if (tick) out.push(label(i * w, foot + 9, tick, 'start'));
+        });
+        return svg(W, foot + 14, title, out);
+      }),
+    ]);
   }
 
   /** Whether any device has euros; else that column has only dashes. */
@@ -1888,7 +2337,7 @@
     return two(h) + ':00\u2013' + two((h + 1) % 24) + ':00';
   }
 
-  function hoursLine(c) {
+  function hoursLine(c, name) {
     var h = c.d.hours;
     var most = top(h.house);
     var noon = top(h.sun);
@@ -1900,7 +2349,7 @@
     }
     var both = [{ v: h.house, color: BLUE }];
     if (sun) both.unshift({ v: h.sun, color: SUN, area: true });
-    var title = c.t('hours_line');
+    var title = c.t(name || 'hours_line');
     return figure(title, c.t('unit_watt'), [
       keys([
         key(BLUE, c.t('line_house')),
@@ -2037,8 +2486,38 @@
       if (q) facts.push([c.t(word), show(q[1]), c.short(q[0])]);
     };
     var moment = function (word, value, date, time) {
-      facts.push([c.t(word), value, c.short(date) + ' ' + time]);
+      facts.push([
+        c.t(word),
+        value,
+        (c.day ? '' : c.short(date) + ' ') + time,
+      ]);
     };
+    // One day: its own hours.
+    var hour = function (word, value, show) {
+      var list = d.cols.map(value);
+      var k = top(list);
+      if (k < 0 || !(list[k] > 0)) return;
+      facts.push([c.t(word), show(list[k]), c.col(d.cols[k].k)]);
+    };
+    if (c.day) {
+      var flows = function (a, b, e) {
+        return function (x) {
+          return x.fl ? x.fl[a] + x.fl[b] + x.fl[e] : null;
+        };
+      };
+      var kwh = function (v) {
+        return c.n(v, 2) + NB + 'kWh';
+      };
+      hour('rec_hour_use', flows(0, 3, 5), kwh);
+      if (hasSun(d)) hour('rec_hour_sun', flows(0, 1, 2), kwh);
+      hour(
+        'rec_hour_dear',
+        function (x) {
+          return x.eur;
+        },
+        c.eur
+      );
+    }
     day('rec_use', d.rec.use, c.kwh);
     if (hasSun(d)) day('rec_sun', d.rec.sun, c.kwh);
     day('rec_cheap', d.rec.cheap, c.eur);
@@ -2049,6 +2528,9 @@
     if (pr) {
       moment('rec_low', c.eur(pr.low[0], 3), pr.low[1], pr.low[2]);
       moment('rec_high', c.eur(pr.high[0], 3), pr.high[1], pr.high[2]);
+    }
+    if (c.day && isNum(d.day.t)) {
+      facts.push([c.t('rec_temp'), c.n(d.day.t) + NB + '\u00b0C']);
     }
     var out = [facts.length ? factTiles(facts) : p(c.t('rec_none'))];
     if (d.cal) {
@@ -2083,10 +2565,14 @@
     };
     var stored = flows(1, 6);
     var used = flows(3, 4);
+    // An hour is small: with one decimal most of them would read 0,0.
+    var fine = c.day ? 2 : 1;
     // Name, unit, the figure of a row, the total, decimals.
     var list = [
-      ['col_house', 'kWh', flows(0, 3, 5), t.houseKwh, 1],
-      hasSun(d) ? ['col_sun', 'kWh', flows(0, 1, 2), t.sunKwh, 1] : null,
+      ['col_house', 'kWh', flows(0, 3, 5), t.houseKwh, fine],
+      hasSun(d)
+        ? ['col_sun', 'kWh', flows(0, 1, 2), t.sunKwh, fine]
+        : null,
       [
         'col_in',
         'kWh',
@@ -2094,7 +2580,7 @@
           return x.fl ? x.gi : null;
         },
         t.gridInKwh,
-        1,
+        fine,
       ],
       [
         'col_out',
@@ -2103,12 +2589,12 @@
           return x.fl ? x.go : null;
         },
         t.gridOutKwh,
-        1,
+        fine,
       ],
-      ['col_bat_in', 'kWh', stored, stored(t), 1],
-      ['col_bat_out', 'kWh', used, used(t), 1],
+      ['col_bat_in', 'kWh', stored, stored(t), fine],
+      ['col_bat_out', 'kWh', used, used(t), fine],
     ].filter(Boolean);
-    if (t.netEur !== null) {
+    if (t.netEur !== null && (!c.day || d.day.eur)) {
       list.push([
         'col_cost',
         'euro',
@@ -2119,7 +2605,7 @@
         2,
       ]);
     }
-    if (d.price) {
+    if (d.price && (!c.day || d.day.price)) {
       list.push([
         'col_price',
         c.t('unit_price'),
@@ -2138,8 +2624,9 @@
     var starred = false;
     var rows = d.cols.map(function (x) {
       starred = starred || !!x.part;
-      var name =
-        x.k.length === 7
+      var name = c.day
+        ? c.col(x.k)
+        : x.k.length === 7
           ? c.list('months')[Number(x.k.slice(5)) - 1]
           : c.short(x.k);
       return [
@@ -2175,7 +2662,11 @@
           [
             'thead',
             {},
-            ['tr', {}, th(c.t(c.year ? 'month' : 'day'))].concat(heads),
+            [
+              'tr',
+              {},
+              th(c.t(c.day ? 'hour' : c.year ? 'month' : 'day')),
+            ].concat(heads),
           ],
           ['tbody', {}].concat(rows),
           [
@@ -2189,7 +2680,12 @@
           ],
         ],
       ],
-      starred ? p(c.t(c.year ? 'star_month' : 'star_day'), 'soft') : null,
+      starred
+        ? p(
+            c.t(c.day ? 'star_hour' : c.year ? 'star_month' : 'star_day'),
+            'soft'
+          )
+        : null,
     ];
   }
 
@@ -2232,22 +2728,32 @@
       var map = { days: c.days(n), list: dayList(c, dates, n) };
       gone.push(p(c.t(word, map)));
     };
-    add('miss_energy', cov.empty, cov.emptyN);
-    if (cov.part > 0) {
-      gone.push(p(c.t('miss_part', { days: c.days(cov.part) })));
+    var q = d.day;
+    if (q && q.q < q.of) {
+      gone.push(p(c.t('miss_part', { n: q.of - q.q, of: q.of })));
     }
-    add('miss_price', cov.noPrice, cov.noPriceN);
+    if (q && cov.noPriceN > 0) gone.push(p(c.t('miss_price')));
+    if (!q) {
+      add('miss_energy', cov.empty, cov.emptyN);
+      if (cov.part > 0) {
+        gone.push(p(c.t('miss_part', { days: c.days(cov.part) })));
+      }
+      add('miss_price', cov.noPrice, cov.noPriceN);
+    }
     if (d.tot.partPricedDays > 0) {
       var part = { days: c.days(d.tot.partPricedDays) };
       gone.push(p(c.t('priced_part', part)));
     }
-    add(
-      'miss_eval',
-      cov.noEval.map(function (x) {
-        return x.date;
-      }),
-      cov.noEvalN
-    );
+    if (q && cov.noEvalN > 0) gone.push(p(c.t('bat_no_compare')));
+    if (!q) {
+      add(
+        'miss_eval',
+        cov.noEval.map(function (x) {
+          return x.date;
+        }),
+        cov.noEvalN
+      );
+    }
     var made = {
       app: c.fmt.app,
       version: d.app,
@@ -2267,6 +2773,7 @@
       'weeks',
       'layout',
     ].forEach(function (k) {
+      if (c.day && k === 'weeks') return;
       list.push(['dt', {}, c.t('how_' + k)], ['dd', {}, c.t(k, made)]);
     });
     list.push(
@@ -2279,7 +2786,7 @@
   /** The whole report as a tree. */
   function tree(data, words, fmt, opts) {
     var c = context(data, words, fmt, opts);
-    var long = data.kind !== 'week';
+    var long = data.kind === 'month' || data.kind === 'year';
     var out = [
       'div',
       { class: 'hbm-r' + (c.narrow ? '' : ' hbm-wide') },
@@ -2299,13 +2806,16 @@
     };
     section('h_short', inShort(c));
     section('h_source', source(c));
-    if (hasSun(data)) section('h_sun', sunWent(c));
+    // Only with a meter on the panels: without one nobody knows what they gave.
+    var hoped =
+      c.day && c.d.day.sun && data.sunExp && data.sunExp.exp >= 0.05;
+    if (hasSun(data) || hoped) section('h_sun', sunWent(c));
     section('h_cost', costs(c));
     section('h_battery', battery(c), true);
     section('h_devices', devices(c));
     if (long) section('h_when', when(c));
     section('h_special', special(c));
-    section('h_all', all(c), true);
+    if (data.cols.length) section('h_all', all(c), true);
     section('h_how', how(c));
     // Once more at the end: not every browser prints page numbers.
     out.push([

@@ -34,11 +34,11 @@ import { messageHead } from '../app-name';
 
 const json = (x: unknown): unknown => JSON.parse(JSON.stringify(x));
 
-/** What the message of the fixture says since 0.6.10. */
+/** What the message of the fixture says now. */
 const SWITCH_055 =
   'laden uit het net 1800 W · was: zelfconsumptie · volgens het plan voor dit kwartier';
 const SWITCH_NOW =
-  'De accu laadt nu met 1.800 W uit het net, zoals gepland voor dit kwartier. Daarvoor hielp hij het huis (NOM).';
+  'De accu laadt nu met 1.800 W uit het net. Daarvoor hielp hij het huis (NOM).';
 /** The start of a message in 0.5.5, as the fixture has it. */
 const HEAD_055 = /Thuisaccu Manager(?: (\d\d:\d\d))? · /g;
 const renamed = (x: unknown): unknown =>
@@ -75,7 +75,9 @@ function asPlanned(status: unknown): Record<string, unknown> {
     '$1-$4 $3 $5'
   );
   for (const k of ['net', 'refNet']) delete s.last[k];
-  for (const k of ['reasons', 'planNotes']) delete s[k];
+  // The card "Einde saldering" is gone, with what it was worked out from.
+  for (const k of ['reasons', 'planNotes', 'saldering']) delete s[k];
+  if (s.today) delete (s.today as Record<string, unknown>).salderingEur;
   return s;
 }
 

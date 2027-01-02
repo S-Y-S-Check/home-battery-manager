@@ -1,6 +1,10 @@
 import { localDateStart, nextLocalDayStart } from '../db/time';
-import type { Aggregate, ContextRow, Storage } from '../db/types';
-import { energyFinished, type EnergyKeys } from '../ems/day-energy';
+import type { Aggregate, ContextRow, SignalRow, Storage } from '../db/types';
+import {
+  energyFinished,
+  type EnergyKeys,
+  type FinishedEnergy,
+} from '../ems/day-energy';
 import type { ExportWorth } from '../ems/feed-in';
 import { capEstimates } from '../ems/lamps';
 import { localTime } from '../ems/planner';
@@ -176,10 +180,16 @@ export function reportDays(rows: readonly ContextRow[]): ReportDay[] {
 export const isReadable = (v: unknown): v is number =>
   typeof v === 'number' && v >= 1 && v <= REPORT_VERSION;
 
-/** The seven flows of `ReportDay.fl` in kWh, from flows in Wh. */
-export function reportFlows(flows: readonly Flow[]): ReportDay['fl'] {
+/**
+ * The seven flows of `ReportDay.fl` in kWh, from flows in Wh. 0.7.7 (M178):
+ * `digits`: of an hour more than of a day, so 24 of them still add up.
+ */
+export function reportFlows(
+  flows: readonly Flow[],
+  digits: (kwh: number) => number = r3
+): ReportDay['fl'] {
   const sum = (from: readonly string[], to: readonly string[]): number =>
-    r3(
+    digits(
       flows
         .filter(f => from.includes(f.from) && to.includes(f.to))
         .reduce((t, f) => t + f.w, 0) / 1000
@@ -212,7 +222,8 @@ function byHour(
   return sum.map((s, i) => (n[i]! > 0 ? Math.round(s / n[i]!) : null));
 }
 
-function priceRange(
+/** Mean, lowest + time and highest + time; null without any price. */
+export function priceRange(
   prices: ReadonlyArray<number | null> | null,
   hm: (k: number) => string
 ): ReportDay['p'] {
@@ -234,13 +245,22 @@ function priceRange(
     : [r4(sum / n), r4(lo[0]), hm(lo[1]), r4(hi[0]), hm(hi[1])];
 }
 
-/** The sun expected for `date` (kept between 00:20 and 01:00), kWh. */
-function expectedSun(
+/** What was expected of the sun on a day, kept between 00:20 and 01:00. */
+export interface SunForecast {
+  /** The first quarter of `w`, ms; null = not said. */
+  from: number | null;
+  /** Mean W per quarter, roof and battery's own panels apart. */
+  roof: unknown[];
+  dc: unknown[];
+}
+
+/** The last forecast kept for `date`, or null. */
+export function keptForecast(
   storage: Storage,
   date: string,
   startS: number
-): number | null {
-  let kwh: number | null = null;
+): SunForecast | null {
+  let out: SunForecast | null = null;
   for (const row of storage.readContextFor(
     [FORECAST_ROW.source],
     startS,
@@ -250,17 +270,79 @@ function expectedSun(
     try {
       const v = JSON.parse(row.value ?? '') as {
         date?: unknown;
+        from?: unknown;
         roof?: unknown;
         dc?: unknown;
       } | null;
       if (v?.date !== date || !Array.isArray(v.roof)) continue;
-      const all = [...v.roof, ...(Array.isArray(v.dc) ? v.dc : [])];
-      kwh = all.reduce<number>((s, w) => s + (num(w) ? w * KWH : 0), 0);
+      out = {
+        from: num(v.from) ? v.from : null,
+        roof: v.roof as unknown[],
+        dc: Array.isArray(v.dc) ? (v.dc as unknown[]) : [],
+      };
     } catch {
       // a damaged row: no forecast
     }
   }
-  return kwh === null ? null : r3(kwh);
+  return out;
+}
+
+/** The sun expected for `date`, kWh. */
+function expectedSun(
+  storage: Storage,
+  date: string,
+  startS: number
+): number | null {
+  const f = keptForecast(storage, date, startS);
+  return f === null
+    ? null
+    : r3(
+        [...f.roof, ...f.dc].reduce<number>(
+          (s, w) => s + (num(w) ? w * KWH : 0),
+          0
+        )
+      );
+}
+
+/**
+ * What a quarter of a day cost and what was fed back in it was worth, €; null
+ * when it was not measured or has no price. After net metering the power fed
+ * back has a price of its own.
+ */
+export function quarterMoney(
+  input: Pick<
+    ReportDayInput,
+    'date' | 'prices' | 'spots' | 'salderingEnd' | 'worth'
+  >,
+  e: Pick<FinishedEnergy, 'inKwh' | 'outKwh'>,
+  startS: number
+): (k: number) => { bought: number; returned: number } | null {
+  const after = input.date >= input.salderingEnd;
+  return k => {
+    const kwhIn = e.inKwh[k] ?? null;
+    const p = input.prices?.[k];
+    if (kwhIn === null || !num(p)) return null;
+    const value = after
+      ? input.worth.at(
+          input.spots?.[k] ?? null,
+          (startS + k * QUARTER_S) * 1000
+        )
+      : p;
+    return { bought: kwhIn * p, returned: (e.outKwh[k] ?? 0) * value };
+  };
+}
+
+/** The further batteries that were recorded on that day. */
+export function extraBatteries(
+  signals: ReadonlyMap<string, SignalRow>,
+  keys: readonly string[],
+  startS: number,
+  endS: number
+): string[] {
+  return keys.filter(key => {
+    const s = signals.get(key);
+    return s !== undefined && s.firstSeen < endS && s.lastSeen >= startS;
+  });
 }
 
 /** One finished local day, or null when the date does not exist. */
@@ -282,10 +364,7 @@ export function reportDay(
   const hm = (k: number): string => local[k]?.hm ?? '';
 
   const signals = new Map(storage.listSignals().map(s => [s.key, s]));
-  const extra = input.batteryAcExtra.filter(key => {
-    const s = signals.get(key);
-    return s !== undefined && s.firstSeen < endS && s.lastSeen >= startS;
-  });
+  const extra = extraBatteries(signals, input.batteryAcExtra, startS, endS);
   const e = energyFinished(
     storage,
     { ...input.keys, batteryAc: [...input.keys.batteryAc, ...extra] },
@@ -314,7 +393,6 @@ export function reportDay(
   };
 
   // Money: every measured quarter with a price.
-  const after = date >= input.salderingEnd;
   let bought = 0;
   let returned = 0;
   let eq = 0;
@@ -324,25 +402,18 @@ export function reportDay(
     const p = input.prices?.[k];
     return num(p) ? p : null;
   };
+  const money = quarterMoney(input, e, startS);
   for (let k = 0; k < of; k++) {
     const kwhIn = e.inKwh[k] ?? null;
     if (kwhIn === null) continue;
     const w = Math.round(kwhIn / KWH);
     if (w > (peak?.[0] ?? 0)) peak = [w, k];
-    const p = price(k);
-    if (p === null) continue;
-    const kwhOut = e.outKwh[k] ?? 0;
+    const m = money(k);
+    if (m === null) continue;
     eq++;
     ek += kwhIn;
-    bought += kwhIn * p;
-    returned +=
-      kwhOut *
-      (after
-        ? input.worth.at(
-            input.spots?.[k] ?? null,
-            (startS + k * QUARTER_S) * 1000
-          )
-        : p);
+    bought += m.bought;
+    returned += m.returned;
   }
 
   // Always-on use: the quietest quarters before 06:00 on the clock.

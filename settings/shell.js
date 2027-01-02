@@ -208,16 +208,7 @@
       if (c.tax) return [t('st_contract_tax', { year: c.tax }), 'do'];
       // A new user: the step with the price formula is open.
       if (c.formula === false) return [t('st_contract_formula'), 'do'];
-      // Chosen: the app is ready for it; the formula in Homey Energie still
-      // has to change on that day.
-      if (c.supplier)
-        return c.ends
-          ? [
-              t('st_contract_both', { name: c.supplier, day: c.ends }),
-              'calm',
-            ]
-          : [c.supplier, 'ok'];
-      if (c.ends) return [t('st_contract_ends', { day: c.ends }), 'do'];
+      if (c.supplier) return [c.supplier, 'ok'];
       return [t('st_contract_none'), 'calm'];
     });
     out.fuse = known(d.group, function (g) {

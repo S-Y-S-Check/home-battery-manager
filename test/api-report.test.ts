@@ -6,6 +6,8 @@ import type { Storage } from '../lib/db/types';
 import { REPORT_META } from '../lib/report/day';
 import { RecorderService } from '../lib/recorder/service';
 import { memProbe } from '../lib/diag/mem-probe';
+import type { ReportData } from '../lib/report/period';
+import { recorded, source } from './report-day-world';
 import { dayContext, evalContext, evalDay, FIXTURE_2 } from './report-rows';
 import { AMS, reportWorld } from './report-world';
 
@@ -104,6 +106,32 @@ describe('GET /report/:kind/:key', () => {
       },
     });
     expect(probe.mock.calls[0]![0]).toBe('pagina · getReport');
+  });
+
+  // 0.7.7 (M178): the hours come from what the last plan run knew.
+  it('one day, with and without a plan run', async () => {
+    const x = await recorded();
+    vi.useFakeTimers({ toFake: ['Date'], now: x.nowS * 1000 });
+    const homey = homeyWith(x.s, SETTINGS);
+    const get = await getReport();
+    const params = { kind: 'day', key: '2026-12-10' };
+    const bare = (await get({ homey, params })) as { data: ReportData };
+    expect(bare.data).toMatchObject({
+      kind: 'day',
+      tot: { houseKwh: 14.3 },
+      bat: { capKwh: 5 },
+      day: { hours: 'wait' },
+      cols: [],
+    });
+    const reportDaySource = vi.fn(() => source(x.s));
+    Object.assign(homey.app, { shadowService: { reportDaySource } });
+    const { data } = (await get({ homey, params })) as { data: ReportData };
+    expect(data.day!.hours).toBe('ok');
+    expect(data.cols).toHaveLength(24);
+    expect(data.tot).toEqual(bare.data.tot);
+    // A week has no hours, and does not ask for them.
+    await get({ homey, params: { kind: 'week', key: '2026-W50' } });
+    expect(reportDaySource).toHaveBeenCalledTimes(1);
   });
 
   it('the list, with the days still to do', async () => {

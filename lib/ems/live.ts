@@ -33,6 +33,7 @@ import {
   type EndText,
   type HandedBack,
 } from './live-say';
+import { shortUntil } from './live-short';
 import { needsGrid, plainGuardIn } from './live-text';
 import { orderAgainText, tileOrder } from './order-again';
 import {
@@ -1002,7 +1003,7 @@ export class LiveSteer {
     const stand = standOf(s.mode, s.sp);
     if (ok) {
       this.failTold = null;
-      await this.tellStand(now, hm, before, s);
+      await this.tellStand(now, hm, before, s, input);
     } else if (
       // 0.6.7: back to hold after the sun has its own message (`sunMinute`).
       !this.deps.sun?.busy() &&
@@ -1873,7 +1874,9 @@ export class LiveSteer {
     now: number,
     hm: string,
     before: { mode: string; sp: number },
-    s: ExecState
+    s: ExecState,
+    /** M194: the run that decided this, for "until when". Words only. */
+    input?: LiveRunInput
   ): Promise<void> {
     const q0 = now - (now % 900_000);
     const base = this.told ?? { ...before, q: 0 };
@@ -1888,14 +1891,36 @@ export class LiveSteer {
     if (!kind) return;
     const lang = this.lang();
     const why = s.why ?? 'H';
+    const until = input ? this.until(input, now, hm, s, why, lang) : null;
     await this.say(
       this.word(tell =>
         kind === 'stand'
-          ? switchedText(hm, s, base, why, lang, tell)
-          : chargePowerText(hm, s.sp, base.sp, why, lang, tell)
+          ? switchedText(hm, s, base, why, lang, tell, until)
+          : chargePowerText(hm, s.sp, base.sp, why, lang, tell, until)
       )
     );
     this.told = { mode: s.mode, sp: s.sp, q: q0 };
+  }
+
+  /** M194: "05:00", or "morgen 17:00" when today has that time as well. */
+  private until(
+    input: LiveRunInput,
+    now: number,
+    hm: string,
+    s: ExecState,
+    why: NonNullable<ExecState['why']>,
+    lang: TextLang
+  ): string | null {
+    const at = shortUntil(input.plan.rows, now, s, why);
+    if (at === null) return null;
+    const zone = input.config.timeZone;
+    const end = localTime(at, zone);
+    if (end.date === localTime(now, zone).date) return end.hm;
+    // Further than tomorrow: a time alone would say the wrong day.
+    if (end.date !== localTime(now + 86_400_000, zone).date) return null;
+    return end.hm <= hm
+      ? end.hm
+      : `${pick(lang, 'morgen', 'tomorrow')} ${end.hm}`;
   }
 
   /** 0.6.11: one message, in the words used longest ago (`wording.ts`). */

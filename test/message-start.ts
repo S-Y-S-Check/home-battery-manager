@@ -4,4 +4,4 @@
  * a space or a small letter, and no longer with "HBM" (0.6.10 and 0.6.11).
  */
 export const MESSAGE_START =
-  /^(?:\d\d:\d\d – )?(?!\d\d?:\d\d|HBM\b)[\p{Lu}\d‘’“"]/u;
+  /^(?:\d\d:\d\d – )?(?!\d\d?:\d\d|HBM\b(?! for Sunpura))[\p{Lu}\d‘’“"]/u;

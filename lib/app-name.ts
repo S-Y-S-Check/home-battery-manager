@@ -11,11 +11,15 @@
  * "HBM" (the letters of the icon). Both keys stay, so a language can get its
  * own name again without touching the callers.
  *
+ * 0.7.8 (owner, 02-01-2027): "HBM for Sunpura". HBM still stands for Home Battery
+ * Manager; the brand is in it because the app is made for that one brand (App
+ * Store guideline 1.1, and what readers of the Homey forum asked).
+ *
  * Pure: no Homey, no state.
  */
 export const APP_NAME = {
-  nl: 'Home Battery Manager',
-  en: 'Home Battery Manager',
+  nl: 'HBM for Sunpura',
+  en: 'HBM for Sunpura',
 } as const;
 
 /** The name for a text in Dutch or English; other languages get English. */
